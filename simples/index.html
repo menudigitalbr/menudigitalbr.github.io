@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pote &amp; Pudim · Cardápio de Natal</title>
+<meta name="description" content="Cardápio de Natal da Pote & Pudim: panetone, chocotone, chocotone trufado e biscoitos amanteigados. Monte seu pedido e envie pelo WhatsApp. Encomendas até 24/12.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://menudigitalbr.github.io/simples/">
+<meta property="og:title" content="Pote &amp; Pudim · Cardápio de Natal">
+<meta property="og:description" content="Panetone, chocotone, chocotone trufado e biscoitos amanteigados. Monte seu pedido e envie pelo WhatsApp. Encomendas até 24/12.">
+<meta property="og:image" content="https://menudigitalbr.github.io/simples/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#9e1b22">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor e festivo, como a Ana falando com o cliente no balcão
+   IDEA: a vitrine iluminada da confeitaria; cada produto é uma janela que se mexe
+   PICTURE: vídeos verticais dos próprios produtos, em loop, ocupando os cards
+   COLOUR and TYPE: vermelho natal dominante, creme da embalagem, dourado das luzes; Baloo 2 arredondada como o rótulo + Nunito
+   LAYOUT: coluna única de celular (máx. 520px), hero em vídeo, cards grandes, barra de pedido fixa embaixo */
+:root{color-scheme:light;--red:#9e1b22;--deep:#5e0d12;--cream:#fbf1e3;--paper:#fffaf3;--gold:#e0ad4f;--ink:#2b1412;--mute:#7a5a54;--green:#1f7a4a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:520px;margin:0 auto;background:var(--red);min-height:100vh;box-shadow:0 0 60px #0006}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.price{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (min-width:600px){
+ body{background:#3b0a0e}
+ body::before{content:"";position:fixed;inset:-40px;z-index:-2;background:url(v/hero.jpg) center/cover;filter:blur(26px) saturate(1.15) brightness(.6);transform:scale(1.08)}
+ body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 90% at 50% 40%,#5e0d1200 0%,#5e0d1266 55%,#3b0a0ee6 100%)}
+ .wrap{box-shadow:0 0 0 1px #ffffff14,0 30px 90px #000a}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.hero{position:relative;height:min(84vh,740px);min-height:600px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#5e0d12cc 72%,var(--red) 100%)}
+.hero .in{position:relative;z-index:1;padding:0 22px 26px}
+.logo{position:absolute;z-index:1;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(72%,320px);height:auto;filter:drop-shadow(0 8px 20px #0007);animation:pop .8s ease-out both}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-12px) scale(.94)}}
+.hero h1{font-size:clamp(40px,12vw,54px);font-weight:800;margin:2px 0 8px}
+.hero p{margin:0 0 16px;font-size:17px;max-width:30ch}
+.count{display:flex;gap:8px;margin-bottom:18px}
+.count div{background:#fff2;backdrop-filter:blur(6px);border:1px solid #fff4;border-radius:12px;padding:6px 0;width:64px;text-align:center}
+.count b{display:block;font:800 24px/1 "Baloo 2";font-variant-numeric:tabular-nums}
+.count span{font-size:12px;opacity:.9}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--gold);color:var(--deep);font-weight:800;text-decoration:none}
+</style>
+<header class="hero">
+  <video src="v/hero.mp4" poster="v/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <img class="logo" src="img/logo.webp" alt="Pote &amp; Pudim · Doces em cada detalhe!" width="720" height="480">
+  <div class="in">
+        <h1>Cardápio de Natal</h1>
+    <p>Feito à mão, doce em cada detalhe. Escolha, monte seu pedido e envie direto no WhatsApp.</p>
+    <div class="count" id="count" aria-label="Tempo restante para encomendas">
+      <div><b id="cd">–</b><span>dias</span></div><div><b id="ch">–</b><span>horas</span></div><div><b id="cm">–</b><span>min</span></div>
+    </div>
+    <a class="cta" href="#menu">Ver os produtos ↓</a>
+  </div>
+</header>
+
+<style>
+.menu{padding:8px 16px 24px;display:grid;gap:22px}
+.note{color:var(--cream);opacity:.85;font-size:14px;text-align:center;margin:0 0 4px}
+.card{background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px #3006}
+.media{position:relative;aspect-ratio:4/5;background:#3a0d0d;overflow:hidden}
+.media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.media img{opacity:0}
+.media.alt img{opacity:1}
+.swap{position:absolute;right:12px;bottom:12px;z-index:2;min-height:40px;padding:0 14px;border:0;border-radius:99px;background:#000a;color:#fff;font-size:13px;font-weight:700}
+.tag{position:absolute;left:12px;top:12px;z-index:2;background:var(--gold);color:var(--deep);font-weight:800;font-size:13px;padding:4px 10px;border-radius:99px}
+.body{padding:16px 18px 18px}
+.body h2{font-size:30px;color:var(--red)}
+.body p{margin:4px 0 14px;color:var(--mute)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.opt{border:2px solid #e9d6c4;background:#fff;border-radius:14px;padding:8px 10px;text-align:left;min-height:64px}
+.opt small{display:block;color:var(--mute);font-size:13px}
+.opt strong{font:800 22px/1.1 "Baloo 2";color:var(--ink)}
+.opt[aria-pressed=true]{border-color:var(--red);background:#fdeceb}
+.opt[aria-pressed=true] strong{color:var(--red)}
+.buy{display:flex;gap:10px;align-items:center}
+.qty{display:flex;align-items:center;border:2px solid #e9d6c4;border-radius:99px;background:#fff}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:22px;font-weight:800;color:var(--red)}
+.qty output{width:28px;text-align:center;font-weight:800}
+.add{flex:1;min-height:48px;border:0;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:16px;transition:background .2s}
+.add.ok{background:var(--green)}
+</style>
+<main class="menu" id="menu">
+  <p class="note">Toque em “ver foto” para alternar entre o vídeo e a foto do produto.</p>
+  <div id="cards"></div>
+</main>
+
+<style>
+.gift{position:relative;margin:4px 16px 24px;border-radius:22px;overflow:hidden;min-height:380px;display:flex;align-items:flex-end;color:#fff}
+.gift img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) translateY(-3%)}}
+.gift::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#000b)}
+.gift div{position:relative;z-index:1;padding:20px}
+.gift h2{font-size:32px}
+.gift p{margin:6px 0 0}
+footer{padding:8px 22px 140px;color:var(--cream);text-align:center;font-size:15px}
+footer b{font-family:"Baloo 2";font-size:22px;display:block;color:#fff}
+footer a{color:var(--gold);font-weight:800}
+footer small{display:block;margin-top:14px;opacity:.7;font-size:13px}
+</style>
+<section class="gift">
+  <img src="img/05_dupla_embalada.webp" alt="" loading="lazy">
+  <div><h2>Presente que abraça</h2><p>Para o amigo secreto, a família ou aquele carinho na ceia. Combine os produtos no seu pedido.</p></div>
+</section>
+<footer>
+  <b>Encomendas até 24/12</b>
+  Cardápio digital feito por Renato<br><a href="https://wa.me/5562994024674?text=Ol%C3%A1%21%20Vi%20o%20card%C3%A1pio%20da%20Pote%20%26%20Pudim%20e%20quero%20um%20card%C3%A1pio%20digital%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um para o meu negócio · <span style="white-space:nowrap">(62) 99402-4674</span></a>
+  <small>Imagens e vídeos ilustrativos.</small>
+</footer>
+
+<style>
+.bar{position:fixed;left:50%;bottom:0;transform:translate(-50%,120%);width:min(520px,100%);padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:20;transition:transform .35s}
+.bar.on{transform:translate(-50%,0)}
+.bar button{width:100%;min-height:58px;border:0;border-radius:18px;background:var(--gold);color:var(--deep);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:800;font-size:16px;box-shadow:0 8px 24px #0007}
+.bar .n{background:var(--deep);color:#fff;border-radius:99px;padding:2px 10px;margin-right:8px}
+.sheet{position:fixed;inset:0;z-index:30;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:#0009}
+.panel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--paper);border-radius:24px 24px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom))}
+.panel h2{font-size:28px;color:var(--red);display:flex;justify-content:space-between;align-items:center}
+.x{width:44px;height:44px;border:0;border-radius:99px;background:#f1e2d4;font-size:20px}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px dashed #e3cdb9}
+.line .t{font-weight:800}
+.line .s{color:var(--mute);font-size:14px}
+.line .qty{grid-row:span 2;align-self:center}
+.empty{color:var(--mute);padding:20px 0;text-align:center}
+.tot{display:flex;justify-content:space-between;font:800 22px "Baloo 2";padding:14px 0}
+label{display:block;font-weight:800;font-size:14px;margin:10px 0 4px}
+input,textarea{width:100%;font:16px Nunito,sans-serif;padding:12px;border:2px solid #e9d6c4;border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.send{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:16px;border-radius:16px;background:var(--green);color:#fff;font-weight:800;text-decoration:none;font-size:17px}
+.send[aria-disabled=true]{opacity:.45;pointer-events:none}
+.fine{font-size:13px;color:var(--mute);margin:10px 0 0;text-align:center}
+</style>
+<div class="bar" id="bar"><button id="open"><span><span class="n" id="bn">0</span>Ver pedido</span><span class="price" id="bt">R$ 0,00</span></button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+  <div class="bg" id="bg"></div>
+  <div class="panel">
+    <h2 id="st">Seu pedido <button class="x" id="close" aria-label="Fechar">✕</button></h2>
+    <div id="lines"></div>
+    <div class="tot"><span>Total</span><span class="price" id="tt">R$ 0,00</span></div>
+    <label for="nm">Seu nome</label><input id="nm" autocomplete="name" placeholder="Como podemos te chamar?">
+    <label for="dt">Para quando? (até 24/12)</label><input id="dt" placeholder="Ex.: retirar dia 23 à tarde">
+    <label for="ob">Observações</label><textarea id="ob" placeholder="Entrega, retirada, embalagem…"></textarea>
+    <a class="send" id="send" target="_blank" rel="noopener" href="#">Enviar pedido no WhatsApp</a>
+    <p class="fine">O WhatsApp abre com a mensagem pronta. É só conferir e enviar.</p>
+  </div>
+</div>
+
+</div>
+<script>
+{
+const PHONE='5562994024674';
+const DEADLINE=new Date(2026,11,24,23,59,59);
+const P=[
+ {id:'panetone',name:'Panetone',desc:'Com frutas cristalizadas. Artesanal.',video:'v/presente.mp4',poster:'v/presente.jpg',img:'img/01_panetone_tradicional.webp',opts:[['500g',45],['100g',12.5]]},
+ {id:'chocotone',name:'Chocotone Tradicional',desc:'Com cobertura de ganache de chocolate.',video:'v/chocotone.mp4',poster:'v/chocotone.jpg',img:'img/02_chocotone_grande.webp',opts:[['500g',55],['100g',16.5]]},
+ {id:'trufado',name:'Chocotone Trufado',desc:'Com recheio de brigadeiro belga.',video:'v/trufado.mp4',poster:'v/trufado.jpg',img:'img/03_mini_chocotone.webp',opts:[['500g',80],['100g',25]]},
+ {id:'biscoitos',name:'Biscoitos Amanteigados',desc:'Decorados com glacê real.',video:'v/biscoitos.mp4',poster:'v/biscoitos.jpg',img:'img/04_biscoitos_natal.webp',opts:[['Caixa com 6',13],['Individual',4]]}
+];
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
+const $=id=>document.getElementById(id);
+const sel={},q={};
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('pp-cart')||'[]');if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem('pp-cart',JSON.stringify(cart))}catch(e){}};
+
+$('cards').innerHTML=P.map(p=>{sel[p.id]=0;q[p.id]=1;return `
+<article class="card" id="c-${p.id}">
+ <div class="media">
+  ${p.tag?`<span class="tag">${p.tag}</span>`:''}
+  <video data-src="${p.video}" poster="${p.poster}" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <img src="${p.img}" alt="${p.name}" loading="lazy">
+  <button class="swap" data-swap="${p.id}">ver foto</button>
+ </div>
+ <div class="body">
+  <h2>${p.name}</h2><p>${p.desc}</p>
+  <div class="opts" role="group" aria-label="Tamanho">${p.opts.map((o,i)=>`<button class="opt" data-p="${p.id}" data-i="${i}" aria-pressed="${i===0}"><small>${o[0]}</small><strong class="price">${brl(o[1])}</strong></button>`).join('')}</div>
+  <div class="buy">
+   <div class="qty"><button data-dq="${p.id}" data-d="-1" aria-label="Menos">−</button><output id="q-${p.id}">1</output><button data-dq="${p.id}" data-d="1" aria-label="Mais">+</button></div>
+   <button class="add" data-add="${p.id}">Adicionar · <span class="price" id="a-${p.id}">${brl(p.opts[0][1])}</span></button>
+  </div>
+ </div>
+</article>`}).join('');
+
+const sub=id=>{const p=P.find(x=>x.id===id);$('a-'+id).textContent=brl(p.opts[sel[id]][1]*q[id]);$('q-'+id).textContent=q[id]};
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.swap){const m=t.parentElement;m.classList.toggle('alt');t.textContent=m.classList.contains('alt')?'ver vídeo':'ver foto'}
+ else if(t.dataset.p){const id=t.dataset.p;sel[id]=+t.dataset.i;t.parentElement.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b===t));sub(id)}
+ else if(t.dataset.dq){const id=t.dataset.dq;q[id]=Math.max(1,Math.min(50,q[id]+ +t.dataset.d));sub(id)}
+ else if(t.dataset.add){const id=t.dataset.add,i=sel[id],ex=cart.find(c=>c.id===id&&c.i===i);
+  if(ex)ex.q+=q[id];else cart.push({id,i,q:q[id]});
+  q[id]=1;sub(id);save();render();
+  const lab=t.innerHTML;t.classList.add('ok');t.textContent='Adicionado ✓';setTimeout(()=>{t.classList.remove('ok');t.innerHTML=lab;sub(id)},1200)}
+ else if(t.dataset.lq){const c=cart[+t.dataset.lq];c.q+= +t.dataset.d;if(c.q<1)cart.splice(+t.dataset.lq,1);save();render()}
+});
+
+function render(){
+ cart=cart.filter(c=>P.some(p=>p.id===c.id&&p.opts[c.i]));
+ let n=0,tot=0;
+ const rows=cart.map((c,k)=>{const p=P.find(x=>x.id===c.id),o=p.opts[c.i];n+=c.q;tot+=o[1]*c.q;
+  return `<div class="line"><span class="t">${p.name}</span><div class="qty"><button data-lq="${k}" data-d="-1" aria-label="Menos">−</button><output>${c.q}</output><button data-lq="${k}" data-d="1" aria-label="Mais">+</button></div><span class="s">${o[0]} · <span class="price">${brl(o[1]*c.q)}</span></span></div>`}).join('');
+ $('lines').innerHTML=rows||'<p class="empty">Seu pedido está vazio.</p>';
+ $('bn').textContent=n;$('bt').textContent=$('tt').textContent=brl(tot);
+ $('bar').classList.toggle('on',n>0);
+ link(tot);
+}
+function link(tot){
+ if(tot===undefined)tot=cart.reduce((s,c)=>s+P.find(p=>p.id===c.id).opts[c.i][1]*c.q,0);
+ const nm=$('nm').value.trim(),dt=$('dt').value.trim(),ob=$('ob').value.trim();
+ const items=cart.map(c=>{const p=P.find(x=>x.id===c.id),o=p.opts[c.i];return `• ${c.q}x ${p.name} (${o[0]}) — ${brl(o[1]*c.q)}`}).join('\n');
+ const msg=`Olá! Quero fazer uma encomenda de Natal 🎄\n\n${items}\n\n*Total: ${brl(tot)}*`+(nm?`\n\nNome: ${nm}`:'')+(dt?`\nPara: ${dt}`:'')+(ob?`\nObs.: ${ob}`:'');
+ const s=$('send');s.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;s.setAttribute('aria-disabled',cart.length?'false':'true');
+}
+['nm','dt','ob'].forEach(id=>$(id).addEventListener('input',()=>link()));
+const openS=()=>{$('sheet').classList.add('on');document.body.style.overflow='hidden';$('close').focus()};
+const closeS=()=>{$('sheet').classList.remove('on');document.body.style.overflow=''};
+$('open').addEventListener('click',openS);$('close').addEventListener('click',closeS);$('bg').addEventListener('click',closeS);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
+
+const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;
+ if(en.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()}),{threshold:.35});
+document.querySelectorAll('video[data-src]').forEach(v=>io.observe(v));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+
+function tick(){
+ const ms=DEADLINE-new Date();
+ if(ms<=0){$('count').innerHTML='<div style="width:auto;padding:6px 14px">Encomendas encerradas. Obrigada! ❤</div>';return}
+ $('cd').textContent=Math.floor(ms/864e5);$('ch').textContent=Math.floor(ms/36e5)%24;$('cm').textContent=Math.floor(ms/6e4)%60;
+ setTimeout(tick,30000);
+}
+tick();render();
+}
+</script>
+</body>
+</html>
