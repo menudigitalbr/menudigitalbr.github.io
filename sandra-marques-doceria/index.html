@@ -376,7 +376,7 @@ function go(n,dir){
   setTimeout(()=>{cur=n;sel={s:[]};all=false;qty=minQ(P[n]);render();st.style.setProperty('--dir',(dir>0?1:-1)*30+'vw');requestAnimationFrame(()=>requestAnimationFrame(()=>{st.classList.remove('out');setTimeout(()=>busy=false,500)}))},420);
 }
 $('thumbs').innerHTML=P.map((p,i)=>`<button role="tab" aria-label="${esc(p.name)}" data-go="${i}"><span style="--c:${p.c.bg}"><img src="${SRC(imgOf(p),fileOf(p))}" alt=""></span></button>`).join('');
-$('grid').innerHTML=P.map((p,i)=>`<button class="card" data-go="${i}" style="--c:${p.c.bg};--k:${p.c.ink}"><span class="w" style="--n:${p.word.length}">${p.word}</span><img src="${SRC(imgOf(p),fileOf(p))}" alt="" loading="lazy"><h3>${esc(p.name)}</h3><span class="row"><small>${p.fromL||'a partir de'}</small><span class="price">${brl(p.from)}</span></span></button>`).join('');
+$('grid').innerHTML=P.map((p,i)=>`<button class="card" data-go="${i}" style="--c:${p.c.bg};--k:${p.c.ink}"><span class="w" style="--n:${p.word.length}">${p.word}</span><img src="${SRC(imgOf(p),fileOf(p))}" alt="" loading="lazy"><span class="row"><small>${p.fromL||'a partir de'}</small><span class="price">${brl(p.from)}</span></span></button>`).join('');
 $('mq').innerHTML=Array(2).fill(P.map(p=>`<span>${p.word}</span><span>✦</span>`).join('')).join('');
 const TR=[];
 const TRI=["copo-sensacao", "fatia-ninho-morango", "pote-ninho-nutella", "bombom-de-morango", "mini-pudim", "copo-uva", "rocambole-prestigio", "fatia-matilda", "pote-oreo", "caseirinho-cenoura"];
