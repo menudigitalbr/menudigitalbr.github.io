@@ -34,7 +34,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .logo{display:grid;justify-items:start;line-height:.8;color:var(--ink);text-decoration:none;transition:color var(--t),opacity .3s,transform .3s}
 .logo b{font:400 clamp(44px,6vw,66px)/.9 "Great Vibes",cursive;letter-spacing:-.01em;color:var(--deep);text-shadow:0 2px 14px #fff8}
 .logo small{font:800 11px/1 Nunito,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin:6px 0 0 4px}
-@media (max-width:1079px){.nav.small .logo{opacity:0;transform:translateY(-20px);pointer-events:none}}
+.nav.small .logo{opacity:0;transform:translateY(-20px);pointer-events:none}
 .bag{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--ink);color:var(--soft);font-weight:800;font-size:14px;box-shadow:0 0 0 1.5px #FBEBD066,0 6px 18px #2B1A1233;transition:background-color var(--t),color var(--t)}
 .bag b{background:var(--soft);color:var(--ink);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
 .proto{position:absolute;left:50%;top:calc(86px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;width:max-content;max-width:92vw;text-align:center;background:#000c;color:#fff;font-size:12px;line-height:1.35;padding:5px 12px;border-radius:14px;pointer-events:none}
@@ -95,6 +95,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .thumbs img{width:100%;height:100%;object-fit:contain;transform:scale(1.05) translateY(4%)}
 .arr{flex:none;width:44px;height:44px;border-radius:50%;background:#ffffff40;font-size:18px;font-weight:800}
 .count{text-align:center;font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.7;margin-top:4px}
+@media (max-width:1079px){
+ .proto{top:var(--pt,86px);font-size:11px}
+ .stage{padding-top:var(--st,132px)}
+ .word{top:var(--wt,21%)}
+ .scene{padding-top:var(--sp,0px)}
+ .real .prod{width:calc(min(92vw,520px) * var(--w,1))}
+}
+.real .card img{width:100%;max-height:300px;margin:-10px auto}
+.thumbs img{transform:scale(1.45)}
+.real .trail img,.real .trail img:nth-child(odd){height:clamp(110px,14vw,190px);margin:0 -2vw}
+@media (min-width:1080px){.scene{padding-top:var(--sp,0px)}.real .prod{width:calc(min(30vw,520px) * var(--w,1))}}
 @media (min-width:1080px){
  /* Duas colunas: à esquerda o produto (título, legenda, bolo e ingredientes); à direita só o painel do pedido. */
  :root{--pw:calc(400px + 4vw + 32px)}
@@ -120,7 +131,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .counter{position:relative;z-index:2;background:var(--cream);color:var(--choc);padding:24px max(16px,4vw) 60px;text-align:center}
 .counter h2{font:clamp(48px,13vw,160px)/.95 "Shrikhand",serif;letter-spacing:-.01em;color:#8E6F5E;margin:0 0 6px}
 .counter p{margin:0 auto 26px;max-width:44ch;opacity:.8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),300px));justify-content:center;gap:16px;max-width:1300px;margin:0 auto}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:1420px;margin:0 auto}
+.grid .card{flex:0 1 264px;width:264px;max-width:100%}
 .card{container-type:inline-size;position:relative;border-radius:50% 50% 30px 30px / 150px 150px 30px 30px;overflow:hidden;background:var(--c);color:var(--k);min-height:400px;display:flex;flex-direction:column;justify-content:flex-start;padding:96px 18px 18px;text-align:left;transition:transform .35s}
 .card:hover{transform:translateY(-6px)}
 .card .w{position:absolute;top:58px;left:0;right:0;text-align:center;font:calc(72cqw / (var(--n,8) * .74))/1 "Shrikhand",serif;opacity:.25;letter-spacing:-.01em;white-space:nowrap}
@@ -302,8 +314,8 @@ const C=bg=>({bg,deep:'#8E6F5E',ink:'#3E2C24',soft:'#FFF9F2',gold:'#6B4E40'});
 const FAT=[['Fatia Chocolate com Maracujá',20,'fatia-chocolate-maracuja','#EBD9A6','Peso aprox 300gr','Chocolate com Maracujá'],['Fatia Chocolatuda',20,'fatia-chocolatuda','#D9BBA4','','Chocolatuda'],['Ninho com Nutella',20,'fatia-ninho-nutella','#F1E3CF','Peso Aprox 300gr'],['Mini Vulcão cenoura com Chocolate',17,'vulcao-cenoura-chocolate','#F1C9A5','Peso Aprox 400g','Mini Vulcão cenoura'],['Mini Vulcão Ninho com Nutella',18,'vulcao-ninho-nutella','#EADBC4','Peso Aprox 400g','Mini Vulcão Ninho']];
 const COP=[['Brownie choconinho',15,'copo-brownie-choconinho','#E3CDB7','Recheio cremoso de ninho , creme de chocolate meio amargo e pedaços de brownie . 150ml','','150ml'],['Maracujá com Chocolate',23,'copo-maracuja-chocolate','#F2D98E','Delicioso mousse de maracujá, creme de chocolate e pedaços de brownie. 250ml','','250ml'],['Merengue',15,'copo-merengue','#F6CFD2','Composto por: brigadeiro cremoso de ninho,suspiros,morango e finalizado com chantininho.','','150ml'],['Trufado de Morango com Nutella',17,'copo-trufado-morango-nutella','#EFC4C0','','','150ml'],['Ninho e Chocolate com Brownie',23,'copo-ninho-chocolate-brownie','#E8C7B8','','','250ml']];
 const POT=[['Pote - Ferrero Rocher',17,'pote-ferrero','#DCC1A5','Composto por: massa cacau molhadinha , ganache com amendoim e Nutella ,Peso Aprox 220gr','Ferrero Rocher'],['Pote - Ninho com Morangos Frescos.',16,'pote-ninho-morango','#F7D3D6','','Ninho com Morangos'],['Pote - Chocolate com Morangos Frescos.',16,'pote-chocolate-morango','#E6C2B8','','Chocolate com Morangos'],['Pote - Ninho com Abacaxi',16,'pote-ninho-abacaxi','#F3E1A6','','Ninho com Abacaxi'],['Pote - Maracujá com Geleia de Morango',17,'pote-maracuja-geleia-morango','#F4D0B4','','Maracujá com Geleia de Morango'],['Pote - Chocolate com Maracujá',17,'pote-chocolate-maracuja','#EFD49A','Massa cacau, brigadeiro de maracujá e chocolate preto. 220ml','Chocolate com Maracujá']];
-const SOB=[['Coxinha de Morango Ninho',14,'coxinha-morango-ninho','#F7D9CF','Coxinha morango fresco envolvido no brigadeiro ninho e finalizado com Ninho.'],['Coxinha de Morango Brigadeiro',14,'coxinha-morango-brigadeiro','#F1C6C4','Coxinha Morango fresco envolvido no brigadeiro e finalizado com granule chocolate nobre.'],['Brownie Recheado Dois Amores',18,'brownie-dois-amores','#E4CFB8',''],['Crunch Cake ( Bolo Crocante)',19.9,'crunch-cake','#D8B79F','','Crunch Cake'],['Caixinha de 4 brigadeiros',12.9,'caixinha-brigadeiros','#E9D2BC','Vc pode escolher ninho e brigadeiro.'],['Mini Bolo Nha Benta',18.9,'mini-bolo-nha-benta','#EEDCC6','']];
-const COO=[['Cookies de Nutella',15,'cookie-nutella','#E6CDA8',''],['Cookie de Red Velvet com Cream Cheese',15,'cookie-red-velvet','#EDBDBA','','Red Velvet com Cream Cheese'],['Cookie chocolate Triplo',15,'cookie-chocolate-triplo','#D6B49C','','Chocolate Triplo'],['Geladinho - Maracujá com Chocolate',9.9,'geladinho-maracuja-chocolate','#F2DC9A','Mousse de maracujá com uma deliciosa casquinha de chocolate nobre.','Geladinho Maracujá com Chocolate']];
+const SOB=[['Coxinha de Morango Ninho',14,'coxinha-morango-ninho','#F7D9CF','Coxinha morango fresco envolvido no brigadeiro ninho e finalizado com Ninho.'],['Coxinha de Morango Brigadeiro',14,'coxinha-morango-brigadeiro','#F1C6C4','Coxinha Morango fresco envolvido no brigadeiro e finalizado com granule chocolate nobre.'],['Brownie Recheado Dois Amores',18,'brownie-dois-amores','#E4CFB8',''],['Crunch Cake ( Bolo Crocante)',19.9,'crunch-cake','#D8B79F','','Crunch Cake'],['Caixinha de 4 brigadeiros',12.9,'caixinha-brigadeiros','#E9D2BC','Vc pode escolher ninho e brigadeiro.'],['Mini Bolo Nha Benta',18.9,'mini-bolo-nha-benta','#EEDCC6',''],['Geladinho - Maracujá com Chocolate',9.9,'geladinho-maracuja-chocolate','#F2DC9A','Mousse de maracujá com uma deliciosa casquinha de chocolate nobre.','Geladinho Maracujá com Chocolate']];
+const COO=[['Cookies de Nutella',15,'cookie-nutella','#E6CDA8',''],['Cookie de Red Velvet com Cream Cheese',15,'cookie-red-velvet','#EDBDBA','','Red Velvet com Cream Cheese'],['Cookie chocolate Triplo',15,'cookie-chocolate-triplo','#D6B49C','','Chocolate Triplo']];
 const scr=(id,name,word,list)=>{const min=Math.min(...list.map(x=>x[1]));return {id,name,word,c:C(list[0][3]),bgOf:sel=>list[sel.d||0][3],
   desc:sel=>{const x=list[sel.d||0];return x[4]?x[0]+': '+x[4]:x[0]},
   file:sel=>list[sel.d||0][2],ings:()=>[],
@@ -315,7 +327,7 @@ const ALL=[
  scr('copos','Copos da Felicidade','FELICIDADE',COP),
  scr('pote','Bolo no pote','NO POTE',POT),
  scr('sobremesas','Sobremesas','DOCES',SOB),
- scr('cookies','Cookies e geladinho','COOKIES',COO)
+ scr('cookies','Cookies','COOKIES',COO)
 ];
 const P=ALL;
 const N=P.length,NN=String(N).padStart(2,'0');
@@ -358,9 +370,13 @@ function sub(){
   const ok=ready();$('add').disabled=!ok;$('addl').textContent=ok?'Adicionar':'Escolha o sabor';
   $('addp').textContent=pr==null?'a confirmar':brl(pr*qty);
 }
+function lay(){const r=document.documentElement.style;if(innerWidth>=1080){['--pt','--st','--wt'].forEach(k=>r.removeProperty(k));const w=document.querySelector('.word'),st=document.querySelector('.stage');r.setProperty('--sp',Math.max(0,Math.round(w.offsetTop+w.offsetHeight*.75-parseFloat(getComputedStyle(st).paddingTop)))+'px');return}
+  const nav=document.querySelector('.nav'),pr=document.querySelector('.proto'),w=document.querySelector('.word');
+  const nh=nav.offsetHeight;r.setProperty('--pt',(nh+2)+'px');const ph=pr.offsetHeight;
+  r.setProperty('--wt',(nh+ph+14)+'px');r.setProperty('--st',(nh+ph+14)+'px');r.setProperty('--sp',Math.round(w.offsetHeight*.85)+'px')}
 function render(){
   const p=P[cur];
-  $('scene').innerHTML=scene(p); $('word').textContent=p.word; document.querySelector('.word').style.setProperty('--n',p.word.length);
+  $('scene').innerHTML=scene(p); $('word').textContent=p.word; document.querySelector('.word').style.setProperty('--n',p.word.length);lay();
   const nn=String(cur+1).padStart(2,'0');
   $('num').textContent=nn+' / '+NN; $('count').textContent=nn+' / '+NN+' · deslize para explorar';
   $('name').textContent=p.name; $('pname').textContent=p.name; $('desc').textContent=fn(p.desc);
@@ -379,8 +395,8 @@ $('thumbs').innerHTML=P.map((p,i)=>`<button role="tab" aria-label="${esc(p.name)
 $('grid').innerHTML=P.map((p,i)=>`<button class="card" data-go="${i}" style="--c:${p.c.bg};--k:${p.c.ink}"><span class="w" style="--n:${p.word.length}">${p.word}</span><img src="${SRC(imgOf(p),fileOf(p))}" alt="" loading="lazy"><span class="row"><small>${p.fromL||'a partir de'}</small><span class="price">${brl(p.from)}</span></span></button>`).join('');
 $('mq').innerHTML=Array(2).fill(P.map(p=>`<span>${p.word}</span><span>✦</span>`).join('')).join('');
 const TR=[];
-const TRI=["copo-trufado-morango-nutella", "fatia-ninho-nutella", "pote-ninho-morango", "coxinha-morango-ninho", "cookie-red-velvet", "vulcao-ninho-nutella", "copo-maracuja-chocolate", "pote-ferrero", "fatia-chocolatuda", "geladinho-maracuja-chocolate", "copo-merengue", "crunch-cake"];
-const TRD={"copo-trufado-morango-nutella": [1100, 1100], "fatia-ninho-nutella": [1100, 1100], "pote-ninho-morango": [1100, 1100], "coxinha-morango-ninho": [1100, 1100], "cookie-red-velvet": [1100, 1048], "vulcao-ninho-nutella": [1100, 1095], "copo-maracuja-chocolate": [1061, 1100], "pote-ferrero": [1100, 1100], "fatia-chocolatuda": [1100, 1100], "geladinho-maracuja-chocolate": [812, 1100], "copo-merengue": [1100, 1100], "crunch-cake": [1100, 1100]};
+const TRI=["copo-trufado-morango-nutella", "fatia-ninho-nutella", "pote-ninho-morango", "coxinha-morango-ninho", "cookie-red-velvet", "vulcao-ninho-nutella", "copo-maracuja-chocolate", "pote-ferrero", "fatia-chocolatuda", "copo-merengue", "crunch-cake"];
+const TRD={"copo-trufado-morango-nutella": [1100, 1100], "fatia-ninho-nutella": [1100, 1100], "pote-ninho-morango": [1100, 1100], "coxinha-morango-ninho": [1100, 1100], "cookie-red-velvet": [1100, 1100], "vulcao-ninho-nutella": [1100, 1100], "copo-maracuja-chocolate": [1100, 1100], "pote-ferrero": [1100, 1100], "fatia-chocolatuda": [1100, 1100], "copo-merengue": [1100, 1100], "crunch-cake": [1100, 1100]};
 // a faixa repete os itens até passar de duas telas, e a cópia de trás fecha o laço sem buraco
 (function(){const one=(USAR_IMAGENS?TRI.map(f=>['img/'+f+'.webp',TRD[f]]):TR.map(k=>[ING[k]||PROD[k],[1,1]])).map(([src,d],i)=>`<img src="${src}" alt="" width="${d[0]}" height="${d[1]}" decoding="async" style="--i:${i}">`).join('');
 const t=$('trail'),m=$('mq');
@@ -438,6 +454,7 @@ const open=()=>{bag();$('sheet').classList.add('on');document.body.style.overflo
 const close=()=>{$('sheet').classList.remove('on');document.body.style.overflow=''};
 $('bagBtn').onclick=open;$('barBtn').onclick=open;$('shX').onclick=close;$('shBg').onclick=close;
 render();bag();par();
+document.fonts&&document.fonts.ready.then(lay);let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;lay()}});
 }
 </script>
 </body>
