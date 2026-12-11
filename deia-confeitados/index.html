@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Déia Confeitados · Cardápio</title>
+<meta name="description" content="Prévia de cardápio digital da Déia Confeitados: bolos, sobremesas, doces, kits e Natal 2026. Monte seu pedido e envie pelo WhatsApp.">
+<meta property="og:title" content="Déia Confeitados · Cardápio">
+<meta property="og:description" content="Monte seu pedido e envie pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://menudigitalbr.github.io/deia-confeitados/img/og.jpg">
+<meta property="og:url" content="https://menudigitalbr.github.io/deia-confeitados/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7A1014">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500,100;1,9..144,500,100&family=Shrikhand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mesma base da vitrine completa (menudigitalbr.github.io): cada produto é um "mundo" de cor,
+   palavra gigante atrás, produto flutuando com ingredientes em volta. Conteúdo: cardápio 2026 da Déia. */
+:root{color-scheme:light;--bg:#7A1014;--deep:#E2B476;--ink:#F8E8D2;--soft:#4A0508;--line:#F8E8D233;--gold:#EBC383;--t:.7s cubic-bezier(.7,0,.2,1);--cream:#F8EBD8;--choc:#3A0306}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;transition:background-color var(--t),color var(--t)}
+h1,h2,h3{margin:0;font-weight:400;line-height:1}
+.logo b,.name,.panel h3 i,.card h3,.quote blockquote,.rules h2,footer .wm{font-variation-settings:"SOFT" 100;font-weight:500}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
+.price{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) max(16px,4vw) 10px;pointer-events:none}
+.nav>*{pointer-events:auto}
+.logo{display:grid;justify-items:start;line-height:.8;color:var(--ink);text-decoration:none;transition:color var(--t),opacity .3s,transform .3s}
+.logo b{font:italic 400 clamp(46px,6vw,72px)/.8 "Fraunces",serif;letter-spacing:-.01em;color:var(--gold)}
+.logo small{font:800 11px/1 Nunito,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin:6px 0 0 4px}
+@media (max-width:1079px){.nav.small .logo{opacity:0;transform:translateY(-20px);pointer-events:none}}
+.bag{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--ink);color:var(--soft);font-weight:800;font-size:14px;transition:background-color var(--t),color var(--t)}
+.bag b{background:var(--soft);color:var(--ink);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+.proto{position:absolute;left:50%;top:calc(86px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;width:max-content;max-width:92vw;text-align:center;background:#000c;color:#fff;font-size:12px;line-height:1.35;padding:5px 12px;border-radius:14px;pointer-events:none}
+
+.hero{position:relative}
+.stage{position:relative;min-height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:calc(132px + env(safe-area-inset-top)) max(16px,4vw) 18px}
+.word{position:absolute;inset:auto 0 auto 0;top:21%;text-align:center;font:calc(96vw / (var(--n,8) * .74))/.9 "Shrikhand",serif;letter-spacing:-.01em;color:var(--deep);opacity:.2;white-space:nowrap;pointer-events:none;user-select:none;transition:color var(--t)}
+.word span{display:inline-block;transition:transform var(--t),opacity var(--t)}
+.pick{grid-row:3;position:relative;z-index:6}
+.scene{position:relative;grid-row:2;min-height:min(52svh,600px);display:grid;place-items:center}
+.prod{position:relative;z-index:3;width:calc(min(64vw,420px) * var(--w,1));max-width:94vw;transition:transform var(--t),opacity var(--t),filter var(--t);filter:drop-shadow(0 30px 30px #0004)}
+.prod img{width:100%;height:auto;display:block;animation:bob 6s ease-in-out infinite}
+.tag{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:4;background:var(--ink);color:var(--soft);font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap;opacity:.8}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-1deg)}}
+.it{position:absolute;z-index:2;width:var(--s);transform:translate(-50%,-50%) translate(var(--px,0px),var(--py,0px)) rotate(var(--r));transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.it img{width:100%;display:block;animation:spin var(--d) ease-in-out infinite alternate;filter:drop-shadow(0 10px 12px #0003)}
+.it.blur img{filter:blur(2px) drop-shadow(0 10px 12px #0003)}
+.it.front{z-index:4}
+@keyframes spin{to{transform:translateY(-16px) rotate(14deg)}}
+.out .prod{transform:translateX(var(--dir)) scale(.85);opacity:0}
+.out .it{opacity:0;transform:translate(-50%,-50%) translate(calc(var(--px,0px)*4),calc(var(--py,0px)*4)) rotate(var(--r)) scale(.6)}
+.out .word span{transform:translateY(30px);opacity:0}
+
+.info{position:relative;z-index:5;margin-top:8px;padding:0 max(16px,4vw) 28px;display:grid;gap:22px}
+.num{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75;display:flex;align-items:center;gap:10px}
+.num::after{content:"";height:1px;width:40px;background:currentColor;opacity:.5}
+.name{font:italic clamp(44px,11.5vw,86px)/.95 "Fraunces",serif;margin:6px 0 8px;color:var(--gold)}
+.desc{max-width:36ch;margin:8px 0 12px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.panel{background:#ffffff14;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #E2B47655;border-radius:24px;padding:18px}
+.panel h3{font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.panel h3 i{font:italic 20px/1.1 "Fraunces",serif;letter-spacing:0;text-transform:none;text-align:right}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:14px 0 6px;display:flex;justify-content:space-between;gap:8px}
+.lbl em{font-style:normal;letter-spacing:.04em;text-transform:none;opacity:.9}
+.seg{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:8px}
+.seg button{min-height:52px;border-radius:14px;background:#ffffff1f;font-weight:800;line-height:1.15;padding:6px 4px;transition:background-color .25s,color .25s}
+.seg button small{display:block;font-weight:600;font-size:12px;opacity:.75}
+.seg button[aria-pressed=true],.sab button[aria-pressed=true]{background:var(--gold);color:var(--soft)}
+.sab{display:flex;flex-wrap:wrap;gap:6px}
+.sab button{min-height:38px;padding:6px 12px;border-radius:99px;background:#ffffff1f;font-weight:700;font-size:13px;line-height:1.2;transition:background-color .25s,color .25s}
+.sab button:disabled{opacity:.4;cursor:default}
+.note{font-size:13px;opacity:.85;margin:8px 0 0;min-height:1em}
+.inc{margin:8px 0 0;padding-left:18px;font-size:14px}
+.buy{display:flex;gap:10px;margin-top:16px}
+.qty{display:flex;align-items:center;border-radius:99px;background:#ffffff40}
+.qty button{width:44px;height:48px;font-size:22px;font-weight:800}
+.qty output{min-width:28px;text-align:center;font-weight:800}
+.add{flex:1;min-height:48px;border-radius:99px;background:var(--gold);color:var(--soft);font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 18px;transition:background-color var(--t),color var(--t),transform .15s,opacity .2s}
+.add:active{transform:scale(.97)}
+.add:disabled{opacity:.55;cursor:default}
+.add.ok{background:#1f7a4a;color:#fff}
+.picker{display:flex;align-items:center;gap:10px;justify-content:center}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:6px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.thumbs button{flex:none;width:58px;height:58px;border-radius:50%;padding:3px;scroll-snap-align:center;background:none;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .3s,transform .3s}
+.thumbs button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--ink);transform:scale(1.08)}
+.thumbs span{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);overflow:hidden}
+.thumbs img{width:100%;height:100%;object-fit:contain;transform:scale(1.05) translateY(4%)}
+.arr{flex:none;width:44px;height:44px;border-radius:50%;background:#ffffff40;font-size:18px;font-weight:800}
+.count{text-align:center;font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.7;margin-top:4px}
+@media (min-width:1080px){
+ /* Duas colunas: à esquerda o produto (título, legenda, bolo e ingredientes); à direita só o painel do pedido. */
+ :root{--pw:calc(400px + 4vw + 32px)}
+ .stage{min-height:100vh;padding:120px var(--pw) 110px 4vw;clip-path:inset(0 calc(var(--pw) - 16px) 0 0)}
+ .word{right:var(--pw);top:15%;font-size:calc((100vw - var(--pw)) * .92 / (var(--n,8) * .74));opacity:.18}
+ .scene{width:calc((100vw - var(--pw) - 4vw) * .56);justify-self:end;min-height:0}
+ .prod{width:calc(min(24vw,380px) * min(var(--w,1),1.1))}
+ .scene .it:nth-child(n+7){display:none}
+ .info{position:absolute;inset:0;margin:0;padding:150px 4vw 40px;grid-template-columns:minmax(0,1fr) 400px;column-gap:32px;align-items:center;pointer-events:none}
+ .info>*{pointer-events:auto}
+ .copy{grid-column:1;grid-row:1;max-width:calc((100vw - var(--pw) - 4vw) * .42);align-self:center;padding-bottom:100px}
+ .name{font-size:clamp(44px,4.4vw,74px)}
+ .desc{max-width:32ch}
+ .chips span{font-size:11px;padding:4px 10px}
+ .panel{grid-column:2;grid-row:1;align-self:center;max-height:calc(100vh - 190px);overflow:auto}
+ .pick{position:absolute;left:4vw;right:var(--pw);bottom:18px}
+ .thumbs{max-width:calc(100vw - var(--pw) - 4vw - 120px)}
+ .proto{left:auto;right:4vw;transform:none;width:400px;max-width:400px;text-align:left;top:calc(80px + env(safe-area-inset-top))}
+}
+
+.ruffle{display:block;height:56px;margin:10px 0 -2px;position:relative;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='56'%3E%3Cpath d='M0 56V32A30 22 0 0 1 60 32V56Z' fill='%23f8ebd8'/%3E%3Cpath d='M10 36A21 14 0 0 1 50 36' fill='none' stroke='%23e2b476' stroke-opacity='.35' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='31' r='4.5' fill='%23e2b476'/%3E%3Ccircle cx='60' cy='31' r='4.5' fill='%23e2b476'/%3E%3C/svg%3E") 0 100%/60px 56px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='56'%3E%3Cpath d='M0 56V24A30 20 0 0 1 60 24V56Z' fill='%23f8ebd8' opacity='.55'/%3E%3C/svg%3E") 30px 100%/60px 56px repeat-x}
+.ruffle.choc{margin:-2px 0;background-color:var(--cream);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='56'%3E%3Cpath d='M0 56V32A30 22 0 0 1 60 32V56Z' fill='%233a0306'/%3E%3Cpath d='M10 36A21 14 0 0 1 50 36' fill='none' stroke='%23e2b476' stroke-opacity='.35' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='31' r='4.5' fill='%23e2b476'/%3E%3Ccircle cx='60' cy='31' r='4.5' fill='%23e2b476'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='56'%3E%3Cpath d='M0 56V24A30 20 0 0 1 60 24V56Z' fill='%233a0306' opacity='.55'/%3E%3C/svg%3E")}
+.counter{position:relative;z-index:2;background:var(--cream);color:var(--choc);padding:24px max(16px,4vw) 60px;text-align:center}
+.counter h2{font:clamp(48px,13vw,160px)/.95 "Shrikhand",serif;letter-spacing:-.01em;color:#7A1014;margin:0 0 6px}
+.counter p{margin:0 auto 26px;max-width:44ch;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),300px));justify-content:center;gap:16px;max-width:1300px;margin:0 auto}
+.card{container-type:inline-size;position:relative;border-radius:50% 50% 30px 30px / 150px 150px 30px 30px;overflow:hidden;background:var(--c);color:var(--k);min-height:400px;display:flex;flex-direction:column;justify-content:flex-start;padding:96px 18px 18px;text-align:left;transition:transform .35s}
+.card:hover{transform:translateY(-6px)}
+.card .w{position:absolute;top:58px;left:0;right:0;text-align:center;font:calc(72cqw / (var(--n,8) * .74))/1 "Shrikhand",serif;opacity:.25;letter-spacing:-.01em;white-space:nowrap}
+.card img{position:relative;display:block;width:62%;max-height:260px;object-fit:contain;margin:auto auto;padding:10px 0;filter:drop-shadow(0 18px 18px #0004);transition:transform .5s}
+.card:hover img{transform:translateY(-4%) rotate(-3deg)}
+.card h3{font:italic 34px/1.02 "Fraunces",serif;position:relative;color:#EBC383}
+.card::before{content:"";position:absolute;inset:9px;border:2px dashed #E2B476;border-radius:50% 50% 22px 22px / 142px 142px 22px 22px;opacity:.28;pointer-events:none}
+.card .row{display:flex;justify-content:space-between;align-items:center;position:relative;margin-top:6px;font-weight:800}
+.card .row span{background:var(--k);color:var(--c);border-radius:14px 14px 14px 4px;padding:6px 12px;font-size:13px}
+
+.marq{background:var(--choc);color:var(--cream);overflow:hidden;padding:18px 0}
+.marq div{display:flex;gap:40px;width:max-content;animation:mq 30s linear infinite;font:clamp(40px,8vw,90px)/1 "Shrikhand",serif;letter-spacing:-.02em}
+.marq span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--cream)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.quote{background:var(--choc);color:var(--cream);padding:60px max(16px,6vw);display:grid;gap:22px;justify-items:center;text-align:center}
+.quote blockquote{margin:0;font:italic clamp(34px,6vw,64px)/1.05 "Fraunces",serif;max-width:18ch;text-wrap:balance}
+.quote p{max-width:46ch;opacity:.75;margin:0}
+.rules{background:var(--choc);color:var(--cream);padding:10px max(16px,6vw) 40px}
+.rules h2{font:italic clamp(40px,7vw,72px)/1 "Fraunces",serif;text-align:center;margin-bottom:22px}
+.rules .rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;max-width:1100px;margin:0 auto}
+.rules article{border:1px solid #F8EBD82a;border-radius:22px;padding:18px}
+.rules h3{font:800 12px/1.2 Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E2B476;margin-bottom:8px}
+.rules p,.rules li{font-size:14.5px;opacity:.9;margin:4px 0}
+.rules ul{padding-left:18px;margin:0}
+.trail{background:var(--choc)}
+.trail .m{overflow:hidden;padding:30px 0 46px;-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
+.trail .tk{display:flex;align-items:center;gap:clamp(28px,5vw,70px);width:max-content;animation:tr 10s linear infinite}
+.trail img{height:clamp(44px,6vw,72px);width:auto;filter:drop-shadow(0 8px 10px #0008);animation:fl 5s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.7s)}
+.trail img:nth-child(odd){height:clamp(34px,4.5vw,56px)}
+@keyframes tr{to{transform:translateX(-50%)}}
+@keyframes fl{from{transform:translateY(-10px) rotate(-12deg)}to{transform:translateY(10px) rotate(12deg)}}
+footer{background:var(--choc);color:var(--cream);padding:10px max(16px,6vw) calc(110px + env(safe-area-inset-bottom));display:grid;gap:22px;justify-items:center;text-align:center}
+footer .wm{font:italic clamp(80px,16vw,170px)/.8 "Fraunces",serif;color:#E2B476}
+footer .wm small{display:block;font:800 clamp(12px,1.6vw,16px)/1 Nunito,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:var(--cream);margin-top:10px}
+footer .big{font:clamp(36px,7.4vw,88px)/1 "Shrikhand",serif;letter-spacing:-.01em;text-wrap:balance}
+footer .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;font-size:15px}
+footer .credit{margin-top:6px;padding-top:18px;border-top:1px solid #F8EBD81f;font-size:13px;opacity:.75}
+footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+.bar{position:fixed;left:50%;bottom:0;transform:translate(-50%,130%);width:min(560px,100%);padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:35;transition:transform .35s}
+.bar.on{transform:translate(-50%,0)}
+.bar button{width:100%;min-height:58px;border-radius:18px;background:var(--choc);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:800;box-shadow:0 10px 30px #0006}
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:#000a}
+.pane{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:90vh;overflow:auto;background:#FBF2E6;color:var(--choc);border-radius:26px 26px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom))}
+.pane h2{font:40px/1 "Fraunces",serif;display:flex;justify-content:space-between;align-items:center}
+.x{width:44px;height:44px;border-radius:50%;background:#3A030612;font-size:18px}
+.line{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px dashed #3A030633}
+.line .t{font-weight:800}.line .s{opacity:.7;font-size:14px}
+.line .qty{grid-row:span 2;align-self:center;background:#3A030610}
+.empty{opacity:.6;text-align:center;padding:20px 0}
+.tot{display:flex;justify-content:space-between;font:800 22px Nunito;padding:14px 0 4px}
+.pend{font-size:13px;opacity:.75;margin:0 0 6px}
+.pane label{display:block;font-weight:800;font-size:13px;margin:10px 0 4px}
+.pane input,.pane textarea{width:100%;font:16px Nunito,sans-serif;padding:12px;border:1.5px solid #3A030633;border-radius:12px;background:#fff;color:var(--choc)}
+.send{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:16px;border-radius:16px;background:#1f7a4a;color:#fff;font-weight:800;text-decoration:none}
+.send[aria-disabled=true]{opacity:.45;pointer-events:none}
+.fine{font-size:13px;opacity:.7;text-align:center;margin:10px 0 0}
+.real .prod{width:calc(min(88vw,520px) * var(--w,1));filter:drop-shadow(0 26px 26px #0006)}
+.real .card img{width:82%}
+.real .trail img{height:clamp(64px,9vw,120px)}
+.qimg{width:min(78vw,420px);height:auto;filter:drop-shadow(0 24px 24px #0008)}
+@media (min-width:1080px){.real .prod{width:calc(min(34vw,560px) * min(var(--w,1),1.1))}}
+.sab .more{background:none;border:1.5px dashed var(--line);font-weight:800}
+.rules details{max-width:1100px;margin:0 auto}
+.rules summary{list-style:none;cursor:pointer;display:grid;justify-items:center;gap:8px;margin-bottom:22px}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary h2{margin:0}
+.rules summary span{border:1px solid #E2B47688;border-radius:99px;padding:6px 16px;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#E2B476}
+.rules details[open] summary span{opacity:.6}
+.rules details[open] summary span::after{content:" · fechar"}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#stage" aria-label="Déia Confeitados"><b>Déia</b><small>Confeitados</small></a>
+  <button class="bag" id="bagBtn" aria-label="Ver pedido">Pedido <b id="bagN">0</b></button>
+</header>
+<div class="proto">Prévia de demonstração feita por Renato com o cardápio 2026 da Déia Confeitados.<br>Não é o canal oficial: os pedidos de teste vão para o WhatsApp do Renato.</div>
+
+<div class="hero">
+<section class="stage" id="stage" aria-label="Produto em destaque">
+  <div class="word" aria-hidden="true"><span id="word">BOLOS</span></div>
+  <div></div>
+  <div class="scene" id="scene"></div>
+  <div class="pick">
+    <div class="picker">
+      <button class="arr" id="prev" aria-label="Produto anterior">‹</button>
+      <div class="thumbs" id="thumbs" role="tablist" aria-label="Escolher produto"></div>
+      <button class="arr" id="next" aria-label="Próximo produto">›</button>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="copy">
+    <div class="num" id="num"></div>
+    <h1 class="name" id="name"></h1>
+    <p class="desc" id="desc"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="panel">
+    <h3>Monte seu pedido <i id="pname"></i></h3>
+    <div id="groups"></div>
+    <div class="buy">
+      <div class="qty"><button id="qm" aria-label="Menos">−</button><output id="qv">1</output><button id="qp" aria-label="Mais">+</button></div>
+      <button class="add" id="add"><span id="addl">Adicionar</span><span class="price" id="addp"></span></button>
+    </div>
+  </div>
+</section>
+</div>
+<div class="ruffle" aria-hidden="true"></div>
+<section class="counter" id="vitrine">
+  <h2>NO BALCÃO</h2>
+  <p>Toque num produto para ver de perto e montar seu pedido.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="ruffle choc" aria-hidden="true"></div>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+<section class="quote">
+  <img class="qimg" id="qimg" alt="" loading="lazy" hidden>
+  <blockquote>Bolos, doces e kit festa personalizados.</blockquote>
+  <p>Escolha, monte seu pedido e envie direto no WhatsApp.</p>
+</section>
+<section class="rules" aria-labelledby="rh">
+  <details>
+  <summary><h2 id="rh">Antes de encomendar</h2><span>ver mais</span></summary>
+  <div class="rg">
+    <article><h3>Tamanhos</h3><ul><li>Bolos de 1 a 5 kg, cerca de 10 fatias por kg.</li><li>Sobremesas: P até 6 pessoas (700 a 900 g), M até 15 (1,3 a 1,5 kg) e G até 25 (2,1 a 2,5 kg).</li><li>Doces de 13 a 15 g, mínimo de 30 por sabor.</li><li>Cupcakes e pirulitos: mínimo de 6.</li></ul></article>
+    <article><h3>Sobre o pedido</h3><p>Para confirmar o pedido, pedimos 50% do valor total. Os outros 50% são pagos na retirada.</p><p>O pedido só é agendado após a confirmação do sinal, e a encomenda só é entregue após a confirmação do pagamento total.</p></article>
+    <article><h3>Formas de pagamento</h3><p>Pix, débito, dinheiro e crédito. No cardápio de Natal, parcela em até 3x sem acréscimo.</p></article>
+    <article><h3>Validade</h3><p>Produtos artesanais são válidos por 2 dias sob refrigeração, exceto os que têm frutas, que valem 1 dia.</p></article>
+    <article><h3>Decorações dos kits</h3><ul><li>Não estão inclusos glitter, cores metálicas, flores naturais, flores em scrap, bolas de isopor, balões e topos em 3D.</li><li>Não enviamos arte do topo para aprovação. Se tiver um modelo de inspiração, envie, pois não temos catálogo de topos.</li><li>Não fazemos trocas dos produtos dos kits.</li></ul></article>
+  </div>
+  </details>
+</section>
+<div class="trail" aria-hidden="true"><div class="m"><div class="tk" id="trail"></div></div></div>
+<footer>
+  <div class="wm">Déia<small>Confeitados</small></div>
+  <div class="big">FAÇA SUA ENCOMENDA</div>
+  <div class="meta"><span>Imagens ilustrativas.</span></div>
+  <div class="credit">Cardápio digital feito por Renato · <a id="me" target="_blank" rel="noopener" href="#">quero um para o meu negócio · (62) 99402-4674</a></div>
+</footer>
+
+<div class="bar" id="bar"><button id="barBtn"><span id="barN">Ver pedido</span><span class="price" id="barT">R$ 0,00</span></button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+  <div class="bg" id="shBg"></div>
+  <div class="pane">
+    <h2 id="sh">Seu pedido <button class="x" id="shX" aria-label="Fechar">✕</button></h2>
+    <div id="lines"></div>
+    <div class="tot"><span>Total</span><span class="price" id="tot">R$ 0,00</span></div>
+    <p class="pend" id="pend" hidden>Os doces entram com valor a confirmar no WhatsApp.</p>
+    <label for="nm">Seu nome</label><input id="nm" autocomplete="name" placeholder="Como podemos te chamar?">
+    <label for="dt">Para quando?</label><input id="dt" placeholder="Ex.: retirar sábado à tarde">
+    <label for="ob">Tema e observações</label><textarea id="ob" rows="2" placeholder="Tema da festa, sabores dos kits, recheios dos combos…"></textarea>
+    <a class="send" id="send" target="_blank" rel="noopener" href="#">Enviar pedido no WhatsApp</a>
+    <p class="fine">Prévia de demonstração: o WhatsApp abre com a mensagem pronta para o número do Renato.</p>
+  </div>
+</div>
+
+<script>
+{
+// Pedidos de teste vão para o Renato, nunca para a Déia.
+const PHONE='5562994024674';
+// Troque para true quando as imagens do Nano Banana estiverem em img/ (nomes do arquivo de prompts).
+const USAR_IMAGENS=true;
+// O PDF não diz se o preço dos doces é por cento. Quando souber, ponha 100 (ou a quantidade certa).
+const DOCES_PRECO_POR=null;
+// Depois do Natal, troque para false e a tela Natal 2026 some do cardápio.
+const MOSTRAR_NATAL=true;
+
+const ING={"morango":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff5a6e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c8102e%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M50%2092C22%2074%2014%2050%2022%2034c8-14%2048-14%2056%200%208%2016%200%2040-28%2058z%22%20fill%3D%22url(%23a)%22%2F%3E%3Cg%20fill%3D%22%23ffe08a%22%3E%3Cellipse%20cx%3D%2238%22%20cy%3D%2244%22%20rx%3D%222%22%20ry%3D%223%22%2F%3E%3Cellipse%20cx%3D%2254%22%20cy%3D%2240%22%20rx%3D%222%22%20ry%3D%223%22%2F%3E%3Cellipse%20cx%3D%2266%22%20cy%3D%2250%22%20rx%3D%222%22%20ry%3D%223%22%2F%3E%3Cellipse%20cx%3D%2244%22%20cy%3D%2258%22%20rx%3D%222%22%20ry%3D%223%22%2F%3E%3Cellipse%20cx%3D%2258%22%20cy%3D%2264%22%20rx%3D%222%22%20ry%3D%223%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2278%22%20rx%3D%222%22%20ry%3D%223%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2256%22%20rx%3D%222%22%20ry%3D%223%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M50%2030c-6-8-18-10-24-6%208%202%2012%206%2014%2010-8-2-16%202-18%208%208-4%2018-4%2028-6%2010%202%2020%202%2028%206-2-6-10-10-18-8%202-4%206-8%2014-10-6-4-18-2-24%206z%22%20fill%3D%22%233f9a3c%22%2F%3E%3Cpath%20d%3D%22M30%2040c4-6%2010-8%2016-8%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E","morangoMeio":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%2092C20%2072%2014%2048%2024%2032c10-12%2042-12%2052%200%2010%2016%204%2040-26%2060z%22%20fill%3D%22%23e0263f%22%2F%3E%3Cpath%20d%3D%22M50%2084C28%2068%2024%2050%2031%2038c8-9%2030-9%2038%200%207%2012%203%2030-19%2046z%22%20fill%3D%22%23ffb3bd%22%2F%3E%3Cpath%20d%3D%22M50%2078V44M50%2060l-10-12M50%2060l10-12%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M36%2030c6-8%2022-8%2028%200%22%20stroke%3D%22%233f9a3c%22%20stroke-width%3D%226%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E","choc":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M14%2030l40-14%2034%2020-6%2038-44%2014-26-24z%22%20fill%3D%22%234a2417%22%2F%3E%3Cpath%20d%3D%22M14%2030l40-14%2034%2020-36%2010z%22%20fill%3D%22%236b3523%22%2F%3E%3Cpath%20d%3D%22M52%2046l36-10-6%2038-34%2012z%22%20fill%3D%22%233a1b10%22%2F%3E%3Cpath%20d%3D%22M24%2032l26-9%22%20stroke%3D%22%23a0634a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E","brig":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22b%22%20cx%3D%22.35%22%20cy%3D%22.3%22%20r%3D%22.8%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237a4330%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232e140c%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2238%22%20fill%3D%22url(%23b)%22%2F%3E%3Cg%20fill%3D%22%2324100a%22%20stroke%3D%22%235a2e20%22%20stroke-width%3D%22.8%22%3E%3Crect%20x%3D%2230%22%20y%3D%2228%22%20width%3D%2210%22%20height%3D%224%22%20rx%3D%222%22%20transform%3D%22rotate(25%2035%2030)%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%2224%22%20width%3D%2210%22%20height%3D%224%22%20rx%3D%222%22%20transform%3D%22rotate(-20%2061%2026)%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%2244%22%20width%3D%2210%22%20height%3D%224%22%20rx%3D%222%22%20transform%3D%22rotate(60%2049%2046)%22%2F%3E%3Crect%20x%3D%2266%22%20y%3D%2248%22%20width%3D%2210%22%20height%3D%224%22%20rx%3D%222%22%20transform%3D%22rotate(10%2071%2050)%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2254%22%20width%3D%2210%22%20height%3D%224%22%20rx%3D%222%22%20transform%3D%22rotate(-40%2031%2056)%22%2F%3E%3Crect%20x%3D%2248%22%20y%3D%2266%22%20width%3D%2210%22%20height%3D%224%22%20rx%3D%222%22%20transform%3D%22rotate(30%2053%2068)%22%2F%3E%3C%2Fg%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2232%22%20rx%3D%228%22%20ry%3D%225%22%20fill%3D%22%23fff%22%20opacity%3D%22.25%22%2F%3E%3C%2Fsvg%3E","beijinho":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2252%22%20r%3D%2236%22%20fill%3D%22%23fbf3e4%22%2F%3E%3Cg%20stroke%3D%22%23e9dcc4%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M30%2040l6%203M60%2030l5%204M70%2056l6%202M40%2070l5-3M52%2050l6%201M28%2060l6-2%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M50%2016v12%22%20stroke%3D%22%233a1b10%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2214%22%20r%3D%225%22%20fill%3D%22%233a1b10%22%2F%3E%3C%2Fsvg%3E","granulado":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%2216%22%20y%3D%2242%22%20width%3D%2268%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%233a1b10%22%20transform%3D%22rotate(-30%2050%2050)%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2244%22%20width%3D%2240%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%237a4330%22%20transform%3D%22rotate(-30%2050%2050)%22%2F%3E%3C%2Fsvg%3E","chantilly":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M14%2080c-4-14%2010-18%2014-24-6-10%206-22%2018-18%200-14%2022-20%2028-4%2010%200%2016%2014%208%2022%2012%206%206%2022-4%2024z%22%20fill%3D%22%23fffaf5%22%2F%3E%3Cpath%20d%3D%22M28%2056c10%204%2030%204%2044-2M24%2070c14%206%2040%206%2054-2M46%2038c8%202%2016%202%2024-2%22%20stroke%3D%22%23efdccf%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E","suspiro":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%2010c4%2014%2030%2030%2030%2050%200%2018-14%2028-30%2028S20%2078%2020%2060c0-20%2026-36%2030-50z%22%20fill%3D%22%23fff5f7%22%2F%3E%3Cpath%20d%3D%22M50%2018c-2%2016-20%2028-20%2044M50%2018c2%2016%2020%2028%2020%2044M50%2022v62%22%20stroke%3D%22%23f3d6dc%22%20stroke-width%3D%223%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E","banana":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2238%22%20fill%3D%22%23f4dc7a%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2231%22%20fill%3D%22%23fbf0c4%22%2F%3E%3Cg%20fill%3D%22%23d9b04a%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2238%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2256%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2256%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E","coco":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M12%2060c4-26%2028-42%2052-38%2018%204%2028%2018%2024%2032-30-8-56-4-76%206z%22%20fill%3D%22%23fffaf0%22%2F%3E%3Cpath%20d%3D%22M12%2060c20-10%2046-14%2076-6l-4%208c-26-8-50-4-72%204z%22%20fill%3D%22%237a4a2a%22%2F%3E%3C%2Fsvg%3E","amendoim":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M30%2020c14-6%2026%206%2022%2018-2%206%208%2010%2014%2012%2014%206%2012%2028-4%2032-14%204-22-6-24-14-2-6-10-6-16-10-14-8-10-32%208-38z%22%20fill%3D%22%23d8a565%22%2F%3E%3Cpath%20d%3D%22M28%2030c6-4%2012-2%2016%202M54%2062c6-2%2012%200%2014%206%22%20stroke%3D%22%23f0cf9c%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E","pistache":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2250%22%20rx%3D%2224%22%20ry%3D%2236%22%20fill%3D%22%23cfa77a%22%20transform%3D%22rotate(25%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2250%22%20rx%3D%2216%22%20ry%3D%2228%22%20fill%3D%22%238cbf4a%22%20transform%3D%22rotate(25%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2244%22%20cy%3D%2242%22%20rx%3D%225%22%20ry%3D%2210%22%20fill%3D%22%23b8e07a%22%20transform%3D%22rotate(25%2044%2042)%22%2F%3E%3C%2Fsvg%3E","hortela":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M14%2086C10%2040%2050%2012%2088%2014%2090%2054%2058%2088%2014%2086z%22%20fill%3D%22%234caf50%22%2F%3E%3Cpath%20d%3D%22M14%2086C40%2060%2060%2040%2086%2016%22%20stroke%3D%22%232e7d32%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E","coracao":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%2086C14%2062%208%2040%2018%2026c10-12%2026-10%2032%204%206-14%2022-16%2032-4%2010%2014%204%2036-32%2060z%22%20fill%3D%22%23f2829a%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2234%22%20rx%3D%227%22%20ry%3D%225%22%20fill%3D%22%23fff%22%20opacity%3D%22.4%22%2F%3E%3C%2Fsvg%3E","confete":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%208l10%2028%2030%202-24%2018%208%2030-24-18-24%2018%208-30L10%2038l30-2z%22%20fill%3D%22%23f6c453%22%2F%3E%3Cpath%20d%3D%22M50%2022l6%2016%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.6%22%2F%3E%3C%2Fsvg%3E","cereja":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M52%2052C56%2030%2066%2016%2082%2010%22%20stroke%3D%22%235b8a2e%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2266%22%20r%3D%2224%22%20fill%3D%22%23c8102e%22%2F%3E%3Cellipse%20cx%3D%2238%22%20cy%3D%2258%22%20rx%3D%227%22%20ry%3D%225%22%20fill%3D%22%23fff%22%20opacity%3D%22.45%22%2F%3E%3C%2Fsvg%3E"};
+const PROD={"bolo":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f3e2d9%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22d%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b3523%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233a1b10%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22p%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd0da%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f4a6b7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22356%22%20rx%3D%22150%22%20ry%3D%2220%22%20fill%3D%22%23000%22%20opacity%3D%22.12%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22190%22%20width%3D%22260%22%20height%3D%22160%22%20rx%3D%2226%22%20fill%3D%22url(%23c)%22%2F%3E%3Cpath%20d%3D%22M70%20214c0-14%2012-24%2026-24h208c14%200%2026%2010%2026%2024v18c-12%200-12%2022-26%2022s-14-30-28-30-14%2040-30%2040-14-26-28-26-16%2034-32%2034-14-30-28-30-16%2022-30%2022-12-24-26-24-14%2016-26%2016z%22%20fill%3D%22url(%23d)%22%2F%3E%3Cg%20fill%3D%22url(%23p)%22%3E%3Ccircle%20cx%3D%2292%22%20cy%3D%22340%22%20r%3D%2215%22%2F%3E%3Ccircle%20cx%3D%22124%22%20cy%3D%22344%22%20r%3D%2215%22%2F%3E%3Ccircle%20cx%3D%22156%22%20cy%3D%22346%22%20r%3D%2215%22%2F%3E%3Ccircle%20cx%3D%22188%22%20cy%3D%22347%22%20r%3D%2215%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22347%22%20r%3D%2215%22%2F%3E%3Ccircle%20cx%3D%22252%22%20cy%3D%22346%22%20r%3D%2215%22%2F%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22344%22%20r%3D%2215%22%2F%3E%3Ccircle%20cx%3D%22314%22%20cy%3D%22340%22%20r%3D%2215%22%2F%3E%3C%2Fg%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22192%22%20rx%3D%22130%22%20ry%3D%2226%22%20fill%3D%22%234a2417%22%2F%3E%3Cg%20fill%3D%22%23fffaf5%22%3E%3Cpath%20d%3D%22M110%20186c-12-14%204-30%2018-22%204-14%2026-14%2028%202%2010-8%2026%202%2018%2016z%22%2F%3E%3Cpath%20d%3D%22M226%20186c-12-14%204-30%2018-22%204-14%2026-14%2028%202%2010-8%2026%202%2018%2016z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M170%20160c-20-26%2010-48%2030-34%2016-20%2050-6%2040%2022%2016%204%2012%2030-6%2030h-56c-18%200-22-12-8-18z%22%20fill%3D%22%23e0263f%22%2F%3E%3Cpath%20d%3D%22M182%20140c6-6%2016-8%2024-6%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M200%20128c-6-12-20-16-30-10%2010%204%2014%208%2016%2014%2010-4%2020-4%2028%200%202-6%206-10%2016-14-10-6-24-2-30%2010z%22%20fill%3D%22%233f9a3c%22%2F%3E%3Cpath%20d%3D%22M96%20230v100M304%20230v100%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E","sobremesa":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22350%22%20rx%3D%22150%22%20ry%3D%2218%22%20fill%3D%22%23000%22%20opacity%3D%22.12%22%2F%3E%3Cpath%20d%3D%22M58%20150h284l-16%20180a24%2024%200%200%201-24%2022H98a24%2024%200%200%201-24-22z%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M66%20200h268l-3%2036H69z%22%20fill%3D%22%23f6e3b5%22%2F%3E%3Cpath%20d%3D%22M69%20236h262l-4%2040H73z%22%20fill%3D%22%237a4532%22%2F%3E%3Cpath%20d%3D%22M73%20276h254l-3%2034H76z%22%20fill%3D%22%23fff6ef%22%2F%3E%3Cpath%20d%3D%22M76%20310h248l-2%2018a20%2020%200%200%201-20%2018H98a20%2020%200%200%201-20-18z%22%20fill%3D%22%23c98f62%22%2F%3E%3Cpath%20d%3D%22M60%20176c18-24%2040-24%2056%200s40%2024%2056%200%2040-24%2056%200%2040%2024%2056%200%2038-24%2056%200v24H60z%22%20fill%3D%22%23fffaf5%22%2F%3E%3Cg%3E%3Cpath%20d%3D%22M120%20150c-16-20%208-38%2024-26%2012-16%2040-4%2032%2018%2012%204%208%2024-6%2024h-44c-14%200-16-10-6-16z%22%20fill%3D%22%23e0263f%22%2F%3E%3Cpath%20d%3D%22M230%20146c-14-18%208-34%2022-24%2010-14%2036-4%2028%2016%2012%204%208%2022-6%2022h-38c-12%200-14-8-6-14z%22%20fill%3D%22%23e0263f%22%2F%3E%3Cpath%20d%3D%22M180%20150c-4-16%2016-26%2028-16%2014-6%2026%2010%2016%2022z%22%20fill%3D%22%23fff5f7%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M80%20170v150M320%20170v150%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.6%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E","docinhos":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22r%22%20cx%3D%22.35%22%20cy%3D%22.3%22%20r%3D%22.8%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237a4330%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232e140c%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22352%22%20rx%3D%22160%22%20ry%3D%2218%22%20fill%3D%22%23000%22%20opacity%3D%22.14%22%2F%3E%3Cg%20transform%3D%22translate(40%20120)%22%3E%3Cpath%20d%3D%22M10%20120h120l-16%2096H26z%22%20fill%3D%22%23f4a6b7%22%2F%3E%3Cpath%20d%3D%22M26%20120l6%2096M48%20120l3%2096M70%20120v96M92%20120l-3%2096M114%20120l-6%2096%22%20stroke%3D%22%23e58aa0%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2296%22%20r%3D%2258%22%20fill%3D%22url(%23r)%22%2F%3E%3Cg%20fill%3D%22%2324100a%22%3E%3Crect%20x%3D%2240%22%20y%3D%2262%22%20width%3D%2216%22%20height%3D%226%22%20rx%3D%223%22%20transform%3D%22rotate(25%2048%2065)%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2252%22%20width%3D%2216%22%20height%3D%226%22%20rx%3D%223%22%20transform%3D%22rotate(-20%2082%2055)%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2288%22%20width%3D%2216%22%20height%3D%226%22%20rx%3D%223%22%20transform%3D%22rotate(60%2066%2091)%22%2F%3E%3Crect%20x%3D%2292%22%20y%3D%2292%22%20width%3D%2216%22%20height%3D%226%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%22104%22%20width%3D%2216%22%20height%3D%226%22%20rx%3D%223%22%20transform%3D%22rotate(-40%2042%20107)%22%2F%3E%3C%2Fg%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2266%22%20rx%3D%2214%22%20ry%3D%228%22%20fill%3D%22%23fff%22%20opacity%3D%22.22%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(210%20140)%22%3E%3Cpath%20d%3D%22M10%20110h120l-16%2090H26z%22%20fill%3D%22%23fbd2db%22%2F%3E%3Cpath%20d%3D%22M26%20110l6%2090M48%20110l3%2090M70%20110v90M92%20110l-3%2090M114%20110l-6%2090%22%20stroke%3D%22%23efb3c1%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2288%22%20r%3D%2254%22%20fill%3D%22%23fbf3e4%22%2F%3E%3Cg%20stroke%3D%22%23e9dcc4%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M40%2070l10%205M88%2058l8%206M100%2096l9%203M54%20118l8-4M70%2088l9%202M36%2098l9-3%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M70%2030v20%22%20stroke%3D%22%233a1b10%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2228%22%20r%3D%228%22%20fill%3D%22%233a1b10%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(130%2040)%22%3E%3Cpath%20d%3D%22M14%20110h112l-14%2084H28z%22%20fill%3D%22%23f6c453%22%2F%3E%3Cpath%20d%3D%22M30%20110l5%2084M52%20110l2%2084M70%20110v84M88%20110l-2%2084M110%20110l-5%2084%22%20stroke%3D%22%23e1aa30%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2286%22%20r%3D%2252%22%20fill%3D%22url(%23r)%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2244%22%20r%3D%2214%22%20fill%3D%22%238cbf4a%22%2F%3E%3Cellipse%20cx%3D%2252%22%20cy%3D%2260%22%20rx%3D%2212%22%20ry%3D%227%22%20fill%3D%22%23fff%22%20opacity%3D%22.22%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E","cupcake":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22k%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e58aa0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c16f87%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22358%22%20rx%3D%22120%22%20ry%3D%2216%22%20fill%3D%22%23000%22%20opacity%3D%22.14%22%2F%3E%3Cpath%20d%3D%22M96%20210h208l-26%20140H122z%22%20fill%3D%22url(%23k)%22%2F%3E%3Cpath%20d%3D%22M122%20210l14%20140M156%20210l6%20140M200%20210v140M244%20210l-6%20140M278%20210l-14%20140%22%20stroke%3D%22%23b25d76%22%20stroke-width%3D%226%22%2F%3E%3Cpath%20d%3D%22M84%20214c-14-50%2040-56%2046-80%2012-50%20128-50%20140%200%206%2024%2060%2030%2046%2080z%22%20fill%3D%22%23fffaf5%22%2F%3E%3Cpath%20d%3D%22M110%20196c40%2014%20140%2014%20180%200M126%20160c34%2012%20116%2012%20148%200M150%20128c24%208%2076%208%20100%200%22%20stroke%3D%22%23efdccf%22%20stroke-width%3D%227%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%2282%22%20r%3D%2222%22%20fill%3D%22%23c8102e%22%2F%3E%3Cpath%20d%3D%22M204%2062c8-20%2022-30%2036-32%22%20stroke%3D%22%235b8a2e%22%20stroke-width%3D%226%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cellipse%20cx%3D%22192%22%20cy%3D%2274%22%20rx%3D%227%22%20ry%3D%225%22%20fill%3D%22%23fff%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M276%20120l40-60%22%20stroke%3D%22%23c9a77a%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%22296%22%20y%3D%2230%22%20width%3D%2256%22%20height%3D%2238%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20transform%3D%22rotate(12%20324%2049)%22%2F%3E%3Cg%20fill%3D%22%2324100a%22%3E%3Crect%20x%3D%22130%22%20y%3D%22150%22%20width%3D%2214%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%23f4a6b7%22%20transform%3D%22rotate(20%20137%20152)%22%2F%3E%3Crect%20x%3D%22236%22%20y%3D%22176%22%20width%3D%2214%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%23f6c453%22%20transform%3D%22rotate(-30%20243%20178)%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%22190%22%20width%3D%2214%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%238cbf4a%22%20transform%3D%22rotate(50%20187%20192)%22%2F%3E%3Crect%20x%3D%22214%22%20y%3D%22136%22%20width%3D%2214%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%237fb2e5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E","kit":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22c2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f3e2d9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22360%22%20rx%3D%22170%22%20ry%3D%2218%22%20fill%3D%22%23000%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%22200%22%20y%3D%2240%22%20width%3D%226%22%20height%3D%22110%22%20fill%3D%22%23c9a77a%22%2F%3E%3Ccircle%20cx%3D%22203%22%20cy%3D%2260%22%20r%3D%2244%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22203%22%20cy%3D%2260%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23f4a6b7%22%20stroke-width%3D%226%22%20stroke-dasharray%3D%2210%208%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%22150%22%20width%3D%22200%22%20height%3D%22150%22%20rx%3D%2222%22%20fill%3D%22url(%23c2)%22%2F%3E%3Cpath%20d%3D%22M100%20172c0-12%2010-22%2022-22h156c12%200%2022%2010%2022%2022v10c-14%200-14%2018-28%2018s-14-22-28-22-14%2028-30%2028-14-22-28-22-16%2020-30%2020-14-20-28-20-14%2012-28%2012z%22%20fill%3D%22%23f4a6b7%22%2F%3E%3Cg%20fill%3D%22%23fffaf5%22%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%22290%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%22294%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22164%22%20cy%3D%22296%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%22297%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22216%22%20cy%3D%22297%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22242%22%20cy%3D%22296%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22268%22%20cy%3D%22294%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22292%22%20cy%3D%22290%22%20r%3D%2212%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%2240%22%20y%3D%22300%22%20width%3D%22320%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%23fff%22%20opacity%3D%22.85%22%2F%3E%3Cg%3E%3Ccircle%20cx%3D%2274%22%20cy%3D%22292%22%20r%3D%2220%22%20fill%3D%22%233a1b10%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22296%22%20r%3D%2220%22%20fill%3D%22%23fbf3e4%22%2F%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%22296%22%20r%3D%2220%22%20fill%3D%22%233a1b10%22%2F%3E%3Ccircle%20cx%3D%22326%22%20cy%3D%22292%22%20r%3D%2220%22%20fill%3D%22%23fbf3e4%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M40%20230h44l-8%2060H48z%22%20fill%3D%22%23e58aa0%22%2F%3E%3Cpath%20d%3D%22M34%20234c-6-20%2012-26%2016-34%206-18%2034-18%2040%200%204%208%2022%2014%2016%2034z%22%20fill%3D%22%23fffaf5%22%2F%3E%3Cpath%20d%3D%22M316%20230h44l-8%2060h-28z%22%20fill%3D%22%23e58aa0%22%2F%3E%3Cpath%20d%3D%22M310%20234c-6-20%2012-26%2016-34%206-18%2034-18%2040%200%204%208%2022%2014%2016%2034z%22%20fill%3D%22%23fffaf5%22%2F%3E%3C%2Fsvg%3E","combo":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22c3%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffaf6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23efdcd0%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22360%22%20rx%3D%22170%22%20ry%3D%2218%22%20fill%3D%22%23000%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22110%22%20width%3D%22260%22%20height%3D%22190%22%20rx%3D%2210%22%20fill%3D%22url(%23c3)%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22160%22%20width%3D%22260%22%20height%3D%2214%22%20fill%3D%22%237a4532%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22220%22%20width%3D%22260%22%20height%3D%2214%22%20fill%3D%22%23f4a6b7%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22110%22%20width%3D%22260%22%20height%3D%2222%22%20rx%3D%2210%22%20fill%3D%22%23fffaf5%22%2F%3E%3Cpath%20d%3D%22M90%20120h220%22%20stroke%3D%22%23efdccf%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%22296%22%20width%3D%22340%22%20height%3D%2228%22%20rx%3D%2214%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Cg%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%22292%22%20r%3D%2218%22%20fill%3D%22%233a1b10%22%2F%3E%3Ccircle%20cx%3D%22102%22%20cy%3D%22292%22%20r%3D%2218%22%20fill%3D%22%23fbf3e4%22%2F%3E%3Ccircle%20cx%3D%22142%22%20cy%3D%22292%22%20r%3D%2218%22%20fill%3D%22%233a1b10%22%2F%3E%3Ccircle%20cx%3D%22182%22%20cy%3D%22292%22%20r%3D%2218%22%20fill%3D%22%23f6c453%22%2F%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%22292%22%20r%3D%2218%22%20fill%3D%22%233a1b10%22%2F%3E%3Ccircle%20cx%3D%22262%22%20cy%3D%22292%22%20r%3D%2218%22%20fill%3D%22%23fbf3e4%22%2F%3E%3Ccircle%20cx%3D%22302%22%20cy%3D%22292%22%20r%3D%2218%22%20fill%3D%22%233a1b10%22%2F%3E%3Ccircle%20cx%3D%22342%22%20cy%3D%22292%22%20r%3D%2218%22%20fill%3D%22%238cbf4a%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23fff%22%20opacity%3D%22.25%22%3E%3Cellipse%20cx%3D%2256%22%20cy%3D%22286%22%20rx%3D%226%22%20ry%3D%224%22%2F%3E%3Cellipse%20cx%3D%22136%22%20cy%3D%22286%22%20rx%3D%226%22%20ry%3D%224%22%2F%3E%3Cellipse%20cx%3D%22216%22%20cy%3D%22286%22%20rx%3D%226%22%20ry%3D%224%22%2F%3E%3Cellipse%20cx%3D%22296%22%20cy%3D%22286%22%20rx%3D%226%22%20ry%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"};
+const SRC=(k,file)=>USAR_IMAGENS&&file?'img/'+file+'.webp':PROD[k];
+
+const MASSA=[['Baunilha','sem acréscimo',0],['Chocolate','+ R$ 10,00 no kg',10]];
+const KG=[1,2,3,4,5].map(n=>[n+' kg','≈ '+n*10+' fatias',n]);
+const NOTA_BOLO='Valor do kg do bolo com decoração simples em chantininho. Topo não incluso (caso queira, solicite valores).';
+const SOB={especial:{n:'Especial',p:[117,177,247],sab:[['Sabor da Déia','Pão de ló, brigadeiro ao leite, creme de Ninho, morangos e pedaços de chocolate belga'],['Merengue de morango','Creme de baunilha, suspiro, chantilly e morangos frescos'],['Surpresa de uva','Creme de Ninho, uvas verdes e brigadeiro cremoso ao leite'],['Maracujá trufado','Creme de maracujá com brigadeiro cremoso ao leite'],['Abacaxi com coco ou ninho','Pão de ló, doce caramelizado de abacaxi com creme de coco ou creme de ninho']]},
+ gourmet:{n:'Gourmet',p:[137,207,287],sab:[['Sonho de bombom','Brigadeiro cremoso de ninho, brigadeiro ao leite, bombons Sonho de Valsa e Ouro Branco e massa de pão de ló'],['Pistache com frutas vermelhas','Pão de ló, brigadeiro cremoso de pistache e geleia de frutas vermelhas'],['Torta de banoffe','Farofa de biscoito, banana, doce de leite, chantinho e canela'],['Creme de Nutella','Creme de Nutella e massa de pão de ló'],['Ninho com frutas vermelhas','Brigadeiro cremoso de ninho, geleia de frutas vermelhas e massa de pão de ló'],['Torta de limão','Farofa de biscoito, creme de limão com finalização em chantinho e raspas de limão'],['Pistache com belga','Brigadeiro com pistache, brigadeiro belga e massa de pão de ló'],['Limão com frutas vermelhas','Pão de ló, brigadeiro cremoso de limão e frutas vermelhas']]}};
+const SOBL=['especial','gourmet'],TAM=[['P','até 6 pessoas'],['M','até 15 pessoas'],['G','até 25 pessoas']];
+const DOC={trad:{n:'Tradicionais',p:150,sab:[['Brigadeiro ao leite'],['Beijinho de coco'],['Doce de ninho'],['Casadinho','Brigadeiro ao leite com ninho'],['Prestígio','Brigadeiro ao leite com coco']]},
+ gour:{n:'Gourmet',p:200,sab:[['Cajuzinho','Brigadeiro ao leite com amendoim'],['Churros','Brigadeiro branco com canela pitangada com doce de leite'],['Ferrero Rocher','Brigadeiro ao leite, amendoim e Nutella'],['Oreo','Brigadeiro ao leite com Oreo'],['Olho de sogra','Beijinho com ameixa'],['Brigadeiro de paçoca','Brigadeiro branco com paçoca'],['Brigadeiro de caipirinha alcoólico','Brigadeiro de limão com vodka'],['Ninho com Nutella','Brigadeiro de ninho pitangado com Nutella']]},
+ nob:{n:'Nobres',p:280,sab:[['Brigadeiro belga de chocolate ao leite'],['Brigadeiro belga de chocolate branco'],['Brigadeiro de nozes'],['Brigadeiro de pistache']]}};
+const DOCL=['trad','gour','nob'];
+const UNI=[{n:'Cupcake',d:'Recheados com cobertura de chantininho. Acompanha tag personalizada.',sab:[['Brigadeiro ao leite'],['Brigadeiro de ninho']]},{n:'Pirulito',d:'Acompanha tag personalizada.',sab:[['Chocolate']]}];
+const KIT=[['Mêsversário',165,['1 kg de bolo','20 brigadeiros ao leite']],['Mêsversário 2',259,['1,5 kg de bolo','15 brigadeiros ao leite','15 brigadeiros de ninho','6 cupcakes']],
+ ['Kit Festa 01',297,['2 kg de bolo','60 doces, até 2 sabores','Aproximadamente 20 pessoas']],['Kit Festa 02',559,['3 kg de bolo','100 doces, até 3 sabores','8 cupcakes e 8 pirulitos','Aproximadamente 30 pessoas']],
+ ['Kit Festa 03',759,['4 kg de bolo','120 doces, todos os sabores','12 cupcakes e 12 pirulitos','Aproximadamente 40 pessoas']],['Kit Festa 04',859,['5 kg de bolo','150 doces, todos os sabores','12 cupcakes e 12 pirulitos','Aproximadamente 50 pessoas']]];
+const KITN={0:'Massa de baunilha. Recheio à escolha: brigadeiro ao leite, brigadeiro de ninho, beijinho, Oreo ou Ovomaltine.',2:'Massa de baunilha. Recheios do bolo (até 2): brigadeiro ao leite, brigadeiro de ninho, beijinho, Oreo ou Ovomaltine. Doces: brigadeiro ao leite, beijinho, casadinho, leite ninho e prestígio.'};
+const CMB=[['Combo 01',997,['8 kg de bolo pra corte, até 2 recheios','200 doces tradicionais, até 5 opções','100 doces gourmet, até 3 opções','Atende até 80 pessoas']],['Combo 02',1327,['10 kg de bolo pra corte, até 2 recheios','200 doces tradicionais, até 5 opções','200 doces gourmet, até 4 opções','Atende até 100 pessoas']],['Combo 03',1797,['15 kg de bolo pra corte, até 2 recheios','300 doces tradicionais, até 5 opções','200 doces gourmet, até 6 opções','Atende até 150 pessoas']]];
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+
+PROD.chocotone="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20400%27%3E%3Cellipse%20cx%3D%27200%27%20cy%3D%27360%27%20rx%3D%27120%27%20ry%3D%2714%27%20fill%3D%27%23000%27%20opacity%3D%27.18%27%2F%3E%3Cpath%20d%3D%27M92%20200%20L118%20352%20Q200%20368%20282%20352%20L308%20200%20Z%27%20fill%3D%27%238a5a3b%27%2F%3E%3Cg%20fill%3D%27%23f4e6d4%27%20opacity%3D%27.85%27%3E%3Ccircle%20cx%3D%27130%27%20cy%3D%27240%27%20r%3D%277%27%2F%3E%3Ccircle%20cx%3D%27170%27%20cy%3D%27262%27%20r%3D%277%27%2F%3E%3Ccircle%20cx%3D%27214%27%20cy%3D%27240%27%20r%3D%277%27%2F%3E%3Ccircle%20cx%3D%27256%27%20cy%3D%27262%27%20r%3D%277%27%2F%3E%3Ccircle%20cx%3D%27290%27%20cy%3D%27240%27%20r%3D%277%27%2F%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27300%27%20r%3D%277%27%2F%3E%3Ccircle%20cx%3D%27196%27%20cy%3D%27318%27%20r%3D%277%27%2F%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27300%27%20r%3D%277%27%2F%3E%3Ccircle%20cx%3D%27278%27%20cy%3D%27318%27%20r%3D%277%27%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%27M80%20206%20Q86%20120%20200%20112%20Q314%20120%20320%20206%20Q300%20236%20276%20214%20Q258%20246%20236%20220%20Q214%20250%20196%20222%20Q172%20250%20156%20218%20Q132%20244%20118%20214%20Q96%20236%2080%20206Z%27%20fill%3D%27%234a2414%27%2F%3E%3Cpath%20d%3D%27M110%20170%20Q150%20132%20200%20128%27%20stroke%3D%27%237a4330%27%20stroke-width%3D%2710%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%20opacity%3D%27.7%27%2F%3E%3Cg%20fill%3D%27%233a1b10%27%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27112%27%20r%3D%2726%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%2798%27%20r%3D%2728%27%2F%3E%3Ccircle%20cx%3D%27250%27%20cy%3D%27112%27%20r%3D%2726%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23c9a77a%27%3E%3Crect%20x%3D%27140%27%20y%3D%27100%27%20width%3D%275%27%20height%3D%273%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%27158%27%20y%3D%27118%27%20width%3D%275%27%20height%3D%273%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%27190%27%20y%3D%2786%27%20width%3D%275%27%20height%3D%273%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%27208%27%20y%3D%27104%27%20width%3D%275%27%20height%3D%273%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%27198%27%20y%3D%27120%27%20width%3D%275%27%20height%3D%273%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27100%27%20width%3D%275%27%20height%3D%273%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%27258%27%20y%3D%27118%27%20width%3D%275%27%20height%3D%273%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%27130%27%20y%3D%27150%27%20width%3D%275%27%20height%3D%273%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%27176%27%20y%3D%27142%27%20width%3D%275%27%20height%3D%273%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%27226%27%20y%3D%27146%27%20width%3D%275%27%20height%3D%273%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%27270%27%20y%3D%27156%27%20width%3D%275%27%20height%3D%273%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%27112%27%20y%3D%27176%27%20width%3D%275%27%20height%3D%273%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%27292%27%20y%3D%27180%27%20width%3D%275%27%20height%3D%273%27%20rx%3D%271.5%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27156%27%20r%3D%2718%27%20fill%3D%27%23d9b25f%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27156%27%20r%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%23a8832f%27%20stroke-width%3D%272%27%2F%3E%3C%2Fsvg%3E";
+const W={bolos:'#7A1014',sob:'#8C1B1F',doces:'#651014',kits:'#4E0B0E',natal:'#5C0006'};
+const C=bg=>({bg,deep:'#E2B476',ink:'#F8E8D2',soft:'#4A0508'});
+const BL=[
+ {n:'Tradicional',kg:99,max:2,file:'bolo_tradicional',d:'Massa de baunilha ou chocolate, cobertura de chantininho e até dois recheios clássicos.',
+  sab:[['Brigadeiro ao leite'],['Brigadeiro de ninho'],['Brigadeiro meio amargo'],['Brigadeiro de limão'],['Beijinho de coco'],['Ovomaltine'],['Oreo']]},
+ {n:'Especial',kg:108,max:1,file:'bolo_especial',d:'Recheios com fruta: morangos ou abacaxi, com ninho, brigadeiro ou coco.',
+  sab:[['Ninho com morangos'],['Brigadeiro com morangos'],['Coco com morangos'],['Abacaxi com coco'],['Abacaxi com ninho'],['Abacaxi com brigadeiro']]},
+ {n:'Gourmet',kg:115,max:1,file:'bolo_gourmet',d:'Os recheios da casa, como o Sabor da Déia: brigadeiro ao leite, ninho, morangos e chocolate belga.',
+  sab:[['Sabor da Déia','Brigadeiro ao leite, brigadeiro de ninho, morangos e pedaços de chocolate belga'],['Trufado de maracujá','Brigadeiro de maracujá trufado com brigadeiro belga'],['Sonho de bombom','Brigadeiro ao leite, brigadeiro de ninho, Sonho de Valsa e Ouro Branco'],['Olho de sogra','Beijinho de coco com ameixa']]},
+ {n:'Nobre',kg:125,max:1,file:'bolo_nobre',d:'Nutella, pistache, Ferrero Rocher, Kinder Bueno: a linha mais especial da Déia.',
+  sab:[['Brigadeiro de Nutella','Brigadeiro de Nutella com ninho ou morango'],['Bombom de nozes','Creme de ninho com pedaços de nozes'],['Frutas vermelhas','Geleia de frutas vermelhas com ninho ou brigadeiro belga'],['Ferrero Rocher','Brigadeiro belga, com amendoim e pedaços de chocolate Ferrero Rocher'],['Kinder Bueno','Creme de ninho com Nutella e pedaços de chocolate Kinder Bueno'],['Pistache','Brigadeiro cremoso de pistache com brigadeiro belga ou frutas vermelhas']]}];
+const TAMW=['700 a 900 g','1,3 a 1,5 kg','2,1 a 2,5 kg'];
+const DL=[...DOCL.map(k=>({k,n:DOC[k].n,p:DOC[k].p,sab:DOC[k].sab})),...UNI.map(u=>({uni:true,n:u.n,d:u.d,p:9.5,sab:u.sab}))];
+const DFILE={trad:'doces_tradicionais',gour:'doces_gourmet',nob:'doces_nobres',Cupcake:'cupcake',Pirulito:'pirulito'};
+const CHOC=[{n:'Tradicional',p:94,peso:'900 g',sab:[['Brigadeiro ao leite'],['Brigadeiro de ninho'],['Brigadeiro meio amargo']]},
+ {n:'Gourmet',p:114,peso:'1 a 1,2 kg',d:'Massa com gotas de chocolate.',sab:[['Kinder Bueno','Brigadeiro cremoso de ninho, Nutella e pedaços de Kinder Bueno'],['Dois amores','Brigadeiro belga com brigadeiro cremoso de ninho'],['Brigadeiro belga'],['Nutella com ninho','Creme de Nutella e brigadeiro cremoso de ninho'],['Ferrero Rocher','Brigadeiro belga, amendoim e pedaços de Ferrero Rocher'],['Maracujá trufado','Brigadeiro cremoso de maracujá com brigadeiro belga']]},
+ {n:'Nobre',p:129,peso:'1 a 1,2 kg',sab:[['Ninho com frutas vermelhas'],['Pistache com brigadeiro belga'],['Mix de castanhas','Mousse de doce de leite com castanhas']]}];
+const TRAV=[{n:'Chocotone',full:'Chocotone na travessa',sizes:[['M',187,'1,2 a 1,5 kg'],['G',257,'1,8 a 2,2 kg']],sab:[['Dois amores'],['Sonho de bombom'],['Creme de Nutella'],['Mix de castanhas']]},
+ {n:'Cheesecake',full:'Cheesecake na travessa',p:167,peso:'1,1 kg',sab:[['Frutas vermelhas'],['Frutas amarelas']]},
+ {n:'Torta',full:'Torta na travessa',p:128,peso:'900 g',sab:[['Banoffee','Farofa de biscoito, banana, doce de leite, chantininho e canela'],['Limão','Farofa de biscoito, creme de limão, chantininho e raspas de limão']]}];
+const PRES=[{n:'Chocotone no pote',p:29.9,peso:'cerca de 240 g',tiers:[[11,27.9],[21,24.9]],tn:'Acima de 10 un.: R$ 27,90 cada. Acima de 20: R$ 24,90.',sab:[['Brigadeiro ao leite'],['Ao leite com ninho'],['Brigadeiro de ninho']]},
+ {n:'Mini chocotone',p:22.9,peso:'cerca de 180 g',tiers:[[11,20.9],[35,18.9],[61,16.9]],tn:'De 11 a 34 un.: R$ 20,90 cada. De 35 a 59: R$ 18,90. Acima de 60: R$ 16,90.',sab:[['Brigadeiro ao leite tradicional'],['Brigadeiro de ninho']]},
+ {n:'Caixa 6 doces belga',p:22.9,peso:'doces de 16 a 18 g',tiers:[[11,19.9]],tn:'Acima de 10 caixas: R$ 19,90 cada.',sab:[['Brigadeiro ao leite belga']]},
+ {n:'Caixa 6 doces',p:17.9,peso:'doces de 16 a 18 g',tiers:[[11,14.9]],tn:'Acima de 10 caixas: R$ 14,90 cada.',sab:[['Brigadeiro tradicional'],['Com confeitos natalinos']]}];
+const NT=['Chocotone','Na travessa','Presentes'];
+const natItem=sel=>{const t=sel.t||0,o=sel.o||0;return t===0?CHOC[o]:t===1?TRAV[o]:PRES[o]};
+const natPrice=sel=>{const t=sel.t||0,it=natItem(sel);return t===1&&it.sizes?it.sizes[sel.z||0][1]:it.p};
+const natName=sel=>{const t=sel.t||0,it=natItem(sel);return t===0?'Chocotone '+it.n.toLowerCase():t===1?it.full:it.n};
+
+const ALL=[
+ {id:'bolos',name:'Bolos',word:'BOLOS',desc:sel=>BL[sel.l||0].d,c:C(W.bolos),img:'bolo',file:sel=>BL[sel.l||0].file,
+  items:['brig','morango','granulado','choc','morangoMeio','chantilly','beijinho','pistache','granulado','brig'],chips:['4 linhas','de R$ 99 a R$ 125 o kg','chantininho'],from:99,fromL:'o kg, a partir de',
+  groups:sel=>{const B=BL[sel.l||0];return [{k:'l',lbl:'Linha',cols:2,opts:BL.map(x=>[x.n,brl(x.kg)+' o kg'])},{k:'m',lbl:'Massa',cols:2,opts:MASSA},{k:'k',lbl:'Tamanho',cols:5,opts:KG.map(o=>[String(o[2]),'kg'])},{k:'s',lbl:B.max>1?'Sabores (até 2)':'Sabor',sab:true,max:B.max,opts:B.sab}]},
+  note:sel=>KG[sel.k||0][1]+'. Topo não incluso.',
+  price:sel=>(BL[sel.l||0].kg+MASSA[sel.m||0][2])*KG[sel.k||0][2],
+  det:sel=>{const B=BL[sel.l||0];return `massa ${MASSA[sel.m||0][0].toLowerCase()}, ${KG[sel.k||0][0]}, ${sel.s.map(i=>B.sab[i][0]).join(' + ')}`},
+  nm:sel=>'Bolo '+BL[sel.l||0].n,reset:{l:['s']}},
+ {id:'sobremesa',name:'Sobremesas',word:'SOBREMESAS',desc:'Sobremesas em camadas, em três tamanhos: P para até 6 pessoas, M para até 15 e G para até 25.',c:C(W.sob),img:'sobremesa',file:sel=>(sel.l||0)?'sobremesa_gourmet':'sobremesa_especial',
+  items:['banana','morango','chantilly','suspiro','banana','morangoMeio','choc','suspiro','hortela','morango'],chips:['P · M · G','13 sabores'],from:117,
+  groups:sel=>{const S=SOB[SOBL[sel.l||0]];return [{k:'l',lbl:'Linha',cols:2,opts:SOBL.map(k=>[SOB[k].n,'a partir de '+brl(SOB[k].p[0])])},{k:'z',lbl:'Tamanho',cols:3,opts:TAM.map((t,i)=>[t[0]+' · '+brl(S.p[i]),t[1]])},{k:'s',lbl:'Sabor',sab:true,max:1,opts:S.sab}]},
+  note:sel=>'Tamanho '+TAM[sel.z||0][0]+': '+TAMW[sel.z||0]+'.',
+  price:sel=>SOB[SOBL[sel.l||0]].p[sel.z||0],
+  det:sel=>{const S=SOB[SOBL[sel.l||0]];return `${S.n.toLowerCase()}, tamanho ${TAM[sel.z||0][0]}, ${S.sab[sel.s[0]][0]}`},nm:()=>'Sobremesa',reset:{l:['s']}},
+ {id:'doces',name:'Doces',word:'DOCES',desc:'Docinhos de festa em três linhas, e também cupcakes e pirulitos com tag personalizada.',c:C(W.doces),img:sel=>DL[sel.l||0].uni?'cupcake':'docinhos',file:sel=>{const D=DL[sel.l||0];return DFILE[D.k||D.n]},
+  items:['brig','beijinho','brig','granulado','pistache','brig','beijinho','amendoim','brig','granulado'],chips:['13 a 15 g','cupcake e pirulito'],from:150,
+  groups:sel=>{const D=DL[sel.l||0];return [{k:'l',lbl:'Linha',cols:3,opts:DL.map(x=>[x.n,x.uni?'R$ 9,50 un.':brl(x.p)])},{k:'s',lbl:'Sabor',sab:true,max:1,opts:D.sab}]},
+  min:sel=>DL[sel.l||0].uni?6:30,step:sel=>DL[sel.l||0].uni?1:10,
+  price:sel=>{const D=DL[sel.l||0];return D.uni?9.5:DOCES_PRECO_POR?D.p/DOCES_PRECO_POR:null},
+  note:sel=>{const D=DL[sel.l||0];return D.uni?D.d+' Mínimo de 6.':'Doces de 13 a 15 g, mínimo de 30 por sabor. Valor da tabela: '+brl(D.p)+'. O total dos doces é confirmado no WhatsApp.'},
+  det:sel=>DL[sel.l||0].sab[sel.s[0]][0],nm:sel=>{const D=DL[sel.l||0];return D.uni?D.n:'Doces '+D.n.toLowerCase()},unit:' un.',reset:{l:['s']}},
+ {id:'kits',name:'Kits e combos',word:'KIT FESTA',desc:sel=>(sel.t||0)?'Bolo de corte e centenas de doces para festas de 80 a 150 pessoas.':'Bolo e doces prontos para a festa, do mêsversário ao aniversário para 50 pessoas.',c:C(W.kits),img:sel=>(sel.t||0)?'combo':'kit',file:sel=>(sel.t||0)?'combo':(sel.o||0)<2?'kit_mesversario':'kit_festa',w:1.1,
+  items:['confete','coracao','brig','beijinho','confete','coracao','brig','confete','granulado','beijinho'],chips:['6 kits e 3 combos','de R$ 165 a R$ 1.797'],from:165,
+  groups:sel=>(sel.t||0)?[{k:'t',lbl:'Escolha',cols:2,opts:[['Kits','de R$ 165 a R$ 859'],['Combos','de R$ 997 a R$ 1.797']]},{k:'o',lbl:'Combo',cols:3,opts:CMB.map(k=>[k[0].replace('Combo ',''),brl(k[1])])}]
+   :[{k:'t',lbl:'Escolha',cols:2,opts:[['Kits','de R$ 165 a R$ 859'],['Combos','de R$ 997 a R$ 1.797']]},{k:'o',lbl:'Kit',cols:2,opts:KIT.map(k=>[k[0],brl(k[1])])}],
+  note:sel=>{if(sel.t||0)return 'O bolo dos combos é de corte (sem decoração). Recheios: abacaxi, brigadeiro ao leite, creme de coco, brigadeiro de limão, maracujá trufado, morangos, ninho, Oreo e Ovomaltine.';const o=sel.o||0;return KITN[o<2?0:2]},
+  list:sel=>((sel.t||0)?CMB:KIT)[sel.o||0][2],
+  price:sel=>((sel.t||0)?CMB:KIT)[sel.o||0][1],det:sel=>((sel.t||0)?CMB:KIT)[sel.o||0][2][0],
+  nm:sel=>{const x=((sel.t||0)?CMB:KIT)[sel.o||0][0];return x.startsWith('Kit')||x.startsWith('Combo')?x:'Kit '+x},reset:{t:['o']}},
+ {id:'natal',name:'Natal 2026',word:'NATAL',natal:true,desc:sel=>{const t=sel.t||0;return t===0?'Chocotones da Déia em três linhas, recheados e cobertos com brigadeiro.':t===1?'Chocotone, cheesecake e torta na travessa, para a ceia. As sobremesas de Natal estão na tela Sobremesas.':'Presentes para equipe e clientes, com preço menor para quantidade.'},
+  c:C(W.natal),img:sel=>{const t=sel.t||0,o=sel.o||0;return t===1&&o>0?'sobremesa':t===2&&o>1?'docinhos':'chocotone'},
+  file:sel=>{const t=sel.t||0,o=sel.o||0;return t===1&&o>0?'sobremesa_gourmet':t===2&&o>1?'doces_nobres':'natal_chocotone'},
+  items:['brig','choc','amendoim','cereja','brig','granulado','choc','morango','amendoim','brig'],chips:['chocotones','travessas','presentes'],from:17.9,
+  groups:sel=>{const t=sel.t||0,o=sel.o||0,g=[{k:'t',lbl:'Escolha',cols:3,opts:NT.map((n,i)=>[n,i===0?'de R$ 94':i===1?'de R$ 128':'de R$ 17,90'])}];
+   if(t===0)g.push({k:'o',lbl:'Linha',cols:3,opts:CHOC.map(x=>[x.n,brl(x.p)])});
+   if(t===1){g.push({k:'o',lbl:'Travessa',cols:3,opts:TRAV.map(x=>[x.n,x.sizes?'de '+brl(x.sizes[0][1]):brl(x.p)])});if(TRAV[o].sizes)g.push({k:'z',lbl:'Tamanho',cols:2,opts:TRAV[o].sizes.map(z=>[z[0]+' · '+brl(z[1]),z[2]])})}
+   if(t===2)g.push({k:'o',lbl:'Presente',cols:2,opts:PRES.map(x=>[x.n,brl(x.p)])});
+   g.push({k:'s',lbl:'Sabor',sab:true,max:1,opts:natItem(sel).sab});return g},
+  note:sel=>{const t=sel.t||0,it=natItem(sel);if(t===1&&it.sizes)return 'Peso aproximado: '+it.sizes[sel.z||0][2]+'.';return [it.d,'Peso aproximado: '+it.peso+'.',it.tn].filter(Boolean).join(' ')},
+  price:natPrice,tiers:sel=>(sel.t||0)===2?natItem(sel).tiers:null,
+  det:sel=>{const t=sel.t||0,it=natItem(sel),f=it.sab[sel.s[0]][0];return t===1&&it.sizes?'tamanho '+it.sizes[sel.z||0][0]+', '+f:f},
+  nm:natName,unit:sel=>(sel.t||0)===2?' un.':'',reset:{t:['o','z','s'],o:['z','s']}}
+];
+const P=ALL.filter(p=>!p.natal||MOSTRAR_NATAL);
+const N=P.length,NN=String(N).padStart(2,'0');
+const SLOTS=[[14,22,.15,-18,1.4],[86,18,.12,22,1.1],[8,62,.13,10,1.6,'blur'],[92,58,.15,-12,1.3],[24,86,.11,30,.9],[78,88,.14,-25,1.5,'front'],[50,6,.09,12,.7,'blur'],[32,12,.08,-8,.8],[68,10,.1,18,1],[88,38,.09,-30,1.2]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=0,sel={s:[]},qty=1,busy=false,cart=[],okT=0;
+try{cart=JSON.parse(localStorage.getItem('deia-v3-cart')||'[]');if(!Array.isArray(cart))cart=[]}catch(e){}
+const save=()=>{try{localStorage.setItem('deia-v3-cart',JSON.stringify(cart))}catch(e){}};
+const fn=(v,d)=>typeof v==='function'?v(d===undefined?sel:d):v;
+const minQ=p=>fn(p.min)||1,stepQ=p=>fn(p.step)||1;
+const fileOf=(p,s)=>fn(p.file,s||{s:[]}),imgOf=(p,s)=>fn(p.img,s||{s:[]});
+const unitP=(base,tiers,q)=>{let v=base;(tiers||[]).forEach(([m,x])=>{if(q>=m)v=x});return v};
+const LIM=6;let all=false;
+
+function scene(p){
+  const its=p.items.map((k,i)=>{const s=SLOTS[i%SLOTS.length];return `<div class="it ${s[5]||''}" data-z="${s[4]}" style="left:${s[0]}%;top:${s[1]}%;--s:clamp(30px,${s[2]*100}vmin,${s[2]*900}px);--r:${s[3]}deg"><img src="${ING[k]}" alt="" style="--d:${4+i%4}s"></div>`}).join('');
+  return (USAR_IMAGENS?'':its)+`<div class="prod" style="--w:${p.w||1}"><img src="${SRC(imgOf(p,sel),fileOf(p,sel))}" alt="${esc(p.name)}">${USAR_IMAGENS?'':'<span class="tag">ilustração provisória</span>'}</div>`;
+}
+function paint(p){const r=document.documentElement.style;for(const k in p.c)r.setProperty('--'+k,p.c[k])}
+function groups(){
+  const p=P[cur];
+  $('groups').innerHTML=p.groups(sel).map(g=>{
+    if(g.sab){const full=sel.s.length>=g.max,many=g.opts.length>LIM;
+      const vis=g.opts.map((o,i)=>i).filter(i=>all||!many||i<LIM||sel.s.includes(i));
+      const more=many?`<button class="more" data-all="1">${all?'ver menos':'ver todos (+'+(g.opts.length-vis.length)+')'}</button>`:'';
+      return `<div class="lbl">${esc(g.lbl)}<em id="sabc">${sel.s.length?'':'escolha'}</em></div><div class="sab" data-g="s" data-max="${g.max}">${vis.map(i=>{const o=g.opts[i],on=sel.s.includes(i);return `<button aria-pressed="${on}" data-i="${i}" ${!on&&full&&g.max>1?'disabled':''}>${esc(o[0])}</button>`}).join('')}${more}</div>`}
+    return `<div class="lbl">${esc(g.lbl)}</div><div class="seg" style="--cols:${g.cols}" data-g="${g.k}">${g.opts.map((o,i)=>`<button aria-pressed="${i===(sel[g.k]||0)}" data-i="${i}">${esc(o[0])}<small class="price">${esc(o[1])}</small></button>`).join('')}</div>`;
+  }).join('')+`<p class="note" id="note"></p><ul class="inc" id="inc"></ul>`;
+  if(typeof p.desc==='function')$('desc').textContent=p.desc(sel);
+  const im=$('scene').querySelector('.prod img'),src=SRC(imgOf(p,sel),fileOf(p,sel));if(im&&im.getAttribute('src')!==src)im.src=src;
+  sub();
+}
+function sabDesc(){const p=P[cur],g=p.groups(sel).find(x=>x.sab);if(!g||!sel.s.length)return '';return sel.s.map(i=>g.opts[i][1]).filter(Boolean).join(' · ')}
+function ready(){const g=P[cur].groups(sel).find(x=>x.sab);return !g||sel.s.length>0}
+function sub(){
+  const p=P[cur],base=p.price(sel),pr=base==null?null:unitP(base,fn(p.tiers),qty);$('qv').textContent=qty;
+  const d=sabDesc(),n=p.note?p.note(sel):'';$('note').textContent=[d,n].filter(Boolean).join(' — ');
+  const l=p.list?p.list(sel):[];$('inc').innerHTML=l.map(x=>`<li>${esc(x)}</li>`).join('');$('inc').hidden=!l.length;
+  const ok=ready();$('add').disabled=!ok;$('addl').textContent=ok?'Adicionar':'Escolha o sabor';
+  $('addp').textContent=pr==null?'a confirmar':brl(pr*qty);
+}
+function render(){
+  const p=P[cur];
+  $('scene').innerHTML=scene(p); $('word').textContent=p.word; document.querySelector('.word').style.setProperty('--n',p.word.length);
+  const nn=String(cur+1).padStart(2,'0');
+  $('num').textContent=nn+' / '+NN; $('count').textContent=nn+' / '+NN+' · deslize para explorar';
+  $('name').textContent=p.name; $('pname').textContent=p.name; $('desc').textContent=fn(p.desc);
+  $('chips').innerHTML=(p.chips||[]).map(c=>`<span>${esc(c)}</span>`).join('');
+  [...$('thumbs').children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
+  const t=$('thumbs').children[cur];if(t)$('thumbs').scrollTo({left:t.offsetLeft-$('thumbs').clientWidth/2+t.clientWidth/2,behavior:'smooth'});
+  groups(); paint(p);
+}
+function go(n,dir){
+  if(busy)return; n=(n+N)%N; if(n===cur)return; busy=true;
+  const st=$('stage'); st.style.setProperty('--dir',(dir>0?-1:1)*30+'vw'); st.classList.add('out');
+  paint(P[n]);
+  setTimeout(()=>{cur=n;sel={s:[]};all=false;qty=minQ(P[n]);render();st.style.setProperty('--dir',(dir>0?1:-1)*30+'vw');requestAnimationFrame(()=>requestAnimationFrame(()=>{st.classList.remove('out');setTimeout(()=>busy=false,500)}))},420);
+}
+$('thumbs').innerHTML=P.map((p,i)=>`<button role="tab" aria-label="${esc(p.name)}" data-go="${i}"><span style="--c:${p.c.bg}"><img src="${SRC(imgOf(p),fileOf(p))}" alt=""></span></button>`).join('');
+$('grid').innerHTML=P.map((p,i)=>`<button class="card" data-go="${i}" style="--c:${p.c.bg};--k:${p.c.ink}"><span class="w" style="--n:${p.word.length}">${p.word}</span><img src="${SRC(imgOf(p),fileOf(p))}" alt="" loading="lazy"><h3>${esc(p.name)}</h3><span class="row"><small>${p.fromL||'a partir de'}</small><span class="price">${brl(p.from)}</span></span></button>`).join('');
+$('mq').innerHTML=Array(2).fill(P.map(p=>`<span>${p.word}</span><span>✦</span>`).join('')).join('');
+const TR=['morango','brig','cupcake','beijinho','choc','pistache','cereja','suspiro','banana','coracao','granulado','chantilly','amendoim','morangoMeio'];
+const TRI=['bolo_especial','doces_nobres','cupcake','sobremesa_especial','natal_chocotone','doces_gourmet','pirulito','bolo_nobre','doces_tradicionais'];
+const TRD={bolo_especial:[751,533],doces_nobres:[1100,427],cupcake:[906,633],sobremesa_especial:[1100,656],natal_chocotone:[939,737],doces_gourmet:[1100,416],pirulito:[902,754],bolo_nobre:[886,611],doces_tradicionais:[1100,416]};
+// a faixa repete os itens até passar de duas telas, e a cópia de trás fecha o laço sem buraco
+(function(){const one=(USAR_IMAGENS?TRI.map(f=>['img/'+f+'.webp',TRD[f]]):TR.map(k=>[ING[k]||PROD[k],[1,1]])).map(([src,d],i)=>`<img src="${src}" alt="" width="${d[0]}" height="${d[1]}" decoding="async" style="--i:${i}">`).join('');
+const t=$('trail'),m=$('mq');
+function fit(){let n=1;t.innerHTML=one;while(t.scrollWidth<innerWidth*1.5&&n<8){t.innerHTML+=one;n++}t.innerHTML+=t.innerHTML;
+const vm=(m.scrollWidth/2)/30;if(vm>0)t.style.animationDuration=(t.scrollWidth/2)/vm+'s'}
+fit();document.fonts&&document.fonts.ready.then(fit);let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;fit()}})})();
+if(USAR_IMAGENS){document.body.classList.add('real');$('qimg').src='img/hero.webp';$('qimg').hidden=false}
+$('me').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Olá! Vi a prévia de cardápio digital e quero um assim para o meu negócio.');
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go!==undefined){const n=+t.dataset.go,fromCard=t.classList.contains('card');go(n,n>cur?1:-1);if(fromCard)scrollTo({top:0,behavior:'smooth'});return}
+  if(t.dataset.all!==undefined){all=!all;groups();return}
+  const box=t.parentElement;
+  if(box&&box.dataset.g&&t.dataset.i!==undefined){
+    const g=box.dataset.g,i=+t.dataset.i,p=P[cur];
+    if(g==='s'){const max=+box.dataset.max;if(sel.s.includes(i))sel.s=sel.s.filter(x=>x!==i);else if(max===1)sel.s=[i];else if(sel.s.length<max)sel.s.push(i);}
+    else{if((sel[g]||0)===i)return;const m0=minQ(p);sel[g]=i;all=false;(p.reset&&p.reset[g]||[]).forEach(k=>{if(k==='s')sel.s=[];else delete sel[k]});const m1=minQ(p);if(m1!==m0||qty<m1)qty=m1}
+    groups();return}
+  if(t.dataset.lq!==undefined){const c=cart[+t.dataset.lq];c.q+=(c.step||1)*(+t.dataset.d);if(c.q<(c.min||1))cart.splice(+t.dataset.lq,1);save();bag()}
+});
+$('prev').onclick=()=>go(cur-1,-1); $('next').onclick=()=>go(cur+1,1);
+$('qm').onclick=()=>{const p=P[cur];qty=Math.max(minQ(p),qty-stepQ(p));sub()}; $('qp').onclick=()=>{const p=P[cur];qty=Math.min(p.min||p.tiers?600:20,qty+stepQ(p));sub()};
+$('add').onclick=()=>{const p=P[cur];if(!ready())return;
+  const name=p.nm?p.nm(sel):p.name,det=p.det(sel),key=p.id+'|'+name+'|'+det,ex=cart.find(c=>c.key===key);
+  if(ex)ex.q+=qty;else cart.push({key,name,det,price:p.price(sel),tiers:fn(p.tiers)||null,q:qty,min:minQ(p),step:stepQ(p),unit:fn(p.unit)||''});save();bag();
+  const b=$('add'),at=cur;b.classList.add('ok');$('addl').textContent='Adicionado ✓';clearTimeout(okT);okT=setTimeout(()=>{b.classList.remove('ok');if(cur===at)qty=minQ(p);sub()},1100)};
+addEventListener('keydown',e=>{if(e.key==='Escape')close();if($('sheet').classList.contains('on'))return;if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(cur+1,1);if(e.key==='ArrowLeft')go(cur-1,-1)});
+let sx=null,sy=0;const stg=$('stage');
+stg.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+stg.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(cur+(dx<0?1:-1),dx<0?1:-1);sx=null},{passive:true});
+
+let mx=0,my=0;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;par()});
+addEventListener('scroll',()=>{par();document.querySelector('.nav').classList.toggle('small',scrollY>80)},{passive:true});
+function par(){const sy=Math.min(scrollY,innerHeight);document.querySelectorAll('.it').forEach(el=>{const z=+el.dataset.z;el.style.setProperty('--px',(mx*40*z)+'px');el.style.setProperty('--py',(my*40*z-sy*.18*z)+'px')})}
+
+function sums(){let t=0,pend=false;cart.forEach(c=>{if(c.price==null)pend=true;else t+=unitP(c.price,c.tiers,c.q)*c.q});return {t,pend}}
+function bag(){
+  const n=cart.length,{t,pend}=sums();
+  $('bagN').textContent=n;$('barN').textContent=n+(n===1?' item · Ver pedido':' itens · Ver pedido');$('barT').textContent=brl(t);$('tot').textContent=brl(t);$('pend').hidden=!pend;
+  $('bar').classList.toggle('on',n>0);
+  $('lines').innerHTML=cart.map((c,k)=>`<div class="line"><span class="t">${esc(c.name)}</span><div class="qty"><button data-lq="${k}" data-d="-1" aria-label="Menos">−</button><output>${c.q}</output><button data-lq="${k}" data-d="1" aria-label="Mais">+</button></div><span class="s">${esc(c.det)} · <span class="price">${c.price==null?'valor a confirmar':brl(unitP(c.price,c.tiers,c.q)*c.q)}</span></span></div>`).join('')||'<p class="empty">Seu pedido está vazio.</p>';
+  link();
+}
+function link(){
+  const {t,pend}=sums();
+  const items=cart.map(c=>`• ${c.q}${c.unit||'×'} ${c.name} (${c.det})${c.price==null?' — valor a confirmar':' — '+brl(unitP(c.price,c.tiers,c.q)*c.q)}`).join('\n');
+  const nm=$('nm').value.trim(),dt=$('dt').value.trim(),ob=$('ob').value.trim();
+  const msg=`Olá, Déia! Quero fazer uma encomenda:\n\n${items}\n\n*Total: ${brl(t)}*${pend?' (sem os doces)':''}`+(nm?`\n\nNome: ${nm}`:'')+(dt?`\nPara: ${dt}`:'')+(ob?`\nTema e observações: ${ob}`:'');
+  const s=$('send');s.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;s.setAttribute('aria-disabled',cart.length?'false':'true');
+}
+['nm','dt','ob'].forEach(id=>$(id).addEventListener('input',link));
+const open=()=>{bag();$('sheet').classList.add('on');document.body.style.overflow='hidden';$('shX').focus()};
+const close=()=>{$('sheet').classList.remove('on');document.body.style.overflow=''};
+$('bagBtn').onclick=open;$('barBtn').onclick=open;$('shX').onclick=close;$('shBg').onclick=close;
+render();bag();par();
+}
+</script>
+</body>
+</html>
