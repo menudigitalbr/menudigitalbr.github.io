@@ -206,6 +206,14 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 .rules summary span{border:1px solid #D8B48A88;border-radius:99px;padding:6px 16px;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#D8B48A}
 .rules details[open] summary span{opacity:.6}
 .rules details[open] summary span::after{content:" · fechar"}
+
+.real .card{padding:34px 18px 22px;min-height:420px}
+.real .card img{margin:auto auto 0;scale:1.22}
+.real .card .foot{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:auto;padding-top:14px;text-align:center}
+.real .card .nm{font:min(26px,10cqw)/1 "Shrikhand",serif;letter-spacing:.01em;color:var(--k);white-space:nowrap}
+.real .card .pr{display:flex;align-items:center;gap:9px;background:var(--k);color:var(--c);border-radius:999px;padding:7px 8px 7px 16px;box-shadow:0 6px 14px #0002}
+.real .card .pr small{font:700 11px/1 "Nunito",sans-serif;text-transform:uppercase;letter-spacing:.09em;opacity:.85}
+.real .card .pr b{font:800 19px/1 "Nunito",sans-serif;background:var(--c);color:var(--k);border-radius:999px;padding:7px 12px}
 </style>
 </head>
 <body>
@@ -393,7 +401,7 @@ function go(n,dir){
   setTimeout(()=>{cur=n;sel={s:[]};all=false;qty=minQ(P[n]);render();st.style.setProperty('--dir',(dir>0?1:-1)*30+'vw');requestAnimationFrame(()=>requestAnimationFrame(()=>{st.classList.remove('out');setTimeout(()=>busy=false,500)}))},420);
 }
 $('thumbs').innerHTML=P.map((p,i)=>`<button role="tab" aria-label="${esc(p.name)}" data-go="${i}"><span style="--c:${p.c.bg}"><img src="${SRC(imgOf(p),fileOf(p))}" alt=""></span></button>`).join('');
-$('grid').innerHTML=P.map((p,i)=>`<button class="card" data-go="${i}" style="--c:${p.c.bg};--k:${p.c.ink}"><span class="w" style="--n:${p.word.length}">${p.word}</span><img src="${SRC(imgOf(p),fileOf(p))}" alt="" loading="lazy"><span class="row"><small>${p.fromL||'a partir de'}</small><span class="price">${brl(p.from)}</span></span></button>`).join('');
+$('grid').innerHTML=P.map((p,i)=>`<button class="card" data-go="${i}" style="--c:${p.c.bg};--k:${p.c.ink}"><img src="${SRC(imgOf(p),fileOf(p))}" alt="" loading="lazy"><span class="foot"><span class="nm">${p.word}</span><span class="pr"><small>${p.fromL||'a partir de'}</small><b class="price">${brl(p.from)}</b></span></span></button>`).join('');
 $('mq').innerHTML=Array(2).fill(P.map(p=>`<span>${p.word}</span><span>✦</span>`).join('')).join('');
 const TR=[];
 const TRI=["copo-trufado-morango-nutella", "fatia-ninho-nutella", "pote-ninho-morango", "coxinha-morango-ninho", "cookie-red-velvet", "vulcao-ninho-nutella", "copo-maracuja-chocolate", "pote-ferrero", "fatia-chocolatuda", "copo-merengue", "crunch-cake"];
