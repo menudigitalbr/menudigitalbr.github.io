@@ -19,7 +19,7 @@ window.CARDAPIO = {
     tituloVitrine: '#B14A5C'
   },
   textos: {
-    aviso: ['Demonstração: Doce Exemplo é uma doceria fictícia.', 'Os pedidos de teste vão para o WhatsApp do Renato.'],
+    aviso: ['Prévia de cardápio, com produtos e preços de exemplo.', 'Os pedidos de teste vão para o WhatsApp do Renato.'],
     avisoLoja: ['Prévia para {loja}, com produtos e preços de exemplo.', 'Os pedidos de teste vão para o WhatsApp do Renato.'],
     vitrine: 'Toque num produto para ver de perto e montar seu pedido.',
     frase: 'Bolos, fatias, doces no copo, brownies e cookies.',
