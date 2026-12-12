@@ -30,20 +30,39 @@ window.CARDAPIO = {
   regras: [
     ['Como pedir', 'Escolha o produto, a opção e a quantidade. O pedido chega pronto no WhatsApp, já somado.'],
     ['Encomendas', 'Bolos inteiros e tortas com 2 dias de antecedência. Fatias, copos e brownies a pronta entrega.'],
-    ['Pagamento', 'Pix, cartão ou dinheiro na retirada.'],
-    ['Retirada e entrega', 'Retirada no endereço da loja ou entrega com taxa conforme o bairro.']
+    ['Cancelamento', 'Encomendas podem ser alteradas ou canceladas até 1 dia antes da data combinada.']
   ],
+  // Bloco de informações da loja (valores de exemplo)
+  infos: [
+    ['Horário', 'Terça a sábado, das 9h às 18h.'],
+    ['Pagamento', 'Pix, cartão de crédito e débito ou dinheiro.'],
+    ['Entrega', 'Entregamos na região, com taxa conforme o bairro. Ou retire na loja.']
+  ],
+  // url vazio: o botão mostra a dica em vez de abrir um perfil
+  instagram: { usuario: '@doceexemplo', url: '', dica: 'Aqui entra o Instagram da sua loja.' },
+  // No carrinho: data a partir de hoje + forma de receber
+  pedido: { diasMinimos: 0, retirada: 'Retirar na loja', entrega: 'Entrega' },
+  // Seção final para o dono do negócio (sai no rodapé)
+  convite: {
+    titulo: 'Gostou? Esse pode ser o cardápio da sua doceria.',
+    tituloLoja: '{loja}, esse pode ser o seu cardápio.',
+    texto: 'Com os seus produtos, os seus preços e o seu WhatsApp. O cliente escolhe pelo celular e o pedido chega pronto, com total, data e forma de entrega.',
+    botao: 'Quero um cardápio assim',
+    mensagem: 'Oi, Renato! Vi a prévia do cardápio e quero saber mais.',
+    mensagemLoja: 'Oi, Renato! Vi a prévia do cardápio com o nome {loja} e quero saber mais.'
+  },
   // Cada tela: nome, palavra grande do fundo, escala opcional do produto (0.9 = 10% menor) e itens.
+  // destaque: true põe o selo 'Mais pedido' no item.
   // (antes: nome, palavra grande do fundo e itens. img = arquivo em img/ (sem .webp); fundo = cor do "mundo".
   telas: [
     { id: 'bolos', nome: 'Bolos', palavra: 'BOLOS', itens: [
-      { nome: 'Bolo de cenoura com chocolate', rotulo: 'Cenoura com chocolate', preco: 49, img: 'bolo-cenoura-chocolate', fundo: '#F3CBA8', desc: 'Massa de cenoura fofinha com cobertura cremosa de chocolate e granulado. Inteiro, serve até 10 pessoas.' },
+      { nome: 'Bolo de cenoura com chocolate', destaque: true, rotulo: 'Cenoura com chocolate', preco: 49, img: 'bolo-cenoura-chocolate', fundo: '#F3CBA8', desc: 'Massa de cenoura fofinha com cobertura cremosa de chocolate e granulado. Inteiro, serve até 10 pessoas.' },
       { nome: 'Bolo Matilda', rotulo: 'Matilda', preco: 22, img: 'bolo-matilda', fundo: '#DDBBA2', desc: 'Massa de chocolate, recheio de brigadeiro meio amargo e calda de chocolate por cima. Cerca de 250 g.' },
       { nome: 'Bolo nuvem', rotulo: 'Nuvem', preco: 22, img: 'bolo-nuvem', fundo: '#EDE3DA', desc: 'Massa de cacau, recheio de brigadeiro meio amargo e cobertura leve de chantininho. Cerca de 250 g.' },
       { nome: 'Bolo gelado de abacaxi com coco', rotulo: 'Gelado de abacaxi', preco: 16, img: 'bolo-gelado-abacaxi-coco', fundo: '#F4E3A8', desc: 'Massa molhadinha com creme de coco, pedaços de abacaxi e coco ralado. Servido gelado.' }
     ]},
     { id: 'fatias', nome: 'Fatias', palavra: 'FATIAS', itens: [
-      { nome: 'Fatia Ferrero', rotulo: 'Ferrero', preco: 26, img: 'fatia-ferrero', fundo: '#DCBFA3', desc: 'Massa de chocolate, brigadeiro meio amargo com crocante de avelã e cobertura de creme de chocolate.' },
+      { nome: 'Fatia Ferrero', destaque: true, rotulo: 'Ferrero', preco: 26, img: 'fatia-ferrero', fundo: '#DCBFA3', desc: 'Massa de chocolate, brigadeiro meio amargo com crocante de avelã e cobertura de creme de chocolate.' },
       { nome: 'Fatia maracujá com chocolate', rotulo: 'Maracujá com chocolate', preco: 25, img: 'fatia-maracuja-chocolate', fundo: '#F1D594', desc: 'Massa de chocolate, creme de maracujá feito com a fruta e brigadeiro 50% cacau.' },
       { nome: 'Fatia Kinder Bueno', rotulo: 'Kinder Bueno', preco: 27, img: 'fatia-kinder-bueno', fundo: '#E6CDB4', desc: 'Massa de chocolate, creme de ninho com avelã e um pedaço de Kinder Bueno por cima.' },
       { nome: 'Fatia dois amores', rotulo: 'Dois amores', preco: 24, img: 'fatia-dois-amores', fundo: '#E4C9AE', desc: 'Brigadeiro meio amargo e brigadeiro de ninho sobre massa de chocolate.' }
@@ -54,7 +73,7 @@ window.CARDAPIO = {
       { nome: 'Copo nuvem de morango', rotulo: 'Nuvem de morango', preco: 20, img: 'copo-nuvem-morango', fundo: '#F7D7DC', desc: 'Mousse de ninho, geleia de morango da casa e chantininho por cima. 300 ml.' }
     ]},
     { id: 'brownies', nome: 'Brownies', palavra: 'BROWNIE', itens: [
-      { nome: 'Brownie supreme', rotulo: 'Supreme', preco: 28, img: 'brownie-supreme', fundo: '#F5CACF', desc: 'Dois discos de brownie com brigadeiro de ninho, Nutella e morangos frescos.' },
+      { nome: 'Brownie supreme', destaque: true, rotulo: 'Supreme', preco: 28, img: 'brownie-supreme', fundo: '#F5CACF', desc: 'Dois discos de brownie com brigadeiro de ninho, Nutella e morangos frescos.' },
       { nome: 'Brownie Kinder Bueno', rotulo: 'Kinder Bueno', preco: 22, img: 'brownie-kinder-bueno', fundo: '#EBDAC6', desc: 'Brownie com creme de ninho, Nutella e um pedaço de Kinder Bueno.' },
       { nome: 'Brownie Ferrero', rotulo: 'Ferrero', preco: 22, img: 'brownie-ferrero', fundo: '#DDBC9E', desc: 'Brownie com creme de chocolate, Nutella, crocante de avelã e um bombom Ferrero Rocher.' }
     ]},
