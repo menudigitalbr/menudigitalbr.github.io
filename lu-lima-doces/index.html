@@ -340,7 +340,7 @@ const BRO=[['Brownie Supreme',30,'brownie-supreme','#F5CACF','Dois discos de bro
  ['Brownie Ferrero Rocher',22,'brownie-ferrero-rocher','#DDBC9E','Nosso brownie macio e super chocolatudo, combinado com um delicioso creme de chocolate, uma generosa camada de Nutella e finalizado com um irresistível bombom Ferrero Rocher. Uma explosão de chocolate e sabor em cada mordida!','Ferrero Rocher']];
 const SOR=[['SORVETE+ COOKIE RECHEADO COM DOCE DE LEITE',20,'sorvete-cookie-doce-de-leite','#EFD6B8','🍪🍦 ICE COOKIE RECHEADO COM DOCE DE LEITE! Cookie recheado com doce de leite, acompanhado do nosso delicioso sorvete artesanal. Uma combinação irresistível! 🤎 🔥 ATENÇÃO À DICA DE PREPARO: O cookie vai congelado junto com o sorvete. Retire-o do papel-manteiga e aqueça no micro-ondas por aproximadamente 30 segundos. Depois, coloque sobre o sorvete e é só se deliciar! 😍','Sorvete + cookie com doce de leite']];
 const scr=(id,name,word,list)=>{const min=Math.min(...list.map(x=>x[1]));return {id,name,word,c:C(list[0][3]),bgOf:sel=>list[sel.d||0][3],
-  desc:sel=>{const x=list[sel.d||0];return x[4]?x[0]+': '+x[4]:x[0]},
+  desc:sel=>{const x=list[sel.d||0],k=t=>t.replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();return !x[4]?x[0]:k(x[4]).startsWith(k(x[0]))?x[4]:x[0]+': '+x[4]},
   file:sel=>list[sel.d||0][2],ings:()=>[],
   chips:list.length>1?[list.length+' opções','a partir de '+brl(min)]:[brl(min)],from:min,fromL:list.length>1?'a partir de':'por',
   groups:()=>[{k:'d',lbl:'Escolha',cols:2,opts:list.map(x=>[x[5]||x[0],(x[6]?x[6]+' · ':'')+brl(x[1])])}],
