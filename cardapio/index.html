@@ -348,7 +348,7 @@ const CFG=window.CARDAPIO,CO=CFG.cores;
 const PHONE=String(CFG.whatsapp).replace(/\D/g,'');
 // Nome da doceria pelo link (?loja=Nome). Só texto: sem caracteres de controle, até 40 letras, sempre via textContent.
 const LOJA_URL=(()=>{let s='';try{s=new URLSearchParams(location.search).get('loja')||''}catch(e){}
-  s=s.replace(/[\u0000-\u001F\u007F-\u009F\u00AD\u200B-\u200F\u2028-\u202E\u2060-\u206F\uFEFF<>]/g,'').replace(/\s+/g,' ').trim();
+  s=s.replace(/[\u0000-\u001F\u007F-\u009F\u00AD\u200B-\u200F\u2028-\u202E\u2060-\u206F\uFEFF<>]/g,'').replace(/\s+/g,' ').trim();if(s&&!/\s/.test(s))s=s.replace(/[-_]+/g,' ').trim();if(s&&s===s.toLocaleLowerCase('pt-BR')){const sm=new Set(['de','da','do','das','dos','e','em','com','na','no']);s=s.split(' ').map((w,i)=>i&&sm.has(w)?w:w.charAt(0).toLocaleUpperCase('pt-BR')+w.slice(1)).join(' ')}
   const c=Array.from(s);if(c.length<=40)return s;const t=c.slice(0,40).join('');return (t.slice(0,t.lastIndexOf(' '))||t).trim()})();
 const LOJA=LOJA_URL||CFG.nome;
 const fill=(t)=>String(t).split('{loja}').join(LOJA);
