@@ -111,7 +111,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  /* Duas colunas: à esquerda o produto (título, legenda, bolo e ingredientes); à direita só o painel do pedido. */
  :root{--pw:calc(400px + 4vw + 32px)}
  .stage{min-height:100vh;padding:120px var(--pw) 110px 4vw;clip-path:inset(0 calc(var(--pw) - 16px) 0 0)}
- .word{right:var(--pw);top:15%;font-size:calc((100vw - var(--pw)) * .92 / (var(--n,8) * .74));opacity:.18}
+ .word{right:var(--pw);top:15%;font-size:min(calc((100vw - var(--pw)) * .92 / (var(--n,8) * .74)),26vh);opacity:.18}
  .scene{width:calc((100vw - var(--pw) - 4vw) * .56);justify-self:end;min-height:0}
  .prod{width:calc(min(24vw,380px) * min(var(--w,1),1.1))}
  .scene .it:nth-child(n+7){display:none}
