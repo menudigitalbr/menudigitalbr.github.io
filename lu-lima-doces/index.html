@@ -29,7 +29,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .price{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) max(16px,4vw) 10px;pointer-events:none}
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) max(16px,4vw) 10px;pointer-events:none}
 .nav>*{pointer-events:auto}
 .logo{display:grid;justify-items:start;line-height:.8;color:var(--ink);text-decoration:none;transition:color var(--t),opacity .3s,transform .3s}
 .logo b{font:700 clamp(40px,5.4vw,60px)/.9 "Dancing Script",cursive;letter-spacing:-.01em;color:var(--deep);text-shadow:0 2px 14px #fff8}
@@ -394,7 +394,7 @@ function sub(){
   const ok=ready();$('add').disabled=!ok;$('addl').textContent=ok?'Adicionar':'Escolha o sabor';
   $('addp').textContent=pr==null?'a confirmar':brl(pr*qty);
 }
-function lay(){const r=document.documentElement.style;if(innerWidth>=1080){['--pt','--st','--wt'].forEach(k=>r.removeProperty(k));const w=document.querySelector('.word'),st=document.querySelector('.stage');r.setProperty('--sp',Math.max(0,Math.round(w.offsetTop+w.offsetHeight*.75-parseFloat(getComputedStyle(st).paddingTop)))+'px');return}
+function lay(){const r=document.documentElement.style;if(innerWidth>=1080){['--pt','--st','--wt'].forEach(k=>r.removeProperty(k));const w=document.querySelector('.word'),st=document.querySelector('.stage');r.setProperty('--sp',Math.max(0,Math.round(w.offsetTop+w.offsetHeight*.88-parseFloat(getComputedStyle(st).paddingTop)))+'px');return}
   const nav=document.querySelector('.nav'),pr=document.querySelector('.proto'),w=document.querySelector('.word');
   const nh=nav.offsetHeight;r.setProperty('--pt',(nh+2)+'px');const ph=pr.offsetHeight;
   r.setProperty('--wt',(nh+ph+14)+'px');r.setProperty('--st',(nh+ph+14)+'px');r.setProperty('--sp',Math.round(w.offsetHeight*.5)+'px')}
