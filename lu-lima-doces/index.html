@@ -106,7 +106,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .real .card .row{margin-top:auto}
 .thumbs img{transform:scale(1.45)}
 .real .trail img,.real .trail img:nth-child(odd){height:clamp(110px,14vw,190px);margin:0 -2vw}
-@media (min-width:1080px){.scene{padding-top:var(--sp,0px)}.real .prod{width:calc(min(27vw,470px) * var(--w,1))}}
+@media (min-width:1080px){.scene{padding-top:var(--sp,0px)}.real .prod{width:calc(min(26vw,440px) * var(--w,1))}}
 @media (min-width:1080px){
  /* Duas colunas: à esquerda o produto (título, legenda, bolo e ingredientes); à direita só o painel do pedido. */
  :root{--pw:calc(400px + 4vw + 32px)}
@@ -394,7 +394,7 @@ function sub(){
   const ok=ready();$('add').disabled=!ok;$('addl').textContent=ok?'Adicionar':'Escolha o sabor';
   $('addp').textContent=pr==null?'a confirmar':brl(pr*qty);
 }
-function lay(){const r=document.documentElement.style;if(innerWidth>=1080){['--pt','--st','--wt'].forEach(k=>r.removeProperty(k));const w=document.querySelector('.word'),st=document.querySelector('.stage');r.setProperty('--sp',Math.max(0,Math.round(w.offsetTop+w.offsetHeight*.88-parseFloat(getComputedStyle(st).paddingTop)))+'px');return}
+function lay(){const r=document.documentElement.style;if(innerWidth>=1080){['--pt','--st','--wt'].forEach(k=>r.removeProperty(k));const w=document.querySelector('.word'),st=document.querySelector('.stage');r.setProperty('--sp',Math.max(0,Math.round(w.offsetTop+w.offsetHeight*.82-parseFloat(getComputedStyle(st).paddingTop)))+'px');return}
   const nav=document.querySelector('.nav'),pr=document.querySelector('.proto'),w=document.querySelector('.word');
   const nh=nav.offsetHeight;r.setProperty('--pt',(nh+2)+'px');const ph=pr.offsetHeight;
   r.setProperty('--wt',(nh+ph+14)+'px');r.setProperty('--st',(nh+ph+14)+'px');r.setProperty('--sp',Math.round(w.offsetHeight*.5)+'px')}
