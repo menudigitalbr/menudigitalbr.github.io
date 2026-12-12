@@ -134,6 +134,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .counter p{margin:0 auto 26px;max-width:44ch;opacity:.8}
 .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:1420px;margin:0 auto}
 .grid .card{flex:0 1 264px;width:264px;max-width:100%}
+@media (min-width:1080px){.grid{flex-wrap:nowrap}.grid .card{flex:1 1 0;width:auto;min-width:0;max-width:264px}}
 .card{container-type:inline-size;position:relative;border-radius:50% 50% 30px 30px / 150px 150px 30px 30px;overflow:hidden;background:var(--c);color:var(--k);min-height:400px;display:flex;flex-direction:column;justify-content:flex-start;padding:96px 18px 18px;text-align:left;transition:transform .35s}
 .card:hover{transform:translateY(-6px)}
 .card .w{position:absolute;top:58px;left:0;right:0;text-align:center;font:calc(72cqw / (var(--n,8) * .74))/1 "Shrikhand",serif;opacity:.25;letter-spacing:-.01em;white-space:nowrap}
