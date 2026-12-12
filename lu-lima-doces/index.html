@@ -315,7 +315,7 @@ const USAR_IMAGENS=true;
 
 const ING={};
 const PROD={};
-const SRC=(k,file)=>USAR_IMAGENS&&file?'img/'+file+'.webp':PROD[k];
+const SRC=(k,file)=>USAR_IMAGENS&&file?'img/'+file+'.webp?v=2':PROD[k];
 
 const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 // Vitrine online da Lu Lima Doces e Confeitaria (lida em 11/12/2026). Nomes, descrições e preços como na vitrine.
@@ -422,7 +422,7 @@ const TR=[];
 const TRI=["bolo-nuvem", "copo-ninho-nutella-morangos", "fatia-red-velvet", "brownie-supreme", "fatia-kinder-bueno", "copo-nuvem", "bolo-cenoura-chocolate", "fatia-black-maracuja-chocolate", "brownie-ferrero-rocher", "sorvete-cookie-doce-de-leite", "fatia-chocotone-ninho-nutella", "copo-brownie-ninho-nutella"];
 const TRD={"bolo-nuvem": [1000, 1000], "copo-ninho-nutella-morangos": [1000, 1000], "fatia-red-velvet": [1000, 1000], "brownie-supreme": [1000, 1000], "fatia-kinder-bueno": [1000, 1000], "copo-nuvem": [1000, 1000], "bolo-cenoura-chocolate": [1000, 1000], "fatia-black-maracuja-chocolate": [1000, 1000], "brownie-ferrero-rocher": [1000, 1000], "sorvete-cookie-doce-de-leite": [1000, 1000], "fatia-chocotone-ninho-nutella": [1000, 1000], "copo-brownie-ninho-nutella": [1000, 1000]};
 // a faixa repete os itens até passar de duas telas, e a cópia de trás fecha o laço sem buraco
-(function(){const one=(USAR_IMAGENS?TRI.map(f=>['img/'+f+'.webp',TRD[f]]):TR.map(k=>[ING[k]||PROD[k],[1,1]])).map(([src,d],i)=>`<img src="${src}" alt="" width="${d[0]}" height="${d[1]}" decoding="async" style="--i:${i}">`).join('');
+(function(){const one=(USAR_IMAGENS?TRI.map(f=>['img/'+f+'.webp?v=2',TRD[f]]):TR.map(k=>[ING[k]||PROD[k],[1,1]])).map(([src,d],i)=>`<img src="${src}" alt="" width="${d[0]}" height="${d[1]}" decoding="async" style="--i:${i}">`).join('');
 const t=$('trail'),m=$('mq');
 function fit(){let n=1;t.innerHTML=one;while(t.scrollWidth<innerWidth*1.5&&n<8){t.innerHTML+=one;n++}t.innerHTML+=t.innerHTML;
 const vm=(m.scrollWidth/2)/30;if(vm>0)t.style.animationDuration=(t.scrollWidth/2)/vm+'s'}
