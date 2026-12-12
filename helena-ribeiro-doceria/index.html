@@ -207,13 +207,12 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 .rules details[open] summary span{opacity:.6}
 .rules details[open] summary span::after{content:" · fechar"}
 
-.real .card{padding:34px 18px 22px;min-height:420px}
+.real .card{padding:96px 18px 20px;min-height:420px}
 .real .card img{margin:auto auto 0;scale:1.22}
-.real .card .foot{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:auto;padding-top:14px;text-align:center}
-.real .card .nm{font:min(26px,10cqw)/1 "Shrikhand",serif;letter-spacing:.01em;color:var(--k);white-space:nowrap}
-.real .card .pr{display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;gap:9px;background:var(--k);color:var(--c);border-radius:999px;padding:7px 8px 7px 16px;box-shadow:0 6px 14px #0002}
-.real .card .pr small{font:700 11px/1 "Nunito",sans-serif;text-transform:uppercase;letter-spacing:.09em;opacity:.85}
-.real .card .pr b{font:800 19px/1 "Nunito",sans-serif;background:var(--c);color:var(--k);border-radius:999px;padding:7px 12px}
+.real .card .pr{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:min(184px,72cqw);box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--k);color:var(--c);border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 6px 14px #0002;z-index:1}
+.real .card .pr small{font:700 10px/1 "Nunito",sans-serif;text-transform:uppercase;letter-spacing:.08em;opacity:.85;white-space:nowrap}
+.real .card .pr b{font:800 17px/1 "Nunito",sans-serif;background:var(--c);color:var(--k);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.real .card .nm{position:relative;display:block;margin-top:auto;padding-top:10px;text-align:center;font:var(--nmf,30px)/1 "Shrikhand",serif;opacity:.25;letter-spacing:-.01em;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -401,7 +400,7 @@ function go(n,dir){
   setTimeout(()=>{cur=n;sel={s:[]};all=false;qty=minQ(P[n]);render();st.style.setProperty('--dir',(dir>0?1:-1)*30+'vw');requestAnimationFrame(()=>requestAnimationFrame(()=>{st.classList.remove('out');setTimeout(()=>busy=false,500)}))},420);
 }
 $('thumbs').innerHTML=P.map((p,i)=>`<button role="tab" aria-label="${esc(p.name)}" data-go="${i}"><span style="--c:${p.c.bg}"><img src="${SRC(imgOf(p),fileOf(p))}" alt=""></span></button>`).join('');
-$('grid').innerHTML=P.map((p,i)=>`<button class="card" data-go="${i}" style="--c:${p.c.bg};--k:${p.c.ink}"><img src="${SRC(imgOf(p),fileOf(p))}" alt="" loading="lazy"><span class="foot"><span class="nm">${p.word}</span><span class="pr"><small>${p.fromL||'a partir de'}</small><b class="price">${brl(p.from)}</b></span></span></button>`).join('');
+$('grid').innerHTML=P.map((p,i)=>`<button class="card" data-go="${i}" style="--c:${p.c.bg};--k:${p.c.ink}"><span class="pr"><small>${p.fromL||'a partir de'}</small><b class="price">${brl(p.from)}</b></span><img src="${SRC(imgOf(p),fileOf(p))}" alt="" loading="lazy"><span class="nm">${p.word}</span></button>`).join('');
 $('mq').innerHTML=Array(2).fill(P.map(p=>`<span>${p.word}</span><span>✦</span>`).join('')).join('');
 const TR=[];
 const TRI=["copo-trufado-morango-nutella", "fatia-ninho-nutella", "pote-ninho-morango", "coxinha-morango-ninho", "cookie-red-velvet", "vulcao-ninho-nutella", "copo-maracuja-chocolate", "pote-ferrero", "fatia-chocolatuda", "copo-merengue", "crunch-cake"];
@@ -465,6 +464,9 @@ $('bagBtn').onclick=open;$('barBtn').onclick=open;$('shX').onclick=close;$('shBg
 render();bag();par();
 document.fonts&&document.fonts.ready.then(lay);let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;lay()}});
 }
+
+function fitNm(){const ns=[...document.querySelectorAll('.card .nm')];if(!ns.length)return;const g=document.getElementById('grid');g.style.setProperty('--nmf','100px');let k=1e9;ns.forEach(n=>{const c=n.parentElement,cs=getComputedStyle(c),av=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-8;if(n.scrollWidth>0)k=Math.min(k,100*av/n.scrollWidth)});if(k<1e9)g.style.setProperty('--nmf',Math.floor(Math.min(k,44))+'px')}
+addEventListener('resize',fitNm);document.fonts&&document.fonts.ready.then(fitNm);
 </script>
 </body>
 </html>
