@@ -78,6 +78,34 @@ main{padding:18px max(16px,3vw) 60px;max-width:1700px;margin:0 auto}
 .views button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 1.5px var(--choc)}
 .views button span{margin-left:6px;padding:1px 7px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px}
 .sec{max-width:1100px;margin:0 auto}
+.hbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hnav{width:46px;height:46px;border-radius:12px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.hnav:disabled{opacity:.35}
+.hdt{position:relative;flex:1 1 220px;min-height:46px;display:flex;align-items:center;justify-content:center;padding:0 14px;border-radius:12px;background:#fff;border:1.5px solid var(--choc);font-weight:800;text-transform:capitalize;cursor:pointer;text-align:center}
+.hdt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0}
+.hdt input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+.hhj{min-height:46px;padding:0 16px;border-radius:12px;background:#F7C948;border:1.5px solid #2B1A12;font-weight:800;color:#2B1A12}
+.hhj:disabled{opacity:.4}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{min-height:40px;padding:0 14px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:800;font-size:14px;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--choc);color:var(--cream);border-color:var(--choc)}
+.chips button span{opacity:.65;margin-left:4px}
+.hrec{display:flex;gap:6px;overflow-x:auto;margin:-2px 0 14px;padding-bottom:4px;font-size:13px;align-items:center}
+.hrec small{flex:none;font-weight:800;opacity:.6;margin-right:2px}
+.hrec button{flex:none;min-height:34px;padding:0 10px;border-radius:10px;background:#ffffff99;border:1px solid var(--line);font-weight:800;font-size:13px;color:var(--ink)}
+.hrec button[aria-pressed=true]{background:#F7C948;border-color:#2B1A12}
+.hpg{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 16px}
+.hpg span{padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:700}
+.hpg span b{font-variant-numeric:tabular-nums}
+.hfl{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-bottom:12px}
+.hfl .chips{margin:0;flex:1 1 auto}
+.hfl input{flex:1 1 220px;min-height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit}
+.hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;align-items:start}
+.hl .emp{grid-column:1/-1;padding:28px 12px;text-align:center;border:1.5px dashed var(--line);border-radius:18px;opacity:.7;font-size:14.5px}
+.tag.st{background:#2B1A12;color:#FBF3EA}
+.hint{margin:10px 2px 0;font-size:13.5px;opacity:.8}
+.lnk{padding:0;background:none;border:0;font:inherit;font-weight:800;text-decoration:underline;color:inherit;cursor:pointer}
+.tag.st.ok{background:#d6efe1;color:#1d5b39}
 .sec h2{font:500 30px/1.1 Fraunces,serif;margin:6px 0 4px}
 .sec .sub{margin:0 0 16px;opacity:.75;font-size:14.5px}
 .cat{margin:18px 0 6px;font:800 13px/1.2 Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
@@ -202,16 +230,26 @@ body.trava{overflow:hidden}
 </header>
 <nav class="views" id="vw" aria-label="Seções do painel">
   <button type="button" data-v="ped" aria-pressed="true">Pedidos</button>
+  <button type="button" data-v="his" aria-pressed="false">Histórico</button>
   <button type="button" data-v="car" aria-pressed="false">Cardápio</button>
   <button type="button" data-v="loj" aria-pressed="false">Loja</button>
   <button type="button" data-v="ava" aria-pressed="false">Avaliações</button>
 </nav>
 <main id="vPed">
-  <p class="demo">Painel de exemplo: os pedidos de teste feitos na prévia aparecem aqui sozinhos, e somem depois de 30 dias.</p>
+  <p class="demo">Painel de exemplo: os pedidos de teste feitos na prévia aparecem aqui sozinhos, e ficam guardados por 1 ano.</p>
   <div class="kpis" id="kp"></div>
   <div class="tabs" id="tabs" role="group" aria-label="Colunas"></div>
   <div class="board" id="bd"></div>
 </main>
+<main id="vHis" hidden><div class="sec">
+  <h2>Histórico</h2><p class="sub">Escolha um dia para ver todos os pedidos dele e quanto vendeu. Os pedidos ficam guardados por 1 ano.</p>
+  <div class="hbar"><button type="button" class="hnav" id="hP" aria-label="Dia anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><label class="hdt"><span id="hDl"></span><input type="date" id="hD" aria-label="Escolher o dia"></label><button type="button" class="hnav" id="hNx" aria-label="Próximo dia"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="hhj" id="hH">Hoje</button></div>
+  <div class="chips" id="hPor" role="group" aria-label="Contar o pedido pelo"><button type="button" data-por="feito" aria-pressed="true">Dia em que foi feito</button><button type="button" data-por="entrega" aria-pressed="false">Dia da entrega ou retirada</button></div>
+  <div class="hrec" id="hRec"></div>
+  <div class="kpis" id="hK"></div>
+  <div class="hpg" id="hPg"></div>
+  <div class="hfl"><div class="chips" id="hF" role="group" aria-label="Filtrar pedidos"></div><input type="search" id="hQ" placeholder="Buscar por nome ou número" aria-label="Buscar por nome ou número do pedido"></div>
+  <div class="hl" id="hL"></div></div></main>
 <main id="vCar" hidden><div class="sec">
   <h2>Cardápio</h2><p class="sub">Toque em <b>Editar</b> para mudar foto, nome, descrição, preço e opções de um produto, ou em <b>+ Novo produto</b> para criar. Preço, Esgotado e Esconder também mudam aqui mesmo. Tudo salva sozinho e o cardápio mostra na hora.</p>
   <div id="cl"></div></div></main>
@@ -240,15 +278,16 @@ $('hN').textContent=CFG.nome;document.title='Painel · '+CFG.nome;
 const COLS=[['novo','Novos',['novo']],['preparo','Em preparo',['preparo']],['pronto','Prontos e a caminho',['pronto','saiu']],['fim','Concluídos hoje',['concluido','cancelado']]];
 const PAG={pix:'Pix',cartao_online:'Cartão pelo cardápio',cartao_entrega:'Cartão na entrega',dinheiro:'Dinheiro'};
 function next(p){if(p.status==='novo')return ['preparo','Começar preparo'];if(p.status==='preparo')return p.tipo==='entrega'?['saiu','Saiu para entrega']:['pronto','Pronto para retirar'];if(p.status==='pronto'||p.status==='saiu')return ['concluido',p.tipo==='entrega'?'Marcar entregue':'Marcar retirado'];return null}
+const STL=p=>({novo:'Novo, ainda não começou',preparo:'Em preparo',pronto:'Pronto para retirar',saiu:'Saiu para entrega',concluido:p.tipo==='entrega'?'Entregue':'Retirado'}[p.status]||p.status);
 const hoje=d=>new Date(d).toDateString()===new Date().toDateString();
 const hm=d=>new Date(d).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 function ha(d){const m=Math.round((Date.now()-new Date(d))/6e4);return m<1?'agora':m<60?'há '+m+' min':hoje(d)?hm(d):new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hm(d)}
 function wa(t){let d=String(t||'').replace(/\D/g,'');if(d.length===10||d.length===11)d='55'+d;return 'https://wa.me/'+d}
-function card(p){const nx=next(p),ag=p.quando==='agendado'&&p.agendado_para;
+function card(p,ro){const nx=ro?null:next(p),ag=p.quando==='agendado'&&p.agendado_para;
   const its=(p.itens||[]).map(i=>`<li><span>${esc(i.q)}× ${esc(i.nome)}${i.det?`<small class="dt">${esc(i.det)}</small>`:''}</span><span>${i.preco==null?'a confirmar':esc(brl(i.preco*i.q))}</span></li>`).join('');
-  return `<article class="card ${seen&&!seen.has(p.id)?'novo':''}" data-id="${esc(p.id)}">
+  return `<article class="card ${!ro&&seen&&!seen.has(p.id)?'novo':''}" data-id="${esc(p.id)}">
   <div class="ct"><b>#${esc(p.numero)}</b><time>${esc(ha(p.criado_em))}</time></div>
-  <span class="tag ${p.tipo==='entrega'?'ent':''}">${p.tipo==='entrega'?'Entrega':'Retirada'}</span>${ag?`<span class="tag ag">Agendado: ${esc(new Date(p.agendado_para).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}))} às ${esc(hm(p.agendado_para))}</span>`:'<span class="tag">O quanto antes</span>'}<span class="tag ${p.pagamento==='pix'?'pix':''}">${esc(PAG[p.pagamento]||p.pagamento)}${p.troco?' · troco p/ '+esc(brl(p.troco)):''}</span>${p.status==='cancelado'?'<span class="tag cx">Cancelado</span>':''}
+  <span class="tag ${p.tipo==='entrega'?'ent':''}">${p.tipo==='entrega'?'Entrega':'Retirada'}</span>${ag?`<span class="tag ag">Agendado: ${esc(new Date(p.agendado_para).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}))} às ${esc(hm(p.agendado_para))}</span>`:'<span class="tag">O quanto antes</span>'}<span class="tag ${p.pagamento==='pix'?'pix':''}">${esc(PAG[p.pagamento]||p.pagamento)}${p.troco?' · troco p/ '+esc(brl(p.troco)):''}</span>${p.status==='cancelado'?'<span class="tag cx">Cancelado</span>':ro?`<span class="tag st ${p.status==='concluido'?'ok':''}">${esc(STL(p))}</span>`:''}
   <p class="cl">${esc(p.cliente_nome)}<a href="${esc(wa(p.cliente_tel))}" target="_blank" rel="noopener">WhatsApp</a></p>
   ${p.tipo==='entrega'?`<p class="ad">${esc(p.bairro)} · ${esc(p.endereco)}</p>`:''}
   <ul class="its">${its}
@@ -256,8 +295,8 @@ function card(p){const nx=next(p),ag=p.quando==='agendado'&&p.agendado_para;
    ${p.tipo==='entrega'?`<li class="s"><span>Entrega</span><span>${+p.taxa?esc(brl(p.taxa)):'grátis'}</span></li>`:''}
    <li class="t"><span>Total</span><span>${esc(brl(p.total))}</span></li></ul>
   ${p.obs?`<p class="ob">${esc(p.obs)}</p>`:''}
-  ${p.status!=='concluido'&&p.status!=='cancelado'?`<label class="pgs">Forma de pagamento<select data-pg="${esc(p.id)}">${Object.entries(PAG).map(([k,v])=>`<option value="${k}" ${k===p.pagamento?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`:''}
-  ${nx||(p.status!=='concluido'&&p.status!=='cancelado')?`<div class="ac">${nx?`<button class="p" data-s="${nx[0]}">${esc(nx[1])}</button>`:''}${p.status!=='concluido'&&p.status!=='cancelado'?`<button class="c ${sure===p.id?'sure':''}" data-s="cancelado">${sure===p.id?'Confirmar cancelamento':'Cancelar'}</button>`:''}</div>`:''}
+  ${!ro&&p.status!=='concluido'&&p.status!=='cancelado'?`<label class="pgs">Forma de pagamento<select data-pg="${esc(p.id)}">${Object.entries(PAG).map(([k,v])=>`<option value="${k}" ${k===p.pagamento?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`:''}
+  ${!ro&&(nx||(p.status!=='concluido'&&p.status!=='cancelado'))?`<div class="ac">${nx?`<button class="p" data-s="${nx[0]}">${esc(nx[1])}</button>`:''}${p.status!=='concluido'&&p.status!=='cancelado'?`<button class="c ${sure===p.id?'sure':''}" data-s="cancelado">${sure===p.id?'Confirmar cancelamento':'Cancelar'}</button>`:''}</div>`:''}
   </article>`}
 function draw(){
   const vis=PED.filter(p=>!['concluido','cancelado'].includes(p.status)||hoje(p.atualizado_em));
@@ -266,7 +305,7 @@ function draw(){
   $('kp').innerHTML=[['Pedidos hoje',hj.length],['Vendido hoje',brl(fat)],['Ticket médio',brl(hj.length?fat/hj.length:0)],['Agendados',ags]].map(k=>`<div class="kpi"><small>${k[0]}</small><b>${esc(k[1])}</b></div>`).join('');
   const by=COLS.map(c=>vis.filter(p=>c[2].includes(p.status)).sort((a,b)=>c[0]==='fim'?new Date(b.atualizado_em)-new Date(a.atualizado_em):(new Date(a.agendado_para||a.criado_em)-new Date(b.agendado_para||b.criado_em))));
   $('tabs').innerHTML=COLS.map((c,i)=>`<button type="button" data-t="${c[0]}" aria-pressed="${tab===c[0]}">${c[1]}<span>${by[i].length}</span></button>`).join('');
-  $('bd').innerHTML=COLS.map((c,i)=>`<section class="col ${tab===c[0]?'on':''}"><h2>${c[1]}<span>${by[i].length}</span></h2>${by[i].map(card).join('')||'<p class="emp">Nenhum pedido aqui.</p>'}</section>`).join('');
+  $('bd').innerHTML=COLS.map((c,i)=>`<section class="col ${tab===c[0]?'on':''}"><h2>${c[1]}<span>${by[i].length}</span></h2>${by[i].map(p=>card(p)).join('')||'<p class="emp">Nenhum pedido aqui.</p>'}${c[0]==='fim'?'<p class="hint">Pedidos de outros dias ficam no <button type="button" class="lnk" data-ir="his">Histórico</button>.</p>':''}</section>`).join('');
 }
 function beep(){if(!som)return;try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.001,a.currentTime);g.gain.exponentialRampToValueAtTime(.3,a.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.62)}catch(e){}}
 async function load(){clearTimeout(tm);
@@ -289,6 +328,7 @@ $('lf').addEventListener('submit',async e=>{e.preventDefault();const b=$('lgB');
 $('out').onclick=()=>sair('');
 $('snd').onclick=()=>{som=!som;$('snd').setAttribute('aria-pressed',som);$('snd').textContent=som?'🔔 Som':'🔕 Sem som'};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)document.title='Painel · '+CFG.nome});
+$('bd').addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b)$('vw').querySelector('[data-v='+b.dataset.ir+']').click()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;draw()});
 $('bd').addEventListener('click',async e=>{const b=e.target.closest('button[data-s]');if(!b)return;const id=b.closest('.card').dataset.id,s=b.dataset.s;
   if(s==='cancelado'&&sure!==id){sure=id;draw();return}sure='';b.disabled=true;
@@ -501,10 +541,49 @@ $('ljS').onclick=async()=>{const d={pausada:$('pzB').getAttribute('aria-pressed'
 function drawAva(){const a=(EST&&EST.aval)||{},L=(EST&&EST.todas)||[];
   $('avM').innerHTML=a.total?`★ ${esc(String(a.media).replace('.',','))} <small>de 5 · ${a.total} ${a.total>1?'avaliações':'avaliação'}</small>`:'<small>Nenhuma avaliação ainda.</small>';
   $('avL').innerHTML=L.map(r=>`<div class="rv"><span class="st">${'★'.repeat(r.nota)}<span>${'★'.repeat(5-r.nota)}</span></span><p>${esc(r.comentario||'Sem comentário.')}</p><small>${esc(r.nome||'Cliente')}${r.numero?' · pedido #'+esc(r.numero):''} · ${esc(new Date(r.criado_em).toLocaleDateString('pt-BR'))}</small></div>`).join('')}
+
+// ---------- histórico ----------
+const TZ='America/Sao_Paulo',hojeSP=()=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date());
+const diaMais=(d,n)=>{const [y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd+n)).toISOString().slice(0,10)};
+const diaTxt=d=>{const [y,m,dd]=d.split('-').map(Number),t=new Date(Date.UTC(y,m-1,dd)),h=hojeSP();
+  const s=t.toLocaleDateString('pt-BR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'})+(y!==+h.slice(0,4)?' de '+y:'');
+  return d===h?'Hoje, '+s.replace(/^[^,]+, /,''):d===diaMais(h,-1)?'Ontem, '+s.replace(/^[^,]+, /,''):s};
+const diaCurto=d=>{const [,m,dd]=d.split('-');return dd+'/'+m};
+let HD=null,HPOR='feito',HF='todos',HP=[],HDIAS={},HREQ=0;
+const HFS=[['todos','Todos',()=>true],['fim','Concluídos',p=>p.status==='concluido'],['cx','Cancelados',p=>p.status==='cancelado'],['abertos','Em aberto',p=>!['concluido','cancelado'].includes(p.status)]];
+function abreHis(){if(!HD)HD=hojeSP();carregaHis()}
+async function carregaHis(){const r=++HREQ,h=hojeSP();
+  $('hD').max=diaMais(h,HPOR==='entrega'?60:0);$('hD').min=diaMais(h,-365);$('hD').value=HD;$('hDl').textContent=diaTxt(HD);
+  $('hNx').disabled=HD>=$('hD').max;$('hP').disabled=HD<=$('hD').min;$('hH').disabled=HD===h;
+  [...$('hPor').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.por===HPOR));
+  $('hL').innerHTML='<p class="emp">Carregando…</p>';
+  try{const j=await rpc('painel_historico',{p_senha:PW,p_dia:HD,p_por:HPOR});if(r!==HREQ)return;
+    if(j&&j.erro){if(j.erro==='senha'||j.erro==='bloqueado')return sair('Entre de novo.');throw 0}
+    HP=Array.isArray(j.pedidos)?j.pedidos:[];HDIAS=j.dias||{};drawHis()}
+  catch(e){if(r===HREQ)$('hL').innerHTML='<p class="emp">Não deu para carregar. Confira a internet e toque no dia de novo.</p>'}}
+function drawHis(){
+  const ds=Object.keys(HDIAS).sort().reverse().slice(0,14);
+  $('hRec').innerHTML=ds.length?'<small>Dias com pedidos:</small>'+ds.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===HD}">${diaCurto(d)} · ${HDIAS[d]}</button>`).join(''):'';
+  const vale=HP.filter(p=>p.status!=='cancelado'),fat=vale.reduce((s,p)=>s+ +p.total,0),cx=HP.length-vale.length;
+  $('hK').innerHTML=[['Pedidos',vale.length],['Vendido',brl(fat)],['Ticket médio',brl(vale.length?fat/vale.length:0)],['Cancelados',cx]].map(k=>`<div class="kpi"><small>${k[0]}</small><b>${esc(k[1])}</b></div>`).join('');
+  const pg={};vale.forEach(p=>{pg[p.pagamento]=(pg[p.pagamento]||0)+ +p.total});
+  $('hPg').innerHTML=Object.keys(PAG).filter(k=>pg[k]).map(k=>`<span>${esc(PAG[k])}: <b>${esc(brl(pg[k]))}</b></span>`).join('');
+  $('hF').innerHTML=HFS.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${HF===f[0]}">${f[1]}<span>${HP.filter(f[2]).length}</span></button>`).join('');
+  const q=$('hQ').value.trim().toLowerCase().replace(/^#/,''),fn=HFS.find(f=>f[0]===HF)[2];
+  const L=HP.filter(fn).filter(p=>!q||String(p.numero)===q||String(p.cliente_nome||'').toLowerCase().includes(q));
+  $('hL').innerHTML=L.map(p=>card(p,true)).join('')||`<p class="emp">${HP.length?'Nenhum pedido com esse filtro.':'Nenhum pedido '+(HPOR==='entrega'?'para entregar ou retirar':'feito')+' neste dia.'}</p>`}
+$('hD').addEventListener('change',()=>{if($('hD').value){HD=$('hD').value;carregaHis()}});
+$('hP').onclick=()=>{HD=diaMais(HD,-1);carregaHis()};
+$('hNx').onclick=()=>{HD=diaMais(HD,1);carregaHis()};
+$('hH').onclick=()=>{HD=hojeSP();carregaHis()};
+$('hPor').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.por===HPOR)return;HPOR=b.dataset.por;if(HPOR==='feito'&&HD>hojeSP())HD=hojeSP();carregaHis()});
+$('hRec').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;HD=b.dataset.d;carregaHis()});
+$('hF').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;HF=b.dataset.f;drawHis()});
+$('hQ').addEventListener('input',()=>drawHis());
 function vwBadge(){const b=$('vw').querySelector('[data-v=loj]');b.innerHTML='Loja'+(EST&&EST.loja&&EST.loja.pausada?'<span>pausada</span>':'')}
 $('vw').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;
-  [...$('vw').children].forEach(x=>x.setAttribute('aria-pressed',x===b));['ped','car','loj','ava'].forEach(v=>$('v'+v[0].toUpperCase()+v.slice(1)).hidden=v!==view);
-  if(view!=='ped'){DEL=null;if(!await loadEst())return;view==='car'?drawCar():view==='loj'?drawLoj():drawAva();vwBadge()}scrollTo(0,0)});
+  [...$('vw').children].forEach(x=>x.setAttribute('aria-pressed',x===b));['ped','his','car','loj','ava'].forEach(v=>$('v'+v[0].toUpperCase()+v.slice(1)).hidden=v!==view);
+  if(view==='his')abreHis();else if(view!=='ped'){DEL=null;if(!await loadEst())return;view==='car'?drawCar():view==='loj'?drawLoj():drawAva();vwBadge()}scrollTo(0,0)});
 addEventListener('resize',()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px'));
 if(PW)entrar();else $('pw').focus();
 }
