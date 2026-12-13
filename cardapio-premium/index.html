@@ -1172,6 +1172,8 @@ $('rsend').onclick=async()=>{if(!nota||!ULT)return;const b=$('rsend');b.disabled
 /* barra do topo sólida fora da vitrine de cima, para a busca e a sacola não ficarem por cima do conteúdo */
 (()=>{const nv=document.querySelector('.nav'),st=$('stage');const f=()=>{nv.classList.toggle('solid',scrollY>40);nv.classList.toggle('pst',!!st&&scrollY>st.offsetHeight-nv.offsetHeight)};const h=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');addEventListener('scroll',f,{passive:true});addEventListener('resize',()=>{f();h()});f();h()})();
 (()=>{const sh=$('sheet'),nv=document.querySelector('.nav');if(!sh||!nv)return;new MutationObserver(()=>nv.classList.toggle('hid',sh.classList.contains('on'))).observe(sh,{attributes:true,attributeFilter:['class']})})();
+/* nome da loja no topo: diminui até caber ao lado da busca e da sacola */
+(()=>{const b=$('lgN'),r=document.querySelector('.navr');if(!b||!r)return;const fit=()=>{b.style.fontSize='';let s=parseFloat(getComputedStyle(b).fontSize),n=0;while(n++<40&&s>18&&b.getBoundingClientRect().right>r.getBoundingClientRect().left-8){s-=1;b.style.fontSize=s+'px'}};addEventListener('resize',fit);(document.fonts&&document.fonts.ready||Promise.resolve()).then(fit);fit()})();
 const open=()=>{bag();$('sheet').classList.add('on');ckGo(!cart.length&&ULT?4:(ck.st===4?1:ck.st));document.body.style.overflow='hidden';$('shX').focus()};
 const close=()=>{$('sheet').classList.remove('on');document.body.style.overflow=''};
 $('bagBtn').onclick=open;$('barBtn').onclick=open;$('shX').onclick=close;$('shBg').onclick=close;
