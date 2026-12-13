@@ -480,6 +480,12 @@ body:has(.sheet.on) .nav{opacity:0;visibility:hidden;pointer-events:none}
  .pick{left:4vw;right:4vw}
  .thumbs{max-width:calc(100vw - 2 * var(--pw) - 120px)}
 }
+/* computador: com a barra de baixo (sacola ou acompanhar) aberta, as miniaturas sobem para não ficar escondidas */
+@media (min-width:1080px){
+ body:has(.bar.on) .stage{padding-bottom:180px}
+ body:has(.bar.on) .pick{bottom:88px}
+ .pick{transition:bottom .35s}
+}
 </style>
 </head>
 <body>
