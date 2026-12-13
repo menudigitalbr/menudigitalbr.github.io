@@ -791,7 +791,7 @@ function showDone(){if(!ULT)return ckGo(1);$('dn').textContent='Pedido nº '+ULT
   $('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(ULT.msg||'');trk('novo');poll()}
 $('pxB').onclick=async()=>{try{await navigator.clipboard.writeText($('pxc').value);$('pxB').textContent='Copiado ✓'}catch(e){$('pxc').select();document.execCommand&&document.execCommand('copy');$('pxB').textContent='Copiado ✓'}setTimeout(()=>$('pxB').textContent='Copiar',1800)};
 $('nov').onclick=()=>{ULT=null;try{localStorage.removeItem(PK+'-ultimo')}catch(e){}clearTimeout(trkT);bag();close();scrollTo({top:0,behavior:'smooth'})};
-const open=()=>{bag();ckGo(!cart.length&&ULT?4:(ck.st===4?1:ck.st));$('sheet').classList.add('on');document.body.style.overflow='hidden';$('shX').focus()};
+const open=()=>{bag();$('sheet').classList.add('on');ckGo(!cart.length&&ULT?4:(ck.st===4?1:ck.st));document.body.style.overflow='hidden';$('shX').focus()};
 const close=()=>{$('sheet').classList.remove('on');document.body.style.overflow=''};
 $('bagBtn').onclick=open;$('barBtn').onclick=open;$('shX').onclick=close;$('shBg').onclick=close;
 render();bag();par();
