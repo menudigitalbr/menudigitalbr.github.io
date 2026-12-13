@@ -407,7 +407,7 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 .payl{margin:0 0 8px;font:800 11.5px/1 Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
 .payc{display:flex;align-items:center;gap:12px}
 .payi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--choc);color:var(--cream);font-size:22px;font-weight:900}
-.payi.p-pix{background:#32BCAD;color:#fff}
+.payi.p-pix{background:#32BCAD;color:#fff}.payi svg{width:26px;height:26px}
 .payt{display:grid;gap:2px;text-align:left}.payt b{font-size:18px;line-height:1.2}.payt small{font-size:13.5px;opacity:.75;line-height:1.35}
 .payok{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:#FCEFC4;color:#5a3d00;font-weight:800;font-size:14px}
 .payno{margin:10px 0 0;font-size:13.5px;opacity:.8}
@@ -602,7 +602,7 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
         <div class="payc"><span class="payi" id="payI" aria-hidden="true"></span><span class="payt"><b id="payN"></b><small id="payS"></small></span></div>
         <p class="payok" id="payOk" hidden>✓ Forma de pagamento trocada</p>
         <div class="trp" id="trpW" hidden>
-          <button type="button" class="trpb" id="trpB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h13a4 4 0 0 1 0 8h-2"/><path d="m17 20 4-4-4-4" transform="translate(0 0)"/></svg>Trocar forma de pagamento</button>
+          <button type="button" class="trpb" id="trpB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15"/><path d="m15 3 4 4-4 4"/><path d="M20 17H5"/><path d="m9 13-4 4 4 4"/></svg>Trocar forma de pagamento</button>
           <div id="trpF" hidden>
             <p class="trpt">Escolha a nova forma de pagamento</p>
             <div class="pays" id="pays2" role="group" aria-label="Nova forma de pagamento"></div>
@@ -967,8 +967,8 @@ async function poll(){clearTimeout(trkT);if(!ULT||ck.st!==4||!$('sheet').classLi
   trkT=setTimeout(poll,8000)}
 function showDone(){if(!ULT)return ckGo(1);$('dn').textContent='Pedido nº '+ULT.numero+' recebido!';
   $('ds').textContent=(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'.';
-  const lugar=ULT.tipo==='entrega'?'na entrega':'na retirada',PI={pix:'◈',cartao_online:'▭',cartao_entrega:'▭',dinheiro:'$'};
-  $('payI').textContent=PI[ULT.pay]||'•';$('payI').className='payi p-'+ULT.pay;
+  const lugar=ULT.tipo==='entrega'?'na entrega':'na retirada',PI={pix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20.5 12 12 20.5 3.5 12Z"/><path d="M8.5 12h7"/></svg>',cartao_online:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></svg>',cartao_entrega:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></svg>',dinheiro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>'};
+  $('payI').innerHTML=PI[ULT.pay]||'';$('payI').className='payi p-'+ULT.pay;
   $('payN').textContent=ULT.pay==='pix'?'Pix':ULT.pay==='cartao_online'?'Cartão pelo cardápio':ULT.pay==='dinheiro'?'Dinheiro '+lugar:'Cartão '+lugar;
   $('payS').textContent=ULT.pay==='pix'?'Pague o Pix logo abaixo para a loja confirmar.':ULT.pay==='cartao_online'?'Nesta prévia o pagamento com cartão é só ilustrativo.':ULT.pay==='dinheiro'?(ULT.troco?'Troco para '+brl(ULT.troco)+'.':'Sem troco.'):'Leve o cartão: a loja passa na maquininha.';
   $('payOk').hidden=true;
