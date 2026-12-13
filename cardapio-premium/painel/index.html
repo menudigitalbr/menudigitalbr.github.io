@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#2B1A12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500,100;1,9..144,500,100&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script src="../config.js?v=3"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..900,0..100;1,9..144,400..900,0..100&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="../config.js?v=4"></script>
 <style>
 *{box-sizing:border-box}
 :root{--choc:#2B1A12;--cream:#FBF0E4;--ink:#3E2419;--acc:#B14A5C;--ok:#1f7a4a;--line:#3E241922}
@@ -70,6 +70,41 @@ main{padding:18px max(16px,3vw) 60px;max-width:1700px;margin:0 auto}
 .login .er{color:#a3242f;font-weight:700;font-size:14px}
 .login a{color:var(--ink);font-size:14px;text-align:center}
 [hidden]{display:none!important}
+.views{position:sticky;top:var(--hh,64px);z-index:4;display:flex;gap:6px;overflow-x:auto;padding:10px max(16px,3vw);background:#F4EADF;border-bottom:1px solid var(--line)}
+.views button{flex:0 0 auto;min-height:42px;padding:0 16px;border-radius:12px;font-weight:800;color:var(--ink)}
+.views button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 1.5px var(--choc)}
+.views button span{margin-left:6px;padding:1px 7px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px}
+.sec{max-width:1100px;margin:0 auto}
+.sec h2{font:500 30px/1.1 Fraunces,serif;margin:6px 0 4px}
+.sec .sub{margin:0 0 16px;opacity:.75;font-size:14.5px}
+.cat{margin:18px 0 6px;font:800 13px/1.2 Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.it{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.it.off{opacity:.55}
+.it img{width:56px;height:56px;object-fit:contain;border-radius:12px;background:var(--c,#eee)}
+.it .nm{font-weight:800;line-height:1.2}.it .nm small{display:block;font-weight:600;opacity:.6;font-size:12.5px}
+.it .ctl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (min-width:760px){.it{grid-template-columns:56px minmax(180px,1fr) auto}.it .ctl{grid-column:auto;justify-content:flex-end}}
+.money{display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;background:#fff;min-height:42px}
+.money span{font-size:12px;font-weight:800;opacity:.6}
+.money input{width:74px;border:0;outline:0;font-weight:800;font-variant-numeric:tabular-nums;background:none;min-height:40px}
+.tg{min-height:42px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;font-size:13.5px;background:#fff}
+.tg[aria-pressed=true].esg{background:#a3242f;color:#fff;border-color:#a3242f}
+.tg[aria-pressed=true].ocu{background:var(--choc);color:var(--cream);border-color:var(--choc)}
+.sv{font-size:12.5px;font-weight:800;min-width:60px;color:var(--ok)}.sv.er{color:#a3242f}
+.card2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;display:grid;gap:12px;max-width:640px}
+.card2 label{font-weight:800;font-size:14px}
+.card2 input[type=text]{min-height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;width:100%}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border-radius:14px;background:#F4EADF}
+.sw b{display:block}.sw small{opacity:.7}
+.sw button{flex:none;width:58px;height:34px;border-radius:99px;background:#3E241933;position:relative;transition:background .2s}
+.sw button::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 2px 6px #0003}
+.sw button[aria-pressed=true]{background:var(--ok)}.sw button[aria-pressed=true]::after{left:28px}
+.save{min-height:50px;border-radius:14px;background:var(--choc);color:var(--cream);font-weight:800}
+.rv{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.rv .st{color:#e0a020;letter-spacing:2px}.rv .st span{opacity:.25}
+.rv p{margin:6px 0}.rv small{opacity:.65}
+.big{font:800 40px/1 Nunito,sans-serif}.big small{font-size:15px;opacity:.6;font-weight:700}
+
 .demo{margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#fff;border:1px dashed var(--line);font-size:13.5px}
 </style>
 </head>
@@ -95,12 +130,32 @@ main{padding:18px max(16px,3vw) 60px;max-width:1700px;margin:0 auto}
     <button class="pill" id="out">Sair</button>
   </div>
 </header>
-<main>
+<nav class="views" id="vw" aria-label="Seções do painel">
+  <button type="button" data-v="ped" aria-pressed="true">Pedidos</button>
+  <button type="button" data-v="car" aria-pressed="false">Cardápio</button>
+  <button type="button" data-v="loj" aria-pressed="false">Loja</button>
+  <button type="button" data-v="ava" aria-pressed="false">Avaliações</button>
+</nav>
+<main id="vPed">
   <p class="demo">Painel de exemplo: os pedidos de teste feitos na prévia aparecem aqui sozinhos, e somem depois de 30 dias.</p>
   <div class="kpis" id="kp"></div>
   <div class="tabs" id="tabs" role="group" aria-label="Colunas"></div>
   <div class="board" id="bd"></div>
 </main>
+<main id="vCar" hidden><div class="sec">
+  <h2>Cardápio</h2><p class="sub">Mude o preço, ponha um preço antigo para aparecer riscado, marque o que esgotou ou esconda um produto. Salva sozinho e o cardápio mostra na hora.</p>
+  <div id="cl"></div></div></main>
+<main id="vLoj" hidden><div class="sec">
+  <h2>Loja</h2><p class="sub">Pause os pedidos quando precisar e ajuste o valor para entrega grátis.</p>
+  <div class="card2">
+    <div class="sw"><span><b>Recebendo pedidos</b><small id="pzS">O cardápio aceita pedidos normalmente.</small></span><button type="button" id="pzB" aria-pressed="true" aria-label="Recebendo pedidos"></button></div>
+    <label for="pzA">Recado quando estiver pausada</label><input type="text" id="pzA" maxlength="160" placeholder="Ex.: Voltamos amanhã às 9h!">
+    <label for="fgI">Entrega grátis a partir de</label><div class="money"><span>R$</span><input id="fgI" inputmode="decimal" placeholder="sem entrega grátis"></div>
+    <button type="button" class="save" id="ljS">Salvar</button><span class="sv" id="ljM"></span>
+  </div></div></main>
+<main id="vAva" hidden><div class="sec">
+  <h2>Avaliações</h2><p class="sub">O cliente avalia pelo próprio cardápio depois que o pedido é marcado como entregue ou retirado.</p>
+  <p class="big" id="avM"></p><div id="avL"></div></div></main>
 </div>
 
 <script>
@@ -151,7 +206,7 @@ async function load(){clearTimeout(tm);
     seen=ids;$('lv').classList.remove('off');$('lvT').textContent='Ao vivo · '+hm(new Date())}
   catch(e){$('lv').classList.add('off');$('lvT').textContent='Sem conexão, tentando de novo'}
   tm=setTimeout(load,6000)}
-function entrar(){$('lg').hidden=true;$('app').hidden=false;load()}
+function entrar(){$('lg').hidden=true;$('app').hidden=false;document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');load();loadEst().then(ok=>ok&&vwBadge())}
 function sair(msg){clearTimeout(tm);PW='';sessionStorage.removeItem('painel-pw');seen=null;$('app').hidden=true;$('lg').hidden=false;$('lgE').hidden=!msg;$('lgE').textContent=msg||'';$('pw').value='';$('pw').focus()}
 $('lf').addEventListener('submit',async e=>{e.preventDefault();const b=$('lgB');b.disabled=true;b.textContent='Entrando…';
   try{const j=await rpc('painel_pedidos',{p_senha:$('pw').value});
@@ -167,6 +222,43 @@ $('bd').addEventListener('click',async e=>{const b=e.target.closest('button[data
   if(s==='cancelado'&&sure!==id){sure=id;draw();return}sure='';b.disabled=true;
   const p=PED.find(x=>x.id===id);if(p){p.status=s;p.atualizado_em=new Date().toISOString()}draw();
   try{const j=await rpc('painel_status',{p_senha:PW,p_id:id,p_status:s});if(j&&j.erro)return sair('Entre de novo.')}catch(e){}load()});
+
+// ---------- cardápio, loja e avaliações ----------
+let EST=null,view='ped';const LID=CFG.id;
+const num=v=>{v=String(v||'').replace(/[^\d,.]/g,'').replace(',','.');return v===''?null:Math.round(parseFloat(v)*100)/100};
+const fmt=v=>v==null?'':Number(v).toFixed(2).replace('.',',');
+async function loadEst(){const j=await rpc('painel_cardapio',{p_senha:PW,p_loja:LID});if(j&&j.erro){sair('Entre de novo.');return false}EST=j;return true}
+function ovr(x){const o=(EST&&EST.itens&&EST.itens[x.id||x.img])||null;return {preco:o&&o.preco!=null?+o.preco:x.preco,de:o?(o.preco_de!=null?+o.preco_de:null):(x.precoDe||null),esg:!!(o&&o.esgotado),ocu:!!(o&&o.oculto)}}
+function drawCar(){$('cl').innerHTML=CFG.telas.map(t=>`<p class="cat">${esc(t.nome)}</p>`+t.itens.map(x=>{const v=ovr(x),id=x.id||x.img;
+  return `<div class="it ${v.esg||v.ocu?'off':''}" data-id="${esc(id)}"><img src="../img/${esc(x.img)}.webp" alt="" style="--c:${esc(x.fundo||'#eee')}"><span class="nm">${esc(x.nome)}<small>${v.ocu?'Escondido do cardápio':v.esg?'Esgotado':'À venda'}</small></span>
+  <span class="ctl"><label class="money"><span>R$</span><input data-f="preco" inputmode="decimal" value="${esc(fmt(v.preco))}" aria-label="Preço de ${esc(x.nome)}"></label>
+  <label class="money"><span>de R$</span><input data-f="de" inputmode="decimal" value="${esc(fmt(v.de))}" placeholder="—" aria-label="Preço antigo de ${esc(x.nome)}"></label>
+  <button type="button" class="tg esg" data-f="esg" aria-pressed="${v.esg}">Esgotado</button><button type="button" class="tg ocu" data-f="ocu" aria-pressed="${v.ocu}">Esconder</button><span class="sv"></span></span></div>`}).join('')).join('')}
+async function saveIt(row){const id=row.dataset.id,g=f=>row.querySelector('[data-f='+f+']'),sv=row.querySelector('.sv');
+  const d={preco:num(g('preco').value),preco_de:num(g('de').value),esgotado:g('esg').getAttribute('aria-pressed')==='true',oculto:g('ocu').getAttribute('aria-pressed')==='true'};
+  if(d.preco==null){sv.className='sv er';sv.textContent='Ponha um preço';return}
+  if(d.preco_de!=null&&d.preco_de<=d.preco){sv.className='sv er';sv.textContent='O preço antigo precisa ser maior';return}
+  sv.className='sv';sv.textContent='Salvando…';
+  try{const j=await rpc('painel_item',{p_senha:PW,p_loja:LID,p_item:id,p_d:d});if(j&&j.erro){if(j.erro==='senha'||j.erro==='bloqueado')return sair('Entre de novo.');throw 0}
+    EST.itens=EST.itens||{};EST.itens[id]={preco:d.preco,preco_de:d.preco_de,esgotado:d.esgotado,oculto:d.oculto};
+    row.classList.toggle('off',d.esgotado||d.oculto);row.querySelector('.nm small').textContent=d.oculto?'Escondido do cardápio':d.esgotado?'Esgotado':'À venda';sv.textContent='Salvo ✓'}
+  catch(e){sv.className='sv er';sv.textContent='Não salvou, tente de novo'}}
+$('cl').addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');saveIt(b.closest('.it'))});
+$('cl').addEventListener('change',e=>{if(e.target.matches('input'))saveIt(e.target.closest('.it'))});
+function drawLoj(){const l=(EST&&EST.loja)||{},on=!l.pausada;$('pzB').setAttribute('aria-pressed',on);$('pzS').textContent=on?'O cardápio aceita pedidos normalmente.':'Pausada: o cliente vê o recado e não consegue enviar pedido.';
+  $('pzA').value=l.aviso||'';const fg=l.frete_gratis!=null?l.frete_gratis:((CFG.loja.entrega||{}).gratisAcima||null);$('fgI').value=fmt(fg);$('ljM').textContent=''}
+$('pzB').onclick=()=>{const on=$('pzB').getAttribute('aria-pressed')!=='true';$('pzB').setAttribute('aria-pressed',on);$('pzS').textContent=on?'O cardápio aceita pedidos normalmente.':'Pausada: o cliente vê o recado e não consegue enviar pedido.';$('ljM').textContent='Toque em Salvar para valer.'};
+$('ljS').onclick=async()=>{const d={pausada:$('pzB').getAttribute('aria-pressed')!=='true',aviso:$('pzA').value.trim(),frete_gratis:num($('fgI').value)};$('ljM').className='sv';$('ljM').textContent='Salvando…';
+  try{const j=await rpc('painel_loja',{p_senha:PW,p_loja:LID,p_d:d});if(j&&j.erro){if(j.erro==='senha'||j.erro==='bloqueado')return sair('Entre de novo.');throw 0}EST.loja=d;$('ljM').textContent='Salvo ✓ O cardápio já mostra a mudança.';vwBadge()}
+  catch(e){$('ljM').className='sv er';$('ljM').textContent='Não salvou, tente de novo'}};
+function drawAva(){const a=(EST&&EST.aval)||{},L=(EST&&EST.todas)||[];
+  $('avM').innerHTML=a.total?`★ ${esc(String(a.media).replace('.',','))} <small>de 5 · ${a.total} ${a.total>1?'avaliações':'avaliação'}</small>`:'<small>Nenhuma avaliação ainda.</small>';
+  $('avL').innerHTML=L.map(r=>`<div class="rv"><span class="st">${'★'.repeat(r.nota)}<span>${'★'.repeat(5-r.nota)}</span></span><p>${esc(r.comentario||'Sem comentário.')}</p><small>${esc(r.nome||'Cliente')}${r.numero?' · pedido #'+esc(r.numero):''} · ${esc(new Date(r.criado_em).toLocaleDateString('pt-BR'))}</small></div>`).join('')}
+function vwBadge(){const b=$('vw').querySelector('[data-v=loj]');b.innerHTML='Loja'+(EST&&EST.loja&&EST.loja.pausada?'<span>pausada</span>':'')}
+$('vw').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;
+  [...$('vw').children].forEach(x=>x.setAttribute('aria-pressed',x===b));['ped','car','loj','ava'].forEach(v=>$('v'+v[0].toUpperCase()+v.slice(1)).hidden=v!==view);
+  if(view!=='ped'){if(!EST||view==='ava')if(!await loadEst())return;view==='car'?drawCar():view==='loj'?drawLoj():drawAva();vwBadge()}scrollTo(0,0)});
+addEventListener('resize',()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px'));
 if(PW)entrar();else $('pw').focus();
 }
 </script>

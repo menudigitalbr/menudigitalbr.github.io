@@ -47,38 +47,51 @@ window.CARDAPIO = {
   convite: {
     titulo: 'Gostou? Esse pode ser o cardápio da sua doceria.',
     tituloLoja: '{loja}, esse pode ser o seu cardápio.',
-    texto: 'Com sacola, cupom, entrega por bairro, pedido agendado, Pix na hora e um painel para você acompanhar cada pedido. Com os seus produtos e os seus preços.',
+    texto: 'Com opções e adicionais em cada produto, busca, cupom, entrega por bairro, pedido agendado, Pix na hora e um painel onde você muda preços, marca o que esgotou e acompanha cada pedido.',
     botao: 'Quero o cardápio completo',
     mensagem: 'Oi, Renato! Vi a prévia do cardápio completo e quero saber mais.',
     mensagemLoja: 'Oi, Renato! Vi a prévia do cardápio completo com o nome {loja} e quero saber mais.'
   },
   // Cada tela: nome, palavra grande do fundo, escala opcional do produto (0.9 = 10% menor) e itens.
-  // destaque: true põe o selo 'Mais pedido' no item.
+  // destaque: true põe o selo 'Mais pedido' no item. precoDe: preço antigo (aparece riscado). selo: 'Novidade', por exemplo.
+  // opcoes (na tela ou no item): grupos com min e max; cada opção é [nome, preço a mais]. min 1 = obrigatório.
   // (antes: nome, palavra grande do fundo e itens. img = arquivo em img/ (sem .webp); fundo = cor do "mundo".
   telas: [
-    { id: 'bolos', nome: 'Bolos', palavra: 'BOLOS', itens: [
+    { id: 'bolos', nome: 'Bolos', palavra: 'BOLOS', opcoes: [
+        { nome: 'É para presente?', min: 1, max: 1, itens: [['Não, é para mim', 0], ['Sim, com cartão escrito', 4]] },
+        { nome: 'Adicionais', min: 0, max: 2, itens: [['Morangos frescos', 6], ['Granulado belga extra', 3]] }
+      ], itens: [
       { nome: 'Bolo de cenoura com chocolate', destaque: true, rotulo: 'Cenoura com chocolate', preco: 49, img: 'bolo-cenoura-chocolate', fundo: '#F3CBA8', desc: 'Massa de cenoura fofinha com cobertura cremosa de chocolate e granulado. Inteiro, serve até 10 pessoas. Encomenda com 2 dias de antecedência.', antecedencia: 2 },
       { nome: 'Bolo Matilda', rotulo: 'Matilda', preco: 22, img: 'bolo-matilda', fundo: '#DDBBA2', desc: 'Massa de chocolate, recheio de brigadeiro meio amargo e calda de chocolate por cima. Cerca de 250 g.' },
       { nome: 'Bolo nuvem', rotulo: 'Nuvem', preco: 22, img: 'bolo-nuvem', fundo: '#EDE3DA', desc: 'Massa de cacau, recheio de brigadeiro meio amargo e cobertura leve de chantininho. Cerca de 250 g.' },
       { nome: 'Bolo gelado de abacaxi com coco', rotulo: 'Gelado de abacaxi', preco: 16, img: 'bolo-gelado-abacaxi-coco', fundo: '#F4E3A8', desc: 'Massa molhadinha com creme de coco, pedaços de abacaxi e coco ralado. Servido gelado.' }
     ]},
-    { id: 'fatias', nome: 'Fatias', palavra: 'FATIAS', itens: [
+    { id: 'fatias', nome: 'Fatias', palavra: 'FATIAS', opcoes: [
+        { nome: 'Adicionais', min: 0, max: 2, itens: [['Bola de sorvete de creme', 7], ['Calda de chocolate extra', 3]] }
+      ], itens: [
       { nome: 'Fatia Ferrero', destaque: true, rotulo: 'Ferrero', preco: 26, img: 'fatia-ferrero', fundo: '#DCBFA3', desc: 'Massa de chocolate, brigadeiro meio amargo com crocante de avelã e cobertura de creme de chocolate.' },
       { nome: 'Fatia maracujá com chocolate', rotulo: 'Maracujá com chocolate', preco: 25, img: 'fatia-maracuja-chocolate', fundo: '#F1D594', desc: 'Massa de chocolate, creme de maracujá feito com a fruta e brigadeiro 50% cacau.' },
       { nome: 'Fatia Kinder Bueno', rotulo: 'Kinder Bueno', preco: 27, img: 'fatia-kinder-bueno', fundo: '#E6CDB4', desc: 'Massa de chocolate, creme de ninho com avelã e um pedaço de Kinder Bueno por cima.' },
       { nome: 'Fatia dois amores', rotulo: 'Dois amores', preco: 24, img: 'fatia-dois-amores', fundo: '#E4C9AE', desc: 'Brigadeiro meio amargo e brigadeiro de ninho sobre massa de chocolate.' }
     ]},
-    { id: 'copos', nome: 'Doces no copo', palavra: 'NO COPO', escala: 0.9, itens: [
+    { id: 'copos', nome: 'Doces no copo', palavra: 'NO COPO', escala: 0.9, opcoes: [
+        { nome: 'Adicionais', min: 0, max: 3, itens: [['Nutella extra', 5], ['Morangos extras', 4], ['Leite Ninho por cima', 2]] }
+      ], itens: [
       { nome: 'Copo ninho, Nutella e morango', rotulo: 'Ninho, Nutella e morango', preco: 22, img: 'copo-ninho-nutella-morango', fundo: '#F6CDD3', desc: 'Camadas de brigadeiro de ninho, Nutella e morangos frescos. 300 ml.' },
       { nome: 'Copo brownie com ninho e Nutella', rotulo: 'Brownie com ninho', preco: 22, img: 'copo-brownie-ninho-nutella', fundo: '#E2C6B4', desc: 'Pedaços de brownie, brigadeiro meio amargo, creme de ninho e Nutella. 300 ml.' },
-      { nome: 'Copo nuvem de morango', rotulo: 'Nuvem de morango', preco: 20, img: 'copo-nuvem-morango', fundo: '#F7D7DC', desc: 'Mousse de ninho, geleia de morango da casa e chantininho por cima. 300 ml.' }
+      { nome: 'Copo nuvem de morango', selo: 'Novidade', rotulo: 'Nuvem de morango', preco: 20, img: 'copo-nuvem-morango', fundo: '#F7D7DC', desc: 'Mousse de ninho, geleia de morango da casa e chantininho por cima. 300 ml.' }
     ]},
-    { id: 'brownies', nome: 'Brownies', palavra: 'BROWNIE', itens: [
-      { nome: 'Brownie supreme', destaque: true, rotulo: 'Supreme', preco: 28, img: 'brownie-supreme', fundo: '#F5CACF', desc: 'Dois discos de brownie com brigadeiro de ninho, Nutella e morangos frescos.' },
+    { id: 'brownies', nome: 'Brownies', palavra: 'BROWNIE', opcoes: [
+        { nome: 'Calda', min: 1, max: 1, itens: [['Sem calda', 0], ['Chocolate', 0], ['Doce de leite', 0]] },
+        { nome: 'Acompanhamento', min: 0, max: 1, itens: [['Bola de sorvete de creme', 7]] }
+      ], itens: [
+      { nome: 'Brownie supreme', destaque: true, rotulo: 'Supreme', preco: 28, precoDe: 32, img: 'brownie-supreme', fundo: '#F5CACF', desc: 'Dois discos de brownie com brigadeiro de ninho, Nutella e morangos frescos.' },
       { nome: 'Brownie Kinder Bueno', rotulo: 'Kinder Bueno', preco: 22, img: 'brownie-kinder-bueno', fundo: '#EBDAC6', desc: 'Brownie com creme de ninho, Nutella e um pedaço de Kinder Bueno.' },
       { nome: 'Brownie Ferrero', rotulo: 'Ferrero', preco: 22, img: 'brownie-ferrero', fundo: '#DDBC9E', desc: 'Brownie com creme de chocolate, Nutella, crocante de avelã e um bombom Ferrero Rocher.' }
     ]},
-    { id: 'cookies', nome: 'Cookies', palavra: 'COOKIES', itens: [
+    { id: 'cookies', nome: 'Cookies', palavra: 'COOKIES', opcoes: [
+        { nome: 'Embalagem', min: 1, max: 1, itens: [['Saquinho simples', 0], ['Caixinha de presente', 5]] }
+      ], itens: [
       { nome: 'Cookie red velvet', rotulo: 'Red velvet', preco: 14, img: 'cookie-red-velvet', fundo: '#EDBDBA', desc: 'Massa red velvet com recheio cremoso de chocolate branco.' },
       { nome: 'Ice cookie de doce de leite', rotulo: 'Ice cookie', preco: 20, img: 'ice-cookie', fundo: '#EFD6B8', desc: 'Sorvete de creme com cookie recheado de doce de leite por cima. Aqueça o cookie por 30 segundos.' },
       { nome: 'Torta cookie com Nutella', rotulo: 'Torta cookie inteira', preco: 79, img: 'torta-cookie-nutella', fundo: '#E8CBA6', desc: 'Massa de cookie com gotas de chocolate e recheio generoso de Nutella. Inteira, 8 fatias. Encomenda com 1 dia de antecedência.', antecedencia: 1 }
@@ -98,15 +111,17 @@ window.CARDAPIO = {
     horario: { dias: [2, 3, 4, 5, 6], abre: '09:00', fecha: '18:00', intervalo: 30, preparoMin: 40, diasParaFrente: 14,
       fechado: ['12-25', '01-01'] }, // feriados (mês-dia) sem pedidos
     retirada: { endereco: 'Rua de Exemplo, 123, Setor Bueno', tempo: 'Pronto em cerca de 40 minutos' },
-    entrega: { minimo: 30, tempo: '50 a 70 minutos', bairros: [
+    entrega: { minimo: 30, gratisAcima: 100, tempo: '50 a 70 minutos', bairros: [
       ['Setor Bueno', 6], ['Setor Marista', 7], ['Setor Oeste', 7], ['Setor Sul', 8], ['Centro', 8], ['Jardim América', 9],
       ['Jardim Goiás', 10], ['Setor Pedro Ludovico', 10], ['Parque Amazônia', 12], ['Setor Coimbra', 12]
     ]},
     cupons: [
       { codigo: 'BEMVINDO10', tipo: 'pct', valor: 10, minimo: 40, texto: '10% de desconto em pedidos a partir de R$ 40,00' },
-      { codigo: 'FRETEGRATIS', tipo: 'frete', minimo: 80, texto: 'Entrega grátis em pedidos a partir de R$ 80,00' }
+      { codigo: 'DOCE5', tipo: 'valor', valor: 5, minimo: 50, texto: 'R$ 5,00 de desconto em pedidos a partir de R$ 50,00' }
     ],
-    dicaCupom: 'Na prévia, teste os cupons BEMVINDO10 e FRETEGRATIS.',
+    dicaCupom: 'Na prévia, teste os cupons BEMVINDO10 e DOCE5.',
+    // Rodapé: dados da empresa (de exemplo na prévia)
+    empresa: { nome: 'Doce Exemplo Confeitaria (dados de exemplo)', cnpj: '00.000.000/0001-00', endereco: 'Rua de Exemplo, 123, Setor Bueno, Goiânia - GO' },
     painel: 'painel/'
   }
 };
