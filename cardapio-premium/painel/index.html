@@ -81,7 +81,7 @@ main{padding:18px max(16px,3vw) 60px;max-width:1700px;margin:0 auto}
 .hbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .hnav{width:46px;height:46px;border-radius:12px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink)}
 .hnav:disabled{opacity:.35}
-.hdt{position:relative;flex:1 1 220px;min-height:46px;display:flex;align-items:center;justify-content:center;padding:0 14px;border-radius:12px;background:#fff;border:1.5px solid var(--choc);font-weight:800;text-transform:capitalize;cursor:pointer;text-align:center}
+.hdt{position:relative;flex:1 1 220px;max-width:380px;min-height:46px;display:flex;align-items:center;justify-content:center;padding:0 14px;border-radius:12px;background:#fff;border:1.5px solid var(--choc);font-weight:800;cursor:pointer;text-align:center}
 .hdt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0}
 .hdt input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
 .hhj{min-height:46px;padding:0 16px;border-radius:12px;background:#F7C948;border:1.5px solid #2B1A12;font-weight:800;color:#2B1A12}
@@ -553,7 +553,7 @@ let HD=null,HPOR='feito',HF='todos',HP=[],HDIAS={},HREQ=0;
 const HFS=[['todos','Todos',()=>true],['fim','Concluídos',p=>p.status==='concluido'],['cx','Cancelados',p=>p.status==='cancelado'],['abertos','Em aberto',p=>!['concluido','cancelado'].includes(p.status)]];
 function abreHis(){if(!HD)HD=hojeSP();carregaHis()}
 async function carregaHis(){const r=++HREQ,h=hojeSP();
-  $('hD').max=diaMais(h,HPOR==='entrega'?60:0);$('hD').min=diaMais(h,-365);$('hD').value=HD;$('hDl').textContent=diaTxt(HD);
+  $('hD').max=diaMais(h,HPOR==='entrega'?60:0);$('hD').min=diaMais(h,-365);$('hD').value=HD;$('hDl').textContent=(t=>t.charAt(0).toUpperCase()+t.slice(1))(diaTxt(HD));
   $('hNx').disabled=HD>=$('hD').max;$('hP').disabled=HD<=$('hD').min;$('hH').disabled=HD===h;
   [...$('hPor').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.por===HPOR));
   $('hL').innerHTML='<p class="emp">Carregando…</p>';
@@ -567,7 +567,7 @@ function drawHis(){
   const vale=HP.filter(p=>p.status!=='cancelado'),fat=vale.reduce((s,p)=>s+ +p.total,0),cx=HP.length-vale.length;
   $('hK').innerHTML=[['Pedidos',vale.length],['Vendido',brl(fat)],['Ticket médio',brl(vale.length?fat/vale.length:0)],['Cancelados',cx]].map(k=>`<div class="kpi"><small>${k[0]}</small><b>${esc(k[1])}</b></div>`).join('');
   const pg={};vale.forEach(p=>{pg[p.pagamento]=(pg[p.pagamento]||0)+ +p.total});
-  $('hPg').innerHTML=Object.keys(PAG).filter(k=>pg[k]).map(k=>`<span>${esc(PAG[k])}: <b>${esc(brl(pg[k]))}</b></span>`).join('');
+  $('hPg').innerHTML=Object.keys(PAG).concat(Object.keys(pg).filter(k=>!PAG[k])).filter(k=>pg[k]).map(k=>`<span>${esc(PAG[k]||k.replace(/_/g,' '))}: <b>${esc(brl(pg[k]))}</b></span>`).join('');
   $('hF').innerHTML=HFS.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${HF===f[0]}">${f[1]}<span>${HP.filter(f[2]).length}</span></button>`).join('');
   const q=$('hQ').value.trim().toLowerCase().replace(/^#/,''),fn=HFS.find(f=>f[0]===HF)[2];
   const L=HP.filter(fn).filter(p=>!q||String(p.numero)===q||String(p.cliente_nome||'').toLowerCase().includes(q));
