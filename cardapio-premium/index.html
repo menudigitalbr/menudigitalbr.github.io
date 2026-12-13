@@ -459,6 +459,8 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 /* busca e sacola somem com a sacola ou a confirmação abertas */
 body:has(.sheet.on) .nav{opacity:0;visibility:hidden;pointer-events:none}
 .nav.hid{opacity:0;visibility:hidden;pointer-events:none}
+.nav.solid.pst{background:color-mix(in srgb,var(--cream) 94%,transparent)}
+.menu.lst .mbar{top:calc(var(--navh,70px) - 1px)}
 </style>
 </head>
 <body>
@@ -1162,7 +1164,7 @@ $('rsend').onclick=async()=>{if(!nota||!ULT)return;const b=$('rsend');b.disabled
   b.disabled=!nota;b.textContent='Enviar avaliação'};
 
 /* barra do topo sólida fora da vitrine de cima, para a busca e a sacola não ficarem por cima do conteúdo */
-(()=>{const nv=document.querySelector('.nav'),st=$('stage');const f=()=>nv.classList.toggle('solid',scrollY>40);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+(()=>{const nv=document.querySelector('.nav'),st=$('stage');const f=()=>{nv.classList.toggle('solid',scrollY>40);nv.classList.toggle('pst',!!st&&scrollY>st.offsetHeight-nv.offsetHeight)};const h=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');addEventListener('scroll',f,{passive:true});addEventListener('resize',()=>{f();h()});f();h()})();
 (()=>{const sh=$('sheet'),nv=document.querySelector('.nav');if(!sh||!nv)return;new MutationObserver(()=>nv.classList.toggle('hid',sh.classList.contains('on'))).observe(sh,{attributes:true,attributeFilter:['class']})})();
 const open=()=>{bag();$('sheet').classList.add('on');ckGo(!cart.length&&ULT?4:(ck.st===4?1:ck.st));document.body.style.overflow='hidden';$('shX').focus()};
 const close=()=>{$('sheet').classList.remove('on');document.body.style.overflow=''};
