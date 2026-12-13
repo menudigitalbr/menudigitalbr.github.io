@@ -402,6 +402,12 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 .avl blockquote{margin:6px 0;font:italic 18px/1.35 "Fraunces",serif}
 .avl figcaption{font-size:13px;opacity:.7}
 .ups{scrollbar-width:none}.ups::-webkit-scrollbar{display:none}
+
+.trp{margin:14px 0 4px;text-align:center}
+.trpb{min-height:44px;padding:0 14px;font-weight:800;color:var(--choc);text-decoration:underline;text-underline-offset:3px}
+#trpF{text-align:left;margin-top:4px;padding:14px;border-radius:18px;background:#fff;border:1px solid #3A03061f}
+.trpt{margin:0 0 10px;font-weight:800}
+#trpF .go{margin-top:12px}
 </style>
 </head>
 <body>
@@ -563,6 +569,17 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 
     <section class="st" data-st="4" hidden>
       <div class="done"><span class="ok" aria-hidden="true">✓</span><p class="dn" id="dn"></p><p class="ds" id="ds"></p></div>
+      <div class="trp" id="trpW" hidden>
+        <button type="button" class="trpb" id="trpB">Trocar forma de pagamento</button>
+        <div id="trpF" hidden>
+          <p class="trpt">Escolha a nova forma de pagamento</p>
+          <div class="pays" id="pays2" role="group" aria-label="Nova forma de pagamento"></div>
+          <div id="trW2" hidden><label for="tr2">Troco para quanto?</label><input id="tr2" inputmode="decimal" maxlength="8" placeholder="Ex.: 100 (deixe vazio se não precisar)"></div>
+          <p class="err" id="er4" hidden></p>
+          <button type="button" class="go" id="trpS">Confirmar troca</button>
+          <button type="button" class="go sec" id="trpX">Manter como está</button>
+        </div>
+      </div>
       <div class="pixbox" id="pixW" hidden>
         <p class="pt">Pague com Pix</p>
         <div class="qr" id="qr"></div>
@@ -910,13 +927,31 @@ function trk(st){const L=ETAPAS[ULT.tipo]||ETAPAS.retirada,i=L.findIndex(x=>x[0]
   $('trk').innerHTML=st==='cancelado'?'<li class="x">Pedido cancelado pela loja</li>':L.map((x,k)=>`<li class="${k<=i?'ok':''} ${k===i?'now':''}">${esc(x[1])}</li>`).join('')}
 async function poll(){clearTimeout(trkT);if(!ULT||ck.st!==4||!$('sheet').classList.contains('on'))return;
   try{const r=await fetch(SB.url+'/rest/v1/rpc/status_pedido',{method:'POST',headers:{apikey:SB.chave,'Content-Type':'application/json'},body:JSON.stringify({p_id:ULT.id})});
-    const j=await r.json();if(Array.isArray(j)&&j[0]){trk(j[0].status);rateUI(j[0]);$('trkU').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'. A página confere sozinha.'}}catch(e){}
+    const j=await r.json();if(Array.isArray(j)&&j[0]){trk(j[0].status);rateUI(j[0]);trpUI(j[0].status);$('trkU').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'. A página confere sozinha.'}}catch(e){}
   trkT=setTimeout(poll,8000)}
 function showDone(){if(!ULT)return ckGo(1);$('dn').textContent='Pedido nº '+ULT.numero+' recebido!';
   $('ds').textContent=(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'.'+(ULT.pay==='pix'?' Pague o Pix abaixo para a loja confirmar.':ULT.pay==='cartao_online'?' Pagamento com cartão: etapa ilustrativa na prévia.':' Pagamento '+(ULT.pay==='dinheiro'?'em dinheiro':'com cartão')+(ULT.tipo==='entrega'?' na entrega.':' na retirada.'));
   $('pixW').hidden=!ULT.pix;if(ULT.pix){$('pxc').value=ULT.pix;$('pv').textContent=brl(ULT.total);
     try{const q=qrcode(0,'M');q.addData(ULT.pix);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('qr').textContent=''}}
-  $('rate').hidden=true;$('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(ULT.msg||'');trk('novo');poll()}
+  $('rate').hidden=true;$('trpF').hidden=true;$('trpB').hidden=false;$('er4').hidden=true;trpUI(ULT.st||'novo');$('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(ULT.msg||'');trk('novo');poll()}
+// trocar a forma de pagamento depois de enviar, enquanto a loja não aceitou
+let pay2='';
+function trpUI(st){if(!ULT)return;ULT.st=st;const pode=st==='novo';$('trpW').hidden=!pode;if(!pode)$('trpF').hidden=true}
+$('trpB').onclick=()=>{$('pays2').innerHTML=$('pays').innerHTML.replace(/ id="[^"]*"/g,'');pay2=ULT.pay;[...$('pays2').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===pay2));$('trW2').hidden=pay2!=='dinheiro';$('tr2').value='';$('er4').hidden=true;$('trpF').hidden=false;$('trpB').hidden=true;$('trpF').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('trpX').onclick=()=>{$('trpF').hidden=true;$('trpB').hidden=false};
+$('pays2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('pays2'),b);pay2=b.dataset.p;$('trW2').hidden=pay2!=='dinheiro';$('er4').hidden=true});
+$('trpS').onclick=async()=>{if(!ULT||ck.busy)return;const b=$('trpS');
+  if(pay2===ULT.pay&&pay2!=='dinheiro'){$('trpF').hidden=true;$('trpB').hidden=false;return}
+  let troco=null;if(pay2==='dinheiro'&&$('tr2').value.trim()){troco=parseFloat($('tr2').value.replace(/[^\d,.]/g,'').replace(',','.'));if(!(troco>=ULT.total))return erro('er4','O troco precisa ser maior que o total do pedido.','tr2')}
+  ck.busy=true;b.disabled=true;b.textContent='Trocando…';
+  try{const r=await fetch(SB.url+'/rest/v1/rpc/trocar_pagamento',{method:'POST',headers:{apikey:SB.chave,'Content-Type':'application/json'},body:JSON.stringify({p_id:ULT.id,p_pag:pay2,p_troco:troco})});
+    const j=await r.json().catch(()=>null);
+    if(j&&j.erro==='aceito'){trpUI('preparo');$('ds').textContent+=' A loja já começou o seu pedido, então a forma de pagamento só muda falando com ela no WhatsApp.';$('pane').scrollTop=0;return}
+    if(!r.ok||!j||!j.ok)throw 0;
+    ULT.pay=pay2;ULT.pix=pay2==='pix'?pixPayload(ULT.total,'PED'+ULT.numero):'';try{localStorage.setItem(PK+'-ultimo',JSON.stringify(ULT))}catch(e){}
+    showDone();$('ds').textContent+=' Forma de pagamento trocada.';$('pane').scrollTop=0}
+  catch(e){erro('er4','Não deu para trocar agora. Confira a internet e tente de novo.')}
+  finally{ck.busy=false;b.disabled=false;b.textContent='Confirmar troca'}};
 $('pxB').onclick=async()=>{try{await navigator.clipboard.writeText($('pxc').value);$('pxB').textContent='Copiado ✓'}catch(e){$('pxc').select();document.execCommand&&document.execCommand('copy');$('pxB').textContent='Copiado ✓'}setTimeout(()=>$('pxB').textContent='Copiar',1800)};
 $('nov').onclick=()=>{ULT=null;try{localStorage.removeItem(PK+'-ultimo')}catch(e){}clearTimeout(trkT);bag();close();scrollTo({top:0,behavior:'smooth'})};
 // ---------- Melhorias: opções por produto, lista com busca, venda extra, cliente que volta, avaliações, rodapé ----------

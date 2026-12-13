@@ -70,6 +70,8 @@ main{padding:18px max(16px,3vw) 60px;max-width:1700px;margin:0 auto}
 .login .er{color:#a3242f;font-weight:700;font-size:14px}
 .login a{color:var(--ink);font-size:14px;text-align:center}
 [hidden]{display:none!important}
+.pgs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;font-weight:800;opacity:.85}
+.pgs select{min-height:40px;border-radius:10px;border:1.5px solid var(--line);padding:0 8px;font:inherit;font-weight:700;background:#fff;color:var(--ink);max-width:62%}
 .views{position:sticky;top:var(--hh,64px);z-index:4;display:flex;gap:6px;overflow-x:auto;padding:10px max(16px,3vw);background:#F4EADF;border-bottom:1px solid var(--line)}
 .views button{flex:0 0 auto;min-height:42px;padding:0 16px;border-radius:12px;font-weight:800;color:var(--ink)}
 .views button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 1.5px var(--choc)}
@@ -185,6 +187,7 @@ function card(p){const nx=next(p),ag=p.quando==='agendado'&&p.agendado_para;
    ${p.tipo==='entrega'?`<li class="s"><span>Entrega</span><span>${+p.taxa?esc(brl(p.taxa)):'grátis'}</span></li>`:''}
    <li class="t"><span>Total</span><span>${esc(brl(p.total))}</span></li></ul>
   ${p.obs?`<p class="ob">${esc(p.obs)}</p>`:''}
+  ${p.status!=='concluido'&&p.status!=='cancelado'?`<label class="pgs">Forma de pagamento<select data-pg="${esc(p.id)}">${Object.entries(PAG).map(([k,v])=>`<option value="${k}" ${k===p.pagamento?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`:''}
   ${nx||(p.status!=='concluido'&&p.status!=='cancelado')?`<div class="ac">${nx?`<button class="p" data-s="${nx[0]}">${esc(nx[1])}</button>`:''}${p.status!=='concluido'&&p.status!=='cancelado'?`<button class="c ${sure===p.id?'sure':''}" data-s="cancelado">${sure===p.id?'Confirmar cancelamento':'Cancelar'}</button>`:''}</div>`:''}
   </article>`}
 function draw(){
@@ -202,7 +205,7 @@ async function load(){clearTimeout(tm);
     if(j&&j.erro){if(j.erro==='senha'||j.erro==='bloqueado'){sair(j.erro==='bloqueado'?'Muitas tentativas. Espere alguns minutos.':'Senha incorreta.');return}}
     if(!j||!Array.isArray(j.pedidos))throw 0;
     const ids=new Set(j.pedidos.map(p=>p.id)),novos=seen?j.pedidos.filter(p=>!seen.has(p.id)):[];
-    PED=j.pedidos;draw();if(seen&&novos.length){beep();document.title='('+novos.length+') Novo pedido · '+CFG.nome;tab='novo';draw()}
+    PED=j.pedidos;const fc=document.activeElement;if(!(fc&&fc.matches&&fc.matches('#bd select')))draw();if(seen&&novos.length){beep();document.title='('+novos.length+') Novo pedido · '+CFG.nome;tab='novo';draw()}
     seen=ids;$('lv').classList.remove('off');$('lvT').textContent='Ao vivo · '+hm(new Date())}
   catch(e){$('lv').classList.add('off');$('lvT').textContent='Sem conexão, tentando de novo'}
   tm=setTimeout(load,6000)}
@@ -243,6 +246,10 @@ async function saveIt(row){const id=row.dataset.id,g=f=>row.querySelector('[data
     EST.itens=EST.itens||{};EST.itens[id]={preco:d.preco,preco_de:d.preco_de,esgotado:d.esgotado,oculto:d.oculto};
     row.classList.toggle('off',d.esgotado||d.oculto);row.querySelector('.nm small').textContent=d.oculto?'Escondido do cardápio':d.esgotado?'Esgotado':'À venda';sv.textContent='Salvo ✓'}
   catch(e){sv.className='sv er';sv.textContent='Não salvou, tente de novo'}}
+$('bd').addEventListener('change',async e=>{const s=e.target.closest('select[data-pg]');if(!s)return;s.disabled=true;
+  try{const j=await rpc('painel_pagamento',{p_senha:PW,p_id:s.dataset.pg,p_pag:s.value});if(j&&j.erro){if(j.erro==='senha'||j.erro==='bloqueado')return sair('Entre de novo.');throw 0}
+    const o=PED.find(x=>x.id===s.dataset.pg);if(o){o.pagamento=s.value;if(s.value!=='dinheiro')o.troco=null}s.blur();draw()}
+  catch(er){s.disabled=false;s.closest('.card').insertAdjacentHTML('beforeend','<p class="ob">Não deu para trocar o pagamento. Tente de novo.</p>')}});
 $('cl').addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');saveIt(b.closest('.it'))});
 $('cl').addEventListener('change',e=>{if(e.target.matches('input'))saveIt(e.target.closest('.it'))});
 function drawLoj(){const l=(EST&&EST.loja)||{},on=!l.pausada;$('pzB').setAttribute('aria-pressed',on);$('pzS').textContent=on?'O cardápio aceita pedidos normalmente.':'Pausada: o cliente vê o recado e não consegue enviar pedido.';
