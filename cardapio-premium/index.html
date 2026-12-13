@@ -475,13 +475,10 @@ body:has(.sheet.on) .nav{opacity:0;visibility:hidden;pointer-events:none}
 .lkb input{font-size:13px!important;text-overflow:ellipsis}
 .lkb #lkC{white-space:nowrap}
 .lka{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;border-radius:14px;border:1.5px solid var(--choc,#2B1A12);color:var(--choc,#2B1A12);font-weight:800;text-decoration:none}
-/* computador: miniaturas centralizadas na largura da página, com o painel terminando acima delas */
-@media (min-width:1080px){
+/* computador largo: miniaturas centralizadas na largura da página (o painel fica à direita, sem encostar) */
+@media (min-width:1340px){
  .pick{left:4vw;right:4vw}
- .thumbs{max-width:calc(100vw - 8vw - 120px)}
- .info{padding-bottom:140px}
- .panel{max-height:calc(100vh - 290px)}
- .copy{padding-bottom:0}
+ .thumbs{max-width:calc(100vw - 2 * var(--pw) - 120px)}
 }
 </style>
 </head>
