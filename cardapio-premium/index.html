@@ -467,6 +467,14 @@ body:has(.sheet.on) .nav{opacity:0;visibility:hidden;pointer-events:none}
 .mlb{white-space:normal;line-height:1.2;max-width:46%;padding-block:8px;text-align:center}
 .go,.send,.trpb{text-align:center;line-height:1.25;padding:10px 16px}
 .opt.pay small{white-space:normal}
+
+/* link de acompanhamento na confirmação */
+.lkb{margin:14px 0 4px;padding:16px;border-radius:18px;background:#fff;border:2px solid var(--choc,#2B1A12);text-align:left}
+.lkt{margin:0;font-weight:900;font-size:16.5px;line-height:1.25}
+.lks{margin:4px 0 10px;font-size:13.5px;opacity:.75}
+.lkb input{font-size:13px!important;text-overflow:ellipsis}
+.lkb #lkC{white-space:nowrap}
+.lka{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;border-radius:14px;border:1.5px solid var(--choc,#2B1A12);color:var(--choc,#2B1A12);font-weight:800;text-decoration:none}
 </style>
 </head>
 <body>
@@ -632,6 +640,12 @@ body:has(.sheet.on) .nav{opacity:0;visibility:hidden;pointer-events:none}
 
     <section class="st" data-st="4" hidden>
       <div class="done"><span class="ok" aria-hidden="true">✓</span><p class="dn" id="dn"></p><p class="ds" id="ds"></p></div>
+      <div class="lkb" id="lkW">
+        <p class="lkt">Acompanhe seu pedido de qualquer celular</p>
+        <p class="lks">Guarde este link. Ele também vai junto na mensagem quando você toca em Finalizar pedido.</p>
+        <div class="cprow"><input id="lkI" readonly aria-label="Link para acompanhar o pedido"><button type="button" id="lkC">Copiar link</button></div>
+        <a class="lka" id="lkA" target="_blank" rel="noopener">Abrir acompanhamento</a>
+      </div>
       <div class="payb" id="payB">
         <p class="payl">Forma de pagamento</p>
         <div class="payc"><span class="payi" id="payI" aria-hidden="true"></span><span class="payt"><b id="payN"></b><small id="payS"></small></span></div>
@@ -1010,7 +1024,7 @@ function showDone(){if(!ULT)return ckGo(1);$('dn').textContent='Pedido nº '+ULT
   $('payOk').hidden=true;
   $('pixW').hidden=!ULT.pix;if(ULT.pix){$('pxc').value=ULT.pix;$('pv').textContent=brl(ULT.total);
     try{const q=qrcode(0,'M');q.addData(ULT.pix);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('qr').textContent=''}}
-  $('rate').hidden=true;$('trpF').hidden=true;$('trpB').hidden=false;$('er4').hidden=true;trpUI(ULT.st||'novo');$('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(ULT.msg||'');trk('novo');poll()}
+  $('rate').hidden=true;$('trpF').hidden=true;$('trpB').hidden=false;$('er4').hidden=true;trpUI(ULT.st||'novo');const lk=trkLink(ULT.id);$('lkI').value=lk;$('lkA').href=lk;$('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent((ULT.msg||'')+((ULT.msg||'').indexOf(lk)<0?'\n\nAcompanhe o pedido: '+lk:''));trk('novo');poll()}
 // trocar a forma de pagamento depois de enviar, enquanto a loja não aceitou
 let pay2='';
 function trpUI(st){if(!ULT)return;ULT.st=st;const pode=st==='novo';$('trpW').hidden=!pode;if(!pode)$('trpF').hidden=true;$('payNo').hidden=pode||['concluido','cancelado'].includes(st)}
@@ -1029,6 +1043,8 @@ $('trpS').onclick=async()=>{if(!ULT||ck.busy)return;const b=$('trpS');
     showDone();$('payOk').hidden=false;$('payB').scrollIntoView({block:'nearest',behavior:'smooth'})}
   catch(e){erro('er4','Não deu para trocar agora. Confira a internet e tente de novo.')}
   finally{ck.busy=false;b.disabled=false;b.textContent='Confirmar troca'}};
+function trkLink(id){return location.origin+location.pathname.replace(/[^/]*$/,'')+'acompanhar/?p='+id}
+$('lkC').onclick=async()=>{try{await navigator.clipboard.writeText($('lkI').value)}catch(e){$('lkI').select();document.execCommand&&document.execCommand('copy')}$('lkC').textContent='Copiado ✓';setTimeout(()=>$('lkC').textContent='Copiar link',1800)};
 $('pxB').onclick=async()=>{try{await navigator.clipboard.writeText($('pxc').value);$('pxB').textContent='Copiado ✓'}catch(e){$('pxc').select();document.execCommand&&document.execCommand('copy');$('pxB').textContent='Copiado ✓'}setTimeout(()=>$('pxB').textContent='Copiar',1800)};
 $('nov').onclick=()=>{ULT=null;try{localStorage.removeItem(PK+'-ultimo')}catch(e){}clearTimeout(trkT);bag();close();scrollTo({top:0,behavior:'smooth'})};
 // ---------- Melhorias: opções por produto, lista com busca, venda extra, cliente que volta, avaliações, rodapé ----------
