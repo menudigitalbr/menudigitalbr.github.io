@@ -446,13 +446,13 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 .nav.solid{background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 #3E24191a}
 
 /* botão de adicionar: texto curto, preço nunca vaza */
-.add{min-width:0;padding:0 16px}
-#addl{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.add{min-width:0;padding:8px 16px}
+#addl{min-width:0;white-space:normal;text-align:left;line-height:1.2}
 #addp{flex:none;white-space:nowrap}
 .add:disabled{justify-content:center}.add:disabled #addp{display:none}
 .qty{flex:none}
 @media (max-width:400px){.qty button{width:38px}.qty output{min-width:22px}.add{font-size:15px;gap:6px;padding:0 13px}.buy{gap:8px}}
-.mfil button{white-space:nowrap;min-width:0;font-size:clamp(13.5px,3.9vw,15px)}
+.mfil button{white-space:normal;line-height:1.2;padding-block:8px;min-width:0;font-size:clamp(13.5px,3.9vw,15px)}
 .trpb{min-width:0;text-align:center}
 
 .sendh{margin:6px 0 0;text-align:center;font-size:12.5px;opacity:.7}
@@ -461,6 +461,12 @@ body:has(.sheet.on) .nav{opacity:0;visibility:hidden;pointer-events:none}
 .nav.hid{opacity:0;visibility:hidden;pointer-events:none}
 .nav.solid.pst{background:color-mix(in srgb,var(--cream) 94%,transparent)}
 .menu.lst .mbar{top:calc(var(--navh,70px) - 1px)}
+
+/* botões: o texto quebra em duas linhas, nunca é cortado; preço sempre inteiro */
+.add:disabled #addl{text-align:center}
+.mlb{white-space:normal;line-height:1.2;max-width:46%;padding-block:8px;text-align:center}
+.go,.send,.trpb{text-align:center;line-height:1.25;padding:10px 16px}
+.opt.pay small{white-space:normal}
 </style>
 </head>
 <body>
@@ -608,7 +614,7 @@ body:has(.sheet.on) .nav{opacity:0;visibility:hidden;pointer-events:none}
 
     <section class="st" data-st="3" hidden>
       <div class="pays" id="pays" role="group" aria-label="Forma de pagamento">
-        <button type="button" class="opt pay" data-p="pix" aria-pressed="true"><b>Pix</b><small>QR Code na hora, aprovação imediata</small></button>
+        <button type="button" class="opt pay" data-p="pix" aria-pressed="true"><b>Pix</b><small>QR Code ou copia e cola, na hora</small></button>
         <button type="button" class="opt pay" data-p="cartao_online" aria-pressed="false"><b>Cartão pelo cardápio</b><small>Crédito ou débito, pago agora</small></button>
         <button type="button" class="opt pay" data-p="cartao_entrega" aria-pressed="false"><b id="ceT">Cartão na entrega</b><small>Maquininha de crédito ou débito</small></button>
         <button type="button" class="opt pay" data-p="dinheiro" aria-pressed="false"><b>Dinheiro</b><small id="dnT">Pago na entrega</small></button>
