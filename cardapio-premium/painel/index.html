@@ -303,7 +303,7 @@ function draw(){
   const hj=PED.filter(p=>hoje(p.criado_em)&&p.status!=='cancelado'),fat=hj.reduce((s,p)=>s+ +p.total,0);
   const ags=PED.filter(p=>p.agendado_para&&new Date(p.agendado_para)>new Date()&&!['concluido','cancelado'].includes(p.status)).length;
   $('kp').innerHTML=[['Pedidos hoje',hj.length],['Vendido hoje',brl(fat)],['Ticket médio',brl(hj.length?fat/hj.length:0)],['Agendados',ags]].map(k=>`<div class="kpi"><small>${k[0]}</small><b>${esc(k[1])}</b></div>`).join('');
-  const by=COLS.map(c=>vis.filter(p=>c[2].includes(p.status)).sort((a,b)=>c[0]==='fim'?new Date(b.atualizado_em)-new Date(a.atualizado_em):(new Date(a.agendado_para||a.criado_em)-new Date(b.agendado_para||b.criado_em))));
+  const by=COLS.map(c=>vis.filter(p=>c[2].includes(p.status)).sort((a,b)=>new Date(b.criado_em)-new Date(a.criado_em)||b.numero-a.numero));
   $('tabs').innerHTML=COLS.map((c,i)=>`<button type="button" data-t="${c[0]}" aria-pressed="${tab===c[0]}">${c[1]}<span>${by[i].length}</span></button>`).join('');
   $('bd').innerHTML=COLS.map((c,i)=>`<section class="col ${tab===c[0]?'on':''}"><h2>${c[1]}<span>${by[i].length}</span></h2>${by[i].map(p=>card(p)).join('')||'<p class="emp">Nenhum pedido aqui.</p>'}${c[0]==='fim'?'<p class="hint">Pedidos de outros dias ficam no <button type="button" class="lnk" data-ir="his">Histórico</button>.</p>':''}</section>`).join('');
 }
@@ -571,7 +571,7 @@ function drawHis(){
   $('hF').innerHTML=HFS.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${HF===f[0]}">${f[1]}<span>${HP.filter(f[2]).length}</span></button>`).join('');
   const q=$('hQ').value.trim().toLowerCase().replace(/^#/,''),fn=HFS.find(f=>f[0]===HF)[2];
   const L=HP.filter(fn).filter(p=>!q||String(p.numero)===q||String(p.cliente_nome||'').toLowerCase().includes(q));
-  $('hL').innerHTML=L.map(p=>card(p,true)).join('')||`<p class="emp">${HP.length?'Nenhum pedido com esse filtro.':'Nenhum pedido '+(HPOR==='entrega'?'para entregar ou retirar':'feito')+' neste dia.'}</p>`}
+  $('hL').innerHTML=L.slice().sort((a,b)=>new Date(b.criado_em)-new Date(a.criado_em)||b.numero-a.numero).map(p=>card(p,true)).join('')||`<p class="emp">${HP.length?'Nenhum pedido com esse filtro.':'Nenhum pedido '+(HPOR==='entrega'?'para entregar ou retirar':'feito')+' neste dia.'}</p>`}
 $('hD').addEventListener('change',()=>{if($('hD').value){HD=$('hD').value;carregaHis()}});
 $('hP').onclick=()=>{HD=diaMais(HD,-1);carregaHis()};
 $('hNx').onclick=()=>{HD=diaMais(HD,1);carregaHis()};
