@@ -908,7 +908,9 @@ function diasUI(){const ds=diasDisp();if(!ds.includes(ck.dia))ck.dia=ds[0]||'';
   $('dias').innerHTML=ds.map(s=>{const f=fdia(s);return `<button type="button" data-dia="${s}" aria-pressed="${s===ck.dia}" aria-label="${esc(f.l)}"><small>${esc(f.w)}</small><b>${esc(f.n)}</b><small>${esc(f.m)}</small></button>`}).join('');
   const prev=$('hr').value,hs=ck.dia?slots(ck.dia):[];$('hr').innerHTML=hs.map(h=>`<option${h===prev?' selected':''}>${h}</option>`).join('')}
 $('dias').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ck.dia=b.dataset.dia;diasUI()});
-$('rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('rec'),b);ck.rec=b.dataset.r;$('entW').hidden=ck.rec!=='ent';$('retW').hidden=ck.rec==='ent';$('ceT').textContent=ck.rec==='ent'?'Cartão na entrega':'Cartão na retirada';$('dnT').textContent=ck.rec==='ent'?'Pago na entrega':'Pago na retirada';prep2();sumHTML('sum2',2);$('er2').hidden=true});
+function recLbl(){const e=ck.rec==='ent';$('ceT').textContent=e?'Cartão na entrega':'Cartão na retirada';$('dnT').textContent=e?'Pago na entrega':'Pago na retirada'}
+recLbl();
+$('rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('rec'),b);ck.rec=b.dataset.r;$('entW').hidden=ck.rec!=='ent';$('retW').hidden=ck.rec==='ent';recLbl();prep2();sumHTML('sum2',2);$('er2').hidden=true});
 $('qd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;press($('qd'),b);ck.qd=b.dataset.q;prep2()});
 $('bai').addEventListener('change',()=>{sumHTML('sum2',2);$('er2').hidden=true});
 $('tel').addEventListener('input',()=>{let d=telD().slice(0,11),v=d;if(d.length>2)v='('+d.slice(0,2)+') '+d.slice(2);if(d.length>7)v='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);$('tel').value=v});
@@ -976,7 +978,7 @@ function showDone(){if(!ULT)return ckGo(1);$('dn').textContent='Pedido nº '+ULT
 // trocar a forma de pagamento depois de enviar, enquanto a loja não aceitou
 let pay2='';
 function trpUI(st){if(!ULT)return;ULT.st=st;const pode=st==='novo';$('trpW').hidden=!pode;if(!pode)$('trpF').hidden=true;$('payNo').hidden=pode||['concluido','cancelado'].includes(st)}
-$('trpB').onclick=()=>{$('pays2').innerHTML=$('pays').innerHTML.replace(/ id="[^"]*"/g,'');pay2=ULT.pay;[...$('pays2').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===pay2));$('trW2').hidden=pay2!=='dinheiro';$('tr2').value='';$('er4').hidden=true;$('trpF').hidden=false;$('trpB').hidden=true;$('trpF').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('trpB').onclick=()=>{$('pays2').innerHTML=$('pays').innerHTML.replace(/ id="[^"]*"/g,'');{const e=ULT.tipo==='entrega',b2=$('pays2');const c=b2.querySelector('[data-p=cartao_entrega] b'),d=b2.querySelector('[data-p=dinheiro] small');if(c)c.textContent=e?'Cartão na entrega':'Cartão na retirada';if(d)d.textContent=e?'Pago na entrega':'Pago na retirada'}pay2=ULT.pay;[...$('pays2').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===pay2));$('trW2').hidden=pay2!=='dinheiro';$('tr2').value='';$('er4').hidden=true;$('trpF').hidden=false;$('trpB').hidden=true;$('trpF').scrollIntoView({block:'nearest',behavior:'smooth'})};
 $('trpX').onclick=()=>{$('trpF').hidden=true;$('trpB').hidden=false};
 $('pays2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('pays2'),b);pay2=b.dataset.p;$('trW2').hidden=pay2!=='dinheiro';$('er4').hidden=true});
 $('trpS').onclick=async()=>{if(!ULT||ck.busy)return;const b=$('trpS');
