@@ -431,7 +431,12 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 @media (max-width:420px){.mrow{flex-wrap:wrap}.mrow .mlb{flex:1 1 100%;min-height:44px}}
 .mback{display:block;margin:18px auto 0;min-height:46px;padding:0 20px;border-radius:99px;border:1.5px solid var(--choc);background:#fff;color:var(--choc);font-weight:800;font-size:14.5px}
 .mback[hidden]{display:none}
-.mcats[hidden],#mlist[hidden],.payb [hidden]{display:none!important}
+.mcats[hidden],#mlist[hidden],.mfil [hidden],.payb [hidden]{display:none!important}
+.mfil{display:flex;gap:8px;flex-wrap:wrap}
+.mfil button{flex:1 1 0;min-height:44px;padding:0 14px;border-radius:99px;font-weight:900;font-size:14.5px;border:2px solid currentColor;background:#fff}
+.mfil .fpro{color:#a3242f}.mfil .ftop{color:#7a4b00}
+.mfil .fpro[aria-pressed=true]{background:#a3242f;color:#fff;border-color:#a3242f}
+.mfil .ftop[aria-pressed=true]{background:#F7C948;color:#2B1A12;border-color:#2B1A12}
 </style>
 </head>
 <body>
@@ -478,7 +483,7 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 <div class="ruffle" aria-hidden="true"></div>
 <section class="menu" id="menu" aria-labelledby="mnT">
   <div class="mhd"><h2 id="mnT">Cardápio</h2><div class="mst" id="mst"></div></div>
-  <div class="mbar" id="mbar"><div class="mrow"><label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="q" type="search" placeholder="Buscar: brownie, Nutella, morango…" aria-label="Buscar no cardápio" autocomplete="off"></label><button type="button" class="mlb" id="mlB" aria-controls="mlist" aria-expanded="false">Ver tudo em lista</button></div><nav class="mcats" id="mcats" aria-label="Categorias" hidden></nav></div>
+  <div class="mbar" id="mbar"><div class="mrow"><label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="q" type="search" placeholder="Buscar: brownie, Nutella, morango…" aria-label="Buscar no cardápio" autocomplete="off"></label><button type="button" class="mlb" id="mlB" aria-controls="mlist" aria-expanded="false">Ver tudo em lista</button></div><nav class="mfil" id="mfil" aria-label="Atalhos"><button type="button" class="fpro" data-f="promo" aria-pressed="false">% Promoções</button><button type="button" class="ftop" data-f="top" aria-pressed="false">★ Mais pedidos</button></nav><nav class="mcats" id="mcats" aria-label="Categorias" hidden></nav></div>
   <div id="mlist" hidden></div>
   <p class="mvz" id="mvz" hidden></p>
   <button type="button" class="mback" id="mBk" hidden>← Voltar para a vitrine</button>
@@ -1032,16 +1037,22 @@ function rowHTML(it){const x=it.x,bs=[];
   return `<button type="button" class="mi${x.esgotado?' off':''}" data-n="${it.n}" data-d="${it.d}"><span class="mt"><b>${esc(x.nome)}</b>${bs.length?`<span class="bs">${bs.join('')}</span>`:''}<small>${esc(x.desc||'')}</small>
     <span class="mp">${x.precoDe?`<s>${esc(brl(x.precoDe))}</s>`:''}<b class="price">${esc(brl(x.preco))}</b>${OP(x).length?'<em>personalize</em>':''}</span></span>
     <span class="mim" style="--c:${esc(x.fundo||'#eee')}"><img src="${imgU(x)}" alt="" loading="lazy"></span></button>`}
-let LST=false;
-function lista(){const qt=$('q').value.trim(),q=nrm(qt),on=LST||!!q;let h='',n=0;
-  if(on)CFG.telas.forEach((t,ti)=>{const its=ITEMS.filter(i=>i.n===ti&&(!q||nrm(i.x.nome+' '+(i.x.desc||'')+' '+t.nome+' '+(i.x.selo||'')).includes(q)));n+=its.length;
+let LST=false,FIL='';
+const FOK={promo:x=>pct(x)>0&&!x.esgotado,top:x=>!!x.destaque};
+function lista(){const qt=$('q').value.trim(),q=nrm(qt),on=LST||!!q||!!FIL;let h='',n=0;
+  if(on)CFG.telas.forEach((t,ti)=>{const its=ITEMS.filter(i=>i.n===ti&&(!FIL||FOK[FIL](i.x))&&(!q||nrm(i.x.nome+' '+(i.x.desc||'')+' '+t.nome+' '+(i.x.selo||'')).includes(q)));n+=its.length;
     if(its.length)h+=`<div class="mgrp" id="mg-${esc(t.id)}" data-t="${ti}"><h3>${esc(t.nome)}<span>${its.length}</span></h3>${its.map(rowHTML).join('')}</div>`});
-  $('mlist').innerHTML=h;$('mlist').hidden=!on;$('mvz').hidden=!(on&&!n);$('mvz').textContent=on&&!n?'Nada encontrado para “'+qt+'”. Tente outra palavra.':'';
-  $('mcats').hidden=!LST||!!q;$('mBk').hidden=!on;$('menu').classList.toggle('lst',on);
+  $('mlist').innerHTML=h;$('mlist').hidden=!on;$('mvz').hidden=!(on&&!n);
+  $('mvz').textContent=on&&!n?(qt?'Nada encontrado para “'+qt+'”'+(FIL?' nesse filtro':'')+'. Tente outra palavra.':FIL==='promo'?'Nenhum item em promoção agora.':'Nenhum item marcado como mais pedido.'):'';
+  $('mcats').hidden=!LST||!!q||!!FIL;$('mBk').hidden=!on;$('menu').classList.toggle('lst',on);
+  [...$('mfil').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===FIL));
+  $('mfil').querySelector('[data-f=promo]').hidden=!ITEMS.some(i=>FOK.promo(i.x));$('mfil').querySelector('[data-f=top]').hidden=!ITEMS.some(i=>FOK.top(i.x));
   $('mlB').textContent=LST?'Voltar para a vitrine':'Ver tudo em lista';$('mlB').setAttribute('aria-expanded',LST)}
 function topMenu(){const m=$('menu');scrollTo({top:m.getBoundingClientRect().top+scrollY-navH(),behavior:'smooth'})}
 function abreLista(){if(LST)return;LST=true;try{history.pushState({lst:1},'')}catch(e){}lista();topMenu()}
-function fechaLista(viaBack){const era=LST||$('q').value;LST=false;$('q').value='';lista();if(!viaBack&&history.state&&history.state.lst)try{history.back()}catch(e){}if(era&&!viaBack)topMenu()}
+function fechaLista(viaBack){const era=LST||$('q').value||FIL;LST=false;FIL='';$('q').value='';lista();if(!viaBack&&history.state&&history.state.lst)try{history.back()}catch(e){}if(era&&!viaBack)topMenu()}
+$('mfil').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;
+  if(FIL===f){FIL='';lista();return}FIL=f;if(!LST){abreLista()}else{lista();topMenu()}});
 $('mlB').onclick=()=>LST?fechaLista():abreLista();
 $('mBk').onclick=()=>fechaLista();
 addEventListener('popstate',()=>{if(LST)fechaLista(true)});
