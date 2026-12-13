@@ -3,7 +3,7 @@
 // copie a pasta, troque as imagens em img/ e edite só este arquivo.
 window.CARDAPIO = {
   id: 'doceria-premium',
-  nome: 'Doce Exemplo',            // nome padrão; ?loja=Nome no link troca no topo, no rodapé e na mensagem
+  nome: 'Doce Premium',            // nome padrão; ?loja=Nome no link troca no topo, no rodapé e na mensagem
   subtitulo: 'Doceria',           // aparece embaixo do nome padrão
   subtituloLoja: 'Cardápio digital', // aparece embaixo quando o nome vem pelo link
   whatsapp: '5562994024674',      // pedidos de teste vão para o Renato
@@ -40,7 +40,7 @@ window.CARDAPIO = {
     ['Entrega', 'Entregamos na região, com taxa conforme o bairro. Ou retire na loja.']
   ],
   // url vazio: o botão mostra a dica em vez de abrir um perfil
-  instagram: { usuario: '@doceexemplo', url: '', dica: 'Aqui entra o Instagram da sua loja.' },
+  instagram: { usuario: '@docepremium', url: '', dica: 'Aqui entra o Instagram da sua loja.' },
   // No carrinho: data a partir de hoje + forma de receber
   pedido: { diasMinimos: 0, retirada: 'Retirar na loja', entrega: 'Entrega' },
   // Seção final para o dono do negócio (sai no rodapé)
@@ -106,7 +106,7 @@ window.CARDAPIO = {
     // Banco gratuito (Supabase). A chave publicável só cria pedido e consulta o próprio pedido; o painel pede senha.
     supabase: { url: 'https://pyegiafmaedrgoklqbtt.supabase.co', chave: 'sb_publishable_r4ScrQXRb_PXm-BaqNpcLw_q0D-X1ax' },
     // Pix de EXEMPLO: chave aleatória inventada. Troque pela chave da loja no cardápio de verdade.
-    pix: { chave: '865c5504-92e0-475e-ae1f-784c704a58ab', nome: 'DOCE EXEMPLO', cidade: 'GOIANIA', exemplo: true },
+    pix: { chave: '865c5504-92e0-475e-ae1f-784c704a58ab', nome: 'DOCE PREMIUM', cidade: 'GOIANIA', exemplo: true },
     // 0 = domingo ... 6 = sábado
     horario: { dias: [2, 3, 4, 5, 6], abre: '09:00', fecha: '18:00', intervalo: 30, preparoMin: 40, diasParaFrente: 14,
       fechado: ['12-25', '01-01'] }, // feriados (mês-dia) sem pedidos
@@ -121,7 +121,7 @@ window.CARDAPIO = {
     ],
     dicaCupom: 'Na prévia, teste os cupons BEMVINDO10 e DOCE5.',
     // Rodapé: dados da empresa (de exemplo na prévia)
-    empresa: { nome: 'Doce Exemplo Confeitaria (dados de exemplo)', cnpj: '00.000.000/0001-00', endereco: 'Rua de Exemplo, 123, Setor Bueno, Goiânia - GO' },
+    empresa: { nome: 'Doce Premium Confeitaria (dados de exemplo)', cnpj: '00.000.000/0001-00', endereco: 'Rua de Exemplo, 123, Setor Bueno, Goiânia - GO' },
     painel: 'painel/'
   }
 };
