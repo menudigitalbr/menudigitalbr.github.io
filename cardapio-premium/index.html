@@ -437,6 +437,13 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 .mfil .fpro{color:#a3242f}.mfil .ftop{color:#7a4b00}
 .mfil .fpro[aria-pressed=true]{background:#a3242f;color:#fff;border-color:#a3242f}
 .mfil .ftop[aria-pressed=true]{background:#F7C948;color:#2B1A12;border-color:#2B1A12}
+
+/* etiquetas na mesma cor dos botões: Mais pedido amarelo, Promoção vermelho */
+.bs .tp,.seg .hot:not(.so):not(.nw),.hotb{background:#F7C948;color:#2B1A12;box-shadow:inset 0 0 0 1.5px #2B1A12}
+.seg .hot:not(.so):not(.nw)::before{content:"★ "}
+.bs .pc{background:#a3242f;color:#fff}
+.nav{transition:background-color .25s,box-shadow .25s}
+.nav.solid{background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 #3E24191a}
 </style>
 </head>
 <body>
@@ -1033,7 +1040,7 @@ function addDireto(n,d,o,ob,q){const p=P[n],s={s:[],d,o:o||{},ob:ob||''},name=p.
 // ---- lista completa com busca e categorias ----
 const pct=x=>x.precoDe?Math.round((1-x.preco/x.precoDe)*100):0;
 function rowHTML(it){const x=it.x,bs=[];
-  if(x.esgotado)bs.push('<i class="so">Esgotado</i>');else{if(x.selo)bs.push(`<i class="nw">${esc(x.selo)}</i>`);if(x.destaque)bs.push('<i>Mais pedido</i>');if(pct(x)>0)bs.push(`<i class="pc">−${pct(x)}%</i>`)}
+  if(x.esgotado)bs.push('<i class="so">Esgotado</i>');else{if(x.selo)bs.push(`<i class="nw">${esc(x.selo)}</i>`);if(x.destaque)bs.push('<i class="tp">★ Mais pedido</i>');if(pct(x)>0)bs.push(`<i class="pc">Promoção −${pct(x)}%</i>`)}
   return `<button type="button" class="mi${x.esgotado?' off':''}" data-n="${it.n}" data-d="${it.d}"><span class="mt"><b>${esc(x.nome)}</b>${bs.length?`<span class="bs">${bs.join('')}</span>`:''}<small>${esc(x.desc||'')}</small>
     <span class="mp">${x.precoDe?`<s>${esc(brl(x.precoDe))}</s>`:''}<b class="price">${esc(brl(x.preco))}</b>${OP(x).length?'<em>personalize</em>':''}</span></span>
     <span class="mim" style="--c:${esc(x.fundo||'#eee')}"><img src="${imgU(x)}" alt="" loading="lazy"></span></button>`}
@@ -1137,6 +1144,9 @@ $('rsend').onclick=async()=>{if(!nota||!ULT)return;const b=$('rsend');b.disabled
     $('rfm').hidden=true;$('rok').hidden=false;nota=0;$('rcm').value='';[...$('stars').children].forEach(x=>x.setAttribute('aria-pressed','false'))}
   catch(e){$('rmsg').hidden=false;$('rmsg').textContent='Não deu para enviar agora. Tente de novo.'}
   b.disabled=!nota;b.textContent='Enviar avaliação'};
+
+/* barra do topo sólida fora da vitrine de cima, para a busca e a sacola não ficarem por cima do conteúdo */
+(()=>{const nv=document.querySelector('.nav'),st=$('stage');const f=()=>nv.classList.toggle('solid',!!st&&scrollY>st.offsetHeight-nv.offsetHeight-4);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
 const open=()=>{bag();$('sheet').classList.add('on');ckGo(!cart.length&&ULT?4:(ck.st===4?1:ck.st));document.body.style.overflow='hidden';$('shX').focus()};
 const close=()=>{$('sheet').classList.remove('on');document.body.style.overflow=''};
 $('bagBtn').onclick=open;$('barBtn').onclick=open;$('shX').onclick=close;$('shBg').onclick=close;
