@@ -180,6 +180,7 @@ body.trava{overflow:hidden}
 .gad{display:grid;gap:8px}
 .fe{margin:4px 0;padding:10px 12px;border-radius:12px;background:#a3242f14;color:#a3242f;font-weight:800}
 .fbar{display:flex;gap:10px;flex-wrap:wrap}.fbar .save{flex:1;min-width:160px;padding:0 18px}
+.fbar .fe{flex:1 0 100%;margin:0}
 .fbar.fix{position:sticky;bottom:-18px;background:var(--cream);padding:12px 0 14px;margin-top:6px;border-top:1px solid var(--line)}
 .dlk{justify-self:center;display:inline-flex;align-items:center;gap:6px;color:#a3242f;font-weight:800;min-height:44px;padding:0 12px;margin-top:4px;border-radius:10px}
 
@@ -434,8 +435,7 @@ function abreProd(ci,ii){const t=MENU[ci],x=ii>=0?clone(t.itens[ii]):{id:novoId(
     <button type="button" class="tg esg" data-t="esgotado" aria-pressed="${!!x.esgotado}">Esgotado</button><button type="button" class="tg ocu" data-t="oculto" aria-pressed="${!!x.oculto}">Esconder do cardápio</button></div>
    <span class="lb">Opções e adicionais <small>(sabor, recheio, tamanho, extras)</small></span><div id="gL"></div>
    <div class="gad"><button type="button" class="addo" data-o="gad">+ Novo grupo de opções</button><select id="gC" aria-label="Copiar as opções de outro produto"></select></div>
-   <p class="fe" id="fE" hidden></p>
-   <div class="fbar fix"><button type="submit" class="save" id="pS">${ii>=0?'Salvar':'Criar produto'}</button><button type="button" class="tg" data-x>Cancelar</button></div>
+   <div class="fbar fix"><p class="fe" id="fE" hidden></p><button type="submit" class="save" id="pS">${ii>=0?'Salvar':'Criar produto'}</button><button type="button" class="tg" data-x>Cancelar</button></div>
    ${ii>=0?'<button type="button" class="dlk" id="pX">'+ICO.del+'Apagar este produto</button>':''}</form>`);
   const ed=$('ed');ed.querySelector('[data-x]').onclick=fecha;drawGrupos();
   const cnt=()=>{$('pDc').textContent=$('pD').value.length+' de 200'};cnt();$('pD').oninput=cnt;
@@ -475,17 +475,17 @@ async function exporta(){const cv=$('cv');let b=await blobDe(cv,'image/webp',.82
   if(!b)return erroF('Não deu para preparar a foto. Tente outra.');
   FORM.blob=b;$('crp').hidden=true;$('fPv').innerHTML=`<img src="${URL.createObjectURL(b)}" alt="">`;$('fPv').classList.add('nova');
   const l=$('ed').querySelector('.fbtn');l.innerHTML=ICO.cam+'Trocar foto'}
-function erroF(t){$('fE').hidden=false;$('fE').textContent=t;$('fE').scrollIntoView({block:'nearest'})}
+function erroF(t,el){$('fE').hidden=false;$('fE').textContent=t;if(el){el.scrollIntoView({block:'center',behavior:'smooth'});if(el.focus&&el.tagName!=='DIV')el.focus({preventScroll:true})}else $('fE').scrollIntoView({block:'nearest'})}
 function b64(b){return new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=j;f.readAsDataURL(b)})}
 async function sobeFoto(b){const j=await fetch(SB.url+'/functions/v1/foto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({loja:LID,senha:PW,tipo:b.type,b64:await b64(b)})}).then(r=>r.json()).catch(()=>null);
   if(!j||!j.ok){if(j&&(j.erro==='senha'||j.erro==='bloqueado')){sair('Entre de novo.');throw {t:'Entre de novo.'}}throw {t:'A foto não subiu. Confira a internet e tente de novo.'}}return j.url}
 async function salvaProd(){const F=FORM,x=F.x,ed=$('ed'),on=k=>ed.querySelector(`[data-t=${k}]`).getAttribute('aria-pressed')==='true';
   $('fE').hidden=true;
   const nome=$('pN').value.trim(),preco=num($('pP').value),de=num($('pA').value),g=lerGrupos();
-  if(!nome)return erroF('Escreva o nome do produto.');
-  if(preco==null||preco<0||preco>10000)return erroF('Ponha o preço do produto.');
-  if(de!=null&&de<=preco)return erroF('O preço antigo precisa ser maior que o preço. Ou deixe em branco.');
-  if(!x.img&&!F.blob)return erroF('Escolha uma foto do produto.');
+  if(!nome)return erroF('Escreva o nome do produto.',$('pN'));
+  if(preco==null||preco<0||preco>10000)return erroF('Ponha o preço do produto.',$('pP'));
+  if(de!=null&&de<=preco)return erroF('O preço antigo precisa ser maior que o preço. Ou deixe em branco.',$('pA'));
+  if(!x.img&&!F.blob)return erroF('Escolha uma foto do produto.',ed.querySelector('.fto')||ed.querySelector('.edw'));
   for(const gr of g){gr.itens=gr.itens.filter(o=>o[0]);
     if(!gr.nome)return erroF('Dê um nome a cada grupo de opções, ou remova o grupo.');
     if(!gr.itens.length)return erroF('O grupo “'+gr.nome+'” precisa de pelo menos uma opção.');
