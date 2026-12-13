@@ -410,6 +410,17 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 #trpF .go{margin-top:12px}
 
 .ultb{display:block;width:100%;text-align:left;font-weight:800;color:var(--choc);margin:8px 0 0}
+/* vitrine primeiro: lista só na busca ou em "Ver tudo em lista" */
+.menu:not(.lst){padding-bottom:6px}
+.menu:not(.lst) .mhd h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.menu:not(.lst) .mbar{position:static;margin-top:10px}
+.mrow{display:flex;gap:8px;align-items:center}
+.mrow .srch{flex:1;min-width:0}
+.mlb{flex:none;min-height:50px;padding:0 16px;border-radius:99px;border:1.5px solid var(--choc);background:var(--choc);color:var(--cream);font-weight:800;font-size:14px;white-space:nowrap}
+.menu.lst .mlb{background:#fff;color:var(--choc)}
+@media (max-width:420px){.mrow{flex-wrap:wrap}.mrow .mlb{flex:1 1 100%;min-height:44px}}
+.mback{display:block;margin:18px auto 0;min-height:46px;padding:0 20px;border-radius:99px;border:1.5px solid var(--choc);background:#fff;color:var(--choc);font-weight:800;font-size:14.5px}
+.mback[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -456,9 +467,10 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 <div class="ruffle" aria-hidden="true"></div>
 <section class="menu" id="menu" aria-labelledby="mnT">
   <div class="mhd"><h2 id="mnT">Cardápio</h2><div class="mst" id="mst"></div></div>
-  <div class="mbar" id="mbar"><label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="q" type="search" placeholder="Buscar: brownie, Nutella, morango…" aria-label="Buscar no cardápio" autocomplete="off"></label><nav class="mcats" id="mcats" aria-label="Categorias"></nav></div>
-  <div id="mlist"></div>
+  <div class="mbar" id="mbar"><div class="mrow"><label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="q" type="search" placeholder="Buscar: brownie, Nutella, morango…" aria-label="Buscar no cardápio" autocomplete="off"></label><button type="button" class="mlb" id="mlB" aria-controls="mlist" aria-expanded="false">Ver tudo em lista</button></div><nav class="mcats" id="mcats" aria-label="Categorias" hidden></nav></div>
+  <div id="mlist" hidden></div>
   <p class="mvz" id="mvz" hidden></p>
+  <button type="button" class="mback" id="mBk" hidden>← Voltar para a vitrine</button>
 </section>
 <section class="counter" id="vitrine">
   <h2>VITRINE</h2>
@@ -996,15 +1008,24 @@ function rowHTML(it){const x=it.x,bs=[];
   return `<button type="button" class="mi${x.esgotado?' off':''}" data-n="${it.n}" data-d="${it.d}"><span class="mt"><b>${esc(x.nome)}</b>${bs.length?`<span class="bs">${bs.join('')}</span>`:''}<small>${esc(x.desc||'')}</small>
     <span class="mp">${x.precoDe?`<s>${esc(brl(x.precoDe))}</s>`:''}<b class="price">${esc(brl(x.preco))}</b>${OP(x).length?'<em>personalize</em>':''}</span></span>
     <span class="mim" style="--c:${esc(x.fundo||'#eee')}"><img src="${imgU(x)}" alt="" loading="lazy"></span></button>`}
-function lista(){const q=nrm($('q').value.trim());let h='',n=0;
-  CFG.telas.forEach((t,ti)=>{const its=ITEMS.filter(i=>i.n===ti&&(!q||nrm(i.x.nome+' '+(i.x.desc||'')+' '+t.nome+' '+(i.x.selo||'')).includes(q)));n+=its.length;
+let LST=false;
+function lista(){const qt=$('q').value.trim(),q=nrm(qt),on=LST||!!q;let h='',n=0;
+  if(on)CFG.telas.forEach((t,ti)=>{const its=ITEMS.filter(i=>i.n===ti&&(!q||nrm(i.x.nome+' '+(i.x.desc||'')+' '+t.nome+' '+(i.x.selo||'')).includes(q)));n+=its.length;
     if(its.length)h+=`<div class="mgrp" id="mg-${esc(t.id)}" data-t="${ti}"><h3>${esc(t.nome)}<span>${its.length}</span></h3>${its.map(rowHTML).join('')}</div>`});
-  $('mlist').innerHTML=h;$('mvz').hidden=!!n;$('mvz').textContent=n?'':'Nada encontrado para “'+$('q').value.trim()+'”. Tente outra palavra.';$('mcats').hidden=!!q}
+  $('mlist').innerHTML=h;$('mlist').hidden=!on;$('mvz').hidden=!(on&&!n);$('mvz').textContent=on&&!n?'Nada encontrado para “'+qt+'”. Tente outra palavra.':'';
+  $('mcats').hidden=!LST||!!q;$('mBk').hidden=!on;$('menu').classList.toggle('lst',on);
+  $('mlB').textContent=LST?'Voltar para a vitrine':'Ver tudo em lista';$('mlB').setAttribute('aria-expanded',LST)}
+function topMenu(){const m=$('menu');scrollTo({top:m.getBoundingClientRect().top+scrollY-navH(),behavior:'smooth'})}
+function abreLista(){if(LST)return;LST=true;try{history.pushState({lst:1},'')}catch(e){}lista();topMenu()}
+function fechaLista(viaBack){const era=LST||$('q').value;LST=false;$('q').value='';lista();if(!viaBack&&history.state&&history.state.lst)try{history.back()}catch(e){}if(era&&!viaBack)topMenu()}
+$('mlB').onclick=()=>LST?fechaLista():abreLista();
+$('mBk').onclick=()=>fechaLista();
+addEventListener('popstate',()=>{if(LST)fechaLista(true)});
 $('mcats').innerHTML=CFG.telas.map((t,i)=>`<button type="button" data-mc="${esc(t.id)}" aria-pressed="${i===0}">${esc(t.nome)}</button>`).join('');
 $('mcats').addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b)return;const g=$('mg-'+b.dataset.mc);if(g)scrollTo({top:g.getBoundingClientRect().top+scrollY-($('mbar').offsetHeight+navH()+8),behavior:'smooth'})});
 $('mlist').addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;abrir(+b.dataset.n,+b.dataset.d)});
 $('q').addEventListener('input',lista);
-$('sbtn').onclick=()=>{const m=$('menu');scrollTo({top:m.getBoundingClientRect().top+scrollY-navH(),behavior:'smooth'});setTimeout(()=>$('q').focus({preventScroll:true}),450)};
+$('sbtn').onclick=()=>{topMenu();setTimeout(()=>$('q').focus({preventScroll:true}),450)};
 const navH=()=>document.querySelector('.nav').offsetHeight;
 function catAtiva(){const top=navH()+$('mbar').offsetHeight+20;let on=null;document.querySelectorAll('.mgrp').forEach(g=>{if(g.getBoundingClientRect().top<=top)on=g.id.slice(3)});
   if(!on){const f=document.querySelector('.mgrp');on=f&&f.id.slice(3)}
