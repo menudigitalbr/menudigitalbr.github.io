@@ -95,7 +95,8 @@ window.CARDAPIO = {
     // Pix de EXEMPLO: chave aleatória inventada. Troque pela chave da loja no cardápio de verdade.
     pix: { chave: '865c5504-92e0-475e-ae1f-784c704a58ab', nome: 'DOCE EXEMPLO', cidade: 'GOIANIA', exemplo: true },
     // 0 = domingo ... 6 = sábado
-    horario: { dias: [2, 3, 4, 5, 6], abre: '09:00', fecha: '18:00', intervalo: 30, preparoMin: 40, diasParaFrente: 14 },
+    horario: { dias: [2, 3, 4, 5, 6], abre: '09:00', fecha: '18:00', intervalo: 30, preparoMin: 40, diasParaFrente: 14,
+      fechado: ['12-25', '01-01'] }, // feriados (mês-dia) sem pedidos
     retirada: { endereco: 'Rua de Exemplo, 123, Setor Bueno', tempo: 'Pronto em cerca de 40 minutos' },
     entrega: { minimo: 30, tempo: '50 a 70 minutos', bairros: [
       ['Setor Bueno', 6], ['Setor Marista', 7], ['Setor Oeste', 7], ['Setor Sul', 8], ['Centro', 8], ['Jardim América', 9],
