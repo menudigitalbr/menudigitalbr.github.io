@@ -485,6 +485,9 @@ body:has(.sheet.on) .nav{opacity:0;visibility:hidden;pointer-events:none}
  .bar{left:4vw;width:min(400px,calc(50vw - 4vw - 240px));transform:translateY(130%)}
  .bar.on{transform:none}
 }
+
+/* fotos enviadas pelo painel: quadradas, cantos arredondados */
+img[src*="/storage/v1/object/public/"]{border-radius:22px;object-fit:cover;aspect-ratio:1/1}
 </style>
 </head>
 <body>
@@ -700,22 +703,26 @@ body:has(.sheet.on) .nav{opacity:0;visibility:hidden;pointer-events:none}
 
 <script>
 // Estado da loja vindo do painel (preço, preço antigo, esgotado, oculto, pausa, frete grátis) e avaliações.
-// Aplica no config antes de montar a página; se o banco demorar mais de 1,5 s, usa a última cópia salva no aparelho.
+// Aplica no config antes de montar a página; se o banco demorar mais de 2,5 s, usa a última cópia salva no aparelho.
 (function(){
   var C=window.CARDAPIO,L=C.loja||{},SB=L.supabase||{},K='premium-'+C.id+'-estado',done=false;
-  C.telas.forEach(function(t){t.itens.forEach(function(x){x.id=x.id||x.img;if(!x.opcoes&&t.opcoes)x.opcoes=t.opcoes})});
+  function prep(){C.telas.forEach(function(t){if(!t.palavra)t.palavra=String(t.nome||'').toUpperCase().slice(0,12);
+    t.itens.forEach(function(x){x.id=x.id||x.img;if(!x.opcoes&&t.opcoes)x.opcoes=t.opcoes;if(!x.opcoes||!x.opcoes.length)delete x.opcoes;if(!x.selo)delete x.selo})})}
+  prep();
   function aplicar(E){
+    // Cardápio editado no painel: substitui o do arquivo de configuração
+    if(E&&Array.isArray(E.telas)&&E.telas.length){C.telas=JSON.parse(JSON.stringify(E.telas));prep()}
     var it=(E&&E.itens)||{};
     C.telas.forEach(function(t){t.itens=t.itens.filter(function(x){var o=it[x.id];if(!o)return true;
       if(o.preco!=null)x.preco=+o.preco;x.precoDe=o.preco_de!=null?+o.preco_de:null;x.esgotado=!!o.esgotado;return !o.oculto})});
-    C.telas.forEach(function(t){t.itens.forEach(function(x){if(!(x.precoDe>x.preco))x.precoDe=null})});
+    C.telas.forEach(function(t){t.itens=t.itens.filter(function(x){return !x.oculto});t.itens.forEach(function(x){if(!(x.precoDe>x.preco))x.precoDe=null})});
     C.telas=C.telas.filter(function(t){return t.itens.length});
     var lj=(E&&E.loja)||{};L.pausada=!!lj.pausada;L.avisoPausa=lj.aviso||'';
     if(lj.frete_gratis!=null&&L.entrega)L.entrega.gratisAcima=+lj.frete_gratis;
     L.aval=(E&&E.aval)||null}
   function boot(E){if(done)return;done=true;aplicar(E);if(window.BOOT)window.BOOT();else window.ESTADO_OK=true}
   var cache=null;try{cache=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
-  var fb=function(){boot(cache&&cache.E)},t=setTimeout(fb,1500);
+  var fb=function(){boot(cache&&cache.E)},t=setTimeout(fb,2500);
   try{fetch(SB.url+'/rest/v1/rpc/cardapio_estado',{method:'POST',headers:{apikey:SB.chave,'Content-Type':'application/json'},body:JSON.stringify({p_loja:C.id})})
     .then(function(r){return r.ok?r.json():null}).then(function(E){clearTimeout(t);
       if(E&&E.itens){try{localStorage.setItem(K,JSON.stringify({E:E,em:Date.now()}))}catch(e){}boot(E)}else fb()})
@@ -738,7 +745,8 @@ const USAR_IMAGENS=true;
 
 const ING={};
 const PROD={};
-const SRC=(k,file)=>USAR_IMAGENS&&file?'img/'+file+'.webp?v='+(CFG.v||1):PROD[k];
+const IMG=f=>/^https:\/\//.test(f)?f:'img/'+f+'.webp?v='+(CFG.v||1);
+const SRC=(k,file)=>USAR_IMAGENS&&file?IMG(file):PROD[k];
 
 const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const C=bg=>({bg,deep:CO.destaque,ink:CO.tinta,soft:CO.suave,gold:CO.titulo});
@@ -835,10 +843,10 @@ $('thumbs').innerHTML=P.map((p,i)=>`<button role="tab" aria-label="${esc(p.name)
 $('grid').innerHTML=P.map((p,i)=>`<button class="card" data-go="${i}" style="--c:${p.c.bg};--k:${p.c.ink}"><span class="pr"><small>${p.fromL||'a partir de'}</small><b class="price">${brl(p.from)}</b></span><img src="${SRC(imgOf(p),fileOf(p))}" alt="" loading="lazy"><span class="nm">${p.word}</span></button>`).join('');
 $('mq').innerHTML=Array(2).fill(P.map(p=>`<span>${p.word}</span><span>✦</span>`).join('')).join('');
 const TR=[];
-const TRI=CFG.faixa;
+const TRI=(()=>{const im=[];CFG.telas.forEach(t=>t.itens.forEach(x=>im.push(x.img)));const r=(CFG.faixa||[]).filter(f=>im.includes(f));im.forEach(f=>{if(r.length<12&&!r.includes(f))r.push(f)});return r})();
 const TRD=Object.fromEntries(TRI.map(f=>[f,[1000,1000]]));
 // a faixa repete os itens até passar de duas telas, e a cópia de trás fecha o laço sem buraco
-(function(){const one=(USAR_IMAGENS?TRI.map(f=>['img/'+f+'.webp?v='+(CFG.v||1),TRD[f]]):TR.map(k=>[ING[k]||PROD[k],[1,1]])).map(([src,d],i)=>`<img src="${src}" alt="" width="${d[0]}" height="${d[1]}" decoding="async" style="--i:${i}">`).join('');
+(function(){const one=(USAR_IMAGENS?TRI.map(f=>[IMG(f),TRD[f]]):TR.map(k=>[ING[k]||PROD[k],[1,1]])).map(([src,d],i)=>`<img src="${src}" alt="" width="${d[0]}" height="${d[1]}" decoding="async" style="--i:${i}">`).join('');
 const t=$('trail'),m=$('mq');
 function fit(){let n=1;t.innerHTML=one;while(t.scrollWidth<innerWidth*1.5&&n<8){t.innerHTML+=one;n++}t.innerHTML+=t.innerHTML;
 const vm=(m.scrollWidth/2)/30;if(vm>0)t.style.animationDuration=(t.scrollWidth/2)/vm+'s'}
@@ -1062,7 +1070,7 @@ const ITEMS=[];CFG.telas.forEach((t,n)=>t.itens.forEach((x,d)=>ITEMS.push({n,d,x
 const byId=id=>ITEMS.find(i=>i.x.id===id);
 const OP=x=>(x&&x.opcoes)||[];
 const nrm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const imgU=x=>'img/'+x.img+'.webp?v='+(CFG.v||1);
+const imgU=x=>/^https:\/\//.test(x.img)?x.img:'img/'+x.img+'.webp?v='+(CFG.v||1);
 function optSum(x,s){let v=0;OP(x).forEach((g,gi)=>((s&&s.o&&s.o[gi])||[]).forEach(i=>{v+=+((g.itens[i]||[])[1])||0}));return v}
 function optDet(x,s){const parts=[];OP(x).forEach((g,gi)=>{const a=(s&&s.o&&s.o[gi])||[];if(a.length)parts.push(a.map(i=>(g.itens[i]||[''])[0]).join(', '))});
   const ob=((s&&s.ob)||'').trim();return (parts.length?' · '+parts.join(' · '):'')+(ob?' · Obs: '+ob:'')}
