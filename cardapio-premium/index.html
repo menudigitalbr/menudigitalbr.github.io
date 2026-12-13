@@ -480,11 +480,10 @@ body:has(.sheet.on) .nav{opacity:0;visibility:hidden;pointer-events:none}
  .pick{left:4vw;right:4vw}
  .thumbs{max-width:calc(100vw - 2 * var(--pw) - 120px)}
 }
-/* computador: com a barra de baixo (sacola ou acompanhar) aberta, as miniaturas sobem para não ficar escondidas */
-@media (min-width:1080px){
- body:has(.bar.on) .stage{padding-bottom:180px}
- body:has(.bar.on) .pick{bottom:88px}
- .pick{transition:bottom .35s}
+/* computador largo: a barra de baixo (sacola ou acompanhar) fica no canto esquerdo, sem cobrir as miniaturas do centro */
+@media (min-width:1340px){
+ .bar{left:4vw;width:min(400px,calc(50vw - 4vw - 240px));transform:translateY(130%)}
+ .bar.on{transform:none}
 }
 </style>
 </head>
