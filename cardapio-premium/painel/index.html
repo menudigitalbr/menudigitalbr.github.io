@@ -52,6 +52,7 @@ main{padding:18px max(16px,3vw) 60px;max-width:1700px;margin:0 auto}
 .ad{margin:2px 0 0;font-size:14px;opacity:.85}
 .its{margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line);list-style:none;display:grid;gap:4px;font-size:14px}
 .its li{display:flex;justify-content:space-between;gap:10px}
+.its .dt{display:block;font-size:12.5px;opacity:.7;line-height:1.3;margin-top:1px}
 .its li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .its .s{opacity:.7}
 .its .t{font-weight:800;font-size:15.5px;padding-top:4px}
@@ -152,7 +153,7 @@ main{padding:18px max(16px,3vw) 60px;max-width:1700px;margin:0 auto}
   <div class="card2">
     <div class="sw"><span><b>Recebendo pedidos</b><small id="pzS">O cardápio aceita pedidos normalmente.</small></span><button type="button" id="pzB" aria-pressed="true" aria-label="Recebendo pedidos"></button></div>
     <label for="pzA">Recado quando estiver pausada</label><input type="text" id="pzA" maxlength="160" placeholder="Ex.: Voltamos amanhã às 9h!">
-    <label for="fgI">Entrega grátis a partir de</label><div class="money"><span>R$</span><input id="fgI" inputmode="decimal" placeholder="sem entrega grátis"></div>
+    <label for="fgI">Entrega grátis a partir de <small style="font-weight:600;opacity:.7">(deixe vazio para não ter)</small></label><div class="money"><span>R$</span><input id="fgI" inputmode="decimal" placeholder="sem entrega grátis"></div>
     <button type="button" class="save" id="ljS">Salvar</button><span class="sv" id="ljM"></span>
   </div></div></main>
 <main id="vAva" hidden><div class="sec">
@@ -176,7 +177,7 @@ const hm=d=>new Date(d).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-dig
 function ha(d){const m=Math.round((Date.now()-new Date(d))/6e4);return m<1?'agora':m<60?'há '+m+' min':hoje(d)?hm(d):new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hm(d)}
 function wa(t){let d=String(t||'').replace(/\D/g,'');if(d.length===10||d.length===11)d='55'+d;return 'https://wa.me/'+d}
 function card(p){const nx=next(p),ag=p.quando==='agendado'&&p.agendado_para;
-  const its=(p.itens||[]).map(i=>`<li><span>${esc(i.q)}× ${esc(i.nome)}</span><span>${i.preco==null?'a confirmar':esc(brl(i.preco*i.q))}</span></li>`).join('');
+  const its=(p.itens||[]).map(i=>`<li><span>${esc(i.q)}× ${esc(i.nome)}${i.det?`<small class="dt">${esc(i.det)}</small>`:''}</span><span>${i.preco==null?'a confirmar':esc(brl(i.preco*i.q))}</span></li>`).join('');
   return `<article class="card ${seen&&!seen.has(p.id)?'novo':''}" data-id="${esc(p.id)}">
   <div class="ct"><b>#${esc(p.numero)}</b><time>${esc(ha(p.criado_em))}</time></div>
   <span class="tag ${p.tipo==='entrega'?'ent':''}">${p.tipo==='entrega'?'Entrega':'Retirada'}</span>${ag?`<span class="tag ag">Agendado: ${esc(new Date(p.agendado_para).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}))} às ${esc(hm(p.agendado_para))}</span>`:'<span class="tag">O quanto antes</span>'}<span class="tag ${p.pagamento==='pix'?'pix':''}">${esc(PAG[p.pagamento]||p.pagamento)}${p.troco?' · troco p/ '+esc(brl(p.troco)):''}</span>${p.status==='cancelado'?'<span class="tag cx">Cancelado</span>':''}
@@ -253,9 +254,9 @@ $('bd').addEventListener('change',async e=>{const s=e.target.closest('select[dat
 $('cl').addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');saveIt(b.closest('.it'))});
 $('cl').addEventListener('change',e=>{if(e.target.matches('input'))saveIt(e.target.closest('.it'))});
 function drawLoj(){const l=(EST&&EST.loja)||{},on=!l.pausada;$('pzB').setAttribute('aria-pressed',on);$('pzS').textContent=on?'O cardápio aceita pedidos normalmente.':'Pausada: o cliente vê o recado e não consegue enviar pedido.';
-  $('pzA').value=l.aviso||'';const fg=l.frete_gratis!=null?l.frete_gratis:((CFG.loja.entrega||{}).gratisAcima||null);$('fgI').value=fmt(fg);$('ljM').textContent=''}
+  $('pzA').value=l.aviso||'';const fg=l.frete_gratis!=null?l.frete_gratis:((CFG.loja.entrega||{}).gratisAcima||null);$('fgI').value=fg?fmt(fg):'';$('ljM').textContent=''}
 $('pzB').onclick=()=>{const on=$('pzB').getAttribute('aria-pressed')!=='true';$('pzB').setAttribute('aria-pressed',on);$('pzS').textContent=on?'O cardápio aceita pedidos normalmente.':'Pausada: o cliente vê o recado e não consegue enviar pedido.';$('ljM').textContent='Toque em Salvar para valer.'};
-$('ljS').onclick=async()=>{const d={pausada:$('pzB').getAttribute('aria-pressed')!=='true',aviso:$('pzA').value.trim(),frete_gratis:num($('fgI').value)};$('ljM').className='sv';$('ljM').textContent='Salvando…';
+$('ljS').onclick=async()=>{const d={pausada:$('pzB').getAttribute('aria-pressed')!=='true',aviso:$('pzA').value.trim(),frete_gratis:num($('fgI').value)||0};$('ljM').className='sv';$('ljM').textContent='Salvando…';
   try{const j=await rpc('painel_loja',{p_senha:PW,p_loja:LID,p_d:d});if(j&&j.erro){if(j.erro==='senha'||j.erro==='bloqueado')return sair('Entre de novo.');throw 0}EST.loja=d;$('ljM').textContent='Salvo ✓ O cardápio já mostra a mudança.';vwBadge()}
   catch(e){$('ljM').className='sv er';$('ljM').textContent='Não salvou, tente de novo'}};
 function drawAva(){const a=(EST&&EST.aval)||{},L=(EST&&EST.todas)||[];

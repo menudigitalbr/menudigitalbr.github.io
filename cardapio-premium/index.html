@@ -408,6 +408,8 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 #trpF{text-align:left;margin-top:4px;padding:14px;border-radius:18px;background:#fff;border:1px solid #3A03061f}
 .trpt{margin:0 0 10px;font-weight:800}
 #trpF .go{margin-top:12px}
+
+.ultb{display:block;width:100%;text-align:left;font-weight:800;color:var(--choc);margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -502,6 +504,8 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 
     <section class="st" data-st="1">
       <p class="box warn" id="pzW" hidden></p>
+      <p class="box warn" id="cxM" hidden></p>
+      <button type="button" class="box ultb" id="ultB" hidden></button>
       <div class="fg" id="fg" hidden></div>
       <div class="again" id="again" hidden><p><b>Quer repetir o último pedido?</b><span id="agL"></span></p><button type="button" id="agB">Pedir de novo</button><p class="hint" id="agM" hidden></p></div>
       <div id="lines"></div>
@@ -530,6 +534,7 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
       <p class="box" id="retW"></p>
       <div id="entW" hidden>
         <label for="bai">Bairro</label><select id="bai"><option value="">Escolha o bairro</option></select>
+        <p class="fine" id="baiH">Não achou seu bairro? Escolha retirar na loja ou chame a loja no WhatsApp.</p>
         <label for="en">Rua e número</label><input id="en" autocomplete="street-address" maxlength="120" placeholder="Ex.: Rua 10, 250">
         <label for="cpl">Complemento ou referência</label><input id="cpl" maxlength="70" placeholder="Apto, bloco, ponto de referência">
       </div>
@@ -844,10 +849,10 @@ function link(){
 function ckGo(n){ck.st=n;document.querySelectorAll('.st').forEach(s=>s.hidden=+s.dataset.st!==n);
   $('sh').textContent=['','Sua sacola','Entrega','Pagamento','Pedido feito'][n];
   $('ckS').hidden=n===4;[...$('ckS').children].forEach((li,i)=>{li.className=i+1===n?'on':i+1<n?'ok':''});
-  $('ckB').hidden=!(n===2||n===3);
+  $('ckB').hidden=!(n===2||n===3||(n===4&&cart.length));
   if(n===2){preencher();prep2();sumHTML('sum2',2)}if(n===3)resumo();if(n===4)showDone();
   $('pane').scrollTop=0}
-$('ckB').onclick=()=>ckGo(ck.st-1);
+$('ckB').onclick=()=>ckGo(ck.st===4?1:ck.st-1);
 // cupom
 $('cpH').textContent=LJ.dicaCupom||'';
 function aplicar(){const v=$('cp').value.trim().toUpperCase(),c=(LJ.cupons||[]).find(x=>x.codigo===v),m=$('cpM');
@@ -914,7 +919,7 @@ $('fin').onclick=async()=>{if(ck.busy)return;if(!cart.length)return ckGo(1);if(!
   try{const r=await fetch(SB.url+'/rest/v1/rpc/criar_pedido',{method:'POST',headers:{apikey:SB.chave,'Content-Type':'application/json'},body:JSON.stringify({p})});
     const j=await r.json().catch(()=>null);if(!r.ok||!Array.isArray(j)||!j[0])throw new Error(j&&j.message||'');
     const o=j[0];ULT={id:o.id,numero:o.numero,total:k.total,pay:ck.pay,tipo:p.tipo,quando:quandoTxt(),em:Date.now(),
-      pix:ck.pay==='pix'?pixPayload(k.total,'PED'+o.numero):'',msg:`${fill(CFG.saudacao)}\n\nPedido nº ${o.numero} feito pelo cardápio.\n${cart.map(c=>`• ${c.q}× ${c.name}`).join('\n')}\n\n*Total: ${brl(k.total)}*\n${p.tipo==='entrega'?'Entrega em '+bai:'Retirada na loja'} · ${quandoTxt()}\nNome: ${p.nome}`};
+      pix:ck.pay==='pix'?pixPayload(k.total,'PED'+o.numero):'',msg:`${fill(CFG.saudacao)}\n\nPedido nº ${o.numero} feito pelo cardápio.\n${cart.map(c=>`• ${c.q}× ${c.name}${c.det?' ('+c.det+')':''}`).join('\n')}\n\n*Total: ${brl(k.total)}*\n${p.tipo==='entrega'?'Entrega em '+bai:'Retirada na loja'} · ${quandoTxt()}\nNome: ${p.nome}`};
     try{localStorage.setItem(PK+'-ultimo',JSON.stringify(ULT))}catch(e){}lembrar();
     cart.length=0;save();ck.cup=null;$('cp').value='';$('ob').value='';bag();ckGo(4)}
   catch(e){erro('er3',e.message&&!/fetch|network|Load failed/i.test(e.message)?e.message:'Não deu para enviar o pedido agora. Confira a internet e tente de novo.')}
@@ -1043,8 +1048,16 @@ function againUI(){const w=$('again');let L=null;try{L=JSON.parse(localStorage.g
 $('agB').onclick=()=>{let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}const fora=[];
   L.forEach(i=>{const it=byId(i.pid);if(!it||it.x.esgotado){fora.push(i.name);return}addDireto(it.n,it.d,i.o,i.ob,i.q)});
   const m=$('agM');m.hidden=!fora.length;m.textContent=fora.length?'Ficou de fora porque esgotou: '+fora.join(', ')+'.':''};
-function extrasLink(){fgUI();upsell();againUI();$('go1').disabled=!cart.length||!!LJ.pausada}
+// sacola guardada no aparelho: atualiza preços e tira o que esgotou ou saiu do cardápio
+(function(){const fora=[];let mud=false;
+  for(let i=cart.length-1;i>=0;i--){const c=cart[i];if(!c.pid)continue;const it=byId(c.pid);
+    if(!it||it.x.esgotado){fora.push(c.name);cart.splice(i,1);mud=true;continue}
+    const np=P[it.n].price({s:[],d:it.d,o:c.o||{},ob:c.ob||''});if(np!==c.price){c.price=np;mud=true}}
+  if(mud){save();bag()}
+  if(fora.length){const m=$('cxM');m.hidden=false;m.textContent='Saiu da sua sacola porque esgotou: '+fora.reverse().join(', ')+'.'}})();
+function extrasLink(){const u=$('ultB');u.hidden=!(ULT&&cart.length);if(ULT)u.textContent='Acompanhar o pedido nº '+ULT.numero+' →';fgUI();upsell();againUI();$('go1').disabled=!cart.length||!!LJ.pausada}
 
+$('ultB').onclick=()=>ckGo(4);
 // ---- cliente que volta ----
 const CK=PK+'-cliente';
 function lembrar(){try{localStorage.setItem(CK,JSON.stringify({nm:$('nm').value.trim(),tel:$('tel').value,rec:ck.rec,bai:ck.rec==='ent'?EN.bairros[+$('bai').value][0]:'',en:$('en').value.trim(),cpl:$('cpl').value.trim()}));
