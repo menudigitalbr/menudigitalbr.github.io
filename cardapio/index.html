@@ -8,7 +8,7 @@
 <meta property="og:title" content="Cardápio digital interativo">
 <meta property="og:description" content="Toque nos produtos, monte o pedido e veja como ele chega pronto no WhatsApp.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://menudigitalbr.github.io/cardapio/img/og-v1.jpg">
+<meta property="og:image" content="https://menudigitalbr.github.io/cardapio/img/og-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://menudigitalbr.github.io/cardapio/">
@@ -252,8 +252,8 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 /* celular e tablet: com a sacola aberta, as miniaturas sobem para a barra não cobrir */
 @media (max-width:1079.98px){.stage{transition:padding-bottom .35s}body:has(.bar.on) .stage{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 /* selo Mais pedido amarelo com contorno, como no premium */
-.seg .hot,.hotb{background:#F7C948;color:#2B1A12;box-shadow:inset 0 0 0 1.5px #2B1A12}
-.seg .hot::before{content:"\2605  "}
+.seg .hot:not(.so):not(.nw),.hotb{background:#F7C948;color:#2B1A12;box-shadow:inset 0 0 0 1.5px #2B1A12}
+.seg .hot:not(.so):not(.nw)::before{content:"\2605  "}
 /* topo fica sólido ao rolar e some com a sacola aberta */
 .nav{transition:background-color .25s,box-shadow .25s,opacity .2s}
 .nav.solid{background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 #3E24191a}
