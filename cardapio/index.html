@@ -245,6 +245,24 @@ footer .credit a{color:var(--cream);font-weight:800;text-decoration:underline;te
 .real .card .pr small{font:800 11px/1 "Nunito",sans-serif;text-transform:uppercase;letter-spacing:.12em;opacity:.8;white-space:nowrap}
 .real .card .pr b{font:800 21px/1 "Nunito",sans-serif;background:var(--k);color:var(--c);border-radius:999px;padding:8px 18px;min-width:112px;box-sizing:border-box;text-align:center;box-shadow:0 6px 14px #0002;white-space:nowrap}
 .real .card .nm{position:relative;display:block;margin-top:auto;padding-top:10px;text-align:center;font:var(--nmf,30px)/1 "Shrikhand",serif;opacity:.25;letter-spacing:-.01em;white-space:nowrap}
+/* computador largo: miniaturas centralizadas na página e barra da sacola no canto esquerdo, sem cobrir as miniaturas */
+@media (min-width:1340px){.pick{left:4vw;right:4vw}.thumbs{max-width:calc(100vw - 2 * var(--pw) - 120px)}.bar{left:4vw;width:min(400px,calc(50vw - 4vw - 240px));transform:translateY(130%)}.bar.on{transform:none}}
+/* computador menor: a barra fica embaixo do painel do pedido, à direita, longe das miniaturas */
+@media (min-width:1080px) and (max-width:1339.98px){.bar{left:auto;right:4vw;width:400px;padding-inline:0;transform:translateY(130%)}.bar.on{transform:none}}
+/* celular e tablet: com a sacola aberta, as miniaturas sobem para a barra não cobrir */
+@media (max-width:1079.98px){.stage{transition:padding-bottom .35s}body:has(.bar.on) .stage{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+/* selo Mais pedido amarelo com contorno, como no premium */
+.seg .hot,.hotb{background:#F7C948;color:#2B1A12;box-shadow:inset 0 0 0 1.5px #2B1A12}
+.seg .hot::before{content:"\2605  "}
+/* topo fica sólido ao rolar e some com a sacola aberta */
+.nav{transition:background-color .25s,box-shadow .25s,opacity .2s}
+.nav.solid{background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 #3E24191a}
+.nav.solid.pst{background:color-mix(in srgb,var(--cream) 94%,transparent)}
+body:has(.sheet.on) .nav{opacity:0;visibility:hidden;pointer-events:none}
+/* botões: o texto quebra em duas linhas, nunca é cortado; preço sempre inteiro */
+.add{min-width:0;padding:8px 16px}#addl{min-width:0;white-space:normal;text-align:left;line-height:1.2}#addp{flex:none;white-space:nowrap}.add:disabled #addl{text-align:center}.qty{flex:none}
+.send{text-align:center;line-height:1.25;padding:10px 16px}
+@media (max-width:400px){.qty button{width:38px}.qty output{min-width:22px}.add{font-size:15px;gap:6px;padding:0 13px}.buy{gap:8px}}
 </style>
 </head>
 <body>
@@ -530,6 +548,7 @@ document.fonts&&document.fonts.ready.then(lay);let lw=innerWidth;addEventListene
 
 function fitNm(){const ns=[...document.querySelectorAll('.card .nm')];if(!ns.length)return;const g=document.getElementById('grid');g.style.setProperty('--nmf','100px');let k=1e9;ns.forEach(n=>{const c=n.parentElement,cs=getComputedStyle(c),av=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-18;if(n.scrollWidth>0)k=Math.min(k,100*av/n.scrollWidth)});if(k<1e9)g.style.setProperty('--nmf',Math.floor(Math.min(k,44))+'px')}
 addEventListener('resize',fitNm);document.fonts&&document.fonts.ready.then(fitNm);
+(()=>{const nv=document.querySelector('.nav'),st=document.getElementById('stage');const f=()=>{nv.classList.toggle('solid',scrollY>40);nv.classList.toggle('pst',!!st&&scrollY>st.offsetHeight-nv.offsetHeight)};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
 </script>
 </body>
 </html>
