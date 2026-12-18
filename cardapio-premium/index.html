@@ -881,6 +881,7 @@ if(USAR_IMAGENS){document.body.classList.add('real');$('qimg').src='img/'+(CFG.h
 (()=>{const C=CFG.convite||{},tx=(id,v)=>{const e=$(id);if(e)e.textContent=v||''};
   tx('ptT',fill(LOJA_URL&&C.tituloLoja?C.tituloLoja:C.titulo));tx('ptX',C.texto);tx('ptB',C.botao);
   $('me').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(fill(LOJA_URL&&C.mensagemLoja?C.mensagemLoja:C.mensagem));
+  if(LOJA_URL){const plk=document.querySelector('footer .plk');if(plk)plk.href=((CFG.loja&&CFG.loja.painel)||'painel/')+'?loja='+encodeURIComponent(LOJA_URL)}
   const ig=$('ig');(CFG.infos||[]).forEach(([h,p])=>{const a=document.createElement('article'),hh=document.createElement('h3'),pp=document.createElement('p');hh.textContent=h;pp.textContent=p;a.append(hh,pp);ig.appendChild(a)});
   const I=CFG.instagram||{},ia=$('insta');if(!I.usuario){ia.hidden=true}else{tx('instaU',I.usuario);
     if(/^https:\/\/(www\.)?instagram\.com\//.test(I.url||''))ia.href=I.url;else{ia.setAttribute('role','button');ia.removeAttribute('target');ia.addEventListener('click',e=>{e.preventDefault();const h=$('ihint');h.textContent=I.dica||'';h.hidden=false})}}
