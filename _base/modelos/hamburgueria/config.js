@@ -2,6 +2,7 @@
 // As imagens em img/ seguem exatamente os nomes dos lotes no Drive (01 Hamburgueria).
 window.CARDAPIO = {
   id: 'hamburgueria-demo',
+  v: 2,
   nome: 'Brasa Exemplo',
   subtitulo: 'Hamburgueria',
   subtituloLoja: 'Cardápio digital',

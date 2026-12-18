@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pote &amp; Pudim · Cardápio de Natal</title>
+<meta name="description" content="Cardápio de Natal da Pote & Pudim: panetone, chocotone, chocotone trufado e biscoitos amanteigados. Monte seu pedido e envie pelo WhatsApp.">
+<meta property="og:title" content="Pote &amp; Pudim · Cardápio de Natal">
+<meta property="og:description" content="Monte seu pedido e envie pelo WhatsApp. Encomendas até 24/12.">
+<meta property="og:image" content="https://menudigitalbr.github.io/og4.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#D68D29">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo+Black&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vitrine publicitária de doce artesanal, calorosa e confiante
+   IDEA: cada produto é um "mundo" de cor; trocar de produto pinta a página inteira
+   PICTURE: o produto real flutuando, ingredientes voando em volta, palavra gigante atrás
+   COLOUR and TYPE: cor do produto dominante, creme da marca, tinta escura; Instrument Serif + Archivo Black + Manrope
+   LAYOUT: palco em tela cheia; no celular empilha palavra, produto, texto e montagem do pedido */
+:root{color-scheme:light;--bg:#D68D29;--deep:#8a4e10;--ink:#2b1608;--soft:#fff3dc;--chip:#ffffff2e;--line:#2b160833;--t:.7s cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;transition:background-color var(--t),color var(--t)}
+h1,h2,h3{margin:0;font-weight:400;line-height:1}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
+.price{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) max(16px,4vw) 10px;pointer-events:none}
+.nav>*{pointer-events:auto}
+.nav img{height:clamp(92px,11vw,150px);width:auto;filter:drop-shadow(0 6px 16px #0004);transition:height .3s}
+.nav.small img{height:clamp(64px,6vw,84px)}
+@media (max-width:899px){.nav img{transition:opacity .3s,transform .3s,height .3s}.nav.small img{opacity:0;transform:translateY(-20px);pointer-events:none}}
+.bag{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--ink);color:var(--soft);font-weight:800;font-size:14px;transition:background-color var(--t),color var(--t)}
+.bag b{background:var(--soft);color:var(--ink);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+.proto{position:absolute;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;background:#000c;color:#fff;font-size:12px;padding:4px 10px;border-radius:99px;pointer-events:none}
+</style>
+<header class="nav">
+  <img src="img/logo.webp" alt="Pote &amp; Pudim">
+  <button class="bag" id="bagBtn" aria-label="Ver pedido">Pedido <b id="bagN">0</b></button>
+</header>
+
+<style>
+.hero{position:relative}
+.stage{position:relative;min-height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:calc(112px + env(safe-area-inset-top)) max(16px,4vw) 18px}
+.word{position:absolute;inset:auto 0 auto 0;top:19%;text-align:center;font:calc(96vw / (var(--n,8) * .74))/.82 "Archivo Black",sans-serif;letter-spacing:-.04em;color:var(--deep);opacity:.38;white-space:nowrap;pointer-events:none;user-select:none;transition:color var(--t)}
+.word span{display:inline-block;transition:transform var(--t),opacity var(--t)}
+.pick{grid-row:3;position:relative;z-index:6}
+.scene{position:relative;grid-row:2;min-height:min(56svh,600px);display:grid;place-items:center}
+.prod{position:relative;z-index:3;width:calc(min(68vw,440px) * var(--w,1));max-width:94vw;transition:transform var(--t),opacity var(--t),filter var(--t);filter:drop-shadow(0 30px 30px #0004)}
+.prod img{width:100%;height:auto;display:block;animation:bob 6s ease-in-out infinite}
+.prod.photo img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;box-shadow:0 0 0 6px var(--soft)}
+.tag{position:absolute;left:50%;top:-14px;transform:translateX(-50%);z-index:4;background:var(--ink);color:var(--soft);font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;white-space:nowrap}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-1deg)}}
+.it{position:absolute;z-index:2;width:var(--s);transform:translate(-50%,-50%) translate(var(--px,0px),var(--py,0px)) rotate(var(--r));transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.it img{width:100%;display:block;animation:spin var(--d) ease-in-out infinite alternate;filter:drop-shadow(0 10px 12px #0003)}
+.it.blur img{filter:blur(2px) drop-shadow(0 10px 12px #0003)}
+.it.front{z-index:4}
+@keyframes spin{to{transform:translateY(-16px) rotate(14deg)}}
+.out .prod{transform:translateX(var(--dir)) scale(.85);opacity:0}
+.out .it{opacity:0;transform:translate(-50%,-50%) translate(calc(var(--px,0px)*4),calc(var(--py,0px)*4)) rotate(var(--r)) scale(.6)}
+.out .word span{transform:translateY(30px);opacity:0}
+</style>
+<div class="hero">
+<section class="stage" id="stage" aria-label="Produto em destaque">
+  <div class="word" aria-hidden="true"><span id="word">PANETONE</span></div>
+  <div></div>
+  <div class="scene" id="scene"></div>
+  <div class="pick">
+    <div class="picker">
+      <button class="arr" id="prev" aria-label="Produto anterior">‹</button>
+      <div class="thumbs" id="thumbs" role="tablist" aria-label="Escolher produto"></div>
+      <button class="arr" id="next" aria-label="Próximo produto">›</button>
+    </div>
+    <div class="count" id="count">01 / 04 · deslize para explorar</div>
+  </div>
+</section>
+
+<style>
+.info{position:relative;z-index:5;margin-top:8px;padding:0 max(16px,4vw) 28px;display:grid;gap:22px}
+.num{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75;display:flex;align-items:center;gap:10px}
+.num::after{content:"";height:1px;width:40px;background:currentColor;opacity:.5}
+.name{font:clamp(52px,13vw,96px)/.92 "Instrument Serif",serif;margin:6px 0 8px}
+.lead{font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.06em}
+.desc{max-width:34ch;margin:8px 0 12px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.panel{background:#ffffff33;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff4d;border-radius:24px;padding:18px}
+.panel h3{font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.panel h3 i{font:italic 20px/1.1 "Instrument Serif",serif;letter-spacing:0;text-transform:none;text-align:right}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:14px 0 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:52px;border-radius:14px;background:#ffffff40;font-weight:800;line-height:1.15;transition:background-color .25s,color .25s}
+.seg button small{display:block;font-weight:600;font-size:12px;opacity:.75}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--soft)}
+.buy{display:flex;gap:10px;margin-top:16px}
+.qty{display:flex;align-items:center;border-radius:99px;background:#ffffff40}
+.qty button{width:44px;height:48px;font-size:22px;font-weight:800}
+.qty output{width:24px;text-align:center;font-weight:800}
+.add{flex:1;min-height:48px;border-radius:99px;background:var(--ink);color:var(--soft);font-weight:800;display:flex;justify-content:space-between;align-items:center;padding:0 18px;transition:background-color var(--t),color var(--t),transform .15s}
+.add:active{transform:scale(.97)}
+.add.ok{background:#1f7a4a;color:#fff}
+.picker{display:flex;align-items:center;gap:10px;justify-content:center}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:6px 4px;scroll-snap-type:x mandatory}
+.thumbs button{flex:none;width:58px;height:58px;border-radius:50%;padding:3px;scroll-snap-align:center;background:none;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .3s,transform .3s}
+.thumbs button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--ink);transform:scale(1.08)}
+.thumbs span{display:block;width:100%;height:100%;border-radius:50%;background:var(--c) center/cover;overflow:hidden}
+.thumbs img{width:100%;height:100%;object-fit:contain;transform:scale(1.25) translateY(4%)}
+.arr{width:44px;height:44px;border-radius:50%;background:#ffffff40;font-size:18px;font-weight:800}
+.count{text-align:center;font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.7;margin-top:4px}
+@media (min-width:900px){
+ .stage{min-height:100vh}
+ .word{top:22%}
+ .prod{width:calc(min(30vw,440px) * min(var(--w,1),1.15))}
+ .scene{width:min(56vw,860px);justify-self:center}
+ .info{position:absolute;inset:0 0 0 0;margin:0;padding:120px 4vw 120px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 360px;align-items:end;pointer-events:none}
+ .info>*{pointer-events:auto}
+ .copy{grid-column:1;align-self:end}
+ .panel{grid-column:3;grid-row:1;align-self:end}
+ .stage{padding-bottom:24px}
+ .pick{position:absolute;left:0;right:0;bottom:18px}
+}
+</style>
+<section class="info" id="info">
+  <div class="copy">
+    <div class="num" id="num">01 / 04</div>
+    <h1 class="name" id="name">Panetone</h1>
+    <p class="desc" id="desc"></p>
+  </div>
+  <div class="panel">
+    <h3>Monte seu pedido <i id="pname">Panetone</i></h3>
+    <div class="lbl">Tamanho</div>
+    <div class="seg" id="seg"></div>
+    <div class="buy">
+      <div class="qty"><button id="qm" aria-label="Menos">−</button><output id="qv">1</output><button id="qp" aria-label="Mais">+</button></div>
+      <button class="add" id="add"><span>Adicionar</span><span class="price" id="addp">R$ 45,00</span></button>
+    </div>
+  </div>
+</section>
+
+<style>
+.drip{display:block;width:100%;height:82px;margin:10px 0 -2px;color:#fff3dc;position:relative;z-index:1}
+.counter{position:relative;z-index:2;background:#fff3dc;color:#2b1608;padding:24px max(16px,4vw) 60px;text-align:center}
+.counter h2{font:clamp(54px,15vw,180px)/.85 "Archivo Black",sans-serif;letter-spacing:-.04em;margin:0 0 6px}
+.counter p{margin:0 auto 26px;max-width:44ch;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),300px));justify-content:center;gap:16px;max-width:1300px;margin:0 auto}
+.card{container-type:inline-size;position:relative;border-radius:24px;overflow:hidden;background:var(--c);color:var(--k);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;text-align:left;transition:transform .35s}
+.card:hover{transform:translateY(-6px)}
+.card .w{position:absolute;top:12px;left:0;right:0;text-align:center;font:calc(94cqw / (var(--n,8) * .74))/1 "Archivo Black",sans-serif;opacity:.25;letter-spacing:-.03em;white-space:nowrap}
+.card img{position:absolute;left:50%;top:40%;width:60%;transform:translate(-50%,-50%);filter:drop-shadow(0 18px 18px #0004);transition:transform .5s}
+.card.photo img{width:50%;border-radius:18px;aspect-ratio:4/5;object-fit:cover}
+.card:hover img{transform:translate(-50%,-54%) rotate(-3deg)}
+.card h3{font:40px/1 "Instrument Serif",serif;position:relative}
+.card .row{display:flex;justify-content:space-between;align-items:center;position:relative;margin-top:6px;font-weight:800}
+.card .row span{background:var(--k);color:var(--c);border-radius:99px;padding:6px 12px;font-size:13px}
+</style>
+</div>
+<svg class="drip" viewBox="0 0 1200 82" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 82V30c40 0 50 30 80 30s30-38 70-38 40 44 80 44 30-26 70-26 40 34 90 34 40-40 80-40 30 20 70 20 50-30 90-30 40 36 80 36 30-24 70-24 40 30 90 30 40-42 80-42 30 26 70 26 40-18 80-18 30 30 70 30 40-22 50-22V82Z"/></svg>
+<section class="counter" id="vitrine">
+  <h2>NO BALCÃO</h2>
+  <p>Toque num produto para ver de perto e montar seu pedido.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+.marq{background:#2b1608;color:#fff3dc;overflow:hidden;padding:18px 0}
+.marq div{display:flex;gap:40px;width:max-content;animation:mq 26s linear infinite;font:clamp(40px,8vw,90px)/1 "Archivo Black",sans-serif;letter-spacing:-.02em}
+.marq span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #fff3dc}
+@keyframes mq{to{transform:translateX(-50%)}}
+.quote{background:#2b1608;color:#fff3dc;padding:60px max(16px,6vw);display:grid;gap:22px;justify-items:center;text-align:center}
+.quote blockquote{margin:0;font:italic clamp(34px,6vw,64px)/1.05 "Instrument Serif",serif;max-width:18ch;text-wrap:balance}
+.quote p{max-width:46ch;opacity:.75;margin:0}
+footer{background:#2b1608;color:#fff3dc;padding:10px max(16px,6vw) calc(110px + env(safe-area-inset-bottom));display:grid;gap:22px;justify-items:center;text-align:center}
+footer .big{font:clamp(40px,8vw,96px)/.95 "Archivo Black",sans-serif;letter-spacing:-.03em;text-wrap:balance}
+footer .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;font-size:15px}
+footer a{color:#e0ad4f;font-weight:800}
+footer .credit{margin-top:6px;padding-top:18px;border-top:1px solid #fff3dc1f;font-size:13px;opacity:.75}
+footer .credit a{color:#fff3dc;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.cd{display:flex;gap:8px}
+.cd div{border:1px solid #fff3dc44;border-radius:12px;padding:6px 0;width:64px;text-align:center}
+.cd b{display:block;font:22px/1 "Archivo Black",sans-serif}
+.cd span{font-size:11px;opacity:.7}
+</style>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+<style>
+.gift{background:#2b1608;padding:56px max(16px,6vw) 20px;display:grid;justify-items:center}
+.gift .frame{position:relative;width:min(420px,88vw);aspect-ratio:9/16;border-radius:28px;overflow:hidden;box-shadow:0 0 0 6px #fff3dc14,0 30px 70px #000a}
+.gift video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gift h2{font:italic clamp(40px,7vw,72px)/1 "Instrument Serif",serif}
+.gift p{margin:10px auto 0;max-width:36ch;opacity:.8}
+</style>
+<section class="gift" aria-label="Presente">
+  <div class="frame"><video data-src="v/presente.mp4" poster="v/presente.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+</section>
+<section class="quote">
+  <blockquote>Feito à mão, doce em cada detalhe.</blockquote>
+  <p>Escolha, monte seu pedido e envie direto no WhatsApp.</p>
+</section>
+<style>
+.trail{background:#2b1608;padding:0}
+.trail .m{overflow:hidden;padding:38px 0 46px;-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
+.trail .tk{display:flex;align-items:center;gap:clamp(28px,5vw,70px);width:max-content;animation:tr 60s linear infinite}
+.trail img{height:clamp(44px,6vw,72px);width:auto;filter:drop-shadow(0 8px 10px #0008);animation:fl 5s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.7s)}
+.trail img:nth-child(odd){height:clamp(34px,4.5vw,56px)}
+@keyframes tr{to{transform:translateX(-50%)}}
+@keyframes fl{from{transform:translateY(-10px) rotate(-12deg)}to{transform:translateY(10px) rotate(12deg)}}
+</style>
+<div class="trail" aria-hidden="true"><div class="m"><div class="tk"><img src="a/panetone_i03.webp" alt="" loading="lazy" style="--i:0"><img src="a/chocotone_i01.webp" alt="" loading="lazy" style="--i:1"><img src="a/biscoitos_i02.webp" alt="" loading="lazy" style="--i:2"><img src="a/trufado_s01.webp" alt="" loading="lazy" style="--i:3"><img src="a/panetone_i06.webp" alt="" loading="lazy" style="--i:4"><img src="a/chocotone_i09.webp" alt="" loading="lazy" style="--i:5"><img src="a/panetone_i01.webp" alt="" loading="lazy" style="--i:6"><img src="a/trufado_s06.webp" alt="" loading="lazy" style="--i:7"><img src="a/biscoitos_i01.webp" alt="" loading="lazy" style="--i:8"><img src="a/panetone_i09.webp" alt="" loading="lazy" style="--i:9"><img src="a/chocotone_i04.webp" alt="" loading="lazy" style="--i:10"><img src="a/biscoitos_i06.webp" alt="" loading="lazy" style="--i:11"><img src="a/trufado_s05.webp" alt="" loading="lazy" style="--i:12"><img src="a/panetone_i04.webp" alt="" loading="lazy" style="--i:13"><img src="a/panetone_i03.webp" alt="" loading="lazy" style="--i:0"><img src="a/chocotone_i01.webp" alt="" loading="lazy" style="--i:1"><img src="a/biscoitos_i02.webp" alt="" loading="lazy" style="--i:2"><img src="a/trufado_s01.webp" alt="" loading="lazy" style="--i:3"><img src="a/panetone_i06.webp" alt="" loading="lazy" style="--i:4"><img src="a/chocotone_i09.webp" alt="" loading="lazy" style="--i:5"><img src="a/panetone_i01.webp" alt="" loading="lazy" style="--i:6"><img src="a/trufado_s06.webp" alt="" loading="lazy" style="--i:7"><img src="a/biscoitos_i01.webp" alt="" loading="lazy" style="--i:8"><img src="a/panetone_i09.webp" alt="" loading="lazy" style="--i:9"><img src="a/chocotone_i04.webp" alt="" loading="lazy" style="--i:10"><img src="a/biscoitos_i06.webp" alt="" loading="lazy" style="--i:11"><img src="a/trufado_s05.webp" alt="" loading="lazy" style="--i:12"><img src="a/panetone_i04.webp" alt="" loading="lazy" style="--i:13"></div></div></div>
+<footer>
+  <img src="img/logo.webp" alt="Pote &amp; Pudim" style="width:min(320px,70vw);height:auto">
+  <div class="big">ENCOMENDAS ATÉ 24/12</div>
+  <div class="cd" aria-label="Tempo restante"><div><b id="cdD">–</b><span>dias</span></div><div><b id="cdH">–</b><span>horas</span></div><div><b id="cdM">–</b><span>min</span></div></div>
+  <div class="meta"><span>Imagens ilustrativas.</span></div>
+  <div class="credit">Cardápio digital feito por Renato · <a href="https://wa.me/5562994024674?text=Ol%C3%A1%21%20Vi%20o%20card%C3%A1pio%20da%20Pote%20%26%20Pudim%20e%20quero%20um%20card%C3%A1pio%20digital%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">quero um para o meu negócio · (62) 99402-4674</a></div>
+</footer>
+
+<style>
+.bar{position:fixed;left:50%;bottom:0;transform:translate(-50%,130%);width:min(560px,100%);padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:35;transition:transform .35s}
+.bar.on{transform:translate(-50%,0)}
+.bar button{width:100%;min-height:58px;border-radius:18px;background:#2b1608;color:#fff3dc;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:800;box-shadow:0 10px 30px #0006}
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:#000a}
+.pane{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:90vh;overflow:auto;background:#fff8ee;color:#2b1608;border-radius:26px 26px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom))}
+.pane h2{font:40px/1 "Instrument Serif",serif;display:flex;justify-content:space-between;align-items:center}
+.x{width:44px;height:44px;border-radius:50%;background:#2b160812;font-size:18px}
+.line{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px dashed #2b160833}
+.line .t{font-weight:800}.line .s{opacity:.7;font-size:14px}
+.line .qty{grid-row:span 2;align-self:center;background:#2b160810}
+.empty{opacity:.6;text-align:center;padding:20px 0}
+.tot{display:flex;justify-content:space-between;font:800 22px Manrope;padding:14px 0}
+.pane label{display:block;font-weight:800;font-size:13px;margin:10px 0 4px}
+.pane input,.pane textarea{width:100%;font:16px Manrope,sans-serif;padding:12px;border:1.5px solid #2b160833;border-radius:12px;background:#fff;color:#2b1608}
+.send{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:16px;border-radius:16px;background:#1f7a4a;color:#fff;font-weight:800;text-decoration:none}
+.send[aria-disabled=true]{opacity:.45;pointer-events:none}
+.fine{font-size:13px;opacity:.7;text-align:center;margin:10px 0 0}
+</style>
+<div class="bar" id="bar"><button id="barBtn"><span id="barN">Ver pedido</span><span class="price" id="barT">R$ 0,00</span></button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+  <div class="bg" id="shBg"></div>
+  <div class="pane">
+    <h2 id="sh">Seu pedido <button class="x" id="shX" aria-label="Fechar">✕</button></h2>
+    <div id="lines"></div>
+    <div class="tot"><span>Total</span><span class="price" id="tot">R$ 0,00</span></div>
+    <label for="nm">Seu nome</label><input id="nm" autocomplete="name" placeholder="Como podemos te chamar?">
+    <label for="dt">Para quando? (até 24/12)</label><input id="dt" placeholder="Ex.: retirar dia 23 à tarde">
+    <label for="ob">Observações</label><textarea id="ob" rows="2" placeholder="Entrega, retirada, embalagem…"></textarea>
+    <a class="send" id="send" target="_blank" rel="noopener" href="#">Enviar pedido no WhatsApp</a>
+    <p class="fine">O WhatsApp abre com a mensagem pronta. É só conferir e enviar.</p>
+  </div>
+</div>
+
+<script>
+{
+const PHONE='5562994024674', DEADLINE=new Date(2026,11,24,23,59,59);
+const I=n=>'a/panetone_i'+String(n).padStart(2,'0')+'.webp';
+// slots: x,y em % da cena, tamanho, rotação, profundidade, frente/desfoque
+const SLOTS=[[14,22,.17,-18,1.4],[86,18,.13,22,1.1],[8,62,.14,10,1.6,'blur'],[92,58,.16,-12,1.3],[24,86,.12,30,.9],[78,88,.15,-25,1.5,'front'],[50,6,.1,12,.7,'blur'],[32,12,.09,-8,.8],[68,10,.11,18,1],[88,38,.1,-30,1.2]];
+const P=[
+ {id:'panetone',name:'Panetone',word:'PANETONE',desc:'Com frutas cristalizadas. Artesanal.',c:{bg:'#D68D29',deep:'#8a4e10',ink:'#2b1608',soft:'#fff3dc'},img:'a/panetone_produto.webp',items:[1,2,3,4,5,6,7,8,9,10].map(I),opts:[['500g',45],['100g',12.5]]},
+ {id:'chocotone',name:'Chocotone Tradicional',word:'CHOCOTONE',desc:'Com cobertura de ganache de chocolate.',c:{bg:'#B9774A',deep:'#5c321a',ink:'#2b1608',soft:'#fff3dc'},img:'a/chocotone_produto.webp',w:1.15,items:['i01','i03','i07','i06','i04','i02','i08','i05','i09'].map(n=>'a/chocotone_'+n+'.webp'),opts:[['500g',55],['100g',16.5]]},
+ {id:'trufado',name:'Chocotone Trufado',word:'TRUFADO',desc:'Com recheio de brigadeiro belga.',c:{bg:'#4A2420',deep:'#7a3a30',ink:'#fbe9dc',soft:'#2a110f'},img:'a/trufado_produto.webp',items:['s01','i01','s03','s05','i06','s04','s06','i02','s08'].map(n=>'a/trufado_'+n+'.webp'),opts:[['500g',80],['100g',25]]},
+ {id:'biscoitos',name:'Biscoitos Amanteigados',word:'BISCOITOS',desc:'Decorados com glacê real.',c:{bg:'#A51E26',deep:'#6e0f15',ink:'#fff3dc',soft:'#2b1608'},img:'a/biscoitos_produto.webp',w:1.45,items:['i02','i06','i01','i07','i04','i08','i03'].map(n=>'a/biscoitos_'+n+'.webp'),opts:[['Caixa com 6',13],['Individual',4]]}
+];
+const $=id=>document.getElementById(id), brl=v=>'R$ '+v.toFixed(2).replace('.',',');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=0,size=0,qty=1,busy=false,cart=[];
+try{cart=JSON.parse(localStorage.getItem('pp2-cart')||'[]');if(!Array.isArray(cart))cart=[]}catch(e){}
+const save=()=>{try{localStorage.setItem('pp2-cart',JSON.stringify(cart))}catch(e){}};
+
+function scene(p){
+  const its=p.items.map((src,k)=>{const s=SLOTS[k%SLOTS.length];return `<div class="it ${s[5]||''}" data-z="${s[4]}" style="left:${s[0]}%;top:${s[1]}%;--s:clamp(34px,${s[2]*100}vmin,${s[2]*900}px);--r:${s[3]}deg"><img src="${src}" alt="" style="--d:${4+k%4}s"></div>`}).join('');
+  const prod=p.img?`<div class="prod" style="--w:${p.w||1}"><img src="${p.img}" alt="${esc(p.name)}"></div>`:`<div class="prod photo"><span class="tag">foto provisória</span><img src="${p.photo}" alt="${esc(p.name)}"></div>`;
+  return its+prod;
+}
+function paint(p){const r=document.documentElement.style;for(const k in p.c)r.setProperty('--'+k,p.c[k])}
+function render(){
+  const p=P[cur];
+  $('scene').innerHTML=scene(p); $('word').textContent=p.word;
+  $('num').textContent=String(cur+1).padStart(2,'0')+' / 04';
+  $('name').textContent=p.name; $('pname').textContent=p.name; document.querySelector('.word').style.setProperty('--n',p.word.length);
+  $('desc').textContent=p.desc;
+  $('seg').innerHTML=p.opts.map((o,i)=>`<button aria-pressed="${i===size}" data-i="${i}">${esc(o[0])}<small class="price">${brl(o[1])}</small></button>`).join('');
+  $('count').textContent=String(cur+1).padStart(2,'0')+' / 04 · deslize para explorar';
+  [...$('thumbs').children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
+  sub(); paint(p);
+}
+function sub(){$('qv').textContent=qty;$('addp').textContent=brl(P[cur].opts[size][1]*qty)}
+function go(n,dir){
+  if(busy)return; n=(n+P.length)%P.length; if(n===cur)return; busy=true;
+  const st=$('stage'); st.style.setProperty('--dir',(dir>0?-1:1)*30+'vw'); st.classList.add('out');
+  paint(P[n]);
+  setTimeout(()=>{cur=n;size=0;qty=1;render();st.style.setProperty('--dir',(dir>0?1:-1)*30+'vw');requestAnimationFrame(()=>requestAnimationFrame(()=>{st.classList.remove('out');setTimeout(()=>busy=false,500)}))},420);
+}
+$('thumbs').innerHTML=P.map((p,i)=>`<button role="tab" aria-label="${esc(p.name)}" data-go="${i}"><span style="--c:${p.c.bg}"><img src="${p.img||p.photo}" alt=""></span></button>`).join('');
+$('grid').innerHTML=P.map((p,i)=>`<button class="card ${p.img?'':'photo'}" data-go="${i}" style="--c:${p.c.bg};--k:${p.c.ink}"><span class="w" style="--n:${p.word.length}">${p.word}</span><img src="${p.img||p.photo}" alt="" loading="lazy"><h3>${esc(p.name)}</h3><span class="row"><small>a partir de</small><span class="price">${brl(Math.min(...p.opts.map(o=>o[1])))}</span></span></button>`).join('');
+$('mq').innerHTML=Array(2).fill(P.map(p=>`<span>${p.word}</span><span>✦</span>`).join('')).join('');
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go!==undefined){const n=+t.dataset.go;const fromCard=t.classList.contains('card');go(n,n>cur?1:-1);if(fromCard)scrollTo({top:0,behavior:'smooth'});if(n===cur&&fromCard)scrollTo({top:0,behavior:'smooth'})}
+  else if(t.dataset.i!==undefined&&t.parentElement.id==='seg'){size=+t.dataset.i;[...$('seg').children].forEach(b=>b.setAttribute('aria-pressed',b===t));sub()}
+  else if(t.dataset.lq!==undefined){const c=cart[+t.dataset.lq];c.q+= +t.dataset.d;if(c.q<1)cart.splice(+t.dataset.lq,1);save();bag()}
+});
+$('prev').onclick=()=>go(cur-1,-1); $('next').onclick=()=>go(cur+1,1);
+$('qm').onclick=()=>{qty=Math.max(1,qty-1);sub()}; $('qp').onclick=()=>{qty=Math.min(50,qty+1);sub()};
+$('add').onclick=()=>{const p=P[cur],ex=cart.find(c=>c.id===p.id&&c.i===size);if(ex)ex.q+=qty;else cart.push({id:p.id,i:size,q:qty});save();bag();
+  const b=$('add');b.classList.add('ok');b.firstElementChild.textContent='Adicionado ✓';setTimeout(()=>{b.classList.remove('ok');b.firstElementChild.textContent='Adicionar';qty=1;sub()},1100)};
+addEventListener('keydown',e=>{if(e.key==='Escape')close();if($('sheet').classList.contains('on'))return;if(e.key==='ArrowRight')go(cur+1,1);if(e.key==='ArrowLeft')go(cur-1,-1)});
+let sx=null,sy=0;const stg=$('stage');
+stg.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+stg.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(cur+(dx<0?1:-1),dx<0?1:-1);sx=null},{passive:true});
+
+// parallax: ponteiro no computador, rolagem em todos
+let mx=0,my=0;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;par()});
+addEventListener('scroll',()=>{par();document.querySelector('.nav').classList.toggle('small',scrollY>80)},{passive:true});
+function par(){const sy=Math.min(scrollY,innerHeight);document.querySelectorAll('.it').forEach(el=>{const z=+el.dataset.z;el.style.setProperty('--px',(mx*40*z)+'px');el.style.setProperty('--py',(my*40*z-sy*.18*z)+'px')})}
+
+function total(){return cart.reduce((s,c)=>{const p=P.find(x=>x.id===c.id);return p&&p.opts[c.i]?s+p.opts[c.i][1]*c.q:s},0)}
+function bag(){
+  cart=cart.filter(c=>{const p=P.find(x=>x.id===c.id);return p&&p.opts[c.i]});
+  const n=cart.reduce((s,c)=>s+c.q,0),t=total();
+  $('bagN').textContent=n;$('barN').textContent=n+(n===1?' item · Ver pedido':' itens · Ver pedido');$('barT').textContent=brl(t);$('tot').textContent=brl(t);
+  $('bar').classList.toggle('on',n>0);
+  $('lines').innerHTML=cart.map((c,k)=>{const p=P.find(x=>x.id===c.id),o=p.opts[c.i];return `<div class="line"><span class="t">${esc(p.name)}</span><div class="qty"><button data-lq="${k}" data-d="-1" aria-label="Menos">−</button><output>${c.q}</output><button data-lq="${k}" data-d="1" aria-label="Mais">+</button></div><span class="s">${esc(o[0])} · <span class="price">${brl(o[1]*c.q)}</span></span></div>`}).join('')||'<p class="empty">Seu pedido está vazio.</p>';
+  link();
+}
+function link(){
+  const items=cart.map(c=>{const p=P.find(x=>x.id===c.id),o=p.opts[c.i];return `• ${c.q}x ${p.name} (${o[0]}) — ${brl(o[1]*c.q)}`}).join('\n');
+  const nm=$('nm').value.trim(),dt=$('dt').value.trim(),ob=$('ob').value.trim();
+  const msg=`Olá! Quero fazer uma encomenda de Natal 🎄\n\n${items}\n\n*Total: ${brl(total())}*`+(nm?`\n\nNome: ${nm}`:'')+(dt?`\nPara: ${dt}`:'')+(ob?`\nObs.: ${ob}`:'');
+  const s=$('send');s.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;s.setAttribute('aria-disabled',cart.length?'false':'true');
+}
+['nm','dt','ob'].forEach(id=>$(id).addEventListener('input',link));
+const open=()=>{bag();$('sheet').classList.add('on');document.body.style.overflow='hidden';$('shX').focus()};
+const close=()=>{$('sheet').classList.remove('on');document.body.style.overflow=''};
+$('bagBtn').onclick=open;$('barBtn').onclick=open;$('shX').onclick=close;$('shBg').onclick=close;
+
+function tick(){const ms=DEADLINE-new Date();if(ms<=0){document.querySelector('.cd').textContent='Encomendas encerradas. Obrigada!';return}
+  $('cdD').textContent=Math.floor(ms/864e5);$('cdH').textContent=Math.floor(ms/36e5)%24;$('cdM').textContent=Math.floor(ms/6e4)%60;setTimeout(tick,30000)}
+const gv=document.querySelector('.gift video');
+if(gv){const gio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){if(!gv.src)gv.src=gv.dataset.src;const pr=gv.play();if(pr)pr.catch(()=>{})}else gv.pause()}),{threshold:.3});gio.observe(gv)}
+render();bag();tick();par();
+}
+</script>
+</body>
+</html>
