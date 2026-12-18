@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Acompanhar pedido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF0E4;--ink:#3E2419;--deep:#B14A5C;--choc:#2B1A12}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:520px;margin:0 auto;padding:22px 18px 40px}
+.top{text-align:center;margin-bottom:18px}
+.top a{color:var(--deep);text-decoration:none;font:italic 800 30px/1.05 Fraunces,serif}
+.top small{display:block;margin-top:4px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.card{background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 1px 0 #3E24190f,0 8px 24px #3E24190d;margin-bottom:14px}
+h1{margin:0 0 4px;font:800 26px/1.15 Fraunces,serif;text-align:center}
+.sub{margin:0;text-align:center;opacity:.75}
+.big{margin:18px 0 6px;text-align:center;font-weight:800;font-size:18px}
+.trk{list-style:none;margin:10px 0 0;padding:0}
+.trk li{position:relative;padding:0 0 16px 32px;font-size:16px;opacity:.45}
+.trk li::before{content:"";position:absolute;left:5px;top:4px;width:14px;height:14px;border-radius:50%;background:#3A030633}
+.trk li::after{content:"";position:absolute;left:11px;top:20px;bottom:0;width:2px;background:#3A030622}
+.trk li:last-child::after{display:none}
+.trk li.ok{opacity:1}.trk li.ok::before{background:#1f7a4a}.trk li.now{font-weight:800}
+.trk li.x{opacity:1;color:#a3242f;font-weight:800}.trk li.x::before{background:#a3242f}
+.upd{margin:4px 0 0;font-size:13px;opacity:.65;text-align:center}
+h2{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.it{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.it small{display:block;opacity:.65;font-size:13px}
+.it b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;border-top:1px dashed #3E241933;margin-top:8px;padding-top:10px;font-weight:800;font-size:18px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14px;opacity:.8;padding:2px 0}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:10px 16px;border-radius:16px;font-weight:800;text-decoration:none;line-height:1.25}
+.wa{background:#1f7a4a;color:#fff}
+.back{margin-top:10px;border:1.5px solid var(--choc);color:var(--choc);background:transparent}
+.msg{text-align:center;padding:30px 10px}
+.demo{margin-top:16px;text-align:center;font-size:12.5px;opacity:.6}
+</style></head>
+<body><main>
+<div class="top"><a href="../" id="lj">Cardápio</a><small id="ljS"></small></div>
+<div id="out"><p class="msg">Carregando o seu pedido…</p></div>
+</main>
+<script src="../config.js"></script>
+<script>
+(function(){
+var C=window.CARDAPIO||{},L=C.loja||{},SB=L.supabase||{},out=document.getElementById('out');
+document.getElementById('lj').textContent=C.nome||L.nome||'Cardápio';
+document.getElementById('ljS').textContent=C.subtitulo||'';
+var id=(new URLSearchParams(location.search).get('p')||'').trim();
+var E={retirada:[['novo','Pedido recebido'],['preparo','Em preparo'],['pronto','Pronto para retirar'],['concluido','Retirado']],
+  entrega:[['novo','Pedido recebido'],['preparo','Em preparo'],['saiu','Saiu para entrega'],['concluido','Entregue']]};
+var PG={pix:'Pix',cartao_online:'Cartão pelo cardápio',cartao_entrega:'Cartão na entrega ou retirada',dinheiro:'Dinheiro'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function brl(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function quando(o){if(o.quando!=='agendado'||!o.agendado_para)return 'o quanto antes';
+  var d=new Date(o.agendado_para);return d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+function erro(t){out.innerHTML='<div class="card msg"><p>'+esc(t)+'</p><a class="btn back" href="../">Ir para o cardápio</a></div>'}
+if(!/^[0-9a-f-]{36}$/i.test(id)||!SB.url)return erro('Este link de acompanhamento não está completo. Confira se copiou o link inteiro.');
+var T=0;
+function draw(o){if(o.loja)document.getElementById('lj').textContent=o.loja;document.title='Pedido nº '+o.numero+' · '+(o.loja||C.nome||'');var l=E[o.tipo]||E.retirada,i=-1;l.forEach(function(x,k){if(x[0]===o.status)i=k});
+  var etapas=o.status==='cancelado'?'<li class="x">Pedido cancelado pela loja</li>':l.map(function(x,k){return '<li class="'+(k<=i?'ok ':'')+(k===i?'now':'')+'">'+esc(x[1])+'</li>'}).join('');
+  var its=(o.itens||[]).map(function(x){return '<div class="it"><span>'+esc(x.q)+'× '+esc(x.nome)+(x.det?'<small>'+esc(x.det)+'</small>':'')+'</span><b>'+brl((x.preco||0)*(x.q||1))+'</b></div>'}).join('');
+  var fone=String(L.whatsapp||C.whatsapp||'').replace(/\D/g,'');
+  out.innerHTML='<div class="card"><h1>Pedido nº '+esc(o.numero)+'</h1><p class="sub">'+(o.tipo==='entrega'?'Entrega':'Retirada')+': '+esc(quando(o))+'</p>'
+   +'<ul class="trk">'+etapas+'</ul><p class="upd">Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'. Esta página confere sozinha.</p></div>'
+   +'<div class="card"><h2>Seu pedido</h2>'+its
+   +(Number(o.desconto)>0?'<div class="row"><span>Desconto</span><span>−'+brl(o.desconto)+'</span></div>':'')
+   +(o.tipo==='entrega'?'<div class="row"><span>Entrega</span><span>'+(Number(o.taxa)>0?brl(o.taxa):'grátis')+'</span></div>':'')
+   +'<div class="row"><span>Pagamento</span><span>'+esc(PG[o.pagamento]||o.pagamento||'')+'</span></div>'
+   +'<div class="tot"><span>Total</span><span>'+brl(o.total)+'</span></div></div>'
+   +(fone?'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+fone+'?text='+encodeURIComponent('Olá! Tenho uma dúvida sobre o pedido nº '+o.numero+'.')+'">Falar com a loja no WhatsApp</a>':'')
+   +'<a class="btn back" href="../">Fazer um novo pedido</a>'
+   +(SB.url.indexOf('pyegiafmaedrgoklqbtt')>-1?'<p class="demo">Prévia: pedido de exemplo, nada foi cobrado.</p>':'')}
+function load(){clearTimeout(T);
+  fetch(SB.url+'/rest/v1/rpc/acompanhar_pedido',{method:'POST',headers:{apikey:SB.chave,'Content-Type':'application/json'},body:JSON.stringify({p_id:id})})
+  .then(function(r){return r.json()}).then(function(o){if(!o||!o.numero){erro('Não encontramos este pedido. Ele pode ter sido apagado pela loja.');return}draw(o);if(o.status!=='concluido'&&o.status!=='cancelado')T=setTimeout(load,10000)})
+  .catch(function(){if(!out.querySelector('.trk'))erro('Não deu para carregar agora. Confira a internet e atualize a página.');T=setTimeout(load,15000)})}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+load()})();
+</script>
+</body></html>
