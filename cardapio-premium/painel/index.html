@@ -358,8 +358,8 @@ const ICO={
 const imgSrc=f=>/^https:\/\//.test(f||'')?f:'../img/'+f+'.webp';
 const novoId=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const clone=o=>JSON.parse(JSON.stringify(o));
-function menuDoArquivo(){return CFG.telas.map(t=>Object.assign({id:t.id,nome:t.nome,palavra:t.palavra||''},t.escala?{escala:t.escala}:{},{itens:t.itens.map(x=>({id:x.id||x.img,nome:x.nome,rotulo:x.rotulo||'',preco:x.preco,precoDe:x.precoDe||null,
-  destaque:!!x.destaque,selo:x.selo||'',img:x.img,fundo:x.fundo||'#F3CBA8',desc:x.desc||'',opcoes:clone(x.opcoes||t.opcoes||[]),esgotado:false,oculto:false}))}))}
+function menuDoArquivo(){return CFG.telas.map(t=>Object.assign({id:t.id,nome:t.nome,palavra:t.palavra||''},t.escala?{escala:t.escala}:{},{itens:t.itens.map(x=>Object.assign({id:x.id||x.img,nome:x.nome,rotulo:x.rotulo||'',preco:x.preco,precoDe:x.precoDe||null,
+  destaque:!!x.destaque,selo:x.selo||'',img:x.img,fundo:x.fundo||'#F3CBA8',desc:x.desc||'',opcoes:clone(x.opcoes||t.opcoes||[]),esgotado:false,oculto:false},x.antecedencia?{antecedencia:x.antecedencia}:{}))}))}
 function carregaMenu(){MENU=EST&&Array.isArray(EST.telas)&&EST.telas.length?clone(EST.telas):menuDoArquivo();VER=(EST&&EST.versao)||null}
 function msgTopo(t,er){const m=$('cM');if(!m)return;m.className='sv cm'+(er?' er':'');m.textContent=t}
 // Grava o cardápio inteiro, uma gravação de cada vez.

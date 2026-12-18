@@ -25,7 +25,7 @@ window.CARDAPIO = {
     frase: 'Bolos, fatias, doces no copo, brownies e cookies.',
     fraseSub: 'Escolha, monte seu pedido e envie direto no WhatsApp.',
     rodape: 'FAÇA SEU PEDIDO',
-    fim: 'Pedido enviado pelo WhatsApp, já com itens, total, nome e data.'
+    fim: 'Pedido enviado pelo WhatsApp, já com itens, total, nome, data e forma de pagamento.'
   },
   regras: [
     ['Como pedir', 'Escolha o produto, a opção e a quantidade. O pedido chega pronto no WhatsApp, já somado.'],
@@ -40,8 +40,8 @@ window.CARDAPIO = {
   ],
   // url vazio: o botão mostra a dica em vez de abrir um perfil
   instagram: { usuario: '@doceexemplo', url: '', dica: 'Aqui entra o Instagram da sua loja.' },
-  // No carrinho: data a partir de hoje + forma de receber
-  pedido: { diasMinimos: 0, retirada: 'Retirar na loja', entrega: 'Entrega' },
+  // No carrinho: data a partir de hoje + forma de receber + formas de pagamento
+  pedido: { diasMinimos: 0, retirada: 'Retirar na loja', entrega: 'Entrega', pagamento: ['Pix', 'Cartão de crédito', 'Cartão de débito', 'Dinheiro'] },
   // Seção final para o dono do negócio (sai no rodapé)
   convite: {
     titulo: 'Gostou? Esse pode ser o cardápio da sua doceria.',
@@ -56,7 +56,7 @@ window.CARDAPIO = {
   // (antes: nome, palavra grande do fundo e itens. img = arquivo em img/ (sem .webp); fundo = cor do "mundo".
   telas: [
     { id: 'bolos', nome: 'Bolos', palavra: 'BOLOS', itens: [
-      { nome: 'Bolo de cenoura com chocolate', destaque: true, rotulo: 'Cenoura com chocolate', preco: 49, img: 'bolo-cenoura-chocolate', fundo: '#F3CBA8', desc: 'Massa de cenoura fofinha com cobertura cremosa de chocolate e granulado. Inteiro, serve até 10 pessoas.' },
+      { nome: 'Bolo de cenoura com chocolate', destaque: true, antecedencia: 2, rotulo: 'Cenoura com chocolate', preco: 49, img: 'bolo-cenoura-chocolate', fundo: '#F3CBA8', desc: 'Massa de cenoura fofinha com cobertura cremosa de chocolate e granulado. Inteiro, serve até 10 pessoas.' },
       { nome: 'Bolo Matilda', rotulo: 'Matilda', preco: 22, img: 'bolo-matilda', fundo: '#DDBBA2', desc: 'Massa de chocolate, recheio de brigadeiro meio amargo e calda de chocolate por cima. Cerca de 250 g.' },
       { nome: 'Bolo nuvem', rotulo: 'Nuvem', preco: 22, img: 'bolo-nuvem', fundo: '#EDE3DA', desc: 'Massa de cacau, recheio de brigadeiro meio amargo e cobertura leve de chantininho. Cerca de 250 g.' },
       { nome: 'Bolo gelado de abacaxi com coco', rotulo: 'Gelado de abacaxi', preco: 16, img: 'bolo-gelado-abacaxi-coco', fundo: '#F4E3A8', desc: 'Massa molhadinha com creme de coco, pedaços de abacaxi e coco ralado. Servido gelado.' }
@@ -80,7 +80,7 @@ window.CARDAPIO = {
     { id: 'cookies', nome: 'Cookies', palavra: 'COOKIES', itens: [
       { nome: 'Cookie red velvet', rotulo: 'Red velvet', preco: 14, img: 'cookie-red-velvet', fundo: '#EDBDBA', desc: 'Massa red velvet com recheio cremoso de chocolate branco.' },
       { nome: 'Ice cookie de doce de leite', rotulo: 'Ice cookie', preco: 20, img: 'ice-cookie', fundo: '#EFD6B8', desc: 'Sorvete de creme com cookie recheado de doce de leite por cima. Aqueça o cookie por 30 segundos.' },
-      { nome: 'Torta cookie com Nutella', rotulo: 'Torta cookie inteira', preco: 79, img: 'torta-cookie-nutella', fundo: '#E8CBA6', desc: 'Massa de cookie com gotas de chocolate e recheio generoso de Nutella. Inteira, 8 fatias.' }
+      { nome: 'Torta cookie com Nutella', antecedencia: 2, rotulo: 'Torta cookie inteira', preco: 79, img: 'torta-cookie-nutella', fundo: '#E8CBA6', desc: 'Massa de cookie com gotas de chocolate e recheio generoso de Nutella. Inteira, 8 fatias.' }
     ]}
   ],
   // Produtos da faixa deslizante (no fim da página) e imagem da frase
