@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sabor Exemplo · Cardápio digital</title>
+<meta name="description" content="Cardápio digital interativo para salgaderia: fritos, assados, empadas, kits festa e congelados direto no WhatsApp.">
+<meta property="og:title" content="Sabor Exemplo · Cardápio digital de salgados">
+<meta property="og:description" content="Escolha os salgados ou kits festa, a forma de pagamento e envie o pedido pronto no WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://menudigitalbr.github.io/salgados/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://menudigitalbr.github.io/salgados/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF2E4">
+<script src="config.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500,100;1,9..144,500,100&family=Shrikhand&family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base/simples.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#stage" id="logo"><b id="lgN">Sabor Exemplo</b><small id="lgS">Salgaderia</small></a>
+  <button class="bag" id="bagBtn" aria-label="Ver pedido">Pedido <b id="bagN">0</b></button>
+</header>
+<div class="proto" id="proto"></div>
+
+<div class="hero">
+<section class="stage" id="stage" aria-label="Produto em destaque">
+  <div class="word" aria-hidden="true"><span id="word">DOCES</span></div>
+  <div></div>
+  <div class="scene" id="scene"></div>
+  <div class="pick">
+    <div class="picker">
+      <button class="arr" id="prev" aria-label="Produto anterior">‹</button>
+      <div class="thumbs" id="thumbs" role="tablist" aria-label="Escolher produto"></div>
+      <button class="arr" id="next" aria-label="Próximo produto">›</button>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="copy">
+    <div class="num" id="num"></div>
+      <span class="hotb" id="hot" hidden>★ Mais pedido</span>
+    <h1 class="name" id="name"></h1>
+    <p class="desc" id="desc"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="panel">
+    <h3>Monte seu pedido <i id="pname"></i></h3>
+    <div id="groups"></div>
+    <div class="buy">
+      <div class="qty"><button id="qm" aria-label="Menos">−</button><output id="qv">1</output><button id="qp" aria-label="Mais">+</button></div>
+      <button class="add" id="add"><span id="addl">Adicionar</span><span class="price" id="addp"></span></button>
+    </div>
+  </div>
+</section>
+</div>
+<div class="ruffle" aria-hidden="true"></div>
+<section class="counter" id="vitrine">
+  <h2>VITRINE</h2>
+  <p id="vtx"></p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="ruffle choc" aria-hidden="true"></div>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+<section class="quote">
+  <img class="qimg" id="qimg" alt="" loading="lazy" hidden>
+  <blockquote id="fr"></blockquote>
+  <p id="frs"></p>
+</section>
+<section class="infos" aria-label="Informações da loja">
+    <p class="ey">Informações</p>
+    <div class="ig" id="ig"></div>
+    <a class="insta" id="insta" href="#insta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span id="instaU"></span></a>
+    <p class="ihint" id="ihint" hidden></p>
+  </section>
+  <section class="rules" aria-labelledby="rh">
+  <details>
+  <summary><h2 id="rh">Antes de pedir</h2><span>ver mais</span></summary>
+  <div class="rg" id="rg">
+  </div>
+  </details>
+</section>
+<div class="trail" aria-hidden="true"><div class="m"><div class="tk" id="trail"></div></div></div>
+<footer>
+  <div class="wm"><b id="ftN"></b><small id="ftS"></small></div>
+  <div class="big" id="ftB"></div>
+  <div class="meta"><span>Imagens ilustrativas.</span></div>
+  <div class="pitch" id="pitch"><h2 id="ptT"></h2><p id="ptX"></p><a class="pbtn" id="me" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span id="ptB"></span></a><small>Cardápio digital feito por Renato · <span class="nw">(62) 99402-4674</span></small></div>
+</footer>
+
+<div class="bar" id="bar"><button id="barBtn"><span id="barN">Ver pedido</span><span class="price" id="barT">R$ 0,00</span></button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+  <div class="bg" id="shBg"></div>
+  <div class="pane">
+    <div class="phead"><h2 id="sh">Seu pedido</h2><button class="x" id="shX" aria-label="Fechar">✕</button></div>
+    <div class="pbody">
+      <div id="lines"></div>
+      <button type="button" class="clr" id="clrBtn" hidden>Limpar pedido</button>
+      <div class="tot"><span>Total</span><span class="price" id="tot">R$ 0,00</span></div>
+      <p class="pend" id="pend" hidden>Alguns itens entram com valor a confirmar no WhatsApp.</p>
+      <label for="nm">Seu nome *</label><input id="nm" autocomplete="name" placeholder="Como podemos te chamar?">
+      <label for="dt">Para quando?</label><input id="dt" type="date">
+      <p class="dtw" id="dtW" hidden></p>
+      <label id="rcL">Como quer receber?</label><div class="seg2" id="rec" role="group" aria-labelledby="rcL"><button type="button" data-r="ret" aria-pressed="true" id="rcR"></button><button type="button" data-r="ent" aria-pressed="false" id="rcE"></button></div>
+      <div id="enW" hidden><label for="en">Endereço de entrega *</label><input id="en" autocomplete="street-address" placeholder="Rua, número e bairro"></div>
+      <label id="pgL">Forma de pagamento</label><div class="segP" id="pag" role="group" aria-labelledby="pgL"></div>
+      <div id="trW" hidden><label for="tr">Troco para quanto?</label><input id="tr" inputmode="decimal" maxlength="8" placeholder="Ex.: 100 (deixe vazio se não precisar)"></div>
+      <label for="ob">Observações</label><textarea id="ob" rows="2" placeholder="Recados, sabores, horário…"></textarea>
+    </div>
+    <div class="pfoot">
+      <p class="err" id="err" hidden></p>
+      <a class="send" id="send" target="_blank" rel="noopener" href="#">Enviar pedido no WhatsApp</a>
+      <p class="fine">Prévia: o WhatsApp abre com a mensagem pronta para o número do Renato.</p>
+    </div>
+  </div>
+</div>
+
+<script src="../_base/simples.js"></script>
+</body>
+</html>
