@@ -105,8 +105,37 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
 </main>
 <script>
 (function(){
-  const CFG=window.CARDAPIO||{},LJ=CFG.loja||{},PHONE=String(CFG.whatsapp||'5562995641055').replace(/\D/g,'');
-  const K_PED='multclean-pedidos';
+  const CFG=window.CARDAPIO||{},BASE_LJ=CFG.loja||{};
+  const K_PED='multclean-pedidos',K_EST='multclean-estado';
+  const fmtBrPhone=d=>{
+    let s=String(d||'').replace(/\D/g,'');
+    if(s.length>=12&&s.slice(0,2)==='55')s=s.slice(2);
+    if(s.length===11)return '('+s.slice(0,2)+') '+s.slice(2,7)+'-'+s.slice(7);
+    if(s.length===10)return '('+s.slice(0,2)+') '+s.slice(2,6)+'-'+s.slice(6);
+    return s;
+  };
+  let LJ={},PHONE='',PHONE_FMT='',LOJA_NOME='',RET_END='';
+  function readEstado(){
+    let est=null;
+    try{est=JSON.parse(localStorage.getItem(K_EST)||'null')}catch(e){}
+    const ej=(est&&est.loja&&typeof est.loja==='object')?est.loja:{};
+    LJ=Object.assign({},BASE_LJ);
+    LJ.pix=Object.assign({},BASE_LJ.pix||{});
+    if(ej.pix&&typeof ej.pix==='object'){
+      if(ej.pix.chave!==undefined)LJ.pix.chave=String(ej.pix.chave);
+      if(ej.pix.nome!==undefined)LJ.pix.nome=String(ej.pix.nome);
+      if(ej.pix.cidade!==undefined)LJ.pix.cidade=String(ej.pix.cidade);
+    }
+    const rawWa=ej.whatsapp!==undefined?ej.whatsapp:CFG.whatsapp;
+    const waDigits=String(rawWa||'').replace(/\D/g,'');
+    PHONE=waDigits.length>=10?waDigits:String(CFG.whatsapp||'5562995641055').replace(/\D/g,'');
+    PHONE_FMT=(ej.whatsappFormatado&&String(ej.whatsappFormatado).trim())
+      ?String(ej.whatsappFormatado).trim()
+      :(ej.whatsapp!==undefined?fmtBrPhone(PHONE):(CFG.whatsappFormatado||fmtBrPhone(PHONE)||'(62) 99564-1055'));
+    LOJA_NOME=(ej.nome&&String(ej.nome).trim())?String(ej.nome).trim():(CFG.nome||'MultClean');
+    RET_END=(ej.retirada&&ej.retirada.endereco!==undefined)?String(ej.retirada.endereco):((BASE_LJ.retirada&&BASE_LJ.retirada.endereco)||'Balcão MultClean Distribuidora');
+  }
+  readEstado();
   const brl=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
   const pad=n=>String(n).padStart(2,'0');
   const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -149,7 +178,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
     const steps=ETAPAS[o.tipo]||ETAPAS.retirada;
     const idx=steps.findIndex(x=>x[0]===o.status);
     const pix=o.pagamento==='pix'?pixPayload(o.total,'MC'+o.numero):'';
-    const waText=['Olá, equipe MultClean! Estou acompanhando o *Pedido nº '+o.numero+'* ('+brl(o.total)+').','Status atual: '+(STATUS_LBL[o.status]||o.status),'Acompanhar: '+location.href].join('\n');
+    const waText=['Olá, equipe '+LOJA_NOME+'! Estou acompanhando o *Pedido nº '+o.numero+'* ('+brl(o.total)+').','Status atual: '+(STATUS_LBL[o.status]||o.status),'Acompanhar: '+location.href].join('\n');
     const podeTrocar=o.status==='novo';
 
     app.innerHTML=`
@@ -181,7 +210,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
         <h2>Dados & pagamento</h2>
         <div class="info-grid">
           <div><small>Cliente</small><b>${esc(o.nome)}</b><br>${esc(o.tel_fmt||o.tel)}</div>
-          <div><small>${o.tipo==='entrega'?'Endereço de entrega':'Local de retirada'}</small>${o.tipo==='entrega'?esc(o.endereco)+' — '+esc(o.bairro):'Balcão MultClean Distribuidora'}</div>
+          <div><small>${o.tipo==='entrega'?'Endereço de entrega':'Local de retirada'}</small>${o.tipo==='entrega'?esc(o.endereco)+' — '+esc(o.bairro):esc(RET_END||'Balcão MultClean Distribuidora')}</div>
           <div><small>Pagamento</small><b>${esc(payLabel(o))}</b></div>
           ${o.obs?`<div><small>Observações</small>${esc(o.obs)}</div>`:''}
         </div>
@@ -193,7 +222,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
 
       ${o.status==='concluido'?`<section class="card" style="text-align:center"><h2>Avalie seu atendimento</h2>${o.avaliado?`<p class="okmsg">Obrigado! Você avaliou este pedido com ${'★'.repeat(o.nota)} (${o.nota}/5).</p>`:`<div class="stars" id="stBox">${[1,2,3,4,5].map(v=>`<button type="button" data-v="${v}" aria-pressed="${v<=nota}" aria-label="${v} estrela${v>1?'s':''}">★</button>`).join('')}</div><textarea class="in" id="stTxt" rows="2" maxlength="280" placeholder="Conte em poucas palavras (opcional)"></textarea><button type="button" class="btn wa" style="margin-top:10px" id="stSend" ${nota?'':'disabled'}>Enviar avaliação</button>`}</section>`:''}
 
-      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${encodeURIComponent(waText)}">Falar sobre este pedido no WhatsApp (62) 99564-1055</a>
+      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${encodeURIComponent(waText)}">Falar sobre este pedido no WhatsApp ${esc(PHONE_FMT)}</a>
     `;
 
     const qrBox=document.getElementById('qrBox');
@@ -226,7 +255,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
     };
   }
   render();
-  addEventListener('storage',e=>{if(e.key===K_PED)render()});
+  addEventListener('storage',e=>{if(e.key===K_EST)readEstado();if(e.key===K_PED||e.key===K_EST)render()});
   setInterval(()=>{if(!showPayEdit&&!document.activeElement.matches('textarea,input'))render()},3000);
 })();
 </script>
