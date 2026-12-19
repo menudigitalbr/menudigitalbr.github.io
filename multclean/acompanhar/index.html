@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acompanhar Pedido · MultClean</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A154E">
+<script src="../config.js?v=1"></script>
+<script src="../qrcode.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F7FA;--card:#FFFFFF;--navy:#0A154E;--deep:#0D1E78;--cyan:#009FE3;--cyan-soft:#E3F4FC;
+  --ink:#142038;--muted:#4E5E7A;--line:#0D1E781F;--ok:#167A4B;--ok-soft:#DCF2E7;
+  --warn:#B42318;--warn-soft:#FEE4E2;--amber:#F5B700;
+  --font-display:"Plus Jakarta Sans",Inter,system-ui,sans-serif;
+  --font-body:Inter,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-body);-webkit-font-smoothing:antialiased}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hin{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep)}
+.brand img{height:38px;width:auto;display:block;object-fit:contain}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);color:var(--deep);font-weight:700;font-size:13.5px;text-decoration:none;background:#fff}
+.back:hover{border-color:var(--cyan);background:var(--cyan-soft)}
+main{max-width:720px;margin:0 auto;padding:22px 16px 56px;display:grid;gap:16px}
+.note-top{background:var(--navy);color:#fff;padding:10px 14px;border-radius:12px;font-size:12.5px;border:1px solid rgba(0,159,227,.45);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.note-top a{color:#7AD8FF;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(10,21,78,.06)}
+h1{font:800 clamp(24px,5vw,32px)/1.12 var(--font-display);color:var(--deep);margin:0}
+h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;font:700 12px/1 var(--font-body);letter-spacing:.04em;text-transform:uppercase}
+.st-novo{background:#DBEAFE;color:#1E3A8A}
+.st-preparo{background:#FEF3C7;color:#92400E}
+.st-saiu,.st-pronto{background:var(--cyan-soft);color:#0369A1}
+.st-concluido{background:var(--ok-soft);color:#0F5132}
+.st-cancelado{background:var(--warn-soft);color:var(--warn)}
+.trk{list-style:none;margin:10px 0 0;padding:0;display:grid}
+.trk li{position:relative;padding:0 0 16px 32px;font-size:15px;color:var(--muted)}
+.trk li::before{content:"";position:absolute;left:5px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--line)}
+.trk li::after{content:"";position:absolute;left:10.5px;top:19px;bottom:0;width:2px;background:var(--line)}
+.trk li:last-child{padding-bottom:0}.trk li:last-child::after{display:none}
+.trk li.ok{color:var(--ink)}.trk li.ok::before{background:var(--ok)}
+.trk li.now{font-weight:800;color:var(--deep)}.trk li.now::before{box-shadow:0 0 0 5px rgba(22,122,75,.2)}
+.trk li.x{color:var(--warn);font-weight:700}.trk li.x::before{background:var(--warn)}
+.meta-u{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+.items{display:grid;gap:8px}
+.it{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:14.5px}
+.it:last-child{border-bottom:0;padding-bottom:0}
+.it b{color:var(--ink)}.it small{display:block;color:var(--muted);font-size:13px}
+.it span{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.sum{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}
+.sum dt{color:var(--muted)}.sum dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.sum .neg{color:var(--ok)}
+.sum .tot{font:800 19px var(--font-display);color:var(--deep);padding-top:6px}
+.info-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));font-size:14px}
+.info-grid div{background:var(--bg);border-radius:12px;padding:12px}
+.info-grid small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.pixbox{text-align:center}
+.qr{width:min(210px,65vw);margin:10px auto 6px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.qr svg{width:100%;height:auto;display:block}
+.cprow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
+.cprow input{width:100%;font:13px var(--font-body);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.cprow button{min-height:44px;padding:0 16px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;border:0;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;padding:10px 16px}
+.btn.wa{background:var(--ok);color:#fff}
+.btn.sec{background:#fff;color:var(--deep);border:1.5px solid var(--line);margin-top:8px}
+.btn.cyan{background:var(--cyan-soft);color:var(--deep);border:1.5px solid var(--cyan);margin-top:10px}
+.pays{display:grid;gap:8px;margin-top:10px}
+.opt{display:grid;gap:2px;text-align:left;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--cyan);background:#F0FAFF;box-shadow:inset 0 0 0 1px var(--cyan)}
+.opt small{color:var(--muted);font-size:12.5px}
+.in{width:100%;font:15px var(--font-body);padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;margin-top:6px}
+.stars{display:flex;justify-content:center;gap:4px;margin:8px 0}
+.stars button{font-size:32px;line-height:1;color:var(--line);width:44px;height:44px;border:0;background:none;cursor:pointer}
+.stars button[aria-pressed=true]{color:var(--amber)}
+.err{color:var(--warn);font-weight:700;font-size:13.5px;margin:8px 0 0}
+.okmsg{color:var(--ok);font-weight:700;font-size:14px;margin:8px 0 0}
+.pick{display:grid;gap:8px}
+.pick a{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.pick a:hover{border-color:var(--cyan)}
+.empty{text-align:center;color:var(--muted);padding:18px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <a class="brand" href="../"><img src="../img/logo-multclean.png" alt="MultClean Distribuidora"></a>
+    <a class="back" href="../">← Catálogo</a>
+  </div>
+</header>
+<main>
+  <div class="note-top">
+    <span>Prévia local: este acompanhamento sincroniza com o navegador em tempo real.</span>
+    <a href="../painel/" target="_blank" rel="noopener">Abrir painel da loja →</a>
+  </div>
+  <div id="app"></div>
+</main>
+<script>
+(function(){
+  const CFG=window.CARDAPIO||{},LJ=CFG.loja||{},PHONE=String(CFG.whatsapp||'5562995641055').replace(/\D/g,'');
+  const K_PED='multclean-pedidos';
+  const brl=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const pad=n=>String(n).padStart(2,'0');
+  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const readOrders=()=>{try{const a=JSON.parse(localStorage.getItem(K_PED)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+  const writeOrders=a=>{try{localStorage.setItem(K_PED,JSON.stringify(a))}catch(e){}};
+  function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+  const asc=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
+  function pixPayload(valor,txid){
+    const f=(id,v)=>id+pad(v.length)+v,P=LJ.pix||{};
+    const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',P.chave||''))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||'MULTCLEAN').slice(0,25))+f('60',asc(P.cidade||'GOIANIA').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
+    return s+crc16(s);
+  }
+  const STATUS_LBL={novo:'Pedido recebido',preparo:'Em separação',saiu:'Saiu para entrega',pronto:'Pronto para retirada',concluido:'Concluído',cancelado:'Cancelado'};
+  const ETAPAS={
+    retirada:[['novo','Pedido recebido'],['preparo','Em separação'],['pronto','Pronto para retirada'],['concluido','Retirado']],
+    entrega:[['novo','Pedido recebido'],['preparo','Em separação'],['saiu','Saiu para entrega'],['concluido','Entregue']]
+  };
+  const payLabel=o=>{
+    const l=o.tipo==='entrega'?'na entrega':'na retirada';
+    if(o.pagamento==='pix')return 'Pix (QR Code / copia e cola)';
+    if(o.pagamento==='cartao_online')return 'Cartão pelo catálogo (ilustrativo)';
+    if(o.pagamento==='dinheiro')return 'Dinheiro '+l+(o.troco?' · troco p/ '+brl(o.troco):' · sem troco');
+    return 'Cartão '+l;
+  };
+  const pid=new URLSearchParams(location.search).get('p')||'';
+  const app=document.getElementById('app');
+  let showPayEdit=false,editPay='',nota=0;
+
+  function render(){
+    const orders=readOrders();
+    let o=pid?orders.find(x=>x.id===pid):null;
+    if(!pid&&orders.length){
+      app.innerHTML=`<div class="card"><h1>Seus pedidos nesta prévia</h1><p class="sub">Selecione um pedido para acompanhar o andamento.</p><div class="pick" style="margin-top:14px">${orders.map(x=>`<a href="?p=${encodeURIComponent(x.id)}"><span><b>Pedido nº ${x.numero}</b><br><small style="color:var(--muted)">${esc(x.nome)} · ${brl(x.total)}</small></span><span class="badge st-${esc(x.status)}">${esc(STATUS_LBL[x.status]||x.status)}</span></a>`).join('')}</div></div>`;
+      return;
+    }
+    if(!o){
+      app.innerHTML=`<div class="card empty"><h1>Pedido não encontrado</h1><p class="sub" style="margin:8px 0 16px">Nesta prévia, os pedidos ficam salvos localmente neste navegador. Faça um pedido pelo catálogo ou carregue exemplos no painel.</p><a class="btn wa" href="../">Ir para o catálogo</a><a class="btn sec" href="../painel/">Abrir painel local</a></div>`;
+      return;
+    }
+    const steps=ETAPAS[o.tipo]||ETAPAS.retirada;
+    const idx=steps.findIndex(x=>x[0]===o.status);
+    const pix=o.pagamento==='pix'?pixPayload(o.total,'MC'+o.numero):'';
+    const waText=['Olá, equipe MultClean! Estou acompanhando o *Pedido nº '+o.numero+'* ('+brl(o.total)+').','Status atual: '+(STATUS_LBL[o.status]||o.status),'Acompanhar: '+location.href].join('\n');
+    const podeTrocar=o.status==='novo';
+
+    app.innerHTML=`
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h1>Pedido nº ${o.numero}</h1>
+            <p class="sub">${esc(o.tipo==='entrega'?'Entrega · '+(o.bairro||''):'Retirada na loja')} · ${esc(o.quando_txt||'')}</p>
+          </div>
+          <span class="badge st-${esc(o.status)}">${esc(STATUS_LBL[o.status]||o.status)}</span>
+        </div>
+        <h2 style="margin-top:18px">Andamento</h2>
+        <ol class="trk">${o.status==='cancelado'?'<li class="x">Pedido cancelado pela distribuidora</li>':steps.map((s,k)=>`<li class="${k<=idx?'ok':''} ${k===idx?'now':''}">${esc(s[1])}</li>`).join('')}</ol>
+        <p class="meta-u">Atualizado às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · atualiza automaticamente quando o painel altera o status.</p>
+      </section>
+
+      <section class="card">
+        <h2>Itens do pedido</h2>
+        <div class="items">${o.itens.map(c=>`<div class="it"><div><b>${c.q}× ${esc(c.nome)}</b>${c.det?`<small>${esc(c.det)}</small>`:''}</div><span>${c.preco==null?'a confirmar':brl(c.preco*c.q)}</span></div>`).join('')}</div>
+        <dl class="sum">
+          <dt>Subtotal</dt><dd>${brl(o.subtotal)}</dd>
+          ${o.desconto>0?`<dt>Desconto${o.cupom?' ('+esc(o.cupom)+')':''}</dt><dd class="neg">− ${brl(o.desconto)}</dd>`:''}
+          <dt>${o.tipo==='entrega'?'Entrega ('+esc(o.bairro)+')':'Retirada na loja'}</dt><dd>${o.taxa===0?'Grátis':brl(o.taxa)}</dd>
+          <dt class="tot">Total</dt><dd class="tot">${brl(o.total)}</dd>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>Dados & pagamento</h2>
+        <div class="info-grid">
+          <div><small>Cliente</small><b>${esc(o.nome)}</b><br>${esc(o.tel_fmt||o.tel)}</div>
+          <div><small>${o.tipo==='entrega'?'Endereço de entrega':'Local de retirada'}</small>${o.tipo==='entrega'?esc(o.endereco)+' — '+esc(o.bairro):'Balcão MultClean Distribuidora'}</div>
+          <div><small>Pagamento</small><b>${esc(payLabel(o))}</b></div>
+          ${o.obs?`<div><small>Observações</small>${esc(o.obs)}</div>`:''}
+        </div>
+        ${podeTrocar&&!showPayEdit?`<button type="button" class="btn cyan" id="btnTrp">Trocar forma de pagamento</button>`:''}
+        ${podeTrocar&&showPayEdit?`<div id="trpBox"><div class="pays">${[['pix','Pix','QR Code ou copia e cola'],['cartao_online','Cartão pelo catálogo','Ilustrativo nesta prévia'],['cartao_entrega',o.tipo==='entrega'?'Cartão na entrega':'Cartão na retirada','Maquininha de crédito ou débito'],['dinheiro','Dinheiro',o.tipo==='entrega'?'Pago na entrega':'Pago na retirada']].map(([k,t,s])=>`<button type="button" class="opt" data-p="${k}" aria-pressed="${editPay===k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>${editPay==='dinheiro'?`<input class="in" id="trIn" inputmode="decimal" placeholder="Troco para quanto? (opcional)">`:''}<p class="err" id="trErr" hidden></p><button type="button" class="btn wa" style="margin-top:10px" id="btnTrpSave">Confirmar troca</button><button type="button" class="btn sec" id="btnTrpCancel">Cancelar</button></div>`:''}
+      </section>
+
+      ${pix?`<section class="card pixbox"><h2>Pix copia e cola (prévia)</h2><div class="qr" id="qrBox"></div><p style="font:800 20px var(--font-display);color:var(--deep);margin:4px 0">${brl(o.total)}</p><div class="cprow"><input id="pxc" readonly value="${esc(pix)}"><button type="button" id="pxCopy">Copiar</button></div><p style="font-size:12px;color:var(--warn);font-weight:600;margin:10px 0 0">Chave ilustrativa de prévia: não efetue pagamento real.</p></section>`:''}
+
+      ${o.status==='concluido'?`<section class="card" style="text-align:center"><h2>Avalie seu atendimento</h2>${o.avaliado?`<p class="okmsg">Obrigado! Você avaliou este pedido com ${'★'.repeat(o.nota)} (${o.nota}/5).</p>`:`<div class="stars" id="stBox">${[1,2,3,4,5].map(v=>`<button type="button" data-v="${v}" aria-pressed="${v<=nota}" aria-label="${v} estrela${v>1?'s':''}">★</button>`).join('')}</div><textarea class="in" id="stTxt" rows="2" maxlength="280" placeholder="Conte em poucas palavras (opcional)"></textarea><button type="button" class="btn wa" style="margin-top:10px" id="stSend" ${nota?'':'disabled'}>Enviar avaliação</button>`}</section>`:''}
+
+      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${encodeURIComponent(waText)}">Falar sobre este pedido no WhatsApp (62) 99564-1055</a>
+    `;
+
+    const qrBox=document.getElementById('qrBox');
+    if(qrBox&&pix){try{const q=qrcode(0,'M');q.addData(pix);q.make();qrBox.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){}}
+    const pxCopy=document.getElementById('pxCopy');
+    if(pxCopy)pxCopy.onclick=async()=>{const inp=document.getElementById('pxc');try{await navigator.clipboard.writeText(inp.value)}catch(e){inp.select();document.execCommand&&document.execCommand('copy')}pxCopy.textContent='Copiado ✓';setTimeout(()=>pxCopy.textContent='Copiar',1800)};
+    const bt=document.getElementById('btnTrp');
+    if(bt)bt.onclick=()=>{showPayEdit=true;editPay=o.pagamento;render()};
+    const bc=document.getElementById('btnTrpCancel');
+    if(bc)bc.onclick=()=>{showPayEdit=false;render()};
+    document.querySelectorAll('#trpBox .opt').forEach(b=>b.onclick=()=>{editPay=b.dataset.p;render()});
+    const bs=document.getElementById('btnTrpSave');
+    if(bs)bs.onclick=()=>{
+      let troco=null;
+      if(editPay==='dinheiro'){
+        const val=(document.getElementById('trIn')||{}).value||'';
+        if(val.trim()){troco=parseFloat(val.replace(/[^\d,.]/g,'').replace(',','.'));if(!(troco>=o.total)){const er=document.getElementById('trErr');er.textContent='O troco precisa ser igual ou maior que o total.';er.hidden=false;return}}
+      }
+      const all=readOrders(),tgt=all.find(x=>x.id===o.id);
+      if(tgt&&tgt.status==='novo'){tgt.pagamento=editPay;tgt.troco=editPay==='dinheiro'?troco:null;writeOrders(all)}
+      showPayEdit=false;render();
+    };
+    document.querySelectorAll('#stBox button').forEach(b=>b.onclick=()=>{nota=+b.dataset.v;render()});
+    const ss=document.getElementById('stSend');
+    if(ss)ss.onclick=()=>{
+      if(!nota)return;
+      const all=readOrders(),tgt=all.find(x=>x.id===o.id);
+      if(tgt){tgt.avaliado=true;tgt.nota=nota;tgt.comentario=(document.getElementById('stTxt').value||'').trim();tgt.avaliado_em=new Date().toISOString();writeOrders(all)}
+      render();
+    };
+  }
+  render();
+  addEventListener('storage',e=>{if(e.key===K_PED)render()});
+  setInterval(()=>{if(!showPayEdit&&!document.activeElement.matches('textarea,input'))render()},3000);
+})();
+</script>
+</body>
+</html>

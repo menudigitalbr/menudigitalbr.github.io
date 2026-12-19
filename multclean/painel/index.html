@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel de Pedidos · MultClean</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A154E">
+<script src="../config.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F7FA;--card:#FFFFFF;--navy:#0A154E;--deep:#0D1E78;--cyan:#009FE3;--cyan-soft:#E3F4FC;
+  --ink:#142038;--muted:#4E5E7A;--line:#0D1E781F;--ok:#167A4B;--ok-soft:#DCF2E7;
+  --warn:#B42318;--warn-soft:#FEE4E2;--amber:#F5B700;--amber-soft:#FEF3C7;
+  --font-display:"Plus Jakarta Sans",Inter,system-ui,sans-serif;
+  --font-body:Inter,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.45 var(--font-body);-webkit-font-smoothing:antialiased}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:30;border-bottom:2px solid var(--cyan)}
+.hin{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.brand-pill{background:#fff;border-radius:10px;padding:4px 10px;display:inline-flex;align-items:center}
+.brand-pill img{height:32px;width:auto;display:block}
+.brand b{font:800 16px/1.1 var(--font-display);display:block}
+.brand small{font-size:11.5px;color:#BFE8FB;display:block}
+.hact{display:flex;gap:8px;align-items:center}
+.hbtn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.22);cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.2)}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 56px;display:grid;gap:18px}
+.notice{background:#fff;border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:12px;padding:12px 16px;font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.notice strong{color:var(--deep)}
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tabs button{min-height:42px;padding:0 18px;border-radius:10px;font:700 14px var(--font-body);color:var(--muted);background:#fff;border:1.5px solid var(--line);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(10,21,78,.04)}
+.kpi small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;font:800 26px/1.2 var(--font-display);color:var(--deep);margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi.new b{color:#1D4ED8}.kpi.ok b{color:var(--ok)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{min-height:36px;padding:0 12px;border-radius:8px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:12.5px;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--cyan);color:#fff;border-color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13px;border:1.5px solid var(--line);background:#fff;color:var(--deep);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.pri:hover{background:var(--deep)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--warn-soft);border-color:rgba(180,35,24,.35);color:var(--warn)}
+.btn.sm{min-height:34px;padding:0 11px;font-size:12.5px}
+.orders{display:grid;gap:12px}
+.ocard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(10,21,78,.05);display:grid;gap:12px}
+.otop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.otop h3{margin:0;font:800 18px/1.15 var(--font-display);color:var(--deep)}
+.otop small{display:block;color:var(--muted);margin-top:2px;font-size:13px}
+.badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:8px;font:700 11.5px/1 var(--font-body);letter-spacing:.04em;text-transform:uppercase}
+.st-novo{background:#DBEAFE;color:#1E3A8A}
+.st-preparo{background:var(--amber-soft);color:#92400E}
+.st-saiu,.st-pronto{background:var(--cyan-soft);color:#0369A1}
+.st-concluido{background:var(--ok-soft);color:#0F5132}
+.st-cancelado{background:var(--warn-soft);color:var(--warn)}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;background:var(--bg);border-radius:12px;padding:12px}
+.ogrid h4{margin:0 0 6px;font:700 11px/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ogrid p,.ogrid li{margin:0;font-size:13.5px}
+.ogrid ul{margin:0;padding-left:16px;display:grid;gap:3px}
+.oact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.empty{background:#fff;border:1.5px dashed var(--line);border-radius:18px;padding:34px 20px;text-align:center;color:var(--muted)}
+.empty h3{font:800 20px var(--font-display);color:var(--deep);margin:0 0 6px}
+.panel-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.switch{display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.switch input{width:18px;height:18px;accent-color:var(--navy)}
+.in{font:14px var(--font-body);padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.plist{display:grid;gap:8px}
+.pitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);flex-wrap:wrap}
+.pitem b{display:block;font-size:14px;color:var(--ink)}
+.pitem small{color:var(--muted);font-size:12.5px}
+.pctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media print{header,.notice,.tabs,.toolbar,.oact,.hact{display:none!important}.ocard{break-inside:avoid;box-shadow:none;border:1px solid #000}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <a class="brand" href="../">
+      <span class="brand-pill"><img src="../img/logo-multclean.png" alt="MultClean"></span>
+      <span><b>Painel de Pedidos</b><small>Prévia local · sincronizado com o catálogo</small></span>
+    </a>
+    <div class="hact">
+      <a class="hbtn" href="../">← Abrir catálogo</a>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="notice">
+    <span><strong>Modo prévia local:</strong> os pedidos e ajustes ficam salvos neste navegador (<code>localStorage</code>). Abra o catálogo em outra aba para ver status, pausas e itens esgotados atualizarem na hora.</span>
+    <span style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn sm" id="btnSeed">Carregar pedidos de exemplo</button>
+      <button type="button" class="btn bad sm" id="btnClear">Limpar pedidos</button>
+    </span>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabP" aria-selected="true">Pedidos</button>
+    <button type="button" role="tab" id="tabC" aria-selected="false">Catálogo &amp; Loja</button>
+  </div>
+
+  <section id="viewP">
+    <div class="kpis" id="kpis"></div>
+    <div class="toolbar" style="margin-top:14px">
+      <div class="filters" id="filters"></div>
+      <span id="lastSync" style="font-size:12.5px;color:var(--muted)"></span>
+    </div>
+    <div class="orders" id="orders" style="margin-top:12px"></div>
+  </section>
+
+  <section id="viewC" hidden>
+    <div class="panel-box">
+      <div class="row">
+        <div>
+          <h3 style="margin:0;font:800 18px var(--font-display);color:var(--deep)">Status da distribuidora</h3>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:13.5px">Ao pausar, os clientes continuam montando a sacola mas não conseguem finalizar até reabrir.</p>
+        </div>
+        <label class="switch"><input type="checkbox" id="chkPause"> Pausar novos pedidos</label>
+      </div>
+      <div class="row">
+        <label style="display:grid;gap:4px;font-weight:700;font-size:13px">Entrega grátis acima de (R$)
+          <input class="in" type="number" min="0" step="10" id="inpFrete" style="width:180px">
+        </label>
+        <label style="display:grid;gap:4px;font-weight:700;font-size:13px;flex:1;min-width:220px">Aviso quando pausado
+          <input class="in" type="text" id="inpAviso" placeholder="Ex.: Voltamos às 08h com o atendimento normal.">
+        </label>
+        <button type="button" class="btn pri" id="btnSaveLoja">Salvar ajustes</button>
+      </div>
+    </div>
+    <div class="panel-box" style="margin-top:14px">
+      <div class="row">
+        <h3 style="margin:0;font:800 18px var(--font-display);color:var(--deep)">Disponibilidade dos 30 produtos</h3>
+        <input class="in" type="search" id="pSearch" placeholder="Filtrar produto ou código…" style="min-width:230px">
+      </div>
+      <div class="plist" id="plist"></div>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  const CFG=window.CARDAPIO||{},K_PED='multclean-pedidos',K_EST='multclean-estado';
+  const brl=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const readOrders=()=>{try{const a=JSON.parse(localStorage.getItem(K_PED)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+  const writeOrders=a=>{try{localStorage.setItem(K_PED,JSON.stringify(a))}catch(e){}};
+  const readEst=()=>{try{return JSON.parse(localStorage.getItem(K_EST)||'{"loja":{},"itens":{}}')}catch(e){return {loja:{},itens:{}}}};
+  const writeEst=e=>{try{localStorage.setItem(K_EST,JSON.stringify(e))}catch(err){}};
+  const STATUS_LBL={novo:'Novo',preparo:'Em separação',saiu:'Saiu p/ entrega',pronto:'Pronto p/ retirada',concluido:'Concluído',cancelado:'Cancelado'};
+  const payLbl=o=>o.pagamento==='pix'?'Pix':o.pagamento==='cartao_online'?'Cartão online':o.pagamento==='dinheiro'?'Dinheiro'+(o.troco?' (troco '+brl(o.troco)+')':''):'Cartão';
+  let curFilter='todos';
+
+  function seedOrders(){
+    const now=Date.now();
+    const examples=[
+      {
+        id:'mc-1003-ex1',numero:1003,loja:'MultClean',lid:'multclean',
+        nome:'Condomínio Solaris',tel:'62991234567',tel_fmt:'(62) 99123-4567',
+        tipo:'entrega',bairro:'Setor Bueno',endereco:'Av. T-10, 420 · Portaria B',
+        quando:'agora',quando_txt:'O quanto antes (Entrega em até 24h úteis)',agendado_para:null,
+        itens:[
+          {pid:'papel-higienico-rolao-start',nome:'Papel Higiênico Rolão Start 8x300m',det:'Cód. 30851',q:3,preco:89.90},
+          {pid:'dispenser-sabonete-espuma',nome:'Dispenser Sabonete Espuma 1L',det:'Cód. 48739',q:2,preco:58.90}
+        ],
+        subtotal:387.50,desconto:25.00,taxa:15.00,total:377.50,cupom:'CLEAN25',
+        pagamento:'pix',troco:null,obs:'Emitir NF-e para CNPJ do condomínio.',
+        status:'novo',avaliado:false,criado_em:new Date(now-8*60000).toISOString()
+      },
+      {
+        id:'mc-1002-ex2',numero:1002,loja:'MultClean',lid:'multclean',
+        nome:'Clínica Vida Plena',tel:'62998765432',tel_fmt:'(62) 99876-5432',
+        tipo:'retirada',bairro:'',endereco:'',
+        quando:'agendado',quando_txt:'Hoje às 15:00',agendado_para:null,
+        itens:[
+          {pid:'luva-procedimento-descarpack',nome:'Luva de Procedimento Látex c/ 100',det:'Cód. 36289 · Tamanho: M',q:4,preco:38.90},
+          {pid:'mascara-tripla-belamask',nome:'Máscara Tripla Descartável c/ 50',det:'Cód. 58189',q:3,preco:19.90}
+        ],
+        subtotal:215.30,desconto:21.53,taxa:0,total:193.77,cupom:'BEMVINDO10',
+        pagamento:'cartao_entrega',troco:null,obs:'Retirada pelo mensageiro Carlos.',
+        status:'preparo',avaliado:false,criado_em:new Date(now-45*60000).toISOString()
+      },
+      {
+        id:'mc-1001-ex3',numero:1001,loja:'MultClean',lid:'multclean',
+        nome:'Clube Horizonte',tel:'62995551234',tel_fmt:'(62) 99555-1234',
+        tipo:'entrega',bairro:'Jardim Goiás',endereco:'Rua 52, 890 · Casa de máquinas',
+        quando:'agora',quando_txt:'O quanto antes (Entrega em até 24h úteis)',agendado_para:null,
+        itens:[
+          {pid:'cloro-pool-trat-genco',nome:'Cloro Pool-Trat Genco 10kg',det:'Cód. 114',q:2,preco:289.00},
+          {pid:'algicida-choque-aquapool',nome:'Algicida Choque e Manutenção 1L',det:'Cód. 57951',q:2,preco:34.90}
+        ],
+        subtotal:647.80,desconto:0,taxa:0,total:647.80,cupom:'',
+        pagamento:'dinheiro',troco:700,obs:'',
+        status:'concluido',avaliado:true,nota:5,comentario:'Entrega rápida e produtos bem embalados.',
+        criado_em:new Date(now-3*3600000).toISOString(),avaliado_em:new Date(now-3600000).toISOString()
+      }
+    ];
+    const existing=readOrders();
+    const ids=new Set(existing.map(x=>x.id));
+    examples.forEach(e=>{if(!ids.has(e.id))existing.push(e)});
+    existing.sort((a,b)=>b.numero-a.numero);
+    writeOrders(existing);
+    localStorage.setItem('multclean-seq','1003');
+    renderOrders();
+  }
+
+  function renderOrders(){
+    const all=readOrders();
+    const cnt={todos:all.length,novo:0,preparo:0,rota:0,concluido:0,cancelado:0};
+    let rev=0;
+    all.forEach(o=>{
+      if(o.status==='novo')cnt.novo++;
+      if(o.status==='preparo')cnt.preparo++;
+      if(o.status==='saiu'||o.status==='pronto')cnt.rota++;
+      if(o.status==='concluido')cnt.concluido++;
+      if(o.status==='cancelado')cnt.cancelado++;
+      if(o.status!=='cancelado')rev+=Number(o.total||0);
+    });
+    document.getElementById('kpis').innerHTML=`
+      <div class="kpi new"><small>Novos</small><b>${cnt.novo}</b></div>
+      <div class="kpi"><small>Em separação</small><b>${cnt.preparo}</b></div>
+      <div class="kpi"><small>Prontos / em rota</small><b>${cnt.rota}</b></div>
+      <div class="kpi ok"><small>Faturamento ativo</small><b>${brl(rev)}</b></div>
+    `;
+    document.getElementById('filters').innerHTML=[
+      ['todos','Todos ('+cnt.todos+')'],
+      ['novo','Novos ('+cnt.novo+')'],
+      ['preparo','Separação ('+cnt.preparo+')'],
+      ['rota','Prontos/Rota ('+cnt.rota+')'],
+      ['concluido','Concluídos ('+cnt.concluido+')'],
+      ['cancelado','Cancelados ('+cnt.cancelado+')']
+    ].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${curFilter===k}">${l}</button>`).join('');
+    document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{curFilter=b.dataset.f;renderOrders()});
+    document.getElementById('lastSync').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+
+    const list=all.filter(o=>curFilter==='todos'?true:curFilter==='rota'?(o.status==='saiu'||o.status==='pronto'):o.status===curFilter);
+    const box=document.getElementById('orders');
+    if(!list.length){
+      box.innerHTML=`<div class="empty"><h3>Nenhum pedido nesta visão</h3><p>Faça um pedido pelo <a href="../" style="color:var(--deep);font-weight:700">catálogo digital</a> ou clique em "Carregar pedidos de exemplo" acima para visualizar o fluxo completo.</p></div>`;
+      return;
+    }
+    box.innerHTML=list.map(o=>{
+      const nextStep=o.status==='novo'?['preparo','Aceitar e separar']:o.status==='preparo'?(o.tipo==='entrega'?['saiu','Marcar saiu p/ entrega']:['pronto','Marcar pronto p/ retirada']):(o.status==='saiu'||o.status==='pronto')?['concluido','Concluir pedido']:null;
+      const waMsg='Olá, '+o.nome+'! Aqui é da MultClean Distribuidora sobre o Pedido nº '+o.numero+' ('+(STATUS_LBL[o.status]||o.status)+').';
+      const tel=String(o.tel||'').replace(/\D/g,'');
+      const waTel=tel.length>=10?(tel.startsWith('55')?tel:'55'+tel):'5562995641055';
+      return `<article class="ocard">
+        <div class="otop">
+          <div>
+            <h3>Pedido nº ${o.numero} · ${esc(o.nome)}</h3>
+            <small>${new Date(o.criado_em).toLocaleString('pt-BR')} · ${esc(o.tipo==='entrega'?'Entrega ('+o.bairro+')':'Retirada na loja')} · ${esc(o.quando_txt||'')}</small>
+          </div>
+          <span class="badge st-${esc(o.status)}">${esc(STATUS_LBL[o.status]||o.status)}</span>
+        </div>
+        <div class="ogrid">
+          <div>
+            <h4>Itens (${o.itens.reduce((a,c)=>a+c.q,0)})</h4>
+            <ul>${o.itens.map(c=>`<li><b>${c.q}×</b> ${esc(c.nome)}${c.det?' <span style="color:var(--muted)">('+esc(c.det)+')</span>':''}</li>`).join('')}</ul>
+          </div>
+          <div>
+            <h4>Financeiro & pagamento</h4>
+            <p>Subtotal: ${brl(o.subtotal)}${o.desconto>0?' · Desc.: −'+brl(o.desconto)+(o.cupom?' ('+esc(o.cupom)+')':''):''}</p>
+            <p>${o.tipo==='entrega'?'Entrega: '+(o.taxa===0?'Grátis':brl(o.taxa)):'Retirada: Grátis'}</p>
+            <p style="font-weight:800;color:var(--deep);margin-top:4px">Total: ${brl(o.total)} · ${esc(payLbl(o))}</p>
+          </div>
+          <div>
+            <h4>Contato & entrega</h4>
+            <p>${esc(o.tel_fmt||o.tel)}</p>
+            ${o.tipo==='entrega'?`<p>${esc(o.endereco)} — ${esc(o.bairro)}</p>`:'<p>Retira no balcão</p>'}
+            ${o.obs?`<p style="color:#92400E;margin-top:4px"><b>Obs:</b> ${esc(o.obs)}</p>`:''}
+            ${o.avaliado?`<p style="color:var(--ok);margin-top:4px"><b>Avaliação:</b> ${'★'.repeat(o.nota)} ${esc(o.comentario||'')}</p>`:''}
+          </div>
+        </div>
+        <div class="oact">
+          ${nextStep?`<button type="button" class="btn pri" data-act="${nextStep[0]}" data-id="${esc(o.id)}">${nextStep[1]}</button>`:''}
+          <a class="btn ok sm" target="_blank" rel="noopener" href="https://wa.me/${waTel}?text=${encodeURIComponent(waMsg)}">WhatsApp cliente</a>
+          <a class="btn sm" target="_blank" rel="noopener" href="../acompanhar/?p=${encodeURIComponent(o.id)}">Ver acompanhamento</a>
+          <button type="button" class="btn sm" onclick="window.print()">Imprimir</button>
+          ${o.status!=='cancelado'&&o.status!=='concluido'?`<button type="button" class="btn bad sm" data-act="cancelado" data-id="${esc(o.id)}">Cancelar</button>`:''}
+        </div>
+      </article>`;
+    }).join('');
+    box.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+      const all=readOrders(),tgt=all.find(x=>x.id===b.dataset.id);
+      if(tgt){tgt.status=b.dataset.act;writeOrders(all);renderOrders()}
+    });
+  }
+
+  function renderCatalog(){
+    const E=readEst();E.loja=E.loja||{};E.itens=E.itens||{};
+    document.getElementById('chkPause').checked=!!E.loja.pausada;
+    document.getElementById('inpFrete').value=E.loja.frete_gratis!=null?E.loja.frete_gratis:(CFG.loja&&CFG.loja.entrega?CFG.loja.entrega.gratisAcima:400);
+    document.getElementById('inpAviso').value=E.loja.aviso||'';
+    const q=(document.getElementById('pSearch').value||'').toLowerCase().trim();
+    const rows=[];
+    (CFG.telas||[]).forEach(t=>t.itens.forEach(x=>{
+      if(q&&!(x.nome+' '+(x.tam||'')+' '+t.nome).toLowerCase().includes(q))return;
+      const o=E.itens[x.id]||{};
+      rows.push(`<div class="pitem">
+        <div><b>${esc(x.nome)}</b><small>${esc(t.nome)} · ${esc(x.tam||'')} · Base ${brl(x.preco)}</small></div>
+        <div class="pctrl">
+          <label class="switch"><input type="checkbox" data-k="${esc(x.id)}" data-f="esgotado" ${o.esgotado?'checked':''}> Esgotado</label>
+          <label class="switch"><input type="checkbox" data-k="${esc(x.id)}" data-f="oculto" ${o.oculto?'checked':''}> Oculto</label>
+        </div>
+      </div>`);
+    }));
+    document.getElementById('plist').innerHTML=rows.join('')||'<p style="color:var(--muted)">Nenhum produto encontrado.</p>';
+    document.querySelectorAll('#plist input[type=checkbox]').forEach(ch=>ch.onchange=()=>{
+      const est=readEst();est.itens=est.itens||{};
+      est.itens[ch.dataset.k]=est.itens[ch.dataset.k]||{};
+      est.itens[ch.dataset.k][ch.dataset.f]=ch.checked;
+      writeEst(est);
+    });
+  }
+
+  document.getElementById('btnSaveLoja').onclick=()=>{
+    const est=readEst();est.loja=est.loja||{};
+    est.loja.pausada=document.getElementById('chkPause').checked;
+    est.loja.frete_gratis=Math.max(0,parseFloat(document.getElementById('inpFrete').value)||0);
+    est.loja.aviso=document.getElementById('inpAviso').value.trim();
+    writeEst(est);
+    const b=document.getElementById('btnSaveLoja');b.textContent='Salvo ✓';setTimeout(()=>b.textContent='Salvar ajustes',1600);
+  };
+  document.getElementById('chkPause').onchange=()=>document.getElementById('btnSaveLoja').click();
+  document.getElementById('pSearch').oninput=renderCatalog;
+  document.getElementById('btnSeed').onclick=seedOrders;
+  document.getElementById('btnClear').onclick=()=>{if(confirm('Limpar todos os pedidos locais desta prévia?')){writeOrders([]);renderOrders()}};
+
+  const tabP=document.getElementById('tabP'),tabC=document.getElementById('tabC');
+  const viewP=document.getElementById('viewP'),viewC=document.getElementById('viewC');
+  tabP.onclick=()=>{tabP.setAttribute('aria-selected','true');tabC.setAttribute('aria-selected','false');viewP.hidden=false;viewC.hidden=true;renderOrders()};
+  tabC.onclick=()=>{tabC.setAttribute('aria-selected','true');tabP.setAttribute('aria-selected','false');viewC.hidden=false;viewP.hidden=true;renderCatalog()};
+
+  renderOrders();
+  addEventListener('storage',e=>{if(e.key===K_PED)renderOrders();if(e.key===K_EST&&!viewC.hidden)renderCatalog()});
+})();
+</script>
+</body>
+</html>
