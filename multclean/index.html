@@ -64,15 +64,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .nav.solid.pst{background:rgba(244,247,250,.96)}
 .nav.hid,body:has(.sheet.on) .nav{opacity:0;visibility:hidden;pointer-events:none}
 .logo{max-width:var(--lw,62vw);display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep);transition:opacity .25s,transform .25s}
-.logo-pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 12px;box-shadow:0 4px 14px rgba(10,21,78,.08)}
-.logo-pill img{height:38px;width:auto;display:block;object-fit:contain}
-.logo-pill .ls{display:none;font:700 10.5px/1.15 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--line);padding-left:10px;white-space:nowrap}
-@media (min-width:640px){.logo-pill img{height:44px}.logo-pill .ls{display:block}}
+.logo-pill{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 14px;box-shadow:0 6px 18px rgba(10,21,78,.1)}
+.logo-pill img{height:50px;width:auto;display:block;object-fit:contain;transition:height .25s ease}
+.logo-pill .ls{display:none;font:700 11.5px/1.2 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-left:1.5px solid var(--line);padding-left:12px;white-space:nowrap}
+@media (min-width:640px){.logo-pill{padding:8px 16px}.logo-pill img{height:62px}.logo-pill .ls{display:block}}
+@media (min-width:1080px){.logo-pill{padding:8px 18px;border-radius:18px}.logo-pill img{height:70px}}
 .logo-txt{display:grid;justify-items:start;line-height:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px 13px;box-shadow:0 4px 14px rgba(10,21,78,.08)}
 .logo-txt b{font:800 var(--lf,clamp(20px,3vw,28px))/1.05 var(--font-display);letter-spacing:-.03em;color:var(--deep);white-space:nowrap}
 .logo-txt small{font:700 10px/1.1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
-.nav.small .logo-pill{padding:4px 10px;border-radius:11px;box-shadow:0 2px 10px rgba(10,21,78,.06)}
-.nav.small .logo-pill img{height:30px}
+.nav.small .logo-pill{padding:5px 12px;border-radius:13px;box-shadow:0 3px 12px rgba(10,21,78,.07)}
+.nav.small .logo-pill img{height:40px}
+@media (min-width:640px){.nav.small .logo-pill img{height:48px}}
 .nav.small .logo-txt{padding:5px 10px;border-radius:11px}
 .nav.small .logo-txt b{font-size:clamp(16px,2.4vw,22px)}
 .navr{display:flex;align-items:center;gap:8px;flex:none}
