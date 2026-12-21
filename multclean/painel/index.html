@@ -1289,6 +1289,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   let hisPeriod = '30d';
   let resPeriod = '30d';
   let sureCancel = '';
+  let sureConc = '';
+  const pagoOuAprovado = o => !!o.pago || (o.pagamento === 'boleto' && !!o.faturamento_aprovado);
   let catDel = null; // 'c0' | 'p0-1'
   let collapsedCats = new Set();
   let knownOrderIds = new Set(readOrders().map(o => o.id));
@@ -1608,7 +1610,9 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         ${isPre && mode === 'pre' ? `<button type="button" class="btn ok" data-liberar="${esc(o.id)}">${o.pago ? 'Liberar para separação' : 'Confirmar pagamento e liberar'}</button>` : ''}
         ${isPre && mode === 'pre' && o.pagamento === 'boleto' && !o.pago ? `<button type="button" class="btn cyan" data-aprovarbol="${esc(o.id)}">Aprovar boleto e liberar (a vencer)</button>` : ''}
         <button type="button" class="btn sm" data-copy="${esc(o.id)}" title="Copia quantidade e código de cada item para digitar no Retaguarda">Copiar itens c/ código</button>
-        ${nextStep && mode === 'active' ? `<button type="button" class="btn pri" data-status="${nextStep[0]}" data-id="${esc(o.id)}">${esc(nextStep[1])}</button>` : ''}
+        ${nextStep && mode === 'active' && !(nextStep[0] === 'concluido' && !pagoOuAprovado(o)) ? `<button type="button" class="btn pri" data-status="${nextStep[0]}" data-id="${esc(o.id)}">${esc(nextStep[1])}</button>` : ''}
+        ${nextStep && mode === 'active' && nextStep[0] === 'concluido' && !pagoOuAprovado(o) ? `<button type="button" class="btn ok" data-status="concluido" data-pagar="1" data-id="${esc(o.id)}">Receber ${esc(brl(o.total))} e concluir</button>
+          <button type="button" class="btn amb sm ${sureConc === o.id ? 'sure' : ''}" data-status="concluido" data-id="${esc(o.id)}">${sureConc === o.id ? 'Confirmar: concluir SEM pagamento' : 'Concluir sem pagamento'}</button>` : ''}
         ${!isActive && mode === 'history' ? `<button type="button" class="btn amb sm" data-status="${o.pago || o.faturamento_aprovado ? 'novo' : 'pre_venda'}" data-id="${esc(o.id)}">Reabrir pedido</button>` : ''}
         <a class="btn ok sm" target="_blank" rel="noopener" href="https://wa.me/${esc(waTel)}?text=${encodeURIComponent(waMsg)}">WhatsApp</a>
         <a class="btn sm" target="_blank" rel="noopener" href="../acompanhar/?p=${encodeURIComponent(o.id)}">Acompanhar</a>
@@ -1679,6 +1683,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const bSt = e.target.closest('[data-status]');
       if (bSt) {
         const all = readOrders(), tgt = all.find(x => x.id === bSt.dataset.id);
+        if (tgt && bSt.dataset.status === 'concluido' && !pagoOuAprovado(tgt)) {
+          if (bSt.dataset.pagar) { tgt.pago = true; tgt.pago_em = new Date().toISOString(); }
+          else if (sureConc !== tgt.id) { sureConc = tgt.id; sureCancel = ''; toast('Pedido nº ' + tgt.numero + ' ainda não está pago. Clique de novo para concluir mesmo assim.', 'er'); rerender(); return; }
+          else tgt.concluido_sem_pagamento = true;
+        }
+        sureConc = '';
         if (tgt) {
           tgt.status = bSt.dataset.status;
           tgt.atualizado_em = new Date().toISOString();
