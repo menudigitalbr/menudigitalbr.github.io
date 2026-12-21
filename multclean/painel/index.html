@@ -415,6 +415,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   #printArea td:last-child{text-align:right;white-space:nowrap}
 }
   .imp-box{margin:14px 0}
+  .erp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--cyan);box-shadow:var(--shadow-sm)}
+  .erp-bar b{font:800 15px/1.2 var(--font-display);color:var(--deep)}
+  .erp-bar small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .erp-bar.ok{border-left-color:var(--ok)}
+  .tag.erp{background:var(--ok-soft);color:var(--ok);border-color:rgba(22,122,75,.3)}
+  .tag.erpn{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
   .saurus-box{margin:4px 0 12px;padding:12px 14px;border-radius:12px;background:#F1F5F9;border:1px dashed var(--line-strong)}
   .saurus-t{margin:0 0 4px;font-weight:800;font-size:13px;color:var(--deep)}
   .saurus-t small{font-weight:600;color:var(--muted)}
@@ -506,8 +512,6 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       <div class="chips">
         <button type="button" class="btn cyan sm" id="btnAddExPre">+ Pré-venda de exemplo</button>
         <button type="button" class="btn sm" id="btnCopyPre">Copiar itens com código</button>
-        <button type="button" class="btn sm" id="btnErpCsv">Exportar p/ Retaguarda (CSV)</button>
-        <button type="button" class="btn sm" id="btnErpJson">Exportar JSON</button>
       </div>
     </div>
     <div class="kpis" id="kpiPre"></div>
@@ -529,6 +533,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         <button type="button" class="btn sm" id="btnCsvAtivos">Exportar CSV</button>
       </div>
     </div>
+    <div class="erp-bar" id="erpBar"></div>
     <div class="kpis" id="kpiAtivos"></div>
     <div class="toolbar">
       <div class="chips" id="filtrosAtivos" role="group" aria-label="Filtrar pedidos ativos"></div>
@@ -1558,6 +1563,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         <div class="obadges">
           <span class="tag">${o.tipo === 'entrega' ? 'Entrega · ' + esc(o.bairro || 'A combinar') : 'Retirada no balcão'}</span>
           <span class="tag ${o.quando === 'agendado' ? 'hot' : ''}">${esc(o.quando_txt || 'O quanto antes')}</span>
+          ${o.erp_enviado ? `<span class="tag erp" title="Lote ${esc(o.erp_lote || '')}">✓ Enviado ao Saurus · ${esc(fmtDH(o.erp_enviado_em))}</span>` : aprovado(o) ? '<span class="tag erpn">Não enviado ao Saurus</span>' : ''}
           ${o.pagamento === 'boleto' && o.faturamento_aprovado && !o.pago
             ? `<span class="tag fat">Boleto aprovado${o.boleto ? ' · vence ' + esc(dBR(o.boleto.vencimento).slice(0, 5)) : ''}</span>`
             : `<span class="tag ${o.pago ? 'paid' : 'unpaid'}">${o.pago ? '✓ Pago' : isPre ? (o.pagamento === 'boleto' ? 'Aguardando aprovação' : 'Aguardando pagamento') : 'Pendente'}</span>`}
@@ -1607,6 +1613,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         <a class="btn ok sm" target="_blank" rel="noopener" href="https://wa.me/${esc(waTel)}?text=${encodeURIComponent(waMsg)}">WhatsApp</a>
         <a class="btn sm" target="_blank" rel="noopener" href="../acompanhar/?p=${encodeURIComponent(o.id)}">Acompanhar</a>
         <button type="button" class="btn sm" data-print="${esc(o.id)}">Imprimir comanda</button>
+        ${aprovado(o) || o.erp_enviado ? `<button type="button" class="btn sm ghost" data-erp="${esc(o.id)}" title="Use se o pedido foi lançado à mão no Saurus, ou para enviar de novo">${o.erp_enviado ? 'Marcar como não enviado' : 'Marcar como enviado ao Saurus'}</button>` : ''}
         ${isActive ? `<button type="button" class="btn bad sm ${sure ? 'sure' : ''}" data-cancel="${esc(o.id)}">${sure ? 'Confirmar cancelamento' : (isPre ? 'Cancelar pré-venda' : 'Cancelar')}</button>` : ''}
       </div>
     </article>`;
@@ -1649,6 +1656,20 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         }
         return;
       }
+      const bEr = e.target.closest('[data-erp]');
+      if (bEr) {
+        const all = readOrders(), tgt = all.find(x => x.id === bEr.dataset.erp);
+        if (tgt) {
+          tgt.erp_enviado = !tgt.erp_enviado;
+          tgt.erp_enviado_em = tgt.erp_enviado ? new Date().toISOString() : null;
+          tgt.erp_lote = tgt.erp_enviado ? 'manual' : '';
+          writeOrders(all);
+          toast('Pedido nº ' + tgt.numero + (tgt.erp_enviado ? ' marcado como enviado ao Saurus.' : ' volta para a próxima exportação.'), 'ok');
+          rerender();
+          renderErpBar();
+        }
+        return;
+      }
       const bCp = e.target.closest('[data-copy]');
       if (bCp) {
         const tgt = readOrders().find(x => x.id === bCp.dataset.copy);
@@ -1679,7 +1700,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           tgt.status = 'cancelado';
           tgt.atualizado_em = new Date().toISOString();
           writeOrders(all);
-          toast('Pedido nº ' + tgt.numero + ' cancelado.', '');
+          if (tgt.erp_enviado) toast('Pedido nº ' + tgt.numero + ' cancelado. Ele já foi enviado ao Saurus (lote ' + (tgt.erp_lote || '—') + '): cancele também lá.', 'er');
+          else toast('Pedido nº ' + tgt.numero + ' cancelado.', '');
           rerender();
           updateHeaderBadges();
         }
@@ -1753,9 +1775,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const all = readOrders().filter(o => o.status === 'pre_venda');
     return all.filter(o => preFilter === 'todos' ? true : preFilter === 'boleto' ? o.pagamento === 'boleto' : o.pagamento !== 'boleto');
   }
-  function erpRows(list){
+  function erpRows(list, lote){
     const rows = [];
     list.forEach(o => (o.itens || []).forEach(i => rows.push({
+      lote_envio: lote || '',
       pedido: o.numero,
       data: o.criado_em ? new Date(o.criado_em).toLocaleString('pt-BR') : '',
       status: STATUS_LBL[o.status] || o.status,
@@ -1822,27 +1845,49 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (!list.length) return toast('Nenhuma pré-venda para copiar.', 'er');
     copyText(list.map(o => 'Pré-venda ' + o.numero + ' · ' + o.nome + ': ' + itensComCodigo(o)).join('\n'), list.length + ' pré-venda(s) copiada(s) com código!');
   };
-  $('btnErpCsv').onclick = () => {
-    const rows = erpRows(preList());
-    if (!rows.length) return toast('Nenhuma pré-venda para exportar.', 'er');
-    const cols = Object.keys(rows[0]), q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    download('multclean-pre-vendas-retaguarda-' + todayStr() + '.csv', 'text/csv;charset=utf-8;', '\uFEFF' + [cols.map(q).join(';')].concat(rows.map(r => cols.map(c => q(r[c])).join(';'))).join('\r\n'));
-    toast('CSV para o Retaguarda exportado (1 linha por item).', 'ok');
-  };
-  $('btnErpJson').onclick = () => {
-    const list = preList();
-    if (!list.length) return toast('Nenhuma pré-venda para exportar.', 'er');
-    const out = list.map(o => ({
-      numero: o.numero, criado_em: o.criado_em, status: o.status, cliente: { nome: o.nome, telefone: o.tel, documento: (o.boleto && o.boleto.cnpj) || '' },
+  // ---------- ENVIO AO SAURUS (só pedidos aprovados, sem repetir) ----------
+  const aprovado = o => !['pre_venda', 'cancelado'].includes(o.status);
+  const pendErp = () => readOrders().filter(o => aprovado(o) && !o.erp_enviado);
+  const fmtDH = iso => iso ? new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+  function jsonOrder(o, lote){
+    return {
+      lote_envio: lote || '', numero: o.numero, criado_em: o.criado_em, status: o.status, cliente: { nome: o.nome, telefone: o.tel, documento: (o.boleto && o.boleto.cnpj) || '' },
       recebimento: { tipo: o.tipo, bairro: o.bairro || '', endereco: o.endereco || '', quando: o.quando_txt || '' },
       itens: (o.itens || []).map(i => ({ pro_idProduto: (prodOf(i.pid) || {}).idErp || '', pro_codProduto: (prodOf(i.pid) || {}).ean || '', cod_catalogo: codOf(i.pid), unidade: (prodOf(i.pid) || {}).unidade || '', produto: i.nome, variacao: String(i.det || '').replace(/^C[óo]d\.?\s*[\w.-]+\s*(·\s*)?/i, ''), quantidade: Number(i.q || 0), preco_unit: i.preco })),
       pagamento: { forma: o.pagamento, boleto: o.pagamento === 'boleto' ? (o.boleto || null) : null, pago: !!o.pago, faturamento_aprovado: !!o.faturamento_aprovado },
       valores: { subtotal: o.subtotal, desconto: o.desconto, frete: o.taxa, total: o.total, cupom: o.cupom || '' },
       obs: o.obs || ''
-    }));
-    download('multclean-pre-vendas-' + todayStr() + '.json', 'application/json', JSON.stringify({ origem: 'Menu Digital MultClean', gerado_em: new Date().toISOString(), pre_vendas: out }, null, 2));
-    toast('JSON das pré-vendas exportado.', 'ok');
-  };
+    };
+  }
+  function renderErpBar(){
+    const n = pendErp().length, bar = $('erpBar');
+    if (!bar) return;
+    bar.className = 'erp-bar' + (n ? '' : ' ok');
+    bar.innerHTML = `<div><b>${n ? n + (n === 1 ? ' pedido aprovado ainda não enviado' : ' pedidos aprovados ainda não enviados') + ' ao Saurus' : '✓ Todos os pedidos aprovados já foram enviados ao Saurus'}</b>
+      <small>A exportação leva só os aprovados que ainda não foram enviados e já os marca como enviados. Pré-vendas e cancelados não entram.</small></div>
+      <div class="chips"><button type="button" class="btn pri sm" id="btnSaurusCsv" ${n ? '' : 'disabled'}>Exportar não enviados (CSV)</button><button type="button" class="btn sm" id="btnSaurusJson" ${n ? '' : 'disabled'}>JSON</button></div>`;
+    $('btnSaurusCsv').onclick = () => exportSaurus('csv');
+    $('btnSaurusJson').onclick = () => exportSaurus('json');
+  }
+  function exportSaurus(kind){
+    const list = pendErp();
+    if (!list.length) return toast('Nenhum pedido aprovado pendente de envio.', 'er');
+    const d = new Date(), pz = v => String(v).padStart(2, '0');
+    const lote = 'L' + d.getFullYear() + pz(d.getMonth() + 1) + pz(d.getDate()) + '-' + pz(d.getHours()) + pz(d.getMinutes()) + pz(d.getSeconds());
+    if (kind === 'csv') {
+      const rows = erpRows(list, lote);
+      const cols = Object.keys(rows[0]), q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      download('multclean-saurus-' + lote + '.csv', 'text/csv;charset=utf-8;', '\uFEFF' + [cols.map(q).join(';')].concat(rows.map(r => cols.map(c => q(r[c])).join(';'))).join('\r\n'));
+    } else {
+      download('multclean-saurus-' + lote + '.json', 'application/json', JSON.stringify({ origem: 'Menu Digital MultClean', lote_envio: lote, gerado_em: d.toISOString(), pedidos: list.map(o => jsonOrder(o, lote)) }, null, 2));
+    }
+    const ids = new Set(list.map(o => o.id)), all = readOrders(), agora = d.toISOString();
+    all.forEach(o => { if (ids.has(o.id)) { o.erp_enviado = true; o.erp_enviado_em = agora; o.erp_lote = lote; } });
+    if (!writeOrders(all)) return;
+    if (curTab === 'pedidos') renderPedidos(); else if (curTab === 'historico') renderHistorico();
+    renderErpBar();
+    toast(list.length + (list.length === 1 ? ' pedido exportado' : ' pedidos exportados') + ' e marcado(s) como enviado(s) · lote ' + lote, 'ok');
+  }
 
   // ---------- PLANILHA DE PRODUTOS (Plano B do Retaguarda) ----------
   const normH = h => String(h || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -2034,6 +2079,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       ['rota', 'Pronto / Saiu', cnt.rota]
     ].map(([k, l, n]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${activeFilter === k}">${l} <span class="cnt">${n}</span></button>`).join('');
     $('filtrosAtivos').querySelectorAll('button').forEach(b => b.onclick = () => { activeFilter = b.dataset.f; renderPedidos(); });
+    renderErpBar();
     $('lastSync').textContent = 'Sincronizado às ' + new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
 
     const filtered = ativos.filter(o => activeFilter === 'todos' ? true : activeFilter === 'rota' ? (o.status === 'saiu' || o.status === 'pronto') : o.status === activeFilter);
