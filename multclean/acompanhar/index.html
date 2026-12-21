@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A154E">
 <link rel="icon" type="image/png" href="../img/logo-multclean.png">
-<script src="../config.js?v=3"></script>
+<script src="../config.js?v=4"></script>
 <script src="../qrcode.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +21,7 @@
   --font-body:Inter,system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
+@media (hover:none) and (pointer:coarse){input,select,textarea{font-size:16px!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-body);-webkit-font-smoothing:antialiased}
 header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .hin{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -28,6 +29,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .brand img{height:38px;width:auto;display:block;object-fit:contain}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);color:var(--deep);font-weight:700;font-size:13.5px;text-decoration:none;background:#fff}
 .back:hover{border-color:var(--cyan);background:var(--cyan-soft)}
+#app{display:grid;gap:16px}
 main{max-width:720px;margin:0 auto;padding:22px 16px 56px;display:grid;gap:16px}
 .note-top{background:var(--navy);color:#fff;padding:10px 14px;border-radius:12px;font-size:12.5px;line-height:1.4;border:1px solid rgba(0,159,227,.45);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .note-top a{color:#7AD8FF;font-weight:700}
@@ -153,7 +155,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
   const brl=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
   const pad=n=>String(n).padStart(2,'0');
   const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const readOrders=()=>{try{const a=JSON.parse(localStorage.getItem(K_PED)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+  const readOrders=()=>{try{const a=JSON.parse(localStorage.getItem(K_PED)||'[]');return Array.isArray(a)?a.filter(o=>o&&typeof o==='object'&&o.id&&Array.isArray(o.itens)):[]}catch(e){return []}};
   const writeOrders=a=>{try{localStorage.setItem(K_PED,JSON.stringify(a))}catch(e){}};
   function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
   const asc=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
@@ -162,12 +164,13 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
     const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',P.chave||''))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||'MULTCLEAN').slice(0,25))+f('60',asc(P.cidade||'GOIANIA').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
     return s+crc16(s);
   }
-  const STATUS_LBL={pre_venda:'Pré-venda',novo:'Pagamento confirmado',preparo:'Em separação',saiu:'Saiu para entrega',pronto:'Pronto para retirada',concluido:'Concluído',cancelado:'Cancelado'};
+  const STATUS_LBL={pre_venda:'Pré-venda',novo:'Pedido confirmado',preparo:'Em separação',saiu:'Saiu para entrega',pronto:'Pronto para retirada',concluido:'Concluído',cancelado:'Cancelado'};
   const ETAPAS={
-    retirada:[['pre_venda','Pré-venda registrada'],['novo','Pagamento confirmado'],['preparo','Em separação'],['pronto','Pronto para retirada'],['concluido','Retirado']],
-    entrega:[['pre_venda','Pré-venda registrada'],['novo','Pagamento confirmado'],['preparo','Em separação'],['saiu','Saiu para entrega'],['concluido','Entregue']]
+    retirada:[['pre_venda','Pré-venda registrada'],['novo','Pedido confirmado'],['preparo','Em separação'],['pronto','Pronto para retirada'],['concluido','Retirado']],
+    entrega:[['pre_venda','Pré-venda registrada'],['novo','Pedido confirmado'],['preparo','Em separação'],['saiu','Saiu para entrega'],['concluido','Entregue']]
   };
-  const etapas=o=>(ETAPAS[o.tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],o.status!=='pre_venda'?'Pré-venda registrada':o.pagamento==='boleto'?'Pré-venda · aguardando aprovação do boleto':'Pré-venda · aguardando confirmação do pagamento']:x[0]==='novo'&&o.pagamento==='boleto'&&o.faturamento_aprovado?[x[0],'Boleto aprovado']:x);
+  const NAENT=o=>o.pagamento==='dinheiro'||o.pagamento==='cartao_entrega';
+  const etapas=o=>(ETAPAS[o.tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],o.status!=='pre_venda'?'Pré-venda registrada':o.pagamento==='boleto'?'Pré-venda · aguardando aprovação do boleto':NAENT(o)?'Pré-venda · aguardando confirmação da loja':'Pré-venda · aguardando confirmação do pagamento']:x[0]==='novo'&&o.pagamento==='boleto'&&o.faturamento_aprovado?[x[0],'Boleto aprovado']:x);
   const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   const hoje12=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
   const addDias=n=>{const d=hoje12();d.setDate(d.getDate()+n);return ymd(d)};
@@ -242,7 +245,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
         </div>
         <h2 style="margin-top:18px">Andamento</h2>
         <ol class="trk">${o.status==='cancelado'?'<li class="x">Pedido cancelado pela distribuidora</li>':steps.map((s,k)=>`<li class="${k<=idx?'ok':''} ${k===idx?'now':''}">${esc(s[1])}</li>`).join('')}</ol>
-        ${o.status==='pre_venda'?`<p class="sub" style="margin:10px 0 0">${o.pagamento==='boleto'?'Seu pedido segue para separação assim que a loja aprovar o boleto.':'Seu pedido segue para separação assim que a loja confirmar o pagamento.'}</p>`:''}
+        ${o.status==='pre_venda'?`<p class="sub" style="margin:10px 0 0">${o.pagamento==='boleto'?'Seu pedido segue para separação assim que a loja aprovar o boleto.':NAENT(o)?'Assim que a loja confirmar, o pedido segue para separação. Você paga só '+(o.tipo==='entrega'?'na entrega.':'na retirada.'):'Seu pedido segue para separação assim que a loja confirmar o pagamento.'}</p>`:''}
         <p class="meta-u">Atualizado às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · atualiza automaticamente quando a loja altera o status.</p>
       </section>
 
@@ -324,7 +327,8 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
   }
   render();
   addEventListener('storage',e=>{if(e.key===K_EST)readEstado();if(e.key===K_PED||e.key===K_EST)render()});
-  setInterval(()=>{if(!showPayEdit&&!document.activeElement.matches('textarea,input'))render()},3000);
+  let vis=localStorage.getItem(K_PED);
+  setInterval(()=>{const n=localStorage.getItem(K_PED);if(n!==vis&&!showPayEdit&&!document.activeElement.matches('textarea,input')){vis=n;render()}},3000);
 })();
 </script>
 </body>

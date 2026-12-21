@@ -15,7 +15,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A154E">
 <link rel="icon" type="image/png" href="img/logo-multclean.png">
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script src="qrcode.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -225,7 +225,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   .scene{min-height:280px;padding-top:var(--sp,18px);padding-bottom:10px}
   .pick,.info,.counter,.menu{max-width:100vw;overflow-x:clip}
   .thumbs{max-width:100%}
-  .thumbs button{width:64px}
+  .thumbs{gap:4px;padding:6px 2px}
+  .thumbs button{width:clamp(56px,17.4vw,68px)}
   .thumbs .tb{width:54px;height:54px;border-radius:14px}
 }
 
@@ -292,7 +293,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   .mfil button{min-height:40px;padding:6px 10px;font-size:13px}
   .mcats button{min-height:36px}
 }
-.mfil{display:flex;gap:8px;flex-wrap:wrap}
+.mfil{display:flex;gap:8px;flex-wrap:wrap;max-width:1040px;margin:4px auto 0}
 .mfil button{flex:1 1 0;min-height:42px;padding:8px 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:1.5px solid var(--line);background:#fff;color:var(--deep)}
 .mfil .fpro{color:var(--warn);border-color:rgba(180,35,24,.35)}
 .mfil .ftop{color:#7A4B00;border-color:rgba(122,75,0,.35)}
@@ -671,12 +672,12 @@ footer .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;fo
       <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="q" type="search" placeholder="Buscar produto ou código" aria-label="Buscar produto ou código" autocomplete="off"></label>
       <button type="button" class="mlb" id="mlB" aria-controls="mlist" aria-expanded="false"><span class="lg">Ver tudo em lista</span><span class="sh">Lista</span></button>
     </div>
+    <nav class="mcats" id="mcats" aria-label="Categorias" hidden></nav>
+  </div>
     <nav class="mfil" id="mfil" aria-label="Atalhos">
       <button type="button" class="fpro" data-f="promo" aria-pressed="false">% Promoções</button>
       <button type="button" class="ftop" data-f="top" aria-pressed="false">★ Mais pedidos</button>
     </nav>
-    <nav class="mcats" id="mcats" aria-label="Categorias" hidden></nav>
-  </div>
   <div id="mlist" hidden></div>
   <p class="mvz" id="mvz" hidden></p>
   <button type="button" class="mback" id="mBk" hidden>← Voltar para a vitrine</button>
@@ -834,7 +835,7 @@ footer .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;fo
       <div class="done"><span class="ok" aria-hidden="true">✓</span><p class="dn" id="dn"></p><p class="ds" id="ds"></p></div>
       <div class="lkb" id="lkW">
         <p class="lkt">Acompanhamento do pedido</p>
-        <p class="lks">Guarde este link: ele mostra o andamento do seu pedido em tempo real, conforme a loja atualiza.</p>
+        <p class="lks">Veja o andamento do seu pedido. Nesta prévia, o link só abre neste mesmo aparelho e navegador.</p>
         <div class="cprow"><input id="lkI" readonly aria-label="Link para acompanhar o pedido"><button type="button" id="lkC">Copiar link</button></div>
         <a class="lka" id="lkA" target="_blank" rel="noopener">Abrir acompanhamento</a>
       </div>
@@ -1154,7 +1155,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cur=0,sel={s:[],d:0,o:{},ob:''},qty=1,busy=false,cart=[],okT=0;
 const CK_CART='multclean-cart';
-try{cart=JSON.parse(localStorage.getItem(CK_CART)||'[]');if(!Array.isArray(cart))cart=[]}catch(e){}
+try{cart=JSON.parse(localStorage.getItem(CK_CART)||'[]');cart=Array.isArray(cart)?cart.filter(c=>c&&typeof c==='object'&&c.name&&c.q>0):[]}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem(CK_CART,JSON.stringify(cart))}catch(e){}};
 const fn=(v,d)=>typeof v==='function'?v(d===undefined?sel:d):v;
 const minQ=p=>fn(p.min)||1,stepQ=p=>fn(p.step)||1;
@@ -1561,8 +1562,8 @@ function pixPayload(valor,txid){
 }
 
 // Armazenamento 100% local (localStorage['multclean-pedidos'])
-function readOrders(){try{const a=JSON.parse(localStorage.getItem(K_PED)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
-function writeOrders(a){try{localStorage.setItem(K_PED,JSON.stringify(a))}catch(e){}}
+function readOrders(){try{const a=JSON.parse(localStorage.getItem(K_PED)||'[]');return Array.isArray(a)?a.filter(o=>o&&typeof o==='object'&&o.id&&Array.isArray(o.itens)):[]}catch(e){return []}}
+function writeOrders(a){try{localStorage.setItem(K_PED,JSON.stringify(a));return true}catch(e){return false}}
 function nextOrderNumber(){
   let n=1000;
   try{n=Math.max(1000,parseInt(localStorage.getItem(K_SEQ)||'1000',10)||1000)}catch(e){}
@@ -1573,7 +1574,7 @@ function nextOrderNumber(){
 }
 function buildWaMsg(order,lk){
   const lines=[fill(CFG.saudacao),''];
-  lines.push('*Pré-venda nº '+order.numero+'*'+(order.pagamento==='boleto'?' (aguardando aprovação do boleto)':' (aguardando confirmação do pagamento)'));
+  lines.push('*Pré-venda nº '+order.numero+'*'+(order.pagamento==='boleto'?' (aguardando aprovação do boleto)':NAENT(order.pagamento)?' (aguardando confirmação da loja)':' (aguardando confirmação do pagamento)'));
   lines.push('────────────────');
   order.itens.forEach(c=>{
     const tot=c.preco==null?'a confirmar':brl(c.preco*c.q);
@@ -1596,7 +1597,7 @@ function buildWaMsg(order,lk){
   lines.push('*Cliente:* '+order.nome);
   lines.push('*WhatsApp:* '+order.tel_fmt);
   if(order.obs)lines.push('*Observações:* '+order.obs);
-  if(lk){lines.push('');lines.push('Acompanhar pedido: '+lk)}
+  // Na prévia o link só abre no aparelho do cliente; volta para a mensagem quando os pedidos estiverem na nuvem.
   return lines.join('\n');
 }
 
@@ -1645,7 +1646,8 @@ $('fin').onclick=()=>{
     avaliado:false,
     criado_em:new Date().toISOString()
   };
-  const all=readOrders();all.unshift(order);writeOrders(all);
+  const all=readOrders();all.unshift(order);
+  if(!writeOrders(all))return erro('er3','Não foi possível registrar: o armazenamento deste navegador está cheio ou bloqueado (aba anônima?). Sua sacola continua salva. Tente em outra aba ou fale no WhatsApp '+PHONE_FMT+'.');
   ULT={
     id:order.id,numero:order.numero,total:order.total,pay:order.pagamento,troco:order.troco,bol:order.boleto,
     tipo:order.tipo,quando:qtxt,em:Date.now(),st:'pre_venda',
@@ -1660,12 +1662,13 @@ $('fin').onclick=()=>{
 
 // Etapa 4: confirmação, Pix, acompanhamento em tempo real local e troca de pagamento
 let trkT=0;
+const NAENT=p=>p==='dinheiro'||p==='cartao_entrega';
 const PODE_TROCAR=['pre_venda','novo'];
 const ETAPAS={
-  retirada:[['pre_venda','Pré-venda registrada'],['novo','Pagamento confirmado'],['preparo','Em separação'],['pronto','Pronto para retirada'],['concluido','Retirado']],
-  entrega:[['pre_venda','Pré-venda registrada'],['novo','Pagamento confirmado'],['preparo','Em separação'],['saiu','Saiu para entrega'],['concluido','Entregue']]
+  retirada:[['pre_venda','Pré-venda registrada'],['novo','Pedido confirmado'],['preparo','Em separação'],['pronto','Pronto para retirada'],['concluido','Retirado']],
+  entrega:[['pre_venda','Pré-venda registrada'],['novo','Pedido confirmado'],['preparo','Em separação'],['saiu','Saiu para entrega'],['concluido','Entregue']]
 };
-function etapas(tipo,pay,st,fat){return (ETAPAS[tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],st!=='pre_venda'?'Pré-venda registrada':pay==='boleto'?'Pré-venda · aguardando aprovação do boleto':'Pré-venda · aguardando confirmação do pagamento']:x[0]==='novo'&&pay==='boleto'&&fat?[x[0],'Boleto aprovado']:x)}
+function etapas(tipo,pay,st,fat){return (ETAPAS[tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],st!=='pre_venda'?'Pré-venda registrada':pay==='boleto'?'Pré-venda · aguardando aprovação do boleto':NAENT(pay)?'Pré-venda · aguardando confirmação da loja':'Pré-venda · aguardando confirmação do pagamento']:x[0]==='novo'&&pay==='boleto'&&fat?[x[0],'Boleto aprovado']:x)}
 function trk(st){
   const L=etapas(ULT.tipo,ULT.pay,st,ULT.fat),i=L.findIndex(x=>x[0]===st);
   $('trk').innerHTML=st==='cancelado'?'<li class="x">Pedido cancelado pela distribuidora</li>':L.map((x,k)=>`<li class="${k<=i?'ok':''} ${k===i?'now':''}">${esc(x[1])}</li>`).join('');
@@ -1716,7 +1719,7 @@ function showDone(){
   if(!ULT)return ckGo(1);
   const pre=(ULT.st||'pre_venda')==='pre_venda';
   $('dn').textContent=pre?'Pré-venda nº '+ULT.numero+' registrada!':'Pedido nº '+ULT.numero+' confirmado!';
-  $('ds').textContent=(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'. '+(pre?(ULT.pay==='boleto'?'O pedido segue para separação assim que a loja aprovar o boleto.':'O pedido segue para separação assim que a loja confirmar o pagamento.'):'');
+  $('ds').textContent=(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'. '+(pre?(ULT.pay==='boleto'?'O pedido segue para separação assim que a loja aprovar o boleto.':NAENT(ULT.pay)?'Assim que a loja confirmar, o pedido segue para separação. Você paga só '+(ULT.tipo==='entrega'?'na entrega.':'na retirada.'):'O pedido segue para separação assim que a loja confirmar o pagamento.'):'');
   const lugar=ULT.tipo==='entrega'?'na entrega':'na retirada';
   const PI={
     pix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20.5 12 12 20.5 3.5 12Z"/><path d="M8.5 12h7"/></svg>',
@@ -1859,7 +1862,17 @@ function fechaLista(viaBack){const era=LST||$('q').value||FIL;LST=false;FIL='';$
 $('mfil').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;if(FIL===f){FIL='';lista();return}FIL=f;if(!LST)abreLista();else{lista();topMenu()}});
 $('mlB').onclick=()=>LST?fechaLista():abreLista();
 $('mBk').onclick=()=>fechaLista();
-addEventListener('popstate',()=>{if(LST)fechaLista(true)});
+addEventListener('popstate',()=>{
+  const S=history.state||{};
+  if($('qo').classList.contains('on'))qoClose();
+  // Voltar com o pedido aberto: volta uma etapa; na primeira, só fecha (não sai do site)
+  if($('sheet').classList.contains('on')&&!S.sh){
+    if(ck.st===2||ck.st===3){ckGo(ck.st-1);try{history.pushState(Object.assign({},S,{sh:1}),'')}catch(e){}}
+    else close(true);
+    return;
+  }
+  if(LST&&!S.lst)fechaLista(true);
+});
 $('mcats').innerHTML=CFG.telas.map((t,i)=>`<button type="button" data-mc="${esc(t.id)}" aria-pressed="${i===0}">${esc(t.nome)}</button>`).join('');
 $('mcats').addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b)return;const g=$('mg-'+b.dataset.mc);if(g)scrollTo({top:g.getBoundingClientRect().top+scrollY-($('mbar').offsetHeight+navH()+8),behavior:'smooth'})});
 $('mlist').addEventListener('click',e=>{
@@ -2002,9 +2015,10 @@ $('rsend').onclick=()=>{if(!nota||!ULT)return;const all=readOrders(),o=all.find(
 (()=>{const nv=document.querySelector('.nav'),st=$('stage');const f=()=>{nv.classList.toggle('solid',scrollY>40);nv.classList.toggle('pst',!!st&&scrollY>st.offsetHeight-nv.offsetHeight)};const h=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');addEventListener('scroll',f,{passive:true});addEventListener('resize',()=>{f();h()});f();h()})();
 (()=>{const sh=$('sheet'),nv=document.querySelector('.nav');if(!sh||!nv)return;new MutationObserver(()=>nv.classList.toggle('hid',sh.classList.contains('on'))).observe(sh,{attributes:true,attributeFilter:['class']})})();
 
-const open=()=>{bag();$('sheet').classList.add('on');ckGo(!cart.length&&ULT?4:(ck.st===4?1:ck.st));document.body.style.overflow='hidden';$('shX').focus()};
-const close=()=>{$('sheet').classList.remove('on');document.body.style.overflow=''};
-$('bagBtn').onclick=open;$('barBtn').onclick=open;$('shX').onclick=close;$('shBg').onclick=close;
+const open=()=>{if(!$('sheet').classList.contains('on'))try{history.pushState(Object.assign({},history.state,{sh:1}),'')}catch(e){}
+  bag();$('sheet').classList.add('on');ckGo(!cart.length&&ULT?4:(ck.st===4?1:ck.st));document.body.style.overflow='hidden';$('shX').focus()};
+const close=viaBack=>{if(!$('sheet').classList.contains('on'))return;$('sheet').classList.remove('on');document.body.style.overflow='';if(viaBack!==true&&history.state&&history.state.sh)try{history.back()}catch(e){}};
+$('bagBtn').onclick=open;$('barBtn').onclick=open;$('shX').onclick=()=>close();$('shBg').onclick=()=>close();
 
 sel=selIni(0);render();bag();
 setTimeout(()=>{if(typeof fitNm==='function')fitNm()},0);

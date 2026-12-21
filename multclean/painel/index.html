@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0A154E">
 <link rel="icon" href="../img/logo-multclean.png">
-<script src="../config.js?v=3"></script>
+<script src="../config.js?v=4"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -415,6 +415,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   #printArea td:last-child{text-align:right;white-space:nowrap}
 }
   .imp-box{margin:14px 0}
+  .save-st:empty{display:none}
+  .oact [data-cancel]{margin-left:auto}
+  .btn.wa-b{border-color:rgba(22,122,75,.45);color:var(--ok)}
+  .bol-d{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin-left:6px}
+  .bol-d input{width:62px;min-height:34px;padding:4px 6px;border:1.5px solid var(--line);border-radius:8px;font:700 13px var(--font-body)}
+  @media (hover:none) and (pointer:coarse){input,select,textarea{font-size:16px!important}}
   .erp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--cyan);box-shadow:var(--shadow-sm)}
   .erp-bar b{font:800 15px/1.2 var(--font-display);color:var(--deep)}
   .erp-bar small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
@@ -507,7 +513,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     <div class="sec-head">
       <div>
         <h2>Pré-vendas</h2>
-        <p>Todo pedido do catálogo entra aqui. Ele só vai para a fila de separação depois que você confirmar o pagamento ou aprovar o boleto.</p>
+        <p>Todo pedido do catálogo entra aqui. Pix e cartão online: confirme o pagamento. Boleto, dinheiro e cartão na entrega: aprove para liberar e receba depois.</p>
       </div>
       <div class="chips">
         <button type="button" class="btn cyan sm" id="btnAddExPre">+ Pré-venda de exemplo</button>
@@ -766,7 +772,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         </div>
         <div class="fg">
           <label>Exigir CNPJ/CPF do cliente</label>
-          <div class="sw-row" style="padding:6px 0;border:0"><small>Campo obrigatório no checkout</small><button type="button" class="sw" id="swBolDoc" aria-pressed="false" aria-label="Exigir CNPJ/CPF"></button></div>
+          <div class="sw-row" style="padding:5px 12px"><small>Campo obrigatório no checkout</small><button type="button" class="sw" id="swBolDoc" aria-pressed="false" aria-label="Exigir CNPJ/CPF"></button></div>
         </div>
       </div>
     </div>
@@ -981,6 +987,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const n = parseFloat(s);
     return Number.isFinite(n) ? Math.round(n * 100) / 100 : null;
   };
+  // Célula de CSV: aspas e proteção contra fórmula (nome de cliente começando com = + - @ não executa no Excel)
+  const csvCel = v => { if (v && v.raw) return '"' + v.raw.replace(/"/g, '""') + '"'; let s = String(v == null ? '' : v); if (/^[=+@\t\r]|^-(?![\d.,]+$)/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const novoId = p => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const imgSrc = f => !f ? '' : /^(https?:|data:image\/)/i.test(f) ? f : '../img/' + f + '.' + EXT + '?v=' + (CFG.v || 1);
   const isCoverImg = f => /^(https?:|data:image\/)/i.test(f || '');
@@ -1155,7 +1163,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   function readOrders(){
     try {
       const a = JSON.parse(localStorage.getItem(K_PED) || '[]');
-      return Array.isArray(a) ? a : [];
+      return Array.isArray(a) ? a.filter(o => o && typeof o === 'object' && o.id && Array.isArray(o.itens)) : [];
     } catch (e) { return []; }
   }
   function writeOrders(arr){
@@ -1179,7 +1187,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (!raw || typeof raw !== 'object') {
       return { versao: Date.now(), telas: baseTelas, itens: {}, loja: baseLoja };
     }
-    const telas = Array.isArray(raw.telas) && raw.telas.length ? clone(raw.telas) : baseTelas;
+    const telas = Array.isArray(raw.telas) && raw.telas.some(t => t && Array.isArray(t.itens)) ? clone(raw.telas).filter(t => t && Array.isArray(t.itens)).map(t => Object.assign(t, { itens: t.itens.filter(x => x && x.id) })) : baseTelas;
     const itensMap = raw.itens && typeof raw.itens === 'object' ? clone(raw.itens) : {};
     // Apply quick overrides onto telas if raw.telas didn't exist yet
     if (!(Array.isArray(raw.telas) && raw.telas.length)) {
@@ -1354,7 +1362,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   // CSV Export
   function exportCsv(list, filename){
     if (!list.length) return toast('Nenhum pedido para exportar.', 'er');
-    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const q = csvCel;
     const header = ['Numero','Data','Status','Cliente','Telefone','Tipo','Bairro','Endereco','Agendamento','Itens','Cupom','Subtotal','Desconto','Taxa','Total','Pagamento','Pago','Faturamento_Aprovado','Troco','Prazo_Boleto','Vencimento_Boleto','CNPJ_CPF_Boleto','Observacoes','Avaliacao'];
     const rows = list.map(o => [
       o.numero,
@@ -1546,6 +1554,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           : null;
     const isActive = !['concluido', 'cancelado'].includes(o.status);
     const isPre = o.status === 'pre_venda';
+    const depois = ['boleto', 'dinheiro', 'cartao_entrega'].includes(o.pagamento); // paga depois de liberar
+    const naEnt = o.pagamento === 'dinheiro' || o.pagamento === 'cartao_entrega';
     const cls = isPre ? 'is-pre' : o.status === 'novo' ? 'is-new' : o.status === 'preparo' ? 'is-preparo' : (o.status === 'saiu' || o.status === 'pronto') ? 'is-rota' : o.status === 'concluido' ? 'is-concluido' : 'is-cancelado';
     const rawTel = digits(o.tel);
     const waTel = rawTel.length >= 10 ? (rawTel.startsWith('55') ? rawTel : '55' + rawTel) : digits(EST.loja.whatsapp || '5562995641055');
@@ -1568,7 +1578,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           ${o.erp_enviado ? `<span class="tag erp" title="Lote ${esc(o.erp_lote || '')}">✓ Enviado ao Saurus · ${esc(fmtDH(o.erp_enviado_em))}</span>` : aprovado(o) ? '<span class="tag erpn">Não enviado ao Saurus</span>' : ''}
           ${o.pagamento === 'boleto' && o.faturamento_aprovado && !o.pago
             ? `<span class="tag fat">Boleto aprovado${o.boleto ? ' · vence ' + esc(dBR(o.boleto.vencimento).slice(0, 5)) : ''}</span>`
-            : `<span class="tag ${o.pago ? 'paid' : 'unpaid'}">${o.pago ? '✓ Pago' : isPre ? (o.pagamento === 'boleto' ? 'Aguardando aprovação' : 'Aguardando pagamento') : 'Pendente'}</span>`}
+            : `<span class="tag ${o.pago ? 'paid' : 'unpaid'}">${o.pago ? '✓ Pago' : isPre ? (depois ? 'Aguardando aprovação' : 'Aguardando pagamento') : naEnt && isActive ? 'Receber na ' + (o.tipo === 'entrega' ? 'entrega' : 'retirada') : 'Pendente'}</span>`}
         </div>
       </div>
 
@@ -1596,7 +1606,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           ${Number(o.desconto || 0) > 0 ? `<p style="color:var(--ok)">Desconto${o.cupom ? ' (' + esc(o.cupom) + ')' : ''}: − ${esc(brl(o.desconto))}</p>` : ''}
           <p>${o.tipo === 'entrega' ? 'Entrega' : 'Retirada'}: ${Number(o.taxa || 0) === 0 ? 'Grátis' : esc(brl(o.taxa))}</p>
           <p style="font:800 16px/1.2 var(--font-display);color:var(--deep);margin-top:4px">Total: ${esc(brl(o.total))}</p>
-          ${o.pagamento === 'boleto' ? `<p class="bol-info"><b>Boleto:</b> ${o.boleto ? esc(bolTxt(o.boleto)) : 'prazo a combinar'}${o.boleto && o.boleto.cnpj ? `<br><b>CNPJ/CPF:</b> ${esc(o.boleto.cnpj)}` : ''}</p>` : ''}
+          ${o.pagamento === 'boleto' ? `<p class="bol-info"><b>Boleto:</b> ${o.boleto ? esc(bolTxt(o.boleto)) : 'prazo a combinar'}${isActive && mode !== 'history' ? ` <label class="bol-d">prazo <input type="number" inputmode="numeric" min="1" max="180" data-bold="${esc(o.id)}" value="${o.boleto ? esc(o.boleto.dias) : ''}" aria-label="Prazo do boleto em dias"> dias</label>` : ''}${o.boleto && o.boleto.cnpj ? `<br><b>CNPJ/CPF:</b> ${esc(o.boleto.cnpj)}` : ''}</p>` : ''}
           <div class="pay-row">
             ${mode === 'active' || mode === 'pre'
               ? `<select class="sel" data-pay="${esc(o.id)}" aria-label="Forma de pagamento">${Object.entries(PAY_LBL).map(([k, v]) => `<option value="${k}" ${o.pagamento === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`
@@ -1607,14 +1617,14 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       </div>
 
       <div class="oact">
-        ${isPre && mode === 'pre' ? `<button type="button" class="btn ok" data-liberar="${esc(o.id)}">${o.pago ? 'Liberar para separação' : 'Confirmar pagamento e liberar'}</button>` : ''}
-        ${isPre && mode === 'pre' && o.pagamento === 'boleto' && !o.pago ? `<button type="button" class="btn cyan" data-aprovarbol="${esc(o.id)}">Aprovar boleto e liberar (a vencer)</button>` : ''}
-        <button type="button" class="btn sm" data-copy="${esc(o.id)}" title="Copia quantidade e código de cada item para digitar no Retaguarda">Copiar itens c/ código</button>
+        ${isPre && mode === 'pre' && depois && !o.pago ? `<button type="button" class="btn ok" data-aprovarbol="${esc(o.id)}">${o.pagamento === 'boleto' ? 'Aprovar boleto e liberar' : 'Aprovar e liberar (recebe na ' + (o.tipo === 'entrega' ? 'entrega' : 'retirada') + ')'}</button>` : ''}
+        ${isPre && mode === 'pre' ? `<button type="button" class="btn ${depois && !o.pago ? 'sm' : 'ok'}" data-liberar="${esc(o.id)}">${o.pago ? 'Liberar para separação' : depois ? 'Já foi pago: liberar' : 'Confirmar pagamento e liberar'}</button>` : ''}
         ${nextStep && mode === 'active' && !(nextStep[0] === 'concluido' && !pagoOuAprovado(o)) ? `<button type="button" class="btn pri" data-status="${nextStep[0]}" data-id="${esc(o.id)}">${esc(nextStep[1])}</button>` : ''}
         ${nextStep && mode === 'active' && nextStep[0] === 'concluido' && !pagoOuAprovado(o) ? `<button type="button" class="btn ok" data-status="concluido" data-pagar="1" data-id="${esc(o.id)}">Receber ${esc(brl(o.total))} e concluir</button>
           <button type="button" class="btn amb sm ${sureConc === o.id ? 'sure' : ''}" data-status="concluido" data-id="${esc(o.id)}">${sureConc === o.id ? 'Confirmar: concluir SEM pagamento' : 'Concluir sem pagamento'}</button>` : ''}
         ${!isActive && mode === 'history' ? `<button type="button" class="btn amb sm" data-status="${o.pago || o.faturamento_aprovado ? 'novo' : 'pre_venda'}" data-id="${esc(o.id)}">Reabrir pedido</button>` : ''}
-        <a class="btn ok sm" target="_blank" rel="noopener" href="https://wa.me/${esc(waTel)}?text=${encodeURIComponent(waMsg)}">WhatsApp</a>
+        <a class="btn sm wa-b" target="_blank" rel="noopener" href="https://wa.me/${esc(waTel)}?text=${encodeURIComponent(waMsg)}">WhatsApp</a>
+        <button type="button" class="btn sm" data-copy="${esc(o.id)}" title="Copia quantidade e código de cada item para digitar no Saurus">Copiar itens c/ código</button>
         <a class="btn sm" target="_blank" rel="noopener" href="../acompanhar/?p=${encodeURIComponent(o.id)}">Acompanhar</a>
         <button type="button" class="btn sm" data-print="${esc(o.id)}">Imprimir comanda</button>
         ${aprovado(o) || o.erp_enviado ? `<button type="button" class="btn sm ghost" data-erp="${esc(o.id)}" title="Use se o pedido foi lançado à mão no Saurus, ou para enviar de novo">${o.erp_enviado ? 'Marcar como não enviado' : 'Marcar como enviado ao Saurus'}</button>` : ''}
@@ -1647,14 +1657,16 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         const all = readOrders(), tgt = all.find(x => x.id === bAb.dataset.aprovarbol);
         if (tgt && tgt.status === 'pre_venda') {
           const agora = new Date().toISOString();
-          tgt.faturamento_aprovado = true;
+          const ehBol = tgt.pagamento === 'boleto';
+          tgt.faturamento_aprovado = ehBol;
           tgt.aprovado_em = agora;
           tgt.status = 'preparo';
           tgt.liberado_em = agora;
           tgt.atualizado_em = agora;
           writeOrders(all);
           sureCancel = '';
-          toast('Boleto aprovado · pedido nº ' + tgt.numero + ' liberado (a vencer' + (tgt.boleto ? ' em ' + dBR(tgt.boleto.vencimento) : '') + ').', 'ok');
+          if (!ehBol) toast('Pedido nº ' + tgt.numero + ' liberado para separação. Receba na ' + (tgt.tipo === 'entrega' ? 'entrega.' : 'retirada.'), 'ok');
+          else toast('Boleto aprovado · pedido nº ' + tgt.numero + ' liberado (a vencer' + (tgt.boleto ? ' em ' + dBR(tgt.boleto.vencimento) : '') + ').', 'ok');
           rerender();
           updateHeaderBadges();
         }
@@ -1736,6 +1748,18 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       }
     };
     container.onchange = e => {
+      const bd = e.target.closest('[data-bold]');
+      if (bd) {
+        const n = Number(bd.value);
+        if (!Number.isInteger(n) || n < 1 || n > 180) { toast('Prazo do boleto: de 1 a 180 dias.', 'er'); rerender(); return; }
+        const all = readOrders(), tgt = all.find(x => x.id === bd.dataset.bold);
+        if (tgt) {
+          const v = new Date(); v.setHours(12, 0, 0, 0); v.setDate(v.getDate() + n);
+          tgt.boleto = { modo: 'dias', dias: n, vencimento: v.getFullYear() + '-' + String(v.getMonth() + 1).padStart(2, '0') + '-' + String(v.getDate()).padStart(2, '0'), cnpj: (tgt.boleto && tgt.boleto.cnpj) || '' };
+          writeOrders(all); toast('Boleto do pedido nº ' + tgt.numero + ': vence em ' + dBR(tgt.boleto.vencimento) + '.', 'ok'); rerender();
+        }
+        return;
+      }
       const sel = e.target.closest('[data-pay]');
       if (!sel) return;
       const all = readOrders(), tgt = all.find(x => x.id === sel.dataset.pay);
@@ -1889,7 +1913,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const lote = 'L' + d.getFullYear() + pz(d.getMonth() + 1) + pz(d.getDate()) + '-' + pz(d.getHours()) + pz(d.getMinutes()) + pz(d.getSeconds());
     if (kind === 'csv') {
       const rows = erpRows(list, lote);
-      const cols = Object.keys(rows[0]), q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      const cols = Object.keys(rows[0]), q = csvCel;
       download('multclean-saurus-' + lote + '.csv', 'text/csv;charset=utf-8;', '\uFEFF' + [cols.map(q).join(';')].concat(rows.map(r => cols.map(c => q(r[c])).join(';'))).join('\r\n'));
     } else {
       download('multclean-saurus-' + lote + '.json', 'application/json', JSON.stringify({ origem: 'Menu Digital MultClean', lote_envio: lote, gerado_em: d.toISOString(), pedidos: list.map(o => jsonOrder(o, lote)) }, null, 2));
@@ -1942,7 +1966,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   const parseBool = v => { const t = normH(v); if (!t) return null; if (['1','s','sim','true','ativo','a','yes','y','visivel'].includes(t)) return true; if (['0','n','nao','false','inativo','i','no','oculto','bloqueado'].includes(t)) return false; return null; };
   const parsePreco = v => { if (v == null || v === '') return null; if (typeof v === 'number') return Math.round(v * 100) / 100; return parseNum(String(v).replace(/R\$\s*/i, '')); };
   const parseQtd = v => { if (v == null || String(v).trim() === '') return null; const n = typeof v === 'number' ? v : parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return Number.isFinite(n) ? n : null; };
-  const semCod = v => { const t = String(v == null ? '' : v).trim(); return !t || /^sem\s*c[óo]d/i.test(t) ? '' : t; };
+  const semCod = v => { const t = (typeof v === 'number' ? v.toFixed(0) : String(v == null ? '' : v)).trim().replace(/^="(.*)"$/, '$1'); return !t || /^sem\s*c[óo]d/i.test(t) ? '' : t; };
   const normEan = v => semCod(v).replace(/\.0+$/, '').replace(/\s+/g, '').toUpperCase();
   const normId = v => semCod(v).replace(/\.0+$/, '').replace(/\D/g, '').replace(/^0+(?=\d)/, '');
   function planejarImport(objs){
@@ -1959,6 +1983,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const idE = normId(o.idErp), ean = normEan(o.ean), cod = normCod(o.codigo);
       const nome = String(o.nome || '').trim();
       const chave = idE ? 'id:' + idE : ean ? 'ean:' + ean : cod ? 'cod:' + cod : '';
+      if (/^\d+([.,]\d+)?E\+?\d+$/i.test(ean)) { plan.err.push({ l: o._linha, m: 'código ' + ean + ' foi arredondado pelo Excel (formate a coluna como Texto)' }); return; }
       if (!chave) { plan.err.push({ l: o._linha, m: 'sem ID nem código' }); return; }
       if (vistos.has(chave)) { plan.err.push({ l: o._linha, m: 'produto repetido na planilha (' + chave.replace(/^\w+:/, '') + ')' }); return; }
       vistos.add(chave);
@@ -1980,7 +2005,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         if (o.unidade && String(o.unidade).trim() && x.unidade !== String(o.unidade).trim().toUpperCase()) vinc.unidade = String(o.unidade).trim().toUpperCase();
         if (Object.keys(vinc).length) ch.push(['vínculo Saurus', Object.entries(vinc).map(([k, v]) => ({ idErp: 'ID', ean: 'código', marca: 'marca', unidade: 'unidade' }[k]) + ' ' + v).join(', ')]);
         if (!ch.length) { plan.igual++; return; }
-        plan.upd.push({ ...hit, rot, nome: x.nome, preco: opt.preco && precoOk ? preco : null, est: opt.est ? est : null, ativo, vinc, ch });
+        plan.upd.push({ id: x.id, rot, nome: x.nome, preco: opt.preco && precoOk ? preco : null, est: opt.est ? est : null, ativo, vinc, ch });
       } else {
         if (!opt.novos) { plan.fora++; return; }
         if (!nome) { plan.err.push({ l: o._linha, m: rot + ' novo e sem nome' }); return; }
@@ -1993,6 +2018,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     return plan;
   }
   let PLAN = null;
+  let PLAN_SRC = null;
+  ['impPreco', 'impEst', 'impNovos'].forEach(i => $(i).addEventListener('change', () => { if (PLAN && PLAN_SRC) mostrarPlano(planejarImport(PLAN_SRC.objs), PLAN_SRC.arq); }));
   function mostrarPlano(plan, arq){
     PLAN = plan;
     const box = $('impPrev');
@@ -2011,7 +2038,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (!PLAN) return;
     const bak = clone(EST);
     PLAN.upd.forEach(u => {
-      const x = EST.telas[u.ci].itens[u.ii];
+      const x = EST.telas.flatMap(t => t.itens).find(z => z.id === u.id);
+      if (!x) return;
       if (u.preco != null) { x.preco = u.preco; if (x.precoDe != null && !(Number(x.precoDe) > u.preco)) x.precoDe = null; }
       Object.assign(x, u.vinc || {});
       if (u.est != null) { x.estoque = u.est; x.esgotado = u.est <= 0; }
@@ -2035,8 +2063,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const go = () => { const fr = new FileReader(); fr.onload = () => { try { const wb = XLSX.read(new Uint8Array(fr.result), { type: 'array' }); const ws = wb.Sheets[wb.SheetNames[0]]; res(XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' })); } catch (e) { rej(e); } }; fr.onerror = rej; fr.readAsArrayBuffer(file); };
       if (window.XLSX) return go();
       const sc = document.createElement('script');
-      sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-      sc.onload = go; sc.onerror = () => rej(new Error('Sem internet para ler .xlsx. Salve a planilha como CSV e importe de novo.'));
+      sc.src = 'xlsx.full.min.js';
+      sc.onload = go; sc.onerror = () => rej(new Error('Não foi possível carregar o leitor de Excel. Salve a planilha como CSV e importe de novo.'));
       document.head.appendChild(sc);
     });
   }
@@ -2050,16 +2078,17 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const { objs, cols } = rowsToObjs(rows);
       if (!cols.some(c => ['codigo', 'ean', 'idErp'].includes(c))) return toast('A planilha precisa ter o ID do Saurus (pro_idProduto), o código (pro_codProduto) ou uma coluna "codigo".', 'er');
       if (!objs.length) return toast('A planilha não tem linhas de produtos.', 'er');
+      PLAN_SRC = { objs, arq: f.name };
       mostrarPlano(planejarImport(objs), f.name);
     } catch (err) {
       toast(err && err.message ? err.message : 'Não foi possível ler a planilha.', 'er');
     }
   };
   $('btnPlanModelo').onclick = () => {
-    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const q = csvCel;
     const rows = [['pro_idProduto', 'pro_codProduto', 'pro_descProduto', 'pro_descCategoria', 'pro_descMarca', 'pro_descMedida', 'pro_vProd', 'qSaldo', 'cod_catalogo', 'ativo_catalogo']];
     (EST.telas || []).forEach(t => (t.itens || []).forEach(x => rows.push([
-      x.idErp || '', x.ean || '', x.nome, t.nome, x.marca || '', x.unidade || '', Number(x.preco || 0).toFixed(2).replace('.', ','),
+      x.idErp || '', x.ean ? { raw: '="' + String(x.ean).replace(/[^\w.-]/g, '') + '"' } : '', x.nome, t.nome, x.marca || '', x.unidade || '', Number(x.preco || 0).toFixed(2).replace('.', ','),
       x.estoque != null ? x.estoque : (x.esgotado ? 0 : ''), normCod(x.cod || x.tam), x.oculto ? 'nao' : 'sim'
     ])));
     download('multclean-produtos-' + todayStr() + '.csv', 'text/csv;charset=utf-8;', '\uFEFF' + rows.map(r => r.map(q).join(';')).join('\r\n'));
@@ -2100,7 +2129,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (!filtered.length) {
       box.innerHTML = `<div class="empty">
         <h3>${ativos.length ? 'Nenhum pedido neste filtro' : 'Fila de pedidos vazia'}</h3>
-        <p>${ativos.length ? 'Troque o filtro acima para ver os demais pedidos ativos.' : 'Pedidos aparecem aqui depois que você confirma o pagamento (ou aprova o boleto) na aba Pré-vendas.'}</p>
+        <p>${ativos.length ? 'Troque o filtro acima para ver os demais pedidos ativos.' : 'Pedidos aparecem aqui depois que você confirma o pagamento ou aprova na aba Pré-vendas.'}</p>
         <div class="chips">
           <button type="button" class="btn cyan" id="emptyAddEx">+ Novo pedido de exemplo</button>
           <a class="btn" href="../index.html">Abrir catálogo</a>

@@ -108,7 +108,7 @@ window.CARDAPIO = {
       intervalo: 30,
       preparoMin: 60,
       diasParaFrente: 10,
-      fechado: []
+      fechado: ['12-25', '01-01']   // MM-DD: Natal e Ano-Novo
     },
     retirada: {
       tempo: 'Pronto em ~2h úteis',
