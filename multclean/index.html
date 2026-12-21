@@ -1841,7 +1841,7 @@ const FOK={promo:x=>pct(x)>0&&!x.esgotado,top:x=>!!x.destaque};
 function lista(){
   const qt=$('q').value.trim(),q=nrm(qt),on=LST||!!q||!!FIL;let h='',n=0;
   if(on)CFG.telas.forEach((t,ti)=>{
-    const its=ITEMS.filter(i=>i.n===ti&&(!FIL||FOK[FIL](i.x))&&(!q||nrm(i.x.nome+' '+(i.x.tam||'')+' '+(i.x.desc||'')+' '+t.nome+' '+(i.x.selo||'')).includes(q)));
+    const its=ITEMS.filter(i=>i.n===ti&&(!FIL||FOK[FIL](i.x))&&(!q||nrm(i.x.nome+' '+(i.x.tam||'')+' '+(i.x.ean||'')+' '+(i.x.marca||'')+' '+(i.x.desc||'')+' '+t.nome+' '+(i.x.selo||'')).includes(q)));
     n+=its.length;
     if(its.length)h+=`<div class="mgrp" id="mg-${esc(t.id)}" data-t="${ti}"><h3>${esc(t.nome)}<span>${its.length}</span></h3>${its.map(rowHTML).join('')}</div>`;
   });

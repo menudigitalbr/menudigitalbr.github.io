@@ -415,6 +415,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   #printArea td:last-child{text-align:right;white-space:nowrap}
 }
   .imp-box{margin:14px 0}
+  .saurus-box{margin:4px 0 12px;padding:12px 14px;border-radius:12px;background:#F1F5F9;border:1px dashed var(--line-strong)}
+  .saurus-t{margin:0 0 4px;font-weight:800;font-size:13px;color:var(--deep)}
+  .saurus-t small{font-weight:600;color:var(--muted)}
+  .imp-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 0;font-size:13px}
+  .imp-opts label{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+  .imp-opts input{width:18px;height:18px}
   .imp-sum{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
   .imp-sum span{padding:6px 10px;border-radius:9px;font-size:12.5px;font-weight:700;background:var(--bg);border:1px solid var(--line)}
   .imp-sum .u{background:var(--cyan-soft);color:#0369A1}.imp-sum .n{background:var(--ok-soft);color:var(--ok)}.imp-sum .e{background:var(--warn-soft);color:var(--warn)}
@@ -553,8 +559,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     <div class="box imp-box">
       <div class="box-head">
         <div>
-          <h3>Atualizar por planilha (sem cadastro manual)</h3>
-          <p>Exporte do Retaguarda (ou edite no Excel) uma planilha com as colunas <code>codigo</code>, <code>nome</code>, <code>categoria</code>, <code>preco</code>, <code>estoque</code>, <code>ativo</code>. O código é a chave: produtos existentes têm preço, estoque e visibilidade atualizados; códigos novos entram ocultos até você colocar a foto.</p>
+          <h3>Atualizar pela planilha do Saurus (sem cadastro manual)</h3>
+          <p>Importe a planilha de produtos exportada do Saurus como ela sai do sistema (<code>pro_idProduto</code>, <code>pro_codProduto</code>, <code>pro_descProduto</code>, <code>pro_vProd</code>, <code>qSaldo</code>…). Cada produto do catálogo é ligado ao Saurus pelo ID ou pelo código de barras. Colunas de custo e compra são ignoradas e nunca vão para o catálogo.</p>
         </div>
         <div class="chips">
           <button type="button" class="btn sm" id="btnPlanModelo">Baixar planilha atual (CSV)</button>
@@ -562,6 +568,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           <input type="file" id="inpPlan" accept=".csv,.txt,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
         </div>
       </div>
+      <div class="imp-opts">
+        <label><input type="checkbox" id="impPreco" checked> Atualizar preço de venda</label>
+        <label><input type="checkbox" id="impEst"> Atualizar estoque pelo saldo (<code>qSaldo</code>)</label>
+        <label><input type="checkbox" id="impNovos"> Criar produtos novos (entram ocultos)</label>
+      </div>
+      <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">Deixe o estoque desligado enquanto o saldo do Saurus não estiver conferido. Sem "Criar produtos novos", a planilha só atualiza o que já está no catálogo.</p>
       <div id="impPrev" hidden></div>
     </div>
     <div id="catList" style="display:grid;gap:14px"></div>
@@ -1066,6 +1078,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           rotulo: x.rotulo || '',
           tam: x.tam || (x.cod ? 'Cód. ' + x.cod : ''),
           cod: x.cod || String(x.tam || '').replace(/^C[óo]d\.?\s*/i, '').trim(),
+          idErp: x.idErp != null ? String(x.idErp) : '',
+          ean: x.ean || '',
+          marca: x.marca || '',
+          unidade: x.unidade || '',
           preco: Number(x.preco || 0),
           precoDe: x.precoDe != null ? Number(x.precoDe) : null,
           destaque: !!x.destaque,
@@ -1703,12 +1719,22 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   }
 
   // ---------- TAB 0: PRÉ-VENDAS ----------
+  function prodOf(pid){
+    for (const t of (EST.telas || [])) for (const x of (t.itens || [])) if (x.id === pid) return x;
+    return null;
+  }
   function codOf(pid){
-    for (const t of (EST.telas || [])) for (const x of (t.itens || [])) if (x.id === pid) return String(x.cod || String(x.tam || '').replace(/^C[óo]d\.?\s*/i, '')).trim();
-    return '';
+    const x = prodOf(pid);
+    return x ? String(x.cod || String(x.tam || '').replace(/^C[óo]d\.?\s*/i, '')).trim() : '';
+  }
+  // Código para digitar no Saurus: código de barras/código Saurus > ID Saurus > código do catálogo
+  function codSaurus(pid){
+    const x = prodOf(pid);
+    if (!x) return '';
+    return String(x.ean || '').trim() || (x.idErp ? 'ID ' + x.idErp : '') || codOf(pid);
   }
   function itensComCodigo(o){
-    return (o.itens || []).map(i => { const c = codOf(i.pid); return i.q + 'x ' + (c || i.nome) + (c ? '' : ' (sem código)'); }).join(' | ');
+    return (o.itens || []).map(i => { const c = codSaurus(i.pid); return i.q + 'x ' + (c || i.nome) + (c ? '' : ' (sem código)'); }).join(' | ');
   }
   async function copyText(txt, okMsg){
     try { await navigator.clipboard.writeText(txt); toast(okMsg, 'ok'); }
@@ -1736,8 +1762,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       cliente: o.nome || '',
       telefone: o.tel_fmt || o.tel || '',
       documento: (o.boleto && o.boleto.cnpj) || '',
-      codigo: codOf(i.pid),
-      produto: i.nome || '',
+      pro_idProduto: (prodOf(i.pid) || {}).idErp || '',
+      pro_codProduto: (prodOf(i.pid) || {}).ean || '',
+      cod_catalogo: codOf(i.pid),
+      pro_descProduto: i.nome || '',
+      pro_descMedida: (prodOf(i.pid) || {}).unidade || '',
       variacao: String(i.det || '').replace(/^C[óo]d\.?\s*[\w.-]+\s*(·\s*)?/i, ''),
       quantidade: Number(i.q || 0),
       preco_unit: i.preco == null ? '' : Number(i.preco).toFixed(2).replace('.', ','),
@@ -1806,7 +1835,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const out = list.map(o => ({
       numero: o.numero, criado_em: o.criado_em, status: o.status, cliente: { nome: o.nome, telefone: o.tel, documento: (o.boleto && o.boleto.cnpj) || '' },
       recebimento: { tipo: o.tipo, bairro: o.bairro || '', endereco: o.endereco || '', quando: o.quando_txt || '' },
-      itens: (o.itens || []).map(i => ({ codigo: codOf(i.pid), produto: i.nome, variacao: String(i.det || '').replace(/^C[óo]d\.?\s*[\w.-]+\s*(·\s*)?/i, ''), quantidade: Number(i.q || 0), preco_unit: i.preco })),
+      itens: (o.itens || []).map(i => ({ pro_idProduto: (prodOf(i.pid) || {}).idErp || '', pro_codProduto: (prodOf(i.pid) || {}).ean || '', cod_catalogo: codOf(i.pid), unidade: (prodOf(i.pid) || {}).unidade || '', produto: i.nome, variacao: String(i.det || '').replace(/^C[óo]d\.?\s*[\w.-]+\s*(·\s*)?/i, ''), quantidade: Number(i.q || 0), preco_unit: i.preco })),
       pagamento: { forma: o.pagamento, boleto: o.pagamento === 'boleto' ? (o.boleto || null) : null, pago: !!o.pago, faturamento_aprovado: !!o.faturamento_aprovado },
       valores: { subtotal: o.subtotal, desconto: o.desconto, frete: o.taxa, total: o.total, cupom: o.cupom || '' },
       obs: o.obs || ''
@@ -1817,12 +1846,18 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 
   // ---------- PLANILHA DE PRODUTOS (Plano B do Retaguarda) ----------
   const normH = h => String(h || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  const HMAP = { codigo: 'codigo', cod: 'codigo', sku: 'codigo', codigointerno: 'codigo', referencia: 'codigo', ref: 'codigo',
-    nome: 'nome', produto: 'nome', descricao: 'nome', item: 'nome',
-    categoria: 'categoria', linha: 'categoria', grupo: 'categoria', departamento: 'categoria',
-    preco: 'preco', precovenda: 'preco', valor: 'preco', valorvenda: 'preco', pvenda: 'preco', precounitario: 'preco',
-    estoque: 'estoque', qtd: 'estoque', quantidade: 'estoque', saldo: 'estoque', estoqueatual: 'estoque',
-    ativo: 'ativo', status: 'ativo', situacao: 'ativo', visivel: 'ativo' };
+  // Colunas do Saurus (exportação de Produtos) e nomes genéricos. Custos (pro_vCompra, pro_vCusto, vCustoProd) são ignorados de propósito.
+  const HMAP = {
+    proidproduto: 'idErp', idproduto: 'idErp', idsaurus: 'idErp',
+    procodproduto: 'ean', codproduto: 'ean', ean: 'ean', codigobarras: 'ean', codigodebarras: 'ean', gtin: 'ean',
+    codcatalogo: 'codigo', codigocatalogo: 'codigo', codigo: 'codigo', cod: 'codigo', sku: 'codigo', referencia: 'codigo', ref: 'codigo',
+    prodescproduto: 'nome', nome: 'nome', produto: 'nome', descricao: 'nome', item: 'nome',
+    prodesccategoria: 'categoria', categoria: 'categoria', linha: 'categoria', grupo: 'categoria', departamento: 'categoria',
+    prodescmarca: 'marca', marca: 'marca',
+    prodescmedida: 'unidade', unidade: 'unidade', medida: 'unidade', un: 'unidade',
+    provprod: 'preco', preco: 'preco', precovenda: 'preco', valor: 'preco', valorvenda: 'preco', pvenda: 'preco', precounitario: 'preco',
+    qsaldo: 'estoque', estoque: 'estoque', qtd: 'estoque', saldo: 'estoque', estoqueatual: 'estoque',
+    ativocatalogo: 'ativo', ativo: 'ativo', visivel: 'ativo', situacao: 'ativo' };
   const normCod = c => String(c == null ? '' : c).trim().replace(/^C[óo]d\.?\s*/i, '').replace(/\.0+$/, '').replace(/^0+(?=\d)/, '').toUpperCase();
   function parseCsv(txt){
     txt = String(txt || '').replace(/^\uFEFF/, '');
@@ -1849,33 +1884,52 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   const parseBool = v => { const t = normH(v); if (!t) return null; if (['1','s','sim','true','ativo','a','yes','y','visivel'].includes(t)) return true; if (['0','n','nao','false','inativo','i','no','oculto','bloqueado'].includes(t)) return false; return null; };
   const parsePreco = v => { if (v == null || v === '') return null; if (typeof v === 'number') return Math.round(v * 100) / 100; return parseNum(String(v).replace(/R\$\s*/i, '')); };
   const parseQtd = v => { if (v == null || String(v).trim() === '') return null; const n = typeof v === 'number' ? v : parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return Number.isFinite(n) ? n : null; };
+  const semCod = v => { const t = String(v == null ? '' : v).trim(); return !t || /^sem\s*c[óo]d/i.test(t) ? '' : t; };
+  const normEan = v => semCod(v).replace(/\.0+$/, '').replace(/\s+/g, '').toUpperCase();
+  const normId = v => semCod(v).replace(/\.0+$/, '').replace(/\D/g, '').replace(/^0+(?=\d)/, '');
   function planejarImport(objs){
-    const idx = new Map();
+    const opt = { preco: $('impPreco').checked, est: $('impEst').checked, novos: $('impNovos').checked };
+    const byId = new Map(), byEan = new Map(), byCod = new Map();
     (EST.telas || []).forEach((t, ci) => (t.itens || []).forEach((x, ii) => {
-      const c = normCod(x.cod || x.tam);
-      if (c) idx.set(c, { ci, ii });
+      const ref = { ci, ii };
+      const i = normId(x.idErp), e = normEan(x.ean), c = normCod(x.cod || x.tam);
+      if (i) byId.set(i, ref); if (e) byEan.set(e, ref); if (c) byCod.set(c, ref);
     }));
-    const plan = { upd: [], novo: [], err: [], igual: 0 };
+    const plan = { upd: [], novo: [], err: [], igual: 0, fora: 0, opt };
     const vistos = new Set();
     objs.forEach(o => {
-      const cod = normCod(o.codigo), nome = String(o.nome || '').trim();
-      const preco = parsePreco(o.preco), est = parseQtd(o.estoque), ativo = parseBool(o.ativo);
-      if (!cod) { plan.err.push({ l: o._linha, m: 'sem código' }); return; }
-      if (vistos.has(cod)) { plan.err.push({ l: o._linha, m: 'código ' + cod + ' repetido na planilha' }); return; }
-      vistos.add(cod);
-      if (o.preco != null && String(o.preco).trim() !== '' && (preco == null || preco < 0)) { plan.err.push({ l: o._linha, m: 'preço inválido (' + o.preco + ')' }); return; }
-      const hit = idx.get(cod);
+      const idE = normId(o.idErp), ean = normEan(o.ean), cod = normCod(o.codigo);
+      const nome = String(o.nome || '').trim();
+      const chave = idE ? 'id:' + idE : ean ? 'ean:' + ean : cod ? 'cod:' + cod : '';
+      if (!chave) { plan.err.push({ l: o._linha, m: 'sem ID nem código' }); return; }
+      if (vistos.has(chave)) { plan.err.push({ l: o._linha, m: 'produto repetido na planilha (' + chave.replace(/^\w+:/, '') + ')' }); return; }
+      vistos.add(chave);
+      let preco = parsePreco(o.preco);
+      if (preco != null) preco = Math.round(preco * 100) / 100;
+      const precoOk = preco != null && preco > 0;
+      const est = parseQtd(o.estoque), ativo = parseBool(o.ativo);
+      const hit = (idE && byId.get(idE)) || (ean && byEan.get(ean)) || (cod && byCod.get(cod));
+      const rot = idE ? 'ID ' + idE : ean || cod;
       if (hit) {
         const x = EST.telas[hit.ci].itens[hit.ii], ch = [];
-        if (preco != null && Number(x.preco) !== preco) ch.push(['preço', brl(x.preco) + ' → ' + brl(preco)]);
-        if (est != null) { const esg = est <= 0; if (!!x.esgotado !== esg) ch.push(['estoque', esg ? 'esgotado' : 'disponível (' + est + ')']); }
+        if (opt.preco && precoOk && Number(x.preco) !== preco) ch.push(['preço', brl(x.preco) + ' → ' + brl(preco)]);
+        if (opt.est && est != null) { const esg = est <= 0; if (!!x.esgotado !== esg) ch.push(['estoque', esg ? 'esgotado (saldo ' + est + ')' : 'disponível (' + est + ')']); }
         if (ativo != null && !!x.oculto === ativo) ch.push(['visível', ativo ? 'sim' : 'não (oculto)']);
+        const vinc = {};
+        if (idE && normId(x.idErp) !== idE) vinc.idErp = idE;
+        if (ean && normEan(x.ean) !== ean) vinc.ean = ean;
+        if (o.marca && String(o.marca).trim() && !/^sem marca$/i.test(String(o.marca).trim()) && x.marca !== String(o.marca).trim()) vinc.marca = String(o.marca).trim();
+        if (o.unidade && String(o.unidade).trim() && x.unidade !== String(o.unidade).trim().toUpperCase()) vinc.unidade = String(o.unidade).trim().toUpperCase();
+        if (Object.keys(vinc).length) ch.push(['vínculo Saurus', Object.entries(vinc).map(([k, v]) => ({ idErp: 'ID', ean: 'código', marca: 'marca', unidade: 'unidade' }[k]) + ' ' + v).join(', ')]);
         if (!ch.length) { plan.igual++; return; }
-        plan.upd.push({ ...hit, cod, nome: x.nome, preco, est, ativo, ch });
+        plan.upd.push({ ...hit, rot, nome: x.nome, preco: opt.preco && precoOk ? preco : null, est: opt.est ? est : null, ativo, vinc, ch });
       } else {
-        if (!nome) { plan.err.push({ l: o._linha, m: 'código ' + cod + ' não existe e está sem nome' }); return; }
-        if (preco == null) { plan.err.push({ l: o._linha, m: 'código ' + cod + ' novo sem preço' }); return; }
-        plan.novo.push({ cod, nome, preco, est, cat: String(o.categoria || '').trim() || 'Novos produtos' });
+        if (!opt.novos) { plan.fora++; return; }
+        if (!nome) { plan.err.push({ l: o._linha, m: rot + ' novo e sem nome' }); return; }
+        if (!precoOk) { plan.err.push({ l: o._linha, m: rot + ' novo sem preço de venda' }); return; }
+        const marca = o.marca && !/^sem marca$/i.test(String(o.marca).trim()) ? String(o.marca).trim() : '';
+        plan.novo.push({ rot, idErp: idE, ean, cod, nome, preco, est: opt.est ? est : null, marca, unidade: String(o.unidade || '').trim().toUpperCase(),
+          cat: (String(o.categoria || '').trim() && !/^sem categoria$/i.test(String(o.categoria).trim())) ? String(o.categoria).trim() : 'Novos produtos' });
       }
     });
     return plan;
@@ -1884,11 +1938,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   function mostrarPlano(plan, arq){
     PLAN = plan;
     const box = $('impPrev');
-    const linhas = plan.upd.slice(0, 60).map(u => `<tr><td>${esc(u.cod)}</td><td>${esc(u.nome)}</td><td>${u.ch.map(c => '<b>' + esc(c[0]) + ':</b> ' + esc(c[1])).join('<br>')}</td></tr>`).join('')
-      + plan.novo.slice(0, 60).map(n => `<tr><td>${esc(n.cod)}</td><td>${esc(n.nome)}</td><td><b>novo</b> em “${esc(n.cat)}” · ${esc(brl(n.preco))} · entra oculto (sem foto)</td></tr>`).join('');
+    const linhas = plan.upd.slice(0, 60).map(u => `<tr><td>${esc(u.rot)}</td><td>${esc(u.nome)}</td><td>${u.ch.map(c => '<b>' + esc(c[0]) + ':</b> ' + esc(c[1])).join('<br>')}</td></tr>`).join('')
+      + plan.novo.slice(0, 60).map(n => `<tr><td>${esc(n.rot)}</td><td>${esc(n.nome)}</td><td><b>novo</b> em “${esc(n.cat)}” · ${esc(brl(n.preco))} · entra oculto (sem foto)</td></tr>`).join('');
     box.hidden = false;
     box.innerHTML = `<p style="margin:0 0 6px;font-size:13px"><b>${esc(arq)}</b> · confira antes de aplicar:</p>
-      <div class="imp-sum"><span class="u">${plan.upd.length} para atualizar</span><span class="n">${plan.novo.length} novos</span><span>${plan.igual} sem mudança</span>${plan.err.length ? `<span class="e">${plan.err.length} linha(s) ignorada(s)</span>` : ''}</div>
+      <div class="imp-sum"><span class="u">${plan.upd.length} para atualizar</span><span class="n">${plan.novo.length} novos</span><span>${plan.igual} sem mudança</span>${plan.fora ? `<span>${plan.fora} fora do catálogo (não importados)</span>` : ''}${plan.err.length ? `<span class="e">${plan.err.length} linha(s) ignorada(s)</span>` : ''}</div>
       ${linhas ? `<div class="imp-wrap"><table class="imp-tbl"><thead><tr><th>Código</th><th>Produto</th><th>Mudança</th></tr></thead><tbody>${linhas}</tbody></table></div>` : ''}
       ${plan.err.length ? `<p class="avz">${plan.err.slice(0, 8).map(e => 'Linha ' + e.l + ': ' + esc(e.m)).join(' · ')}${plan.err.length > 8 ? ' …' : ''}</p>` : ''}
       <div class="chips"><button type="button" class="btn pri" id="impApply" ${plan.upd.length + plan.novo.length ? '' : 'disabled'}>Aplicar ${plan.upd.length + plan.novo.length} alteração(ões)</button><button type="button" class="btn" id="impCancel">Cancelar</button></div>`;
@@ -1901,13 +1955,15 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     PLAN.upd.forEach(u => {
       const x = EST.telas[u.ci].itens[u.ii];
       if (u.preco != null) { x.preco = u.preco; if (x.precoDe != null && !(Number(x.precoDe) > u.preco)) x.precoDe = null; }
+      Object.assign(x, u.vinc || {});
       if (u.est != null) { x.estoque = u.est; x.esgotado = u.est <= 0; }
       if (u.ativo != null) x.oculto = !u.ativo;
     });
     PLAN.novo.forEach(n => {
       let t = EST.telas.find(c => normH(c.nome) === normH(n.cat) || normH(c.palavra) === normH(n.cat));
       if (!t) { t = { id: novoId('c'), nome: n.cat, palavra: n.cat.toUpperCase().slice(0, 12), itens: [] }; EST.telas.push(t); }
-      t.itens.push({ id: novoId('p'), nome: n.nome, rotulo: '', tam: 'Cód. ' + n.cod, cod: n.cod, preco: n.preco, precoDe: null, destaque: false, selo: '', img: '',
+      const cc = n.cod || n.ean || n.idErp;
+      t.itens.push({ id: novoId('p'), nome: n.nome, rotulo: '', tam: cc ? 'Cód. ' + cc : '', cod: n.cod || '', idErp: n.idErp || '', ean: n.ean || '', marca: n.marca || '', unidade: n.unidade || '', preco: n.preco, precoDe: null, destaque: false, selo: '', img: '',
         fundo: FUNDOS[t.itens.length % FUNDOS.length], desc: '', antecedencia: 0, opcoes: [], estoque: n.est, esgotado: n.est != null && n.est <= 0, oculto: true });
     });
     if (!saveEst(EST, 'catSaveSt')) { EST = bak; return; }
@@ -1934,7 +1990,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       if (/\.xlsx?$/i.test(f.name)) rows = await lerXlsx(f);
       else { const buf = await f.arrayBuffer(); let txt = new TextDecoder('utf-8').decode(buf); if (txt.includes('\uFFFD')) txt = new TextDecoder('windows-1252').decode(buf); rows = parseCsv(txt); }
       const { objs, cols } = rowsToObjs(rows);
-      if (!cols.includes('codigo')) return toast('A planilha precisa ter uma coluna "codigo".', 'er');
+      if (!cols.some(c => ['codigo', 'ean', 'idErp'].includes(c))) return toast('A planilha precisa ter o ID do Saurus (pro_idProduto), o código (pro_codProduto) ou uma coluna "codigo".', 'er');
       if (!objs.length) return toast('A planilha não tem linhas de produtos.', 'er');
       mostrarPlano(planejarImport(objs), f.name);
     } catch (err) {
@@ -1943,10 +1999,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   };
   $('btnPlanModelo').onclick = () => {
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const rows = [['codigo', 'nome', 'categoria', 'preco', 'estoque', 'ativo']];
+    const rows = [['pro_idProduto', 'pro_codProduto', 'pro_descProduto', 'pro_descCategoria', 'pro_descMarca', 'pro_descMedida', 'pro_vProd', 'qSaldo', 'cod_catalogo', 'ativo_catalogo']];
     (EST.telas || []).forEach(t => (t.itens || []).forEach(x => rows.push([
-      normCod(x.cod || x.tam), x.nome, t.nome, Number(x.preco || 0).toFixed(2).replace('.', ','),
-      x.estoque != null ? x.estoque : (x.esgotado ? 0 : ''), x.oculto ? 'nao' : 'sim'
+      x.idErp || '', x.ean || '', x.nome, t.nome, x.marca || '', x.unidade || '', Number(x.preco || 0).toFixed(2).replace('.', ','),
+      x.estoque != null ? x.estoque : (x.esgotado ? 0 : ''), normCod(x.cod || x.tam), x.oculto ? 'nao' : 'sim'
     ])));
     download('multclean-produtos-' + todayStr() + '.csv', 'text/csv;charset=utf-8;', '\uFEFF' + rows.map(r => r.map(q).join(';')).join('\r\n'));
     toast('Planilha atual exportada. Edite e importe de volta.', 'ok');
@@ -2299,7 +2355,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const t = EST.telas[ci];
     const isEdit = ii >= 0;
     const x = isEdit ? clone(t.itens[ii]) : {
-      id: novoId('p'), nome: '', rotulo: '', tam: '', cod: '', preco: null, precoDe: null,
+      id: novoId('p'), nome: '', rotulo: '', tam: '', cod: '', idErp: '', ean: '', marca: '', unidade: '', preco: null, precoDe: null,
       destaque: false, selo: '', img: '', fundo: FUNDOS[(t.itens.length + ci) % FUNDOS.length],
       desc: '', antecedencia: 0, opcoes: [], esgotado: false, oculto: false
     };
@@ -2353,8 +2409,31 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
             <input class="in" id="pRotulo" type="text" maxlength="40" value="${esc(x.rotulo || '')}" placeholder="Ex.: Balde Mop 360°">
           </div>
           <div class="fg">
-            <label for="pCod">Código (Cód.)</label>
+            <label for="pCod">Código no catálogo (Cód.)</label>
             <input class="in" id="pCod" type="text" maxlength="25" value="${esc(codVal)}" placeholder="Ex.: 37208">
+          </div>
+        </div>
+        <div class="saurus-box">
+          <p class="saurus-t">Vínculo com o Saurus <small>(preencha para a planilha e os pedidos baterem com o sistema da loja)</small></p>
+          <div class="grid-2">
+            <div class="fg">
+              <label for="pIdErp">ID do produto no Saurus <small>(pro_idProduto)</small></label>
+              <input class="in" id="pIdErp" type="text" inputmode="numeric" maxlength="12" value="${esc(x.idErp || '')}" placeholder="Ex.: 3503">
+            </div>
+            <div class="fg">
+              <label for="pEan">Código de barras / código Saurus <small>(pro_codProduto)</small></label>
+              <input class="in" id="pEan" type="text" inputmode="numeric" maxlength="20" value="${esc(x.ean || '')}" placeholder="Ex.: 7897534800793">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="fg">
+              <label for="pMarca">Marca <small>(pro_descMarca)</small></label>
+              <input class="in" id="pMarca" type="text" maxlength="40" value="${esc(x.marca || '')}" placeholder="Ex.: Tuff">
+            </div>
+            <div class="fg">
+              <label for="pUn">Unidade <small>(pro_descMedida)</small></label>
+              <select class="sel" id="pUn">${['', 'UNIDADE', 'CAIXA', 'PACOTE', 'FARDO', 'PEÇA', 'KIT', 'QUILOGRAMA', 'LITRO', 'GALÃO', 'ROLO', 'PAR'].concat(x.unidade && !['', 'UNIDADE', 'CAIXA', 'PACOTE', 'FARDO', 'PEÇA', 'KIT', 'QUILOGRAMA', 'LITRO', 'GALÃO', 'ROLO', 'PAR'].includes(x.unidade) ? [x.unidade] : []).map(u => `<option value="${esc(u)}" ${u === (x.unidade || '') ? 'selected' : ''}>${u ? esc(u) : '—'}</option>`).join('')}</select>
+            </div>
           </div>
         </div>
         <div class="fg">
@@ -2591,11 +2670,18 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const de = parseNum($('pDe').value);
       const ant = Math.max(0, parseInt($('pAnt').value || '0', 10) || 0);
       const cod = $('pCod').value.trim();
+      const idErp = $('pIdErp').value.replace(/\D/g, '');
+      const ean = $('pEan').value.trim();
       const seloChoice = $('pSelo').value;
       const selo = seloChoice === '__custom__' ? $('pSeloCustom').value.trim() : seloChoice;
       const grupos = readGroups();
 
       if (!nome) return err('Escreva o nome do produto.');
+      {
+        const dupe = (k, v) => v && EST.telas.some(t => (t.itens || []).some(z => z.id !== x.id && String(z[k] || '') === v));
+        if (dupe('idErp', idErp)) return err('Já existe outro produto com o ID Saurus ' + idErp + '.');
+        if (dupe('ean', ean)) return err('Já existe outro produto com o código ' + ean + '.');
+      }
       if (preco == null || preco < 0 || preco > 999999) return err('Informe um preço válido.');
       if (de != null && de <= preco) return err('O preço antigo precisa ser maior que o preço atual.');
       for (const g of grupos) {
@@ -2612,6 +2698,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         rotulo: $('pRotulo').value.trim(),
         cod,
         tam: cod ? (/^c[óo]d/i.test(cod) ? cod : 'Cód. ' + cod) : '',
+        idErp,
+        ean,
+        marca: $('pMarca').value.trim(),
+        unidade: $('pUn').value,
         desc: $('pDesc').value.trim(),
         preco,
         precoDe: de,
