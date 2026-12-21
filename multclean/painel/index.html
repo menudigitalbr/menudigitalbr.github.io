@@ -1860,13 +1860,16 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     };
   }
   function renderErpBar(){
-    const n = pendErp().length, bar = $('erpBar');
+    const pend = pendErp(), n = pend.length, bar = $('erpBar');
+    const nHist = pend.filter(o => o.status === 'concluido').length, nAtv = n - nHist;
+    const onde = n ? [nAtv ? nAtv + ' em Pedidos ativos' : '', nHist ? nHist + (nHist === 1 ? ' já concluído (no Histórico)' : ' já concluídos (no Histórico)') : ''].filter(Boolean).join(' · ') : '';
     if (!bar) return;
     bar.className = 'erp-bar' + (n ? '' : ' ok');
     bar.innerHTML = `<div><b>${n ? n + (n === 1 ? ' pedido aprovado ainda não enviado' : ' pedidos aprovados ainda não enviados') + ' ao Saurus' : '✓ Todos os pedidos aprovados já foram enviados ao Saurus'}</b>
-      <small>A exportação leva só os aprovados que ainda não foram enviados e já os marca como enviados. Pré-vendas e cancelados não entram.</small></div>
-      <div class="chips"><button type="button" class="btn pri sm" id="btnSaurusCsv" ${n ? '' : 'disabled'}>Exportar não enviados (CSV)</button><button type="button" class="btn sm" id="btnSaurusJson" ${n ? '' : 'disabled'}>JSON</button></div>`;
+      <small>${onde ? esc(onde) + '. ' : ''}A exportação leva só os aprovados que ainda não foram enviados e já os marca como enviados. Pré-vendas e cancelados não entram.</small></div>
+      <div class="chips">${nHist ? '<button type="button" class="btn sm ghost" id="btnErpHis">Ver no Histórico</button>' : ''}<button type="button" class="btn pri sm" id="btnSaurusCsv" ${n ? '' : 'disabled'}>Exportar não enviados (CSV)</button><button type="button" class="btn sm" id="btnSaurusJson" ${n ? '' : 'disabled'}>JSON</button></div>`;
     $('btnSaurusCsv').onclick = () => exportSaurus('csv');
+    if ($('btnErpHis')) $('btnErpHis').onclick = () => { hisFilter = 'concluido'; hisPeriod = 'all'; switchTab('historico'); };
     $('btnSaurusJson').onclick = () => exportSaurus('json');
   }
   function exportSaurus(kind){
