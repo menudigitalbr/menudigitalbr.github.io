@@ -55,7 +55,7 @@ window.CARDAPIO = {
   convite: {
     titulo: 'Gostou desta prévia para a MultClean?',
     tituloLoja: 'Gostou desta prévia para {loja}?',
-    texto: 'No sistema definitivo entram sua tabela de preços oficial, condições B2B, chave Pix própria, domínio próprio e painel com sincronização em nuvem.',
+    texto: 'No sistema definitivo entram sua tabela de preços oficial, condições B2B, chave Pix própria, domínio próprio e gestão de pedidos com sincronização em nuvem.',
     botao: 'Falar no WhatsApp (62) 99564-1055',
     mensagem: 'Olá! Testei a prévia do catálogo digital da MultClean e gostaria de conversar sobre os próximos passos.',
     mensagemLoja: 'Olá! Testei a prévia do catálogo digital da {loja} e gostaria de conversar sobre os próximos passos.'
@@ -68,7 +68,7 @@ window.CARDAPIO = {
   infos: [
     ['Atendimento B2B e varejo', 'Segunda a sexta, das 08:00 às 18:00. Sábado, das 08:00 às 12:00. Domingo fechado.'],
     ['Entrega e retirada', 'Retirada no balcão em até 2 horas úteis ou entrega programada na região. Frete grátis acima de R$ 400,00.'],
-    ['Pagamento facilitado', 'Pix com QR Code na hora, cartão na entrega/retirada, dinheiro com troco ou simulação de cartão pelo catálogo.'],
+    ['Pagamento facilitado', 'Pix com QR Code na hora, cartão na entrega/retirada, dinheiro com troco, boleto bancário a prazo (sujeito a aprovação) ou simulação de cartão pelo catálogo.'],
     ['Pedidos no WhatsApp', 'Ao finalizar, o resumo estruturado com itens, variações e código do pedido vai direto para (62) 99564-1055.']
   ],
   regras: [
@@ -76,8 +76,8 @@ window.CARDAPIO = {
     ['Pedido mínimo para entrega', 'Entrega a partir de R$ 80,00. Para pedidos abaixo desse valor, a retirada no balcão está sempre disponível sem mínimo.'],
     ['Frete grátis e cupons', 'Entrega grátis automática em pedidos a partir de R$ 400,00. Cupons desta prévia: BEMVINDO10 (10% acima de R$ 200) e CLEAN25 (R$ 25 acima de R$ 350).'],
     ['Horário de agendamento', 'Agendamentos seguem o expediente comercial: seg–sex 08:00–18:00 e sábado 08:00–12:00.'],
-    ['Faturamento empresarial', 'No sistema final, condições para CNPJ, faturamento por boleto e tabela de atacado podem ser habilitadas por faixa de volume.'],
-    ['Painel local nesta prévia', 'Nesta prévia, os pedidos ficam salvos neste navegador (localStorage) para você testar o acompanhamento e o painel da loja na prática.']
+    ['Boleto bancário a prazo', 'Escolha o prazo em dias (7, 14, 21, 28 ou 30) ou uma data de vencimento. O pedido entra como pré-venda e o boleto é enviado após a aprovação da MultClean.'],
+    ['Pedidos nesta prévia', 'Nesta prévia, os pedidos ficam salvos neste navegador para você testar o fechamento e o acompanhamento na prática.']
   ],
   loja: {
     pausada: false,
@@ -137,6 +137,13 @@ window.CARDAPIO = {
       { codigo: 'BEMVINDO10', tipo: 'pct', valor: 10, minimo: 200, texto: '10% de desconto' },
       { codigo: 'CLEAN25', tipo: 'valor', valor: 25, minimo: 350, texto: 'R$ 25,00 de desconto' }
     ],
+    // Boleto bancário: prazos rápidos (dias), valor mínimo (0 = sem mínimo) e se exige CNPJ/CPF
+    boleto: {
+      ativo: true,
+      prazos: [7, 14, 21, 28, 30],
+      minimo: 0,
+      exigirCnpj: false
+    },
     aval: null
   },
   telas: [

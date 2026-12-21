@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Painel de Controle · MultClean</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0A154E">
 <link rel="icon" href="../img/logo-multclean.png">
-<script src="../config.js?v=2"></script>
+<script src="../config.js?v=3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -80,6 +80,7 @@ header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:40;bo
 .tab-btn svg{width:16px;height:16px;flex:none;opacity:.85}
 .tab-btn .bdg{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--warn);color:#fff;font-size:11px;font-weight:800;line-height:1}
 .tab-btn .bdg.amb{background:var(--amber);color:#fff}
+.tab-btn .bdg.pre{background:var(--amber);color:#fff}
 .tab-btn[aria-selected="true"] .bdg{background:#fff;color:var(--navy)}
 
 /* Main Container */
@@ -196,6 +197,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 .orders{display:grid;gap:12px}
 .ocard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);display:grid;gap:12px;transition:border-color .2s}
 .ocard.is-new{border-left:5px solid #1D4ED8}
+.ocard.is-pre{border-left:5px solid var(--amber);background:linear-gradient(90deg,#FFFBEB,var(--card) 38%)}
+.st-pre_venda{background:var(--amber-soft);color:#92400E}
+.tag.fat{background:#E0F2FE;color:#075985;border-color:rgba(2,132,199,.35)}
+.pre-note{margin:0;font-size:12.5px;color:#92400E;font-weight:600}
 .ocard.is-preparo{border-left:5px solid var(--amber)}
 .ocard.is-rota{border-left:5px solid var(--cyan)}
 .ocard.is-concluido{border-left:5px solid var(--ok)}
@@ -409,6 +414,16 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   #printArea td{padding:2px 0;vertical-align:top}
   #printArea td:last-child{text-align:right;white-space:nowrap}
 }
+  .imp-box{margin:14px 0}
+  .imp-sum{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+  .imp-sum span{padding:6px 10px;border-radius:9px;font-size:12.5px;font-weight:700;background:var(--bg);border:1px solid var(--line)}
+  .imp-sum .u{background:var(--cyan-soft);color:#0369A1}.imp-sum .n{background:var(--ok-soft);color:var(--ok)}.imp-sum .e{background:var(--warn-soft);color:var(--warn)}
+  .imp-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:10px}
+  .imp-tbl th,.imp-tbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .imp-tbl th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .imp-wrap{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+  .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
+  .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -440,7 +455,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 
 <div class="tabs-wrap">
   <nav class="tabs" id="tabBar" role="tablist" aria-label="Seções do painel">
-    <button type="button" role="tab" class="tab-btn" data-tab="pedidos" aria-selected="true">
+    <button type="button" role="tab" class="tab-btn" data-tab="prevendas" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M4 4l2 2M20 4l-2 2"/></svg>
+      <span>Pré-vendas</span>
+      <span class="bdg pre" id="bdgPreVenda" hidden>0</span>
+    </button>
+    <button type="button" role="tab" class="tab-btn" data-tab="pedidos" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       <span>Pedidos</span>
       <span class="bdg" id="bdgNovos" hidden>0</span>
@@ -470,8 +490,29 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 </div>
 
 <main>
+  <!-- 0. PRÉ-VENDAS (aguardando pagamento / aprovação) -->
+  <section class="view" id="view-prevendas" role="tabpanel">
+    <div class="sec-head">
+      <div>
+        <h2>Pré-vendas</h2>
+        <p>Todo pedido do catálogo entra aqui. Ele só vai para a fila de separação depois que você confirmar o pagamento ou aprovar o boleto.</p>
+      </div>
+      <div class="chips">
+        <button type="button" class="btn cyan sm" id="btnAddExPre">+ Pré-venda de exemplo</button>
+        <button type="button" class="btn sm" id="btnCopyPre">Copiar itens com código</button>
+        <button type="button" class="btn sm" id="btnErpCsv">Exportar p/ Retaguarda (CSV)</button>
+        <button type="button" class="btn sm" id="btnErpJson">Exportar JSON</button>
+      </div>
+    </div>
+    <div class="kpis" id="kpiPre"></div>
+    <div class="toolbar">
+      <div class="chips" id="filtrosPre" role="group" aria-label="Filtrar pré-vendas"></div>
+    </div>
+    <div class="orders" id="listaPre"></div>
+  </section>
+
   <!-- 1. PEDIDOS (ATIVOS) -->
-  <section class="view" id="view-pedidos" role="tabpanel">
+  <section class="view" id="view-pedidos" role="tabpanel" hidden>
     <div class="sec-head">
       <div>
         <h2>Pedidos ativos</h2>
@@ -508,6 +549,20 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         <span id="catStats"></span>
         <button type="button" class="btn sm ghost" id="btnToggleAll">Recolher todas</button>
       </div>
+    </div>
+    <div class="box imp-box">
+      <div class="box-head">
+        <div>
+          <h3>Atualizar por planilha (sem cadastro manual)</h3>
+          <p>Exporte do Retaguarda (ou edite no Excel) uma planilha com as colunas <code>codigo</code>, <code>nome</code>, <code>categoria</code>, <code>preco</code>, <code>estoque</code>, <code>ativo</code>. O código é a chave: produtos existentes têm preço, estoque e visibilidade atualizados; códigos novos entram ocultos até você colocar a foto.</p>
+        </div>
+        <div class="chips">
+          <button type="button" class="btn sm" id="btnPlanModelo">Baixar planilha atual (CSV)</button>
+          <label class="btn pri sm" for="inpPlan" style="cursor:pointer">Importar planilha CSV/XLSX</label>
+          <input type="file" id="inpPlan" accept=".csv,.txt,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
+        </div>
+      </div>
+      <div id="impPrev" hidden></div>
     </div>
     <div id="catList" style="display:grid;gap:14px"></div>
   </section>
@@ -667,6 +722,34 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
             <label for="pixCidade">Cidade <small id="pixCidCnt">0/15</small></label>
             <input class="in" type="text" id="pixCidade" maxlength="15" placeholder="GOIANIA">
           </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <div>
+          <h3>Boleto bancário</h3>
+          <p>O cliente escolhe o prazo em dias ou a data de vencimento. Todo pedido com boleto entra como pré-venda e só segue para separação após a sua aprovação.</p>
+        </div>
+        <button type="button" class="btn pri sm" id="btnSaveBol">Salvar boleto</button>
+      </div>
+      <div class="sw-row">
+        <div><b id="bolAtivoT">Boleto disponível no catálogo</b><small>Desative para esconder a opção no checkout.</small></div>
+        <button type="button" class="sw" id="swBol" aria-pressed="true" aria-label="Boleto ativo"></button>
+      </div>
+      <div class="grid-3">
+        <div class="fg">
+          <label for="bolPrazos">Prazos rápidos (dias) <small>separados por vírgula</small></label>
+          <input class="in" type="text" id="bolPrazos" placeholder="7, 14, 21, 28, 30">
+        </div>
+        <div class="fg">
+          <label for="bolMin">Valor mínimo para boleto <small>(0 = sem mínimo)</small></label>
+          <div class="money"><span>R$</span><input id="bolMin" inputmode="decimal" placeholder="0,00"></div>
+        </div>
+        <div class="fg">
+          <label>Exigir CNPJ/CPF do cliente</label>
+          <div class="sw-row" style="padding:6px 0;border:0"><small>Campo obrigatório no checkout</small><button type="button" class="sw" id="swBolDoc" aria-pressed="false" aria-label="Exigir CNPJ/CPF"></button></div>
         </div>
       </div>
     </div>
@@ -844,7 +927,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   const SELO_PRESETS = ['','Linha Pro','Novidade','Promo'];
   const DIAS_SEMANA = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
   const STATUS_LBL = {
-    novo:'Novo',
+    pre_venda:'Pré-venda',
+    novo:'Confirmado',
     preparo:'Em preparo',
     pronto:'Pronto p/ retirada',
     saiu:'Saiu p/ entrega',
@@ -855,7 +939,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     pix:'Pix',
     cartao_online:'Cartão online',
     cartao_entrega:'Cartão entrega/retirada',
-    dinheiro:'Dinheiro'
+    dinheiro:'Dinheiro',
+    boleto:'Boleto bancário'
   };
   const ICO = {
     up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
@@ -908,7 +993,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (sameDay(iso, new Date())) return d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
     return d.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}) + ' ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
   };
+  const dBR = s => { if (!s) return ''; const p = String(s).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
+  const bolTxt = b => b ? b.dias + ' dia' + (b.dias > 1 ? 's' : '') + ' (vence ' + dBR(b.vencimento) + ')' : '';
   const payText = o => {
+    if (o.pagamento === 'boleto') return 'Boleto bancário' + (o.boleto ? ' · ' + bolTxt(o.boleto) : '') + (o.boleto && o.boleto.cnpj ? ' · CNPJ/CPF ' + o.boleto.cnpj : '');
     if (o.pagamento === 'pix') return 'Pix';
     if (o.pagamento === 'cartao_online') return 'Cartão online';
     if (o.pagamento === 'dinheiro') return 'Dinheiro' + (o.troco ? ' (troco p/ ' + brl(o.troco) + ')' : '');
@@ -1026,6 +1114,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         bairros: clone(EN.bairros || [['Setor Bueno', 15]])
       },
       frete_gratis: EN.gratisAcima != null ? Number(EN.gratisAcima) : 400,
+      boleto: Object.assign({ ativo: true, prazos: [7, 14, 21, 28, 30], minimo: 0, exigirCnpj: false }, clone(LJ.boleto || {})),
       cupons: cupons.filter(c => c.ativo !== false),
       cuponsAdmin: cupons,
       horario: {
@@ -1085,6 +1174,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const rl = raw.loja || {};
     const loja = Object.assign({}, baseLoja, rl, {
       pix: Object.assign({}, baseLoja.pix, rl.pix || {}),
+      boleto: Object.assign({}, baseLoja.boleto, rl.boleto || {}),
       retirada: Object.assign({}, baseLoja.retirada, rl.retirada || {}),
       entrega: Object.assign({}, baseLoja.entrega, rl.entrega || {}, {
         bairros: (rl.entrega && Array.isArray(rl.entrega.bairros)) ? clone(rl.entrega.bairros) : baseLoja.entrega.bairros
@@ -1171,7 +1261,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 
   // App State
   let EST = readEst();
-  let curTab = 'pedidos';
+  let curTab = 'prevendas';
+  let preFilter = 'todos';
   let activeFilter = 'todos';
   let hisFilter = 'todos';
   let hisPeriod = '30d';
@@ -1186,14 +1277,17 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   function updateHeaderBadges(){
     const orders = readOrders();
     const novos = orders.filter(o => o.status === 'novo').length;
+    const pres = orders.filter(o => o.status === 'pre_venda').length;
     const bdg = $('bdgNovos');
     bdg.textContent = String(novos);
     bdg.hidden = novos === 0;
+    $('bdgPreVenda').textContent = String(pres);
+    $('bdgPreVenda').hidden = pres === 0;
     const paused = !!(EST && EST.loja && EST.loja.pausada);
     $('hdPauseBadge').hidden = !paused;
     $('bdgLoja').hidden = !paused;
     $('hdTitle').textContent = 'Painel de Controle · ' + ((EST.loja && EST.loja.nome) || CFG.nome || 'MultClean');
-    document.title = (novos ? '(' + novos + ') ' : '') + 'Painel · ' + ((EST.loja && EST.loja.nome) || 'MultClean');
+    document.title = (novos + pres ? '(' + (novos + pres) + ') ' : '') + 'Painel · ' + ((EST.loja && EST.loja.nome) || 'MultClean');
   }
   function syncStickyHeight(){
     document.documentElement.style.setProperty('--hh', $('topHeader').offsetHeight + 'px');
@@ -1216,10 +1310,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       b.setAttribute('aria-selected', String(sel));
       if (sel && typeof b.scrollIntoView === 'function') b.scrollIntoView({ inline: 'nearest', block: 'nearest' });
     });
-    ['pedidos','catalogo','entrega','loja','historico','resumo'].forEach(t => {
+    ['prevendas','pedidos','catalogo','entrega','loja','historico','resumo'].forEach(t => {
       $('view-' + t).hidden = (t !== tab);
     });
-    if (tab === 'pedidos') renderPedidos();
+    if (tab === 'prevendas') renderPreVendas();
+    else if (tab === 'pedidos') renderPedidos();
     else if (tab === 'catalogo') renderCatalogo();
     else if (tab === 'entrega') renderEntrega();
     else if (tab === 'loja') renderLoja();
@@ -1237,7 +1332,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   function exportCsv(list, filename){
     if (!list.length) return toast('Nenhum pedido para exportar.', 'er');
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const header = ['Numero','Data','Status','Cliente','Telefone','Tipo','Bairro','Endereco','Agendamento','Itens','Cupom','Subtotal','Desconto','Taxa','Total','Pagamento','Pago','Troco','Observacoes','Avaliacao'];
+    const header = ['Numero','Data','Status','Cliente','Telefone','Tipo','Bairro','Endereco','Agendamento','Itens','Cupom','Subtotal','Desconto','Taxa','Total','Pagamento','Pago','Faturamento_Aprovado','Troco','Prazo_Boleto','Vencimento_Boleto','CNPJ_CPF_Boleto','Observacoes','Avaliacao'];
     const rows = list.map(o => [
       o.numero,
       o.criado_em ? new Date(o.criado_em).toLocaleString('pt-BR') : '',
@@ -1256,7 +1351,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       Number(o.total || 0).toFixed(2).replace('.', ','),
       PAY_LBL[o.pagamento] || o.pagamento,
       o.pago ? 'Sim' : 'Pendente',
+      o.pagamento === 'boleto' ? (o.faturamento_aprovado ? 'Sim' : 'Não') : '',
       o.troco ? Number(o.troco).toFixed(2).replace('.', ',') : '',
+      o.pagamento === 'boleto' && o.boleto ? o.boleto.dias + ' dias' : '',
+      o.pagamento === 'boleto' && o.boleto ? dBR(o.boleto.vencimento) : '',
+      o.pagamento === 'boleto' && o.boleto ? (o.boleto.cnpj || '') : '',
       o.obs || '',
       o.avaliado ? o.nota + '/5' + (o.comentario ? ' - ' + o.comentario : '') : ''
     ].map(q).join(';'));
@@ -1359,9 +1458,17 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     }
     const taxa = isEntrega ? ((freteGratisCup || (gratis > 0 && subtotal - desconto >= gratis)) ? 0 : Number(bPair[1] || 0)) : 0;
     const total = Math.round((subtotal - desconto + taxa) * 100) / 100;
-    const pays = ['pix', 'cartao_entrega', 'dinheiro', 'cartao_online'];
+    const pays = ['pix', 'cartao_entrega', 'dinheiro', 'cartao_online', 'boleto', 'boleto'];
     const pagamento = pays[Math.floor(Math.random() * pays.length)];
     const troco = pagamento === 'dinheiro' ? Math.ceil((total + 10) / 50) * 50 : null;
+    let boleto = null;
+    if (pagamento === 'boleto') {
+      const prz = ((EST.loja.boleto && EST.loja.boleto.prazos) || [28]).filter(Boolean);
+      const dias = prz[Math.floor(Math.random() * prz.length)] || 28;
+      const v = new Date(); v.setHours(12, 0, 0, 0); v.setDate(v.getDate() + dias);
+      const cnpjs = ['11.222.333/0001-81', '', '45.723.174/0001-10'];
+      boleto = { modo: 'dias', dias, vencimento: v.getFullYear() + '-' + String(v.getMonth() + 1).padStart(2, '0') + '-' + String(v.getDate()).padStart(2, '0'), cnpj: cnpjs[Math.floor(Math.random() * cnpjs.length)] };
+    }
     const numero = nextOrderNumber();
     const order = {
       id: 'mc-' + numero + '-' + Math.random().toString(36).slice(2, 6),
@@ -1385,9 +1492,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       cupom,
       pagamento,
       troco,
-      pago: pagamento === 'cartao_online' || (pagamento === 'pix' && Math.random() > 0.5),
+      boleto,
+      pago: false,
+      faturamento_aprovado: false,
       obs: (!isEntrega ? cl[4] : (/retirada/i.test(cl[4]) ? 'Entregar na portaria principal.' : cl[4])),
-      status: 'novo',
+      status: 'pre_venda',
       avaliado: false,
       criado_em: new Date().toISOString()
     };
@@ -1396,10 +1505,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (!writeOrders(all)) return;
     knownOrderIds.add(order.id);
     beep();
-    activeFilter = 'todos';
-    renderPedidos(order.id);
+    preFilter = 'todos';
+    if (curTab !== 'prevendas') switchTab('prevendas');
+    renderPreVendas(order.id);
     updateHeaderBadges();
-    toast('Pedido de exemplo nº ' + order.numero + ' criado!', 'ok');
+    toast('Pré-venda de exemplo nº ' + order.numero + ' criada!', 'ok');
   }
 
   // Shared Order Card HTML
@@ -1412,7 +1522,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           ? ['concluido', o.tipo === 'entrega' ? 'Concluir (entregue)' : 'Concluir (retirado)']
           : null;
     const isActive = !['concluido', 'cancelado'].includes(o.status);
-    const cls = o.status === 'novo' ? 'is-new' : o.status === 'preparo' ? 'is-preparo' : (o.status === 'saiu' || o.status === 'pronto') ? 'is-rota' : o.status === 'concluido' ? 'is-concluido' : 'is-cancelado';
+    const isPre = o.status === 'pre_venda';
+    const cls = isPre ? 'is-pre' : o.status === 'novo' ? 'is-new' : o.status === 'preparo' ? 'is-preparo' : (o.status === 'saiu' || o.status === 'pronto') ? 'is-rota' : o.status === 'concluido' ? 'is-concluido' : 'is-cancelado';
     const rawTel = digits(o.tel);
     const waTel = rawTel.length >= 10 ? (rawTel.startsWith('55') ? rawTel : '55' + rawTel) : digits(EST.loja.whatsapp || '5562995641055');
     const waMsg = 'Olá, ' + o.nome + '! Aqui é da ' + (EST.loja.nome || 'MultClean') + ' sobre o Pedido nº ' + o.numero + ' (' + (STATUS_LBL[o.status] || o.status) + ').';
@@ -1423,7 +1534,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       <div class="otop">
         <div class="otop-l">
           <h3>
-            Pedido nº ${esc(o.numero)} · ${esc(o.nome)}
+            ${isPre ? 'Pré-venda' : 'Pedido'} nº ${esc(o.numero)} · ${esc(o.nome)}
             <span class="badge st-${esc(o.status)}">${esc(STATUS_LBL[o.status] || o.status)}</span>
           </h3>
           <small>${esc(timeAgo(o.criado_em))} · ${o.criado_em ? esc(new Date(o.criado_em).toLocaleString('pt-BR')) : ''}</small>
@@ -1431,7 +1542,9 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         <div class="obadges">
           <span class="tag">${o.tipo === 'entrega' ? 'Entrega · ' + esc(o.bairro || 'A combinar') : 'Retirada no balcão'}</span>
           <span class="tag ${o.quando === 'agendado' ? 'hot' : ''}">${esc(o.quando_txt || 'O quanto antes')}</span>
-          <span class="tag ${o.pago ? 'paid' : 'unpaid'}">${o.pago ? '✓ Pago' : 'Pendente'}</span>
+          ${o.pagamento === 'boleto' && o.faturamento_aprovado && !o.pago
+            ? `<span class="tag fat">Boleto aprovado${o.boleto ? ' · vence ' + esc(dBR(o.boleto.vencimento).slice(0, 5)) : ''}</span>`
+            : `<span class="tag ${o.pago ? 'paid' : 'unpaid'}">${o.pago ? '✓ Pago' : isPre ? (o.pagamento === 'boleto' ? 'Aguardando aprovação' : 'Aguardando pagamento') : 'Pendente'}</span>`}
         </div>
       </div>
 
@@ -1459,8 +1572,9 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           ${Number(o.desconto || 0) > 0 ? `<p style="color:var(--ok)">Desconto${o.cupom ? ' (' + esc(o.cupom) + ')' : ''}: − ${esc(brl(o.desconto))}</p>` : ''}
           <p>${o.tipo === 'entrega' ? 'Entrega' : 'Retirada'}: ${Number(o.taxa || 0) === 0 ? 'Grátis' : esc(brl(o.taxa))}</p>
           <p style="font:800 16px/1.2 var(--font-display);color:var(--deep);margin-top:4px">Total: ${esc(brl(o.total))}</p>
+          ${o.pagamento === 'boleto' ? `<p class="bol-info"><b>Boleto:</b> ${o.boleto ? esc(bolTxt(o.boleto)) : 'prazo a combinar'}${o.boleto && o.boleto.cnpj ? `<br><b>CNPJ/CPF:</b> ${esc(o.boleto.cnpj)}` : ''}</p>` : ''}
           <div class="pay-row">
-            ${mode === 'active'
+            ${mode === 'active' || mode === 'pre'
               ? `<select class="sel" data-pay="${esc(o.id)}" aria-label="Forma de pagamento">${Object.entries(PAY_LBL).map(([k, v]) => `<option value="${k}" ${o.pagamento === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`
               : `<span class="tag">${esc(payText(o))}</span>`}
             <button type="button" class="pago-btn" data-pago="${esc(o.id)}" aria-pressed="${!!o.pago}">${o.pago ? '✓ Pago' : 'Marcar pago'}</button>
@@ -1469,18 +1583,62 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       </div>
 
       <div class="oact">
+        ${isPre && mode === 'pre' ? `<button type="button" class="btn ok" data-liberar="${esc(o.id)}">${o.pago ? 'Liberar para separação' : 'Confirmar pagamento e liberar'}</button>` : ''}
+        ${isPre && mode === 'pre' && o.pagamento === 'boleto' && !o.pago ? `<button type="button" class="btn cyan" data-aprovarbol="${esc(o.id)}">Aprovar boleto e liberar (a vencer)</button>` : ''}
+        <button type="button" class="btn sm" data-copy="${esc(o.id)}" title="Copia quantidade e código de cada item para digitar no Retaguarda">Copiar itens c/ código</button>
         ${nextStep && mode === 'active' ? `<button type="button" class="btn pri" data-status="${nextStep[0]}" data-id="${esc(o.id)}">${esc(nextStep[1])}</button>` : ''}
-        ${!isActive && mode === 'history' ? `<button type="button" class="btn amb sm" data-status="novo" data-id="${esc(o.id)}">Reabrir pedido</button>` : ''}
+        ${!isActive && mode === 'history' ? `<button type="button" class="btn amb sm" data-status="${o.pago || o.faturamento_aprovado ? 'novo' : 'pre_venda'}" data-id="${esc(o.id)}">Reabrir pedido</button>` : ''}
         <a class="btn ok sm" target="_blank" rel="noopener" href="https://wa.me/${esc(waTel)}?text=${encodeURIComponent(waMsg)}">WhatsApp</a>
         <a class="btn sm" target="_blank" rel="noopener" href="../acompanhar/?p=${encodeURIComponent(o.id)}">Acompanhar</a>
         <button type="button" class="btn sm" data-print="${esc(o.id)}">Imprimir comanda</button>
-        ${isActive ? `<button type="button" class="btn bad sm ${sure ? 'sure' : ''}" data-cancel="${esc(o.id)}">${sure ? 'Confirmar cancelamento' : 'Cancelar'}</button>` : ''}
+        ${isActive ? `<button type="button" class="btn bad sm ${sure ? 'sure' : ''}" data-cancel="${esc(o.id)}">${sure ? 'Confirmar cancelamento' : (isPre ? 'Cancelar pré-venda' : 'Cancelar')}</button>` : ''}
       </div>
     </article>`;
   }
 
   function bindOrderEvents(container, rerender){
     container.onclick = e => {
+      const bLb = e.target.closest('[data-liberar]');
+      if (bLb) {
+        const all = readOrders(), tgt = all.find(x => x.id === bLb.dataset.liberar);
+        if (tgt && tgt.status === 'pre_venda') {
+          const agora = new Date().toISOString();
+          if (!tgt.pago) { tgt.pago = true; tgt.pago_em = agora; }
+          tgt.status = 'preparo';
+          tgt.liberado_em = agora;
+          tgt.atualizado_em = agora;
+          writeOrders(all);
+          sureCancel = '';
+          toast('Pagamento confirmado · pedido nº ' + tgt.numero + ' liberado para separação.', 'ok');
+          rerender();
+          updateHeaderBadges();
+        }
+        return;
+      }
+      const bAb = e.target.closest('[data-aprovarbol]');
+      if (bAb) {
+        const all = readOrders(), tgt = all.find(x => x.id === bAb.dataset.aprovarbol);
+        if (tgt && tgt.status === 'pre_venda') {
+          const agora = new Date().toISOString();
+          tgt.faturamento_aprovado = true;
+          tgt.aprovado_em = agora;
+          tgt.status = 'preparo';
+          tgt.liberado_em = agora;
+          tgt.atualizado_em = agora;
+          writeOrders(all);
+          sureCancel = '';
+          toast('Boleto aprovado · pedido nº ' + tgt.numero + ' liberado (a vencer' + (tgt.boleto ? ' em ' + dBR(tgt.boleto.vencimento) : '') + ').', 'ok');
+          rerender();
+          updateHeaderBadges();
+        }
+        return;
+      }
+      const bCp = e.target.closest('[data-copy]');
+      if (bCp) {
+        const tgt = readOrders().find(x => x.id === bCp.dataset.copy);
+        if (tgt) copyText(itensComCodigo(tgt), 'Itens do pedido nº ' + tgt.numero + ' copiados!');
+        return;
+      }
       const bSt = e.target.closest('[data-status]');
       if (bSt) {
         const all = readOrders(), tgt = all.find(x => x.id === bSt.dataset.id);
@@ -1536,6 +1694,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       if (tgt) {
         tgt.pagamento = sel.value;
         if (sel.value !== 'dinheiro') tgt.troco = null;
+        if (sel.value !== 'boleto') { tgt.boleto = null; tgt.faturamento_aprovado = false; }
         writeOrders(all);
         toast('Pagamento do pedido nº ' + tgt.numero + ' atualizado.', 'ok');
         rerender();
@@ -1543,20 +1702,270 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     };
   }
 
+  // ---------- TAB 0: PRÉ-VENDAS ----------
+  function codOf(pid){
+    for (const t of (EST.telas || [])) for (const x of (t.itens || [])) if (x.id === pid) return String(x.cod || String(x.tam || '').replace(/^C[óo]d\.?\s*/i, '')).trim();
+    return '';
+  }
+  function itensComCodigo(o){
+    return (o.itens || []).map(i => { const c = codOf(i.pid); return i.q + 'x ' + (c || i.nome) + (c ? '' : ' (sem código)'); }).join(' | ');
+  }
+  async function copyText(txt, okMsg){
+    try { await navigator.clipboard.writeText(txt); toast(okMsg, 'ok'); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(okMsg, 'ok'); } catch (er) { toast('Não foi possível copiar automaticamente.', 'er'); }
+      ta.remove();
+    }
+  }
+  function download(name, mime, content){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function preList(){
+    const all = readOrders().filter(o => o.status === 'pre_venda');
+    return all.filter(o => preFilter === 'todos' ? true : preFilter === 'boleto' ? o.pagamento === 'boleto' : o.pagamento !== 'boleto');
+  }
+  function erpRows(list){
+    const rows = [];
+    list.forEach(o => (o.itens || []).forEach(i => rows.push({
+      pedido: o.numero,
+      data: o.criado_em ? new Date(o.criado_em).toLocaleString('pt-BR') : '',
+      status: STATUS_LBL[o.status] || o.status,
+      cliente: o.nome || '',
+      telefone: o.tel_fmt || o.tel || '',
+      documento: (o.boleto && o.boleto.cnpj) || '',
+      codigo: codOf(i.pid),
+      produto: i.nome || '',
+      variacao: String(i.det || '').replace(/^C[óo]d\.?\s*[\w.-]+\s*(·\s*)?/i, ''),
+      quantidade: Number(i.q || 0),
+      preco_unit: i.preco == null ? '' : Number(i.preco).toFixed(2).replace('.', ','),
+      total_item: i.preco == null ? '' : (Number(i.preco) * Number(i.q || 0)).toFixed(2).replace('.', ','),
+      pagamento: PAY_LBL[o.pagamento] || o.pagamento,
+      boleto_dias: o.pagamento === 'boleto' && o.boleto ? o.boleto.dias : '',
+      boleto_vencimento: o.pagamento === 'boleto' && o.boleto ? dBR(o.boleto.vencimento) : '',
+      frete: Number(o.taxa || 0).toFixed(2).replace('.', ','),
+      desconto: Number(o.desconto || 0).toFixed(2).replace('.', ','),
+      total_pedido: Number(o.total || 0).toFixed(2).replace('.', ',')
+    })));
+    return rows;
+  }
+  function renderPreVendas(flashId){
+    const all = readOrders().filter(o => o.status === 'pre_venda');
+    const bol = all.filter(o => o.pagamento === 'boleto');
+    const valor = all.reduce((s, o) => s + Number(o.total || 0), 0);
+    const oldest = all.reduce((m, o) => Math.min(m, new Date(o.criado_em || Date.now()).getTime()), Date.now());
+    const antigas = all.filter(o => Date.now() - new Date(o.criado_em || Date.now()).getTime() > 24 * 3600e3).length;
+    $('kpiPre').innerHTML = `
+      <div class="kpi amber"><small>Pré-vendas</small><b>${all.length}</b><span>Aguardando confirmação</span></div>
+      <div class="kpi blue"><small>Valor aguardando pagamento</small><b>${esc(brl(valor))}</b><span>Soma das pré-vendas</span></div>
+      <div class="kpi cyan"><small>Boletos p/ aprovar</small><b>${bol.length}</b><span>${esc(brl(bol.reduce((s, o) => s + Number(o.total || 0), 0)))}</span></div>
+      <div class="kpi ${antigas ? 'amber' : 'ok'}"><small>Mais antiga</small><b>${all.length ? esc(timeAgo(new Date(oldest).toISOString())) : '—'}</b><span>${antigas ? antigas + ' há mais de 24h' : 'Nenhuma acima de 24h'}</span></div>
+    `;
+    $('filtrosPre').innerHTML = [
+      ['todos', 'Todas', all.length],
+      ['boleto', 'Boleto', bol.length],
+      ['outros', 'Pix / cartão / dinheiro', all.length - bol.length]
+    ].map(([k, l, n]) => `<button type="button" class="chip" data-pf="${k}" aria-pressed="${preFilter === k}">${l} <span class="cnt">${n}</span></button>`).join('');
+    $('filtrosPre').querySelectorAll('button').forEach(b => b.onclick = () => { preFilter = b.dataset.pf; renderPreVendas(); });
+    const list = preList();
+    const box = $('listaPre');
+    if (!list.length) {
+      box.innerHTML = `<div class="empty">
+        <h3>${all.length ? 'Nenhuma pré-venda neste filtro' : 'Nenhuma pré-venda aguardando'}</h3>
+        <p>${all.length ? 'Troque o filtro acima.' : 'Quando um cliente finaliza no catálogo, o pedido aparece aqui até você confirmar o pagamento ou aprovar o boleto.'}</p>
+        <div class="chips"><button type="button" class="btn cyan" id="emptyAddPre">+ Pré-venda de exemplo</button><a class="btn" href="../index.html">Abrir catálogo</a></div>
+      </div>`;
+      $('emptyAddPre').onclick = createExampleOrder;
+      return;
+    }
+    box.innerHTML = list.map(o => orderCardHTML(o, 'pre')).join('');
+    if (flashId) {
+      const card = box.querySelector('[data-oid="' + CSS.escape(flashId) + '"]');
+      if (card) card.classList.add('flash');
+    }
+  }
+  bindOrderEvents($('listaPre'), () => renderPreVendas());
+  $('btnAddExPre').onclick = createExampleOrder;
+  $('btnCopyPre').onclick = () => {
+    const list = preList();
+    if (!list.length) return toast('Nenhuma pré-venda para copiar.', 'er');
+    copyText(list.map(o => 'Pré-venda ' + o.numero + ' · ' + o.nome + ': ' + itensComCodigo(o)).join('\n'), list.length + ' pré-venda(s) copiada(s) com código!');
+  };
+  $('btnErpCsv').onclick = () => {
+    const rows = erpRows(preList());
+    if (!rows.length) return toast('Nenhuma pré-venda para exportar.', 'er');
+    const cols = Object.keys(rows[0]), q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    download('multclean-pre-vendas-retaguarda-' + todayStr() + '.csv', 'text/csv;charset=utf-8;', '\uFEFF' + [cols.map(q).join(';')].concat(rows.map(r => cols.map(c => q(r[c])).join(';'))).join('\r\n'));
+    toast('CSV para o Retaguarda exportado (1 linha por item).', 'ok');
+  };
+  $('btnErpJson').onclick = () => {
+    const list = preList();
+    if (!list.length) return toast('Nenhuma pré-venda para exportar.', 'er');
+    const out = list.map(o => ({
+      numero: o.numero, criado_em: o.criado_em, status: o.status, cliente: { nome: o.nome, telefone: o.tel, documento: (o.boleto && o.boleto.cnpj) || '' },
+      recebimento: { tipo: o.tipo, bairro: o.bairro || '', endereco: o.endereco || '', quando: o.quando_txt || '' },
+      itens: (o.itens || []).map(i => ({ codigo: codOf(i.pid), produto: i.nome, variacao: String(i.det || '').replace(/^C[óo]d\.?\s*[\w.-]+\s*(·\s*)?/i, ''), quantidade: Number(i.q || 0), preco_unit: i.preco })),
+      pagamento: { forma: o.pagamento, boleto: o.pagamento === 'boleto' ? (o.boleto || null) : null, pago: !!o.pago, faturamento_aprovado: !!o.faturamento_aprovado },
+      valores: { subtotal: o.subtotal, desconto: o.desconto, frete: o.taxa, total: o.total, cupom: o.cupom || '' },
+      obs: o.obs || ''
+    }));
+    download('multclean-pre-vendas-' + todayStr() + '.json', 'application/json', JSON.stringify({ origem: 'Menu Digital MultClean', gerado_em: new Date().toISOString(), pre_vendas: out }, null, 2));
+    toast('JSON das pré-vendas exportado.', 'ok');
+  };
+
+  // ---------- PLANILHA DE PRODUTOS (Plano B do Retaguarda) ----------
+  const normH = h => String(h || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const HMAP = { codigo: 'codigo', cod: 'codigo', sku: 'codigo', codigointerno: 'codigo', referencia: 'codigo', ref: 'codigo',
+    nome: 'nome', produto: 'nome', descricao: 'nome', item: 'nome',
+    categoria: 'categoria', linha: 'categoria', grupo: 'categoria', departamento: 'categoria',
+    preco: 'preco', precovenda: 'preco', valor: 'preco', valorvenda: 'preco', pvenda: 'preco', precounitario: 'preco',
+    estoque: 'estoque', qtd: 'estoque', quantidade: 'estoque', saldo: 'estoque', estoqueatual: 'estoque',
+    ativo: 'ativo', status: 'ativo', situacao: 'ativo', visivel: 'ativo' };
+  const normCod = c => String(c == null ? '' : c).trim().replace(/^C[óo]d\.?\s*/i, '').replace(/\.0+$/, '').replace(/^0+(?=\d)/, '').toUpperCase();
+  function parseCsv(txt){
+    txt = String(txt || '').replace(/^\uFEFF/, '');
+    const first = (txt.split(/\r?\n/)[0] || '');
+    const dl = (first.match(/;/g) || []).length >= (first.match(/,/g) || []).length ? ';' : (first.includes('\t') ? '\t' : ',');
+    const rows = []; let row = [], cur = '', q = false;
+    for (let i = 0; i < txt.length; i++) {
+      const c = txt[i];
+      if (q) { if (c === '"') { if (txt[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; continue; }
+      if (c === '"') q = true;
+      else if (c === dl) { row.push(cur); cur = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && txt[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+      else cur += c;
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter(r => r.some(v => String(v).trim() !== ''));
+  }
+  function rowsToObjs(rows){
+    if (!rows.length) return { objs: [], cols: [] };
+    const head = rows[0].map(h => HMAP[normH(h)] || '');
+    const objs = rows.slice(1).map((r, i) => { const o = { _linha: i + 2 }; head.forEach((k, j) => { if (k && o[k] === undefined) o[k] = r[j]; }); return o; });
+    return { objs, cols: head.filter(Boolean) };
+  }
+  const parseBool = v => { const t = normH(v); if (!t) return null; if (['1','s','sim','true','ativo','a','yes','y','visivel'].includes(t)) return true; if (['0','n','nao','false','inativo','i','no','oculto','bloqueado'].includes(t)) return false; return null; };
+  const parsePreco = v => { if (v == null || v === '') return null; if (typeof v === 'number') return Math.round(v * 100) / 100; return parseNum(String(v).replace(/R\$\s*/i, '')); };
+  const parseQtd = v => { if (v == null || String(v).trim() === '') return null; const n = typeof v === 'number' ? v : parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return Number.isFinite(n) ? n : null; };
+  function planejarImport(objs){
+    const idx = new Map();
+    (EST.telas || []).forEach((t, ci) => (t.itens || []).forEach((x, ii) => {
+      const c = normCod(x.cod || x.tam);
+      if (c) idx.set(c, { ci, ii });
+    }));
+    const plan = { upd: [], novo: [], err: [], igual: 0 };
+    const vistos = new Set();
+    objs.forEach(o => {
+      const cod = normCod(o.codigo), nome = String(o.nome || '').trim();
+      const preco = parsePreco(o.preco), est = parseQtd(o.estoque), ativo = parseBool(o.ativo);
+      if (!cod) { plan.err.push({ l: o._linha, m: 'sem código' }); return; }
+      if (vistos.has(cod)) { plan.err.push({ l: o._linha, m: 'código ' + cod + ' repetido na planilha' }); return; }
+      vistos.add(cod);
+      if (o.preco != null && String(o.preco).trim() !== '' && (preco == null || preco < 0)) { plan.err.push({ l: o._linha, m: 'preço inválido (' + o.preco + ')' }); return; }
+      const hit = idx.get(cod);
+      if (hit) {
+        const x = EST.telas[hit.ci].itens[hit.ii], ch = [];
+        if (preco != null && Number(x.preco) !== preco) ch.push(['preço', brl(x.preco) + ' → ' + brl(preco)]);
+        if (est != null) { const esg = est <= 0; if (!!x.esgotado !== esg) ch.push(['estoque', esg ? 'esgotado' : 'disponível (' + est + ')']); }
+        if (ativo != null && !!x.oculto === ativo) ch.push(['visível', ativo ? 'sim' : 'não (oculto)']);
+        if (!ch.length) { plan.igual++; return; }
+        plan.upd.push({ ...hit, cod, nome: x.nome, preco, est, ativo, ch });
+      } else {
+        if (!nome) { plan.err.push({ l: o._linha, m: 'código ' + cod + ' não existe e está sem nome' }); return; }
+        if (preco == null) { plan.err.push({ l: o._linha, m: 'código ' + cod + ' novo sem preço' }); return; }
+        plan.novo.push({ cod, nome, preco, est, cat: String(o.categoria || '').trim() || 'Novos produtos' });
+      }
+    });
+    return plan;
+  }
+  let PLAN = null;
+  function mostrarPlano(plan, arq){
+    PLAN = plan;
+    const box = $('impPrev');
+    const linhas = plan.upd.slice(0, 60).map(u => `<tr><td>${esc(u.cod)}</td><td>${esc(u.nome)}</td><td>${u.ch.map(c => '<b>' + esc(c[0]) + ':</b> ' + esc(c[1])).join('<br>')}</td></tr>`).join('')
+      + plan.novo.slice(0, 60).map(n => `<tr><td>${esc(n.cod)}</td><td>${esc(n.nome)}</td><td><b>novo</b> em “${esc(n.cat)}” · ${esc(brl(n.preco))} · entra oculto (sem foto)</td></tr>`).join('');
+    box.hidden = false;
+    box.innerHTML = `<p style="margin:0 0 6px;font-size:13px"><b>${esc(arq)}</b> · confira antes de aplicar:</p>
+      <div class="imp-sum"><span class="u">${plan.upd.length} para atualizar</span><span class="n">${plan.novo.length} novos</span><span>${plan.igual} sem mudança</span>${plan.err.length ? `<span class="e">${plan.err.length} linha(s) ignorada(s)</span>` : ''}</div>
+      ${linhas ? `<div class="imp-wrap"><table class="imp-tbl"><thead><tr><th>Código</th><th>Produto</th><th>Mudança</th></tr></thead><tbody>${linhas}</tbody></table></div>` : ''}
+      ${plan.err.length ? `<p class="avz">${plan.err.slice(0, 8).map(e => 'Linha ' + e.l + ': ' + esc(e.m)).join(' · ')}${plan.err.length > 8 ? ' …' : ''}</p>` : ''}
+      <div class="chips"><button type="button" class="btn pri" id="impApply" ${plan.upd.length + plan.novo.length ? '' : 'disabled'}>Aplicar ${plan.upd.length + plan.novo.length} alteração(ões)</button><button type="button" class="btn" id="impCancel">Cancelar</button></div>`;
+    $('impApply').onclick = aplicarPlano;
+    $('impCancel').onclick = () => { PLAN = null; box.hidden = true; box.innerHTML = ''; };
+  }
+  function aplicarPlano(){
+    if (!PLAN) return;
+    const bak = clone(EST);
+    PLAN.upd.forEach(u => {
+      const x = EST.telas[u.ci].itens[u.ii];
+      if (u.preco != null) { x.preco = u.preco; if (x.precoDe != null && !(Number(x.precoDe) > u.preco)) x.precoDe = null; }
+      if (u.est != null) { x.estoque = u.est; x.esgotado = u.est <= 0; }
+      if (u.ativo != null) x.oculto = !u.ativo;
+    });
+    PLAN.novo.forEach(n => {
+      let t = EST.telas.find(c => normH(c.nome) === normH(n.cat) || normH(c.palavra) === normH(n.cat));
+      if (!t) { t = { id: novoId('c'), nome: n.cat, palavra: n.cat.toUpperCase().slice(0, 12), itens: [] }; EST.telas.push(t); }
+      t.itens.push({ id: novoId('p'), nome: n.nome, rotulo: '', tam: 'Cód. ' + n.cod, cod: n.cod, preco: n.preco, precoDe: null, destaque: false, selo: '', img: '',
+        fundo: FUNDOS[t.itens.length % FUNDOS.length], desc: '', antecedencia: 0, opcoes: [], estoque: n.est, esgotado: n.est != null && n.est <= 0, oculto: true });
+    });
+    if (!saveEst(EST, 'catSaveSt')) { EST = bak; return; }
+    const tot = PLAN.upd.length + PLAN.novo.length;
+    PLAN = null; $('impPrev').hidden = true; $('impPrev').innerHTML = '';
+    renderCatalogo();
+    toast(tot + ' produto(s) atualizados pela planilha!', 'ok');
+  }
+  function lerXlsx(file){
+    return new Promise((res, rej) => {
+      const go = () => { const fr = new FileReader(); fr.onload = () => { try { const wb = XLSX.read(new Uint8Array(fr.result), { type: 'array' }); const ws = wb.Sheets[wb.SheetNames[0]]; res(XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' })); } catch (e) { rej(e); } }; fr.onerror = rej; fr.readAsArrayBuffer(file); };
+      if (window.XLSX) return go();
+      const sc = document.createElement('script');
+      sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+      sc.onload = go; sc.onerror = () => rej(new Error('Sem internet para ler .xlsx. Salve a planilha como CSV e importe de novo.'));
+      document.head.appendChild(sc);
+    });
+  }
+  $('inpPlan').onchange = async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    try {
+      let rows;
+      if (/\.xlsx?$/i.test(f.name)) rows = await lerXlsx(f);
+      else { const buf = await f.arrayBuffer(); let txt = new TextDecoder('utf-8').decode(buf); if (txt.includes('\uFFFD')) txt = new TextDecoder('windows-1252').decode(buf); rows = parseCsv(txt); }
+      const { objs, cols } = rowsToObjs(rows);
+      if (!cols.includes('codigo')) return toast('A planilha precisa ter uma coluna "codigo".', 'er');
+      if (!objs.length) return toast('A planilha não tem linhas de produtos.', 'er');
+      mostrarPlano(planejarImport(objs), f.name);
+    } catch (err) {
+      toast(err && err.message ? err.message : 'Não foi possível ler a planilha.', 'er');
+    }
+  };
+  $('btnPlanModelo').onclick = () => {
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const rows = [['codigo', 'nome', 'categoria', 'preco', 'estoque', 'ativo']];
+    (EST.telas || []).forEach(t => (t.itens || []).forEach(x => rows.push([
+      normCod(x.cod || x.tam), x.nome, t.nome, Number(x.preco || 0).toFixed(2).replace('.', ','),
+      x.estoque != null ? x.estoque : (x.esgotado ? 0 : ''), x.oculto ? 'nao' : 'sim'
+    ])));
+    download('multclean-produtos-' + todayStr() + '.csv', 'text/csv;charset=utf-8;', '\uFEFF' + rows.map(r => r.map(q).join(';')).join('\r\n'));
+    toast('Planilha atual exportada. Edite e importe de volta.', 'ok');
+  };
+
   // ---------- TAB 1: PEDIDOS (ATIVOS) ----------
   function renderPedidos(flashId){
     const all = readOrders();
-    const ativos = all.filter(o => !['concluido', 'cancelado'].includes(o.status));
+    const ativos = all.filter(o => !['concluido', 'cancelado', 'pre_venda'].includes(o.status));
     const cnt = { todos: ativos.length, novo: 0, preparo: 0, rota: 0 };
     ativos.forEach(o => {
       if (o.status === 'novo') cnt.novo++;
       else if (o.status === 'preparo') cnt.preparo++;
       else if (o.status === 'pronto' || o.status === 'saiu') cnt.rota++;
     });
-    const fatHoje = all.filter(o => sameDay(o.criado_em, new Date()) && o.status !== 'cancelado').reduce((s, o) => s + Number(o.total || 0), 0);
+    const fatHoje = all.filter(o => sameDay(o.criado_em, new Date()) && !['cancelado', 'pre_venda'].includes(o.status)).reduce((s, o) => s + Number(o.total || 0), 0);
 
     $('kpiAtivos').innerHTML = `
-      <div class="kpi blue"><small>Novos</small><b>${cnt.novo}</b><span>Aguardando aceite</span></div>
+      <div class="kpi blue"><small>Confirmados</small><b>${cnt.novo}</b><span>Aguardando separação</span></div>
       <div class="kpi amber"><small>Em preparo</small><b>${cnt.preparo}</b><span>Em separação</span></div>
       <div class="kpi cyan"><small>Prontos / em entrega</small><b>${cnt.rota}</b><span>A caminho ou balcão</span></div>
       <div class="kpi ok"><small>Faturamento de hoje</small><b>${esc(brl(fatHoje))}</b><span>Exclui cancelados</span></div>
@@ -1564,7 +1973,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 
     $('filtrosAtivos').innerHTML = [
       ['todos', 'Todos ativos', cnt.todos],
-      ['novo', 'Novo', cnt.novo],
+      ['novo', 'Confirmados', cnt.novo],
       ['preparo', 'Em preparo', cnt.preparo],
       ['rota', 'Pronto / Saiu', cnt.rota]
     ].map(([k, l, n]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${activeFilter === k}">${l} <span class="cnt">${n}</span></button>`).join('');
@@ -1576,7 +1985,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (!filtered.length) {
       box.innerHTML = `<div class="empty">
         <h3>${ativos.length ? 'Nenhum pedido neste filtro' : 'Fila de pedidos vazia'}</h3>
-        <p>${ativos.length ? 'Troque o filtro acima para ver os demais pedidos ativos.' : 'Faça um pedido pelo catálogo digital ou gere um pedido de exemplo para testar todo o fluxo do painel.'}</p>
+        <p>${ativos.length ? 'Troque o filtro acima para ver os demais pedidos ativos.' : 'Pedidos aparecem aqui depois que você confirma o pagamento (ou aprova o boleto) na aba Pré-vendas.'}</p>
         <div class="chips">
           <button type="button" class="btn cyan" id="emptyAddEx">+ Novo pedido de exemplo</button>
           <a class="btn" href="../index.html">Abrir catálogo</a>
@@ -1594,7 +2003,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   bindOrderEvents($('listaAtivos'), () => renderPedidos());
   $('btnAddEx').onclick = createExampleOrder;
   $('btnCsvAtivos').onclick = () => {
-    const ativos = readOrders().filter(o => !['concluido', 'cancelado'].includes(o.status));
+    const ativos = readOrders().filter(o => !['concluido', 'cancelado', 'pre_venda'].includes(o.status));
     exportCsv(ativos, 'multclean-pedidos-ativos-' + todayStr() + '.csv');
   };
 
@@ -2389,6 +2798,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     $('pixCidade').value = P.cidade || '';
     $('pixNomeCnt').textContent = $('pixNome').value.length + '/25';
     $('pixCidCnt').textContent = $('pixCidade').value.length + '/15';
+    const BO = L.boleto || {};
+    $('swBol').setAttribute('aria-pressed', String(BO.ativo !== false));
+    $('bolAtivoT').textContent = BO.ativo !== false ? 'Boleto disponível no catálogo' : 'Boleto desativado no catálogo';
+    $('bolPrazos').value = (BO.prazos || []).join(', ');
+    $('bolMin').value = fmtNum(BO.minimo || 0);
+    $('swBolDoc').setAttribute('aria-pressed', String(!!BO.exigirCnpj));
 
     const pd = H.porDia || {};
     $('hoursGrid').innerHTML = DIAS_SEMANA.map((name, dow) => {
@@ -2440,6 +2855,20 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       cidade: $('pixCidade').value.trim().slice(0, 15)
     };
     if (saveEst(EST, 'lojaSaveSt')) toast('Chave Pix salva!', 'ok');
+  };
+  $('swBol').onclick = () => { const on = $('swBol').getAttribute('aria-pressed') !== 'true'; $('swBol').setAttribute('aria-pressed', String(on)); $('bolAtivoT').textContent = on ? 'Boleto disponível no catálogo' : 'Boleto desativado no catálogo'; };
+  $('swBolDoc').onclick = () => { const on = $('swBolDoc').getAttribute('aria-pressed') !== 'true'; $('swBolDoc').setAttribute('aria-pressed', String(on)); };
+  $('btnSaveBol').onclick = () => {
+    const prazos = [...new Set(String($('bolPrazos').value).split(/[^\d]+/).map(Number).filter(n => n >= 1 && n <= 180))].sort((a, b) => a - b).slice(0, 8);
+    if (!prazos.length) return toast('Informe pelo menos um prazo entre 1 e 180 dias.', 'er');
+    EST.loja.boleto = {
+      ativo: $('swBol').getAttribute('aria-pressed') === 'true',
+      prazos,
+      minimo: Math.max(0, parseNum($('bolMin').value) || 0),
+      exigirCnpj: $('swBolDoc').getAttribute('aria-pressed') === 'true'
+    };
+    $('bolPrazos').value = prazos.join(', ');
+    if (saveEst(EST, 'lojaSaveSt')) toast('Configuração do boleto salva!', 'ok');
   };
   $('hoursGrid').addEventListener('click', e => {
     const b = e.target.closest('[data-hopen]');
@@ -2503,6 +2932,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       if (hisFilter === 'concluido' && o.status !== 'concluido') return false;
       if (hisFilter === 'cancelado' && o.status !== 'cancelado') return false;
       if (hisFilter === 'ativo' && ['concluido', 'cancelado'].includes(o.status)) return false;
+      if (hisFilter === 'pre_venda' && o.status !== 'pre_venda') return false;
       if (!q) return true;
       const itemsText = (o.itens || []).map(i => i.nome + ' ' + (i.det || '')).join(' ');
       return (String(o.numero) + ' ' + (o.nome || '') + ' ' + (o.tel || '') + ' ' + (o.tel_fmt || '') + ' ' + itemsText).toLowerCase().includes(q);
@@ -2545,19 +2975,21 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       todos: inPer.length,
       concluido: inPer.filter(o => o.status === 'concluido').length,
       cancelado: inPer.filter(o => o.status === 'cancelado').length,
-      ativo: inPer.filter(o => !['concluido', 'cancelado'].includes(o.status)).length
+      ativo: inPer.filter(o => !['concluido', 'cancelado'].includes(o.status)).length,
+      pre_venda: inPer.filter(o => o.status === 'pre_venda').length
     };
     $('hisStatus').innerHTML = [
       ['todos', 'Todos', sc.todos],
       ['concluido', 'Concluídos', sc.concluido],
       ['cancelado', 'Cancelados', sc.cancelado],
-      ['ativo', 'Ativos', sc.ativo]
+      ['ativo', 'Ativos', sc.ativo],
+      ['pre_venda', 'Pré-vendas', sc.pre_venda]
     ].map(([k, l, n]) => `<button type="button" class="chip" data-hs="${k}" aria-pressed="${hisFilter === k}">${l} <span class="cnt">${n}</span></button>`).join('');
     $('hisStatus').querySelectorAll('button').forEach(b => b.onclick = () => { hisFilter = b.dataset.hs; renderHistorico(); });
 
     const filtered = getFilteredHistory();
     const sumVal = filtered.filter(o => o.status !== 'cancelado').reduce((s, o) => s + Number(o.total || 0), 0);
-    $('hisResumo').textContent = `${filtered.length} ${filtered.length === 1 ? 'pedido' : 'pedidos'} encontrados · Total válido: ${brl(sumVal)}`;
+    $('hisResumo').textContent = `${filtered.length} ${filtered.length === 1 ? 'pedido encontrado' : 'pedidos encontrados'} · Total válido: ${brl(sumVal)}`;
     $('hisOrders').innerHTML = filtered.length
       ? filtered.map(o => orderCardHTML(o, 'history')).join('')
       : '<div class="empty"><h3>Nenhum pedido encontrado</h3><p>Ajuste o período, filtro ou busca para visualizar outros registros.</p></div>';
@@ -2590,7 +3022,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 
     // Chart: orders by status
     const statusGroups = [
-      ['Novos', orders.filter(o => o.status === 'novo').length, 'blue'],
+      ['Pré-vendas', orders.filter(o => o.status === 'pre_venda').length, 'amber'],
+      ['Confirmados', orders.filter(o => o.status === 'novo').length, 'blue'],
       ['Em preparo', orders.filter(o => o.status === 'preparo').length, 'amber'],
       ['Prontos / Em entrega', orders.filter(o => o.status === 'pronto' || o.status === 'saiu').length, ''],
       ['Concluídos', conc, 'ok'],
@@ -2609,7 +3042,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       ['Pix', valid.filter(o => o.pagamento === 'pix').reduce((s, o) => s + Number(o.total || 0), 0), 'ok'],
       ['Cartão (entrega/retirada)', valid.filter(o => o.pagamento === 'cartao_entrega').reduce((s, o) => s + Number(o.total || 0), 0), 'navy'],
       ['Cartão online', valid.filter(o => o.pagamento === 'cartao_online').reduce((s, o) => s + Number(o.total || 0), 0), ''],
-      ['Dinheiro', valid.filter(o => o.pagamento === 'dinheiro').reduce((s, o) => s + Number(o.total || 0), 0), 'amber']
+      ['Dinheiro', valid.filter(o => o.pagamento === 'dinheiro').reduce((s, o) => s + Number(o.total || 0), 0), 'amber'],
+      ['Boleto bancário', valid.filter(o => o.pagamento === 'boleto').reduce((s, o) => s + Number(o.total || 0), 0), 'blue']
     ];
     const maxPay = Math.max(1, ...payGroups.map(g => g[1]));
     $('chartPay').innerHTML = payGroups.map(([l, v, c]) =>
@@ -2732,14 +3166,15 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   addEventListener('storage', e => {
     if (e.key === K_PED) {
       const nowOrders = readOrders();
-      const hasNew = nowOrders.some(o => !knownOrderIds.has(o.id) && o.status === 'novo');
+      const hasNew = nowOrders.some(o => !knownOrderIds.has(o.id) && (o.status === 'pre_venda' || o.status === 'novo'));
       knownOrderIds = new Set(nowOrders.map(o => o.id));
       if (hasNew) {
         beep();
-        toast('Novo pedido recebido!', 'ok');
+        toast('Nova pré-venda recebida!', 'ok');
       }
       updateHeaderBadges();
-      if (curTab === 'pedidos') renderPedidos();
+      if (curTab === 'prevendas') renderPreVendas();
+      else if (curTab === 'pedidos') renderPedidos();
       else if (curTab === 'historico') renderHistorico();
       else if (curTab === 'resumo') renderResumo();
     } else if (e.key === K_EST) {
@@ -2754,7 +3189,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   // Boot
   syncStickyHeight();
   updateHeaderBadges();
-  renderPedidos();
+  renderPreVendas();
 })();
 </script>
 </body>
