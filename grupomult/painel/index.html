@@ -8,7 +8,7 @@
 <!-- Página gerada por ferramentas/montar-paginas.js. Mudar em ferramentas/modelos/grupo-painel.html. -->
 <title>Painel · Grupo Mult</title>
 <link rel="icon" href="../img/icone-grupomult.svg">
-<link rel="stylesheet" href="../comum/fontes.css?v=7">
+<link rel="stylesheet" href="../comum/fontes.css?v=8">
 <style>
 :root{
   color-scheme:light;
@@ -441,7 +441,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../comum/painel.css?v=7">
+<link rel="stylesheet" href="../comum/painel.css?v=8">
 </head>
 <body>
 <header class="top"><div class="hin">
@@ -455,8 +455,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   <p class="nota">Prévia: aqui só aparecem pedidos feitos <b>neste aparelho</b>. Os pedidos feitos no celular dos clientes chegam pelo WhatsApp.</p>
   <div class="gp" id="gp"></div>
 </main>
-<script src="../comum/motor.js?v=7"></script>
-<script src="../comum/dados.js?v=7"></script>
+<script src="../comum/motor.js?v=8"></script>
+<script src="../comum/dados.js?v=8"></script>
 <script>
 (function () {
   'use strict';
@@ -472,10 +472,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const o = ped(l), pre = o.filter(x => x.status === 'pre_venda'), at = o.filter(x => ['novo', 'preparo', 'pronto', 'saiu'].includes(x.status)), hj = new Date().toDateString(), v = o.filter(x => x.status !== 'cancelado' && x.status !== 'pre_venda' && new Date(x.criado_em).toDateString() === hj), p = '../' + l + '/painel/';
       tot += pre.length; const b = $('tbd-' + l); b.hidden = !pre.length; b.textContent = pre.length;
       return `<section class="gl" data-l="${l}"><div class="gl-h"><h2><img src="../img/logo-${l === 'multseg' ? 'multseg-curta' : l}.svg" alt="${NOME[l]}"></h2><a class="btn sm" href="${p}">Abrir ${NOME[l]}</a></div>
-      <div class="gl-n"><a href="${p}#prevendas"${pre.length ? ' class="q"' : ''}><b>${pre.length}</b><span>Pedidos novos</span></a><a href="${p}#pedidos"><b>${at.length}</b><span>Em andamento</span></a><a href="${p}#ajustes/resumo"><b>${brl(v.reduce((s, x) => s + Number(x.total || 0), 0))}</b><span>Vendeu hoje</span></a><a href="${p}#catalogo"><b>${semPreco[l] == null ? '…' : semPreco[l]}</b><span>Produtos sem preço</span></a></div>
-      <div class="gl-p">${pre.sort((a, b) => new Date(a.criado_em) - new Date(b.criado_em)).slice(0, 6).map(x => `<a href="${p}#prevendas"><b>Nº ${esc(x.numero)} · ${esc(x.nome)}</b><em>${x.valor_pendente ? 'falta preço' : brl(x.total)}</em><small>${quando(x.criado_em)} · ${(x.itens || []).length} ${(x.itens || []).length === 1 ? 'produto' : 'produtos'} · ${x.tipo === 'entrega' ? 'entrega' : 'retirada'}</small></a>`).join('') || '<p>Nenhum pedido novo.</p>'}${pre.length > 6 ? `<p>E mais ${pre.length - 6}.</p>` : ''}</div></section>`;
+      <div class="gl-n"><a href="${p}#prevendas"${pre.length ? ' class="q"' : ''}><b>${pre.length}</b><span>Pré-vendas</span></a><a href="${p}#pedidos"><b>${at.length}</b><span>Em andamento</span></a><a href="${p}#ajustes/resumo"><b>${brl(v.reduce((s, x) => s + Number(x.total || 0), 0))}</b><span>Vendeu hoje</span></a><a href="${p}#catalogo"><b>${semPreco[l] == null ? '…' : semPreco[l]}</b><span>Produtos sem preço</span></a></div>
+      <div class="gl-p">${pre.sort((a, b) => new Date(a.criado_em) - new Date(b.criado_em)).slice(0, 6).map(x => `<a href="${p}#prevendas"><b>Nº ${esc(x.numero)} · ${esc(x.nome)}</b><em>${x.valor_pendente ? 'falta preço' : brl(x.total)}</em><small>${quando(x.criado_em)} · ${(x.itens || []).length} ${(x.itens || []).length === 1 ? 'produto' : 'produtos'} · ${x.tipo === 'entrega' ? 'entrega' : 'retirada'}</small></a>`).join('') || '<p>Nenhuma pré-venda esperando.</p>'}${pre.length > 6 ? `<p>E mais ${pre.length - 6}.</p>` : ''}</div></section>`;
     }).join('');
-    $('sub').textContent = tot ? tot + (tot > 1 ? ' pedidos novos esperando' : ' pedido novo esperando') + ' você conferir. Toque em um para abrir.' : 'Nenhum pedido novo agora.';
+    $('sub').textContent = tot ? tot + (tot > 1 ? ' pré-vendas esperando' : ' pré-venda esperando') + ' você conferir. Toque em uma para abrir.' : 'Nenhuma pré-venda agora.';
   }
   pintar();
   DADOS.LOJAS.forEach(l => DADOS.carregar(l).then(f => { semPreco[l] = f.filter(x => x.s.some(s => !(s[1] > 0))).length; pintar(); }).catch(() => { semPreco[l] = '—'; pintar(); }));

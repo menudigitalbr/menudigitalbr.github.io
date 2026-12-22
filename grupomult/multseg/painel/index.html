@@ -8,13 +8,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multseg.svg">
-<script src="../config.js?v=7"></script>
-<script src="../../comum/motor.js?v=7"></script>
-<script src="../../comum/busca.js?v=7"></script>
-<script src="../../comum/icones.js?v=7"></script>
-<script src="../../comum/dados.js?v=7"></script>
+<script src="../config.js?v=8"></script>
+<script src="../../comum/motor.js?v=8"></script>
+<script src="../../comum/busca.js?v=8"></script>
+<script src="../../comum/icones.js?v=8"></script>
+<script src="../../comum/dados.js?v=8"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=7">
+<link rel="stylesheet" href="../../comum/fontes.css?v=8">
 <style>
 :root{
   color-scheme:light;
@@ -447,7 +447,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=7">
+<link rel="stylesheet" href="../../comum/painel.css?v=8">
 <style>:root{ --bg:#F7F5EE;--cyan:#ECB122;--cyan-soft:#FCF1D3;--ib:#FAD985 }</style>
 </head>
 <body>
@@ -466,7 +466,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     <nav class="tsw" aria-label="Trocar de painel"><a href="../../painel/" data-lj="grupo">Grupo</a><a href="../../multclean/painel/" data-lj="multclean">MultClean<i class="tbd" id="tbd-multclean" hidden></i></a><a href="#" aria-current="page" data-lj="multseg">MultSeg</a></nav>
     <div class="hact">
       <button type="button" class="hbtn" id="btnComo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M9.200 9.200a2.900 2.900 0 0 1 5.600 1c0 1.900-2.800 2.300-2.800 4"/><path d="M12 17.500h.01"/></svg><span>Como usar</span></button>
-      <button type="button" class="hbtn" id="btnSound" aria-pressed="true" title="Toca um aviso quando chega pedido novo">
+      <button type="button" class="hbtn" id="btnSound" aria-pressed="true" title="Toca um aviso quando chega pré-venda">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         <span id="sndLbl">Som ligado</span>
       </button>
@@ -483,7 +483,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   <nav class="tabs" id="tabBar" role="tablist" aria-label="Partes do painel">
     <button type="button" role="tab" class="tab-btn" data-tab="prevendas" aria-selected="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.500 5.100 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.500-6.900A2 2 0 0 0 16.800 4H7.200a2 2 0 0 0-1.700 1.100z"/></svg>
-      <span>Novos pedidos</span>
+      <span>Pré-vendas</span>
       <span class="bdg pre" id="bdgPreVenda" hidden>0</span>
     </button>
     <button type="button" role="tab" class="tab-btn" data-tab="pedidos" aria-selected="false">
@@ -508,10 +508,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 </div>
 
 <main>
-  <!-- NOVOS PEDIDOS (pre_venda) -->
+  <!-- PRÉ-VENDAS (pre_venda) -->
   <section class="view" id="view-prevendas" role="tabpanel">
     <div class="como" id="como" hidden></div>
-    <div class="sec-head"><div><h2>Novos pedidos</h2><p>Confira cada pedido e toque no botão verde. A loja só separa depois disso.</p></div></div>
+    <div class="sec-head"><div><h2>Pré-vendas</h2><p>São os pedidos que acabaram de chegar. Confira cada um e toque no botão verde. A loja só separa depois disso.</p></div></div>
     <p class="nota">Prévia: aqui só aparecem pedidos feitos <b>neste aparelho</b>. Os pedidos feitos no celular dos clientes chegam pelo WhatsApp.</p>
     <p class="avz" id="avAntigo" hidden></p>
     <div class="chips" id="filtrosPre" role="group" aria-label="Mostrar"></div>
@@ -653,7 +653,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=7"></script>
+<script src="../../comum/painel-catalogo.js?v=8"></script>
 <script>
 (function(){
   'use strict';
@@ -667,7 +667,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 
   const DIAS_SEMANA = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
   const STATUS_LBL = {
-    pre_venda:'Esperando a loja',
+    pre_venda:'Pré-venda',
     novo:'Aceito',
     preparo:'Separando',
     pronto:'Pronto para buscar',
@@ -966,7 +966,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   let preIrma = contaPre(IR.id);
   function trocaUI(){
     document.querySelectorAll('.tsw a[data-lj]').forEach(a => { const l = a.dataset.lj; if (l === CFG.id) a.setAttribute('href', '#' + curTab); else if (l !== 'grupo') a.setAttribute('href', '../../' + l + '/painel/#' + curTab); });
-    const n = contaPre(IR.id), b = $('tbd-' + IR.id); if (b) { b.hidden = !n; b.textContent = n; b.title = n + ' pedido(s) novo(s) na ' + IR.nome; }
+    const n = contaPre(IR.id), b = $('tbd-' + IR.id); if (b) { b.hidden = !n; b.textContent = n; b.title = n + (n > 1 ? ' pré-vendas na ' : ' pré-venda na ') + IR.nome; }
   }
   // Header updates
   function updateHeaderBadges(){
@@ -996,7 +996,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     $('btnSound').setAttribute('aria-pressed', String(soundOn));
     $('sndLbl').textContent = soundOn ? 'Som ligado' : 'Som desligado';
     if (soundOn) beep();
-    toast(soundOn ? 'Som ligado. Toca quando chega pedido novo.' : 'Som desligado. Fique de olho na tela.', soundOn ? 'ok' : '');
+    toast(soundOn ? 'Som ligado. Toca quando chega pré-venda.' : 'Som desligado. Fique de olho na tela.', soundOn ? 'ok' : '');
   };
 
   // ---------- ABAS ----------
@@ -1072,7 +1072,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   $('hdPauseBadge').onclick = e => { e.preventDefault(); e.stopPropagation(); sair(() => switchTab('ajustes', 'pausa')); };
 
   // Como usar: aparece sozinho na primeira vez e fica no botão do topo
-  const COMO = '<ol class="pas"><li><b>Chegou pedido?</b> Ele aparece em “Novos pedidos” e toca um som.</li><li><b>Confira e toque no botão verde.</b> O próprio pedido diz o que conferir.</li><li><b>Separe os produtos.</b> Em “Em andamento”, toque no botão verde a cada passo até o cliente receber.</li><li><b>No fim do dia,</b> baixe a planilha para o Saurus.</li></ol><p><b>Tocou errado?</b> Toque em “Desfazer” no aviso, ou em “Mais opções” dentro do pedido.</p>';
+  const COMO = '<ol class="pas"><li><b>Chegou pedido?</b> Ele aparece em “Pré-vendas” e toca um som.</li><li><b>Confira e toque no botão verde.</b> O próprio pedido diz o que conferir.</li><li><b>Separe os produtos.</b> Em “Em andamento”, toque no botão verde a cada passo até o cliente receber.</li><li><b>No fim do dia,</b> baixe a planilha para o Saurus.</li></ol><p><b>Tocou errado?</b> Toque em “Desfazer” no aviso, ou em “Mais opções” dentro do pedido.</p>';
   $('btnComo').onclick = () => pergunta({ t: 'Como usar o painel', html: COMO, sim: 'Entendi', nao: 'Treinar com um pedido de mentira' }).then(v => { if (v === false) sair(() => switchTab('ajustes', 'treino')); });
   function comoUI(){
     let ja = ''; try { ja = localStorage.getItem('gm-como'); } catch (e) {}
@@ -1391,7 +1391,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const bVt = q('data-volta');
       if (bVt) return voltar(bVt.dataset.volta);
       const bRe = q('data-reabre');
-      if (bRe) return mudar(bRe.dataset.reabre, o => { const a = o.ant; if (a && !['concluido', 'cancelado'].includes(a.status)) Object.assign(o, a); else o.status = o.pago || o.faturamento_aprovado ? 'preparo' : 'pre_venda'; }, o => 'Pedido nº ' + o.numero + ' aberto de novo, em “' + (o.status === 'pre_venda' ? 'Novos pedidos' : 'Em andamento') + '”.');
+      if (bRe) return mudar(bRe.dataset.reabre, o => { const a = o.ant; if (a && !['concluido', 'cancelado'].includes(a.status)) Object.assign(o, a); else o.status = o.pago || o.faturamento_aprovado ? 'preparo' : 'pre_venda'; }, o => 'Pedido nº ' + o.numero + ' aberto de novo, em “' + (o.status === 'pre_venda' ? 'Pré-vendas' : 'Em andamento') + '”.');
       const bEr = q('data-erp');
       if (bEr) {
         const all = readOrders(), tgt = all.find(x => x.id === bEr.dataset.erp);
@@ -1529,7 +1529,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     chipsDe($('filtrosPre'), bol ? [['todos', 'Todos', all.length], ['boleto', 'Boleto', bol], ['outros', 'Pix, cartão e dinheiro', all.length - bol]] : [], preFilter, k => { preFilter = k; renderPreVendas(); });
     const list = preList().sort((a, b) => new Date(a.criado_em) - new Date(b.criado_em)), box = $('listaPre');
     if (!list.length) {
-      box.innerHTML = '<div class="empty"><h3>Nenhum pedido novo</h3><p>Deixe esta tela aberta. Quando chegar pedido, ele aparece aqui e toca um som.</p><button type="button" class="btn" id="emptyAddPre">Treinar com um pedido de mentira</button></div>';
+      box.innerHTML = '<div class="empty"><h3>Nenhuma pré-venda esperando</h3><p>Deixe esta tela aberta. Quando chegar pedido, ele aparece aqui e toca um som.</p><button type="button" class="btn" id="emptyAddPre">Treinar com um pedido de mentira</button></div>';
       $('emptyAddPre').onclick = createExampleOrder;
       return;
     }
@@ -1566,7 +1566,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   async function exportSaurus(kind){
     const list = pendErp();
     if (!list.length) return toast('Todos os pedidos aprovados já foram para o Saurus.', '');
-    if (!(await pergunta({ t: list.length === 1 ? 'Baixar 1 pedido para o Saurus?' : 'Baixar ' + list.length + ' pedidos para o Saurus?', p: 'A planilha vai para a pasta Downloads e ' + (list.length === 1 ? 'o pedido fica marcado como lançado' : 'os pedidos ficam marcados como lançados') + '. Pedidos novos e cancelados não entram.', sim: 'Baixar', nao: 'Agora não' }))) return;
+    if (!(await pergunta({ t: list.length === 1 ? 'Baixar 1 pedido para o Saurus?' : 'Baixar ' + list.length + ' pedidos para o Saurus?', p: 'A planilha vai para a pasta Downloads e ' + (list.length === 1 ? 'o pedido fica marcado como lançado' : 'os pedidos ficam marcados como lançados') + '. Pré-vendas e pedidos cancelados não entram.', sim: 'Baixar', nao: 'Agora não' }))) return;
     const d = new Date(), pz = v => String(v).padStart(2, '0');
     const lote = 'L' + d.getFullYear() + pz(d.getMonth() + 1) + pz(d.getDate()) + '-' + pz(d.getHours()) + pz(d.getMinutes()) + pz(d.getSeconds());
     if (kind === 'csv') {
@@ -1592,7 +1592,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     chipsDe($('filtrosAtivos'), [['todos', 'Todos', ativos.length], ['separar', 'Para separar', qt('separar')], ['saiu', 'Saiu para entrega', qt('saiu')], ['pronto', 'Pronto para buscar', qt('pronto')]].filter(x => x[0] === 'todos' || x[2]), activeFilter, k => { activeFilter = k; renderPedidos(); });
     renderErpBar();
     const l = ativos.filter(o => activeFilter === 'todos' || G[activeFilter](o)), novos = readOrders().filter(o => o.status === 'pre_venda').length;
-    $('listaAtivos').innerHTML = l.length ? l.map(o => orderCardHTML(o, 'active')).join('') : `<div class="empty"><h3>Nenhum pedido em andamento</h3><p>${novos ? 'Há ' + novos + (novos > 1 ? ' pedidos novos esperando' : ' pedido novo esperando') + ' você conferir.' : 'Os pedidos aparecem aqui depois que você aceita em “Novos pedidos”.'}</p>${novos ? '<button type="button" class="btn ok" id="irNovos">Ver novos pedidos</button>' : ''}</div>`;
+    $('listaAtivos').innerHTML = l.length ? l.map(o => orderCardHTML(o, 'active')).join('') : `<div class="empty"><h3>Nenhum pedido em andamento</h3><p>${novos ? 'Há ' + novos + (novos > 1 ? ' pré-vendas esperando' : ' pré-venda esperando') + ' você conferir.' : 'Os pedidos aparecem aqui depois que você aceita em “Pré-vendas”.'}</p>${novos ? '<button type="button" class="btn ok" id="irNovos">Ver pré-vendas</button>' : ''}</div>`;
     if ($('irNovos')) $('irNovos').onclick = () => switchTab('prevendas');
   }
   bindOrderEvents($('listaAtivos'), () => renderPedidos());
@@ -1982,12 +1982,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     $('resKpis').innerHTML = `
       <div class="kpi ok"><small>Vendeu</small><b>${esc(brl(soma(valid)))}</b><span>${nP(valid.length)} aceitos</span></div>
       <div class="kpi blue"><small>Já recebeu</small><b>${esc(brl(soma(pagos)))}</b><span>${nP(pagos.length)} marcados como pagos</span></div>
-      <div class="kpi amber"><small>Esperando você aceitar</small><b>${esc(brl(soma(novos)))}</b><span>${nP(novos.length)}</span></div>
+      <div class="kpi amber"><small>Pré-vendas, esperando você</small><b>${esc(brl(soma(novos)))}</b><span>${nP(novos.length)}</span></div>
       <div class="kpi cyan"><small>Cada pedido, em média</small><b>${esc(brl(valid.length ? soma(valid) / valid.length : 0))}</b><span>Vendas divididas pelos pedidos</span></div>`.replace(/1 pedido aceitos/, '1 pedido aceito').replace(/1 pedido marcados como pagos/, '1 pedido marcado como pago');
 
     // Chart: orders by status
     const statusGroups = [
-      ['Novos, esperando você', orders.filter(o => o.status === 'pre_venda').length, 'amber'],
+      ['Pré-vendas, esperando você', orders.filter(o => o.status === 'pre_venda').length, 'amber'],
       ['Aceitos', orders.filter(o => o.status === 'novo').length, 'blue'],
       ['Separando', orders.filter(o => o.status === 'preparo').length, 'amber'],
       ['Prontos ou saindo para entrega', orders.filter(o => o.status === 'pronto' || o.status === 'saiu').length, ''],
@@ -2097,7 +2097,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 
   // Cross-tab storage sync (plays beep on new incoming order!)
   addEventListener('storage', e => {
-    if (e.key === 'gm-' + IR.id + '-pedidos') { const n = contaPre(IR.id); if (n > preIrma) { beep(); toast('Chegou pedido novo na ' + IR.nome + '!', 'ok'); } preIrma = n; trocaUI(); }
+    if (e.key === 'gm-' + IR.id + '-pedidos') { const n = contaPre(IR.id); if (n > preIrma) { beep(); toast('Chegou pré-venda na ' + IR.nome + '!', 'ok'); } preIrma = n; trocaUI(); }
     if (e.key === DADOS.K_AJ || e.key === DADOS.K_V) CAT.recarregar();
     if (e.key === K_PED) {
       const nowOrders = readOrders();
@@ -2105,7 +2105,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       knownOrderIds = new Set(nowOrders.map(o => o.id));
       if (hasNew) {
         beep();
-        toast('Chegou pedido novo!', 'ok');
+        toast('Chegou pré-venda!', 'ok');
       }
       updateHeaderBadges();
       if (curTab === 'prevendas') renderPreVendas();

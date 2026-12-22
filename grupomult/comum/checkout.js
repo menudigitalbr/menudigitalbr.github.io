@@ -295,7 +295,7 @@ function nextOrderNumber(){
 }
 function buildWaMsg(order,lk){
   const lines=[fill(CFG.saudacao),''];
-  lines.push('*Pedido nº '+order.numero+'*'+(order.pagamento==='boleto'?' (aguardando aprovação do boleto)':NAENT(order.pagamento)?' (aguardando confirmação da loja)':' (aguardando confirmação do pagamento)'));
+  lines.push('*Pedido nº '+order.numero+'*'+(order.pagamento==='boleto'?' (pré-venda: falta a loja aprovar o boleto)':NAENT(order.pagamento)?' (pré-venda: falta a loja confirmar)':' (pré-venda: falta confirmar o pagamento)'));
   lines.push('────────────────');
   order.itens.forEach(c=>{
     const tot=c.preco==null?'a confirmar':brl(c.preco*c.q);
