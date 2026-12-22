@@ -1598,7 +1598,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   bindOrderEvents($('listaAtivos'), () => renderPedidos());
 
   // ---------- TAB 2: CATÁLOGO (../../comum/painel-catalogo.js) ----------
-  const CAT = window.PAINEL_CATALOGO({ $, esc, brl, fmtNum, parseNum, toast, download, todayStr, CFG, alvo: $('view-catalogo'), aoCarregar: m => { porSku = m; } });
+  const CAT = window.PAINEL_CATALOGO({ $, pergunta, esc, brl, fmtNum, parseNum, toast, download, todayStr, CFG, alvo: $('view-catalogo'), aoCarregar: m => { porSku = m; } });
   const renderCatalogo = () => CAT.mostrar();
 
   // ---------- TAB 3: ENTREGA & CUPONS ----------

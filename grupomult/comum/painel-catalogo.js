@@ -59,13 +59,20 @@ window.PAINEL_CATALOGO = function (P) {
     <label class="ct-tx">Explicação para o cliente <small>(se deixar vazio, o site usa um texto pronto)</small><textarea class="in" data-c="tx" rows="2" maxlength="400" placeholder="Para que serve, como usar, o que vem na embalagem…">${esc(f.tx || '')}</textarea></label>
     <div class="ct-w"><table class="ct-tb"><thead><tr><th>${f.s.length > 1 ? 'Opção' : 'Produto'}</th><th>Preço</th><th>Preço antigo (só em oferta)</th><th>Acabou</th><th>Esconder</th></tr></thead><tbody>${f.s.map(s => `<tr data-s="${esc(s[0])}"><td data-l=""><b>${esc((s[4] || []).filter(Boolean).join(' · ') || 'Único')}</b><div class="cd0">cód. ${esc(s[0])}${s[2] ? ' · ' + esc(s[2]) : ''}</div></td><td data-l="Preço"><input type="text" inputmode="decimal" data-c="p" value="${s[1] > 0 ? fmtNum(s[1]) : ''}" placeholder="0,00" aria-label="Preço"></td><td data-l="Preço antigo (só em oferta)"><input type="text" inputmode="decimal" data-c="d" value="${s.de ? fmtNum(s.de) : ''}" placeholder="—" aria-label="Preço antigo"></td><td data-l="Acabou"><input type="checkbox" data-c="e"${s.esg ? ' checked' : ''} aria-label="Acabou"></td><td data-l="Esconder do site"><input type="checkbox" data-c="o"${s.oc ? ' checked' : ''} aria-label="Esconder do site"></td></tr>`).join('')}</tbody></table></div>
     <div class="ct-c"><label><input type="checkbox" data-c="top"${f.top ? ' checked' : ''}> Mostrar em “Mais pedidos”, na página inicial</label><label><input type="checkbox" data-c="oc"${f.oc ? ' checked' : ''}> Esconder este produto do site</label></div>
-    <div class="ct-ft"><span class="ct-i">${icone(f)}</span><label class="btn sm" style="cursor:pointer">Colocar foto<input type="file" accept="image/*" data-c="foto" hidden></label>${aj().f[f.i] && aj().f[f.i].img ? '<button type="button" class="btn sm" data-sf>Tirar foto</button>' : ''}<button type="button" class="btn sm ghost" data-des>Voltar como era no Saurus</button></div></div>`;
+    <div class="ct-ft"><span class="ct-i">${icone(f)}</span><label class="btn sm" style="cursor:pointer">Colocar foto<input type="file" accept="image/*" data-c="foto" hidden></label>${aj().f[f.i] && aj().f[f.i].img ? '<button type="button" class="btn sm" data-sf>Tirar foto</button>' : ''}${mexido(f) ? '<button type="button" class="btn sm" data-des>Desfazer tudo que mudei neste produto</button>' : ''}</div></div>`;
   }
   function gravar(fn, msg) { const a = aj(); fn(a); ['s', 'f'].forEach(k => Object.keys(a[k]).forEach(i => { const o = a[k][i]; Object.keys(o).forEach(c => { if (o[c] === undefined || o[c] === false || o[c] === '') delete o[c]; }); if (!Object.keys(o).length) delete a[k][i]; })); if (!D.salvarAjustes(a)) { toast('A memória deste aparelho encheu. Use menos fotos.', 'er'); return false; } $('ctSt').textContent = 'Salvo ✓'; if (msg) toast(msg, 'ok'); return true; }
+  // apaga o que a loja mudou neste produto; diz antes o que vai perder
+  const NOMES = { f: { n: 'nome', t: 'lugar no site', tx: 'explicação', img: 'foto', top: 'destaque em “Mais pedidos”', oc: 'produto escondido' }, s: { p: 'preço', d: 'oferta', e: 'aviso de “acabou”', o: 'opção escondida' } };
+  async function desfazer(f) {
+    const a0 = aj(), l = new Set(); Object.keys(a0.f[f.i] || {}).forEach(k => l.add(NOMES.f[k])); f.s.forEach(s => Object.keys(a0.s[s[0]] || {}).forEach(k => l.add(NOMES.s[k])));
+    if (!(await P.pergunta({ t: 'Desfazer o que você mudou?', p: 'O produto volta a ficar como veio do Saurus. Você perde: ' + [...l].filter(Boolean).join(', ') + '.', sim: 'Desfazer', perigo: 1 }))) return;
+    if (gravar(a => { delete a.f[f.i]; f.s.forEach(s => delete a.s[s[0]]); }, 'Pronto. O produto voltou como veio do Saurus.')) recarregar();
+  }
   function clique(e) {
     const c = e.target.closest('.ct'); if (!c) return; const f = F.find(x => x.i === c.dataset.i);
     if (e.target.closest('[data-ab]')) { abertoId = abertoId === f.i ? '' : f.i; listar(); return; }
-    if (e.target.closest('[data-des]')) { if (gravar(a => { delete a.f[f.i]; f.s.forEach(s => delete a.s[s[0]]); }, 'Produto voltou como era.')) recarregar(); }
+    if (e.target.closest('[data-des]')) desfazer(f);
     if (e.target.closest('[data-sf]')) { if (gravar(a => { if (a.f[f.i]) a.f[f.i].img = ''; }, 'Foto tirada.')) recarregar(); }
   }
   async function mudou(e) {
