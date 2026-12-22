@@ -1,14 +1,14 @@
 // Catálogo MultSeg (Grupo Mult). Textos, cores e regras da loja. Os produtos vêm de ../dados/multseg.json.
-// Provisório até a loja confirmar: logo, WhatsApp, chave Pix, horários e regras de entrega (copiados da MultClean).
+// Logo, WhatsApp, endereço e horário vêm de grupomult.carrd.co e do Google Maps da loja. Provisório até a loja confirmar: chave Pix e regras de entrega.
 window.CARDAPIO = {
   id: 'multseg',
   sigla: 'ms',
   nome: 'MultSeg',
-  subtitulo: 'EPIs e Segurança do Trabalho',
-  whatsapp: '5562995641055',
-  whatsappFormatado: '(62) 99564-1055',
+  subtitulo: 'Equipamentos de segurança e descartáveis',
+  whatsapp: '556293322415',
+  whatsappFormatado: '(62) 99332-2415',
   saudacao: 'Olá, equipe {loja}! Segue meu pedido feito pelo catálogo digital:',
-  aviso: 'Prévia: produtos, preços e logo ainda serão atualizados pela loja. Nada é cobrado aqui.',
+  aviso: 'Prévia: produtos e preços ainda serão atualizados pela loja. Nada é cobrado aqui.',
   abertura: {
     palavra: 'PROTEÇÃO',
     titulo: 'Proteção para cada função da equipe',
@@ -29,13 +29,14 @@ window.CARDAPIO = {
       { id: 'area', nome: 'Sinalizar a área', icone: 'cone', texto: 'Cones, placas e fitas de piso', tipos: ['sinalizacao', 'fita-seguranca'] }
     ]
   },
+  redes: { mapa: 'https://maps.app.goo.gl/CxpM1811YtSdiE126', instagram: 'https://www.instagram.com/multsegequipamentos', facebook: 'https://www.facebook.com/multsegequipamentos/', email: 'multseganapolis@hotmail.com' },
   exemploLista: ['3 cx luva nitrílica M', '2 cx máscara tripla', '100 touca descartável', 'botina 42 - 2', '1 placa piso molhado', '4 desinfetante lavanda 5L'],
   irma: { id: 'multclean', nome: 'MultClean', url: '../multclean/', titulo: 'E os produtos de limpeza?', texto: 'Químicos, papéis, descartáveis, utensílios e máquinas estão na MultClean, do mesmo grupo.' },
   infos: [
     ['Atendimento', 'Segunda a sexta, das 08:00 às 18:00. Sábado, das 08:00 às 12:00. Domingo fechado.'],
-    ['Entrega e retirada', 'Retirada no balcão em até 2 horas úteis ou entrega programada na região. Entrega grátis acima de R$ 400,00.'],
+    ['Entrega e retirada', 'Retirada na Av. São Francisco de Assis, 921, Jundiaí, Anápolis, em até 2 horas úteis ou entrega programada em Anápolis e região. Entrega grátis acima de R$ 400,00.'],
     ['Pagamento', 'Pix, cartão na entrega ou retirada, dinheiro com troco ou boleto a prazo (sujeito a aprovação).'],
-    ['Pedido no WhatsApp', 'O resumo com itens, códigos e quantidades vai direto para (62) 99564-1055.']
+    ['Pedido no WhatsApp', 'O resumo com itens, códigos e quantidades vai direto para (62) 99332-2415.']
   ],
   regras: [
     ['Preços em atualização', 'Os preços desta prévia vêm do cadastro atual da loja e ainda serão conferidos. O valor final é confirmado pela equipe.'],
@@ -49,17 +50,17 @@ window.CARDAPIO = {
     pausada: false,
     avisoPausa: '',
     dicaCupom: 'Cupons de teste: BEMVINDO10 (10% acima de R$ 200) ou CLEAN25 (R$ 25 acima de R$ 350).',
-    empresa: { nome: 'MultSeg', cnpj: '', endereco: 'Goiânia / GO · WhatsApp (62) 99564-1055' },
-    pix: { chave: '62995641055', nome: 'MULTSEG', cidade: 'GOIANIA' },      // ilustrativo até a loja passar a chave oficial
+    empresa: { nome: 'MultSeg Equipamentos', cnpj: '', endereco: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO · WhatsApp (62) 99332-2415' },
+    pix: { chave: '62993322415', nome: 'MULTSEG', cidade: 'ANAPOLIS' },      // ilustrativo até a loja passar a chave oficial
     horario: {
       dias: [1, 2, 3, 4, 5, 6], abre: '08:00', fecha: '18:00',
       porDia: { 1: ['08:00', '18:00'], 2: ['08:00', '18:00'], 3: ['08:00', '18:00'], 4: ['08:00', '18:00'], 5: ['08:00', '18:00'], 6: ['08:00', '12:00'] },
       intervalo: 30, preparoMin: 60, diasParaFrente: 10, fechado: ['12-25', '01-01']
     },
-    retirada: { tempo: 'Pronto em ~2h úteis', endereco: 'Balcão da MultSeg (consulte o endereço no WhatsApp (62) 99564-1055)' },
+    retirada: { tempo: 'Pronto em ~2h úteis', endereco: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO, 75110-815' },
     entrega: {
       tempo: 'Entrega em até 24h úteis', minimo: 80, gratisAcima: 400,
-      bairros: [['Setor Bueno', 15], ['Setor Marista', 15], ['Setor Oeste', 15], ['Setor Central', 15], ['Setor Pedro Ludovico', 18], ['Jardim Goiás', 18], ['Jardim América', 18], ['Setor Campinas', 20], ['Setor Coimbra', 18], ['Alphaville Flamboyant', 28], ['Aparecida de Goiânia (região)', 30], ['Outro bairro / a combinar', 25]]
+      bairros: [['Jundiaí', 10], ['Centro', 10], ['Cidade Jardim', 12], ['Maracanã', 12], ['Bairro de Lourdes', 15], ['Vila Jaiara', 18], ['Recanto do Sol', 18], ['DAIA', 25], ['Outro bairro / a combinar', 20]]      // valores de exemplo até a loja informar
     },
     cupons: [
       { codigo: 'BEMVINDO10', tipo: 'pct', valor: 10, minimo: 200, texto: '10% de desconto' },

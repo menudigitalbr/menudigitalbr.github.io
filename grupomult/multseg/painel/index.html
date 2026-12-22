@@ -6,29 +6,28 @@
 <!-- Página gerada por ferramentas/montar-paginas.js. Mudar em ferramentas/modelos/painel.html. -->
 <title>Painel · MultSeg</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0A154E">
+<meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multseg.svg">
-<script src="../config.js?v=1"></script>
-<script src="../../comum/motor.js?v=1"></script>
-<script src="../../comum/busca.js?v=1"></script>
-<script src="../../comum/icones.js?v=1"></script>
-<script src="../../comum/dados.js?v=1"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="../config.js?v=3"></script>
+<script src="../../comum/motor.js?v=3"></script>
+<script src="../../comum/busca.js?v=3"></script>
+<script src="../../comum/icones.js?v=3"></script>
+<script src="../../comum/dados.js?v=3"></script>
+<link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../comum/fontes.css?v=3">
 <style>
 :root{
   color-scheme:light;
   --bg:#F4F7FA;
   --card:#FFFFFF;
-  --navy:#0A154E;
-  --deep:#0D1E78;
-  --cyan:#009FE3;
-  --cyan-soft:#E3F4FC;
+  --navy:#243670;
+  --deep:#28378C;
+  --cyan:#1DA8E1;
+  --cyan-soft:#E2F4FC;
   --ink:#142038;
   --muted:#4E5E7A;
-  --line:#0D1E781F;
-  --line-strong:#0D1E7838;
+  --line:#24367024;
+  --line-strong:#24367040;
   --ok:#167A4B;
   --ok-soft:#DCF2E7;
   --warn:#B42318;
@@ -37,8 +36,8 @@
   --amber-soft:#FEF3C7;
   --blue-soft:#DBEAFE;
   --blue:#1E3A8A;
-  --font-display:"Plus Jakarta Sans",Inter,system-ui,sans-serif;
-  --font-body:Inter,system-ui,-apple-system,sans-serif;
+  --font-display:"Google Sans",system-ui,sans-serif;
+  --font-body:"Google Sans",system-ui,-apple-system,sans-serif;
   --shadow-sm:0 2px 8px rgba(10,21,78,.04);
   --shadow:0 6px 20px rgba(10,21,78,.06);
   --shadow-lg:0 20px 60px rgba(10,21,78,.28);
@@ -448,15 +447,15 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=1">
-<style>:root{ --bg:#F5F5F3;--navy:#1B2433;--deep:#27344A;--cyan:#B45309;--cyan-soft:#FEF0D2;--ink:#1B2433;--ib:#FFD483 }</style>
+<link rel="stylesheet" href="../../comum/painel.css?v=3">
+<style>:root{ --bg:#F7F5EE;--cyan:#ECB122;--cyan-soft:#FCF1D3;--ib:#FAD985 }</style>
 </head>
 <body>
 
 <header class="top" id="topHeader">
   <div class="hin">
     <a class="brand" href="../">
-      <span class="brand-pill"><span class="lgt">Mult<i>Seg</i></span></span>
+      <span class="brand-pill"><img src="../../img/logo-multseg-curta.svg" alt="MultSeg"></span>
       <span class="brand-txt">
         <b id="hdTitle">Painel · MultSeg</b>
         <span class="brand-meta">
@@ -680,7 +679,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         <div class="grid-2">
           <div class="fg">
             <label for="ljWa">WhatsApp que recebe pedidos <small>(c/ DDI 55)</small></label>
-            <input class="in" type="tel" id="ljWa" placeholder="5562995641055">
+            <input class="in" type="tel" id="ljWa" placeholder="55 + DDD + número">
           </div>
           <div class="fg">
             <label for="ljCnpj">CNPJ <small>(opcional)</small></label>
@@ -689,7 +688,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         </div>
         <div class="fg">
           <label for="ljEnd">Endereço institucional</label>
-          <input class="in" type="text" id="ljEnd" placeholder="Goiânia / GO">
+          <input class="in" type="text" id="ljEnd" placeholder="Rua, número, bairro, cidade / UF">
         </div>
       </div>
 
@@ -712,7 +711,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           </div>
           <div class="fg">
             <label for="pixCidade">Cidade <small id="pixCidCnt">0/15</small></label>
-            <input class="in" type="text" id="pixCidade" maxlength="15" placeholder="GOIANIA">
+            <input class="in" type="text" id="pixCidade" maxlength="15" placeholder="ANAPOLIS">
           </div>
         </div>
       </div>
@@ -902,7 +901,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=1"></script>
+<script src="../../comum/painel-catalogo.js?v=3"></script>
 <script>
 (function(){
   'use strict';
@@ -960,6 +959,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   const fmtPhoneBR = s => {
     let d = digits(s);
     if (d.startsWith('55') && d.length >= 12) d = d.slice(2);
+    if (d.length === 10 && d[2] === '9') d = d.slice(0, 2) + '9' + d.slice(2); // celular publicado sem o 9
     if (d.length === 11) return '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
     if (d.length === 10) return '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6);
     return s || '';
@@ -1059,12 +1059,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       whatsappFormatado: CFG.whatsappFormatado || fmtPhoneBR(CFG.whatsapp || ''),
       nome: CFG.nome,
       subtitulo: CFG.subtitulo || '',
-      empresa_endereco: E.endereco || 'Goiânia / GO',
+      empresa_endereco: E.endereco || '',
       empresa_cnpj: E.cnpj || '',
       pix: {
         chave: P.chave || '',
         nome: P.nome || CFG.nome,
-        cidade: P.cidade || 'GOIANIA'
+        cidade: P.cidade || 'ANAPOLIS'
       },
       retirada: {
         endereco: RT.endereco || '',
@@ -1074,7 +1074,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         minimo: EN.minimo != null ? Number(EN.minimo) : 80,
         gratisAcima: EN.gratisAcima != null ? Number(EN.gratisAcima) : 400,
         tempo: EN.tempo || 'Entrega em até 24h úteis',
-        bairros: clone(EN.bairros || [['Setor Bueno', 15]])
+        bairros: clone(EN.bairros || [['Centro', 10]])
       },
       frete_gratis: EN.gratisAcima != null ? Number(EN.gratisAcima) : 400,
       boleto: Object.assign({ ativo: true, prazos: [7, 14, 21, 28, 30], minimo: 0, exigirCnpj: false }, clone(LJ.boleto || {})),
@@ -1353,12 +1353,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   // Example Order Generator (uses real products from current catalog)
   function createExampleOrder(){
     const clients = [
-      ['Condomínio Solaris', '62991234567', 'Setor Bueno', 'Av. T-10, 420 · Portaria B', 'Emitir NF-e para o CNPJ do condomínio.'],
-      ['Clínica Vida Plena', '62998765432', 'Setor Marista', 'Rua 135, 280 · Sala 04', 'Entregar na recepção.'],
-      ['Restaurante Brasa Viva', '62994442211', 'Setor Oeste', 'Rua 9, 1180 · Fundos', ''],
-      ['Academia Corpo Ativo', '62993338899', 'Jardim Goiás', 'Av. Deputado Jamel Cecílio, 2100', 'Favor ligar antes de chegar.'],
-      ['Escritório Vértice', '62997776655', 'Setor Central', 'Av. Goiás, 530 · 7º andar', 'Retirada pelo mensageiro.'],
-      ['Clube Horizonte', '62995551234', 'Alphaville Flamboyant', 'Al. das Paineiras, 890', 'Portaria de serviços.']
+      ['Condomínio Solaris', '62991234567', 'Jundiaí', 'Av. Brasil, 420 · Portaria B', 'Emitir NF-e para o CNPJ do condomínio.'],
+      ['Clínica Vida Plena', '62998765432', 'Centro', 'Rua 15, 280 · Sala 04', 'Entregar na recepção.'],
+      ['Restaurante Brasa Viva', '62994442211', 'Maracanã', 'Rua 9, 1180 · Fundos', ''],
+      ['Academia Corpo Ativo', '62993338899', 'Cidade Jardim', 'Av. São Francisco, 2100', 'Favor ligar antes de chegar.'],
+      ['Escritório Vértice', '62997776655', 'Centro', 'Rua Goiás, 530 · 7º andar', 'Retirada pelo mensageiro.'],
+      ['Clube Horizonte', '62995551234', 'Vila Jaiara', 'Rua das Paineiras, 890', 'Portaria de serviços.']
     ];
     const pool = [];
     Object.keys(porSku).forEach(id => { const x = porSku[id]; if (x.s[1] > 0 && x.s[1] < 900 && !x.s.esg && !x.s.oc) pool.push({ id, nome: x.f.n, tam: (x.s[4] || []).filter(Boolean).join(' · '), preco: x.s[1], ean: x.s[2], un: x.s[3] }); });
@@ -1387,7 +1387,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const subtotal = Math.round(chosen.reduce((s, c) => s + c.preco * c.q, 0) * 100) / 100;
     const cl = clients[Math.floor(Math.random() * clients.length)];
     const isEntrega = Math.random() > 0.28;
-    const bairros = (EST.loja.entrega && EST.loja.entrega.bairros) || [['Setor Bueno', 15]];
+    const bairros = (EST.loja.entrega && EST.loja.entrega.bairros) || [['Centro', 10]];
     const bPair = bairros.find(b => b[0] === cl[2]) || bairros[0];
     const gratis = Number((EST.loja.entrega && EST.loja.entrega.gratisAcima) || 0);
 

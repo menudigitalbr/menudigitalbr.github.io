@@ -5,15 +5,14 @@ const fs = require('fs'), path = require('path'), raiz = path.join(__dirname, '.
 const V = process.argv[2] || JSON.parse(fs.readFileSync(path.join(__dirname, 'versao.json'), 'utf8')).v;
 fs.writeFileSync(path.join(__dirname, 'versao.json'), JSON.stringify({ v: +V }));
 const L = {
-  multclean: { ID: 'multclean', NOME: 'MultClean', SUB: 'Distribuidora de Limpeza', DESC: 'Limpeza, higiene, descartáveis e manutenção. Busque, monte o pedido e envie pelo WhatsApp.', TEMA: '#0A154E', ICONE: '../../multclean/img/logo-multclean.png',
-    OG: 'https://menudigitalbr.github.io/multclean/img/og-multclean-v2.jpg', LOGO: '<img src="../img/logo-multclean.webp" alt="MultClean Distribuidora">', LOGORODAPE: '<div class="ft-logo"><img src="../img/logo-multclean.webp" alt="MultClean Distribuidora"></div>',
-    LOGOAC: '<img src="../../img/logo-multclean.webp" alt="MultClean">', LOGOPN: '<img src="../../img/logo-multclean.webp" alt="MultClean">', CSSVARS: '', CSSAC: '', CSSPN: '' },
-  multseg: { ID: 'multseg', NOME: 'MultSeg', SUB: 'EPIs e Segurança do Trabalho', DESC: 'Luvas, máscaras, toucas, calçados, óculos e sinalização. Busque, monte o pedido e envie pelo WhatsApp.', TEMA: '#1B2433', ICONE: '../img/icone-multseg.svg',
-    OG: 'https://menudigitalbr.github.io/grupomult/img/og-grupomult.jpg', LOGO: '<span class="lgt">Mult<i>Seg</i></span>', LOGORODAPE: '<b>MultSeg</b>',
-    CSSVARS: '--bg:#F5F5F3;--cream:#FAFAF8;--deep:#27344A;--navy:#1B2433;--nrgb:27 36 51;--acc:#F59E0B;--argb:245 158 11;--brgb:245 245 243;--acc-soft:#FEF0D2;--acc-txt:#9A4B00;--acc-claro:#FCD48A;--acc-ink:#1B2433;--line:#27344A1F;--preco:#9A4B00;--ib:#FFD483;--ir-bg:#DDF1FB;--ir-tx:#0A154E',
-    LOGOAC: '<span class="lgt">Mult<i>Seg</i></span>', LOGOPN: '<span class="lgt">Mult<i>Seg</i></span>',
-    CSSAC: '--bg:#F5F5F3;--navy:#1B2433;--deep:#27344A;--cyan:#B45309;--cyan-soft:#FEF0D2;--ink:#1B2433',
-    CSSPN: '--bg:#F5F5F3;--navy:#1B2433;--deep:#27344A;--cyan:#B45309;--cyan-soft:#FEF0D2;--ink:#1B2433;--ib:#FFD483' }
+  multclean: { ID: 'multclean', NOME: 'MultClean', SUB: 'Higiene e limpeza profissional', DESC: 'Limpeza, higiene, descartáveis e manutenção. Busque, monte o pedido e envie pelo WhatsApp.', TEMA: '#243670', ICONE: '../img/icone-multclean.svg',
+    OG: 'https://menudigitalbr.github.io/grupomult/img/og-multclean.jpg', LOGO: '<img src="../img/logo-multclean.svg" alt="MultClean">', LOGORODAPE: '<div class="ft-logo"><img src="../img/logo-multclean.svg" alt="MultClean"></div>',
+    LOGOAC: '<img src="../../img/logo-multclean.svg" alt="MultClean">', LOGOPN: '<img src="../../img/logo-multclean.svg" alt="MultClean">', CSSVARS: '', CSSAC: '', CSSPN: '' },
+  multseg: { ID: 'multseg', NOME: 'MultSeg', SUB: 'Equipamentos de segurança e descartáveis', DESC: 'Luvas, máscaras, toucas, calçados, óculos e sinalização. Busque, monte o pedido e envie pelo WhatsApp.', TEMA: '#243670', ICONE: '../img/icone-multseg.svg',
+    OG: 'https://menudigitalbr.github.io/grupomult/img/og-multseg.jpg', LOGO: '<img src="../img/logo-multseg-curta.svg" alt="MultSeg">', LOGORODAPE: '<div class="ft-logo"><img src="../img/logo-multseg.svg" alt="MultSeg Equipamentos de Segurança e Descartáveis"></div>',
+    CSSVARS: '--bg:#F7F5EE;--cream:#FBFAF5;--brgb:247 245 238;--acc:#ECB122;--argb:236 177 34;--acc-soft:#FCF1D3;--acc-txt:#855800;--acc-claro:#F9DE98;--acc-ink:#243670;--preco:#28378C;--ib:#FAD985;--ir-bg:#DFF3FC;--ir-tx:#243670',
+    LOGOAC: '<img src="../../img/logo-multseg-curta.svg" alt="MultSeg">', LOGOPN: '<img src="../../img/logo-multseg-curta.svg" alt="MultSeg">',
+    CSSAC: '--bg:#F7F5EE;--cyan:#ECB122;--cyan-soft:#FCF1D3', CSSPN: '--bg:#F7F5EE;--cyan:#ECB122;--cyan-soft:#FCF1D3;--ib:#FAD985' }
 };
 const mod = f => fs.readFileSync(path.join(__dirname, 'modelos', f), 'utf8');
 Object.keys(L).forEach(id => {
@@ -27,7 +26,7 @@ Object.keys(L).forEach(id => {
 });
 // painel do grupo: usa o mesmo visual dos painéis das lojas
 {
-  const pn = mod('painel.html'), v = { V, CSSBASE: pn.match(/<style>([\s\S]*?)<\/style>/)[1], FONTES: (pn.match(/<link[^>]+fonts[^>]+>/g) || []).join('\n') };
+  const pn = mod('painel.html'), v = { V, CSSBASE: pn.match(/<style>([\s\S]*?)<\/style>/)[1], FONTES: '<link rel="stylesheet" href="../comum/fontes.css?v=' + V + '">' };
   fs.mkdirSync(path.join(raiz, 'painel'), { recursive: true });
   fs.writeFileSync(path.join(raiz, 'painel/index.html'), mod('grupo-painel.html').replace(/\{\{(\w+)\}\}/g, (z, k) => v[k]));
 }

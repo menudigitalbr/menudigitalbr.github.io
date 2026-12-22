@@ -3,7 +3,7 @@ window.CARDAPIO = {
   id: 'multclean',
   sigla: 'mc',
   nome: 'MultClean',
-  subtitulo: 'Distribuidora de Limpeza',
+  subtitulo: 'Higiene e limpeza profissional',
   whatsapp: '5562995641055',
   whatsappFormatado: '(62) 99564-1055',
   saudacao: 'Olá, equipe {loja}! Segue meu pedido feito pelo catálogo digital:',
@@ -11,7 +11,7 @@ window.CARDAPIO = {
   abertura: {
     palavra: 'LIMPEZA',
     titulo: 'O que falta repor hoje?',
-    texto: 'Mais de {itens} itens de limpeza, higiene, descartáveis e manutenção para empresas, condomínios e casas.',
+    texto: 'Mais de {itens} itens de limpeza, higiene, descartáveis e manutenção para empresas, condomínios e casas. Há mais de 20 anos no mercado.',
     busca: 'Detergente, papel toalha, código…',
     fotos: ['../img/balde-mop-360.webp', '../img/espuma-limpadora-azulim.webp', '../img/papel-higienico-rolao-start.webp']
   },
@@ -28,11 +28,12 @@ window.CARDAPIO = {
       { id: 'lavanderia', nome: 'Lavanderia', icone: 'galao', texto: 'Roupas, enxoval e uniformes', tipos: ['sabao-po', 'sabao-liquido', 'amaciante', 'tira-manchas', 'agua-sanitaria', 'sabao-barra', 'banheiro-casa', 'balde'] }
     ]
   },
+  redes: { mapa: 'https://maps.app.goo.gl/sm2DLDWBHyM3xEjUA', instagram: 'https://www.instagram.com/multcleandistribuidora/', facebook: 'https://www.facebook.com/muItcleandistribuidora/', email: 'multclean@hotmail.com' },
   exemploLista: ['10 detergente neutro 5L', '4 fardos papel toalha interfolhado', 'desinfetante lavanda 5L - 6', '2 saco de lixo 100L preto', '3 cx luva nitrílica M', '5 pano microfibra azul'],
   irma: { id: 'multseg', nome: 'MultSeg', url: '../multseg/', titulo: 'Precisa de luvas ou EPIs?', texto: 'Luvas, máscaras, toucas, botas e sinalização estão na MultSeg, do mesmo grupo.' },
   infos: [
     ['Atendimento', 'Segunda a sexta, das 08:00 às 18:00. Sábado, das 08:00 às 12:00. Domingo fechado.'],
-    ['Entrega e retirada', 'Retirada no balcão em até 2 horas úteis ou entrega programada na região. Entrega grátis acima de R$ 400,00.'],
+    ['Entrega e retirada', 'Retirada na Rua João Mariano da Silva, Qd. 33, Lt. 7, Jundiaí, Anápolis, em até 2 horas úteis ou entrega programada em Anápolis e região. Entrega grátis acima de R$ 400,00.'],
     ['Pagamento', 'Pix, cartão na entrega ou retirada, dinheiro com troco ou boleto a prazo (sujeito a aprovação).'],
     ['Pedido no WhatsApp', 'O resumo com itens, códigos e quantidades vai direto para (62) 99564-1055.']
   ],
@@ -48,17 +49,17 @@ window.CARDAPIO = {
     pausada: false,
     avisoPausa: '',
     dicaCupom: 'Cupons de teste: BEMVINDO10 (10% acima de R$ 200) ou CLEAN25 (R$ 25 acima de R$ 350).',
-    empresa: { nome: 'MultClean Distribuidora', cnpj: '', endereco: 'Goiânia / GO · WhatsApp (62) 99564-1055' },
-    pix: { chave: '62995641055', nome: 'MULTCLEAN DISTRIBUIDORA', cidade: 'GOIANIA' },      // ilustrativo até a loja passar a chave oficial
+    empresa: { nome: 'MultClean Distribuidora', cnpj: '', endereco: 'Rua João Mariano da Silva, Qd. 33, Lt. 7, Jundiaí, Anápolis/GO · WhatsApp (62) 99564-1055' },
+    pix: { chave: '62995641055', nome: 'MULTCLEAN DISTRIBUIDORA', cidade: 'ANAPOLIS' },      // ilustrativo até a loja passar a chave oficial
     horario: {
       dias: [1, 2, 3, 4, 5, 6], abre: '08:00', fecha: '18:00',
       porDia: { 1: ['08:00', '18:00'], 2: ['08:00', '18:00'], 3: ['08:00', '18:00'], 4: ['08:00', '18:00'], 5: ['08:00', '18:00'], 6: ['08:00', '12:00'] },
       intervalo: 30, preparoMin: 60, diasParaFrente: 10, fechado: ['12-25', '01-01']
     },
-    retirada: { tempo: 'Pronto em ~2h úteis', endereco: 'Balcão da MultClean (consulte o endereço no WhatsApp (62) 99564-1055)' },
+    retirada: { tempo: 'Pronto em ~2h úteis', endereco: 'Rua João Mariano da Silva, Qd. 33, Lt. 7, JK Nova Capital, Jundiaí, Anápolis/GO, 75114-300' },
     entrega: {
       tempo: 'Entrega em até 24h úteis', minimo: 80, gratisAcima: 400,
-      bairros: [['Setor Bueno', 15], ['Setor Marista', 15], ['Setor Oeste', 15], ['Setor Central', 15], ['Setor Pedro Ludovico', 18], ['Jardim Goiás', 18], ['Jardim América', 18], ['Setor Campinas', 20], ['Setor Coimbra', 18], ['Alphaville Flamboyant', 28], ['Aparecida de Goiânia (região)', 30], ['Outro bairro / a combinar', 25]]
+      bairros: [['Jundiaí', 10], ['Centro', 10], ['Cidade Jardim', 12], ['Maracanã', 12], ['Bairro de Lourdes', 15], ['Vila Jaiara', 18], ['Recanto do Sol', 18], ['DAIA', 25], ['Outro bairro / a combinar', 20]]      // valores de exemplo até a loja informar
     },
     cupons: [
       { codigo: 'BEMVINDO10', tipo: 'pct', valor: 10, minimo: 200, texto: '10% de desconto' },

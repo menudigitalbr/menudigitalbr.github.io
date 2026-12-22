@@ -4,26 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0A154E">
+<meta name="theme-color" content="#243670">
 <!-- Página gerada por ferramentas/montar-paginas.js. Mudar em ferramentas/modelos/grupo-painel.html. -->
 <title>Painel · Grupo Mult</title>
-<link rel="icon" href="../../multclean/img/logo-multclean.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../img/icone-grupomult.svg">
+<link rel="stylesheet" href="../comum/fontes.css?v=3">
 <style>
 :root{
   color-scheme:light;
   --bg:#F4F7FA;
   --card:#FFFFFF;
-  --navy:#0A154E;
-  --deep:#0D1E78;
-  --cyan:#009FE3;
-  --cyan-soft:#E3F4FC;
+  --navy:#243670;
+  --deep:#28378C;
+  --cyan:#1DA8E1;
+  --cyan-soft:#E2F4FC;
   --ink:#142038;
   --muted:#4E5E7A;
-  --line:#0D1E781F;
-  --line-strong:#0D1E7838;
+  --line:#24367024;
+  --line-strong:#24367040;
   --ok:#167A4B;
   --ok-soft:#DCF2E7;
   --warn:#B42318;
@@ -32,8 +30,8 @@
   --amber-soft:#FEF3C7;
   --blue-soft:#DBEAFE;
   --blue:#1E3A8A;
-  --font-display:"Plus Jakarta Sans",Inter,system-ui,sans-serif;
-  --font-body:Inter,system-ui,-apple-system,sans-serif;
+  --font-display:"Google Sans",system-ui,sans-serif;
+  --font-body:"Google Sans",system-ui,-apple-system,sans-serif;
   --shadow-sm:0 2px 8px rgba(10,21,78,.04);
   --shadow:0 6px 20px rgba(10,21,78,.06);
   --shadow-lg:0 20px 60px rgba(10,21,78,.28);
@@ -443,11 +441,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../comum/painel.css?v=1">
+<link rel="stylesheet" href="../comum/painel.css?v=3">
 </head>
 <body>
 <header class="top"><div class="hin">
-  <a class="brand" href="../"><span class="brand-pill"><span class="lgt" style="color:#0A154E">Grupo Mult</span></span>
+  <a class="brand" href="../"><span class="brand-pill"><img src="../img/logo-grupomult.svg" alt="Grupo Mult"></span>
     <span class="brand-txt"><span class="brand-meta"><span class="mode-pill">Prévia · sem senha</span></span></span></a>
   <nav class="tsw" aria-label="Trocar de painel"><a href="#" aria-current="page">Grupo</a><a href="../multclean/painel/">MultClean<i class="tbd" id="tbd-multclean" hidden></i></a><a href="../multseg/painel/">MultSeg<i class="tbd" id="tbd-multseg" hidden></i></a></nav>
   <div class="hact"><a class="hbtn pri" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg><span>Ver site do grupo</span></a></div>
@@ -456,8 +454,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   <div class="sec-head"><div><h1 style="margin:0;font:800 26px/1.2 var(--font-display);color:var(--deep)">As duas lojas hoje</h1><p id="sub" style="margin:4px 0 0;color:var(--muted)"></p></div></div>
   <div class="gp" id="gp"></div>
 </main>
-<script src="../comum/motor.js?v=1"></script>
-<script src="../comum/dados.js?v=1"></script>
+<script src="../comum/motor.js?v=3"></script>
+<script src="../comum/dados.js?v=3"></script>
 <script>
 (function () {
   'use strict';
@@ -472,7 +470,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     $('gp').innerHTML = DADOS.LOJAS.map(l => {
       const o = ped(l), pre = o.filter(x => x.status === 'pre_venda'), at = o.filter(x => ['novo', 'preparo', 'pronto', 'saiu'].includes(x.status)), hj = new Date().toDateString(), v = o.filter(x => x.status !== 'cancelado' && x.status !== 'pre_venda' && new Date(x.criado_em).toDateString() === hj), p = '../' + l + '/painel/';
       tot += pre.length; const b = $('tbd-' + l); b.hidden = !pre.length; b.textContent = pre.length;
-      return `<section class="gl" data-l="${l}"><div class="gl-h"><h2>${NOME[l]}</h2><a class="btn sm" href="${p}">Abrir painel</a></div>
+      return `<section class="gl" data-l="${l}"><div class="gl-h"><h2><img src="../img/logo-${l === 'multseg' ? 'multseg-curta' : l}.svg" alt="${NOME[l]}"></h2><a class="btn sm" href="${p}">Abrir painel</a></div>
       <div class="gl-n"><a href="${p}#prevendas"${pre.length ? ' class="q"' : ''}><b>${pre.length}</b><span>Pré-vendas esperando</span></a><a href="${p}#pedidos"><b>${at.length}</b><span>Pedidos em andamento</span></a><a href="${p}#resumo"><b>${brl(v.reduce((s, x) => s + Number(x.total || 0), 0))}</b><span>Aprovado hoje</span></a><a href="${p}#catalogo"><b>${semPreco[l] == null ? '…' : semPreco[l]}</b><span>Produtos sem preço</span></a></div>
       <div class="gl-p">${pre.sort((a, b) => new Date(a.criado_em) - new Date(b.criado_em)).slice(0, 6).map(x => `<a href="${p}#prevendas"><b>Nº ${esc(x.numero)} · ${esc(x.nome)}</b><em>${x.valor_pendente ? 'a confirmar' : brl(x.total)}</em><small>${quando(x.criado_em)} · ${(x.itens || []).length} produto(s) · ${x.tipo === 'entrega' ? 'entrega' : 'retirada'}</small></a>`).join('') || '<p>Nenhuma pré-venda esperando.</p>'}${pre.length > 6 ? `<p>E mais ${pre.length - 6}.</p>` : ''}</div></section>`;
     }).join('');

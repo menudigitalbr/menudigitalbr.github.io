@@ -6,20 +6,19 @@
 <!-- Página gerada por ferramentas/montar-paginas.js. Mudar em ferramentas/modelos/acompanhar.html. -->
 <title>Acompanhar pedido · MultClean</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0A154E">
-<link rel="icon" href="../../../multclean/img/logo-multclean.png">
-<script src="../config.js?v=1"></script>
-<script src="../../comum/qrcode.js?v=1"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#243670">
+<link rel="icon" href="../../img/icone-multclean.svg">
+<script src="../config.js?v=3"></script>
+<script src="../../comum/qrcode.js?v=3"></script>
+<link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../comum/fontes.css?v=3">
 <style>
 :root{
-  --bg:#F4F7FA;--card:#FFFFFF;--navy:#0A154E;--deep:#0D1E78;--cyan:#009FE3;--cyan-soft:#E3F4FC;
-  --ink:#142038;--muted:#4E5E7A;--line:#0D1E781F;--ok:#167A4B;--ok-soft:#DCF2E7;
+  --bg:#F1F7FB;--card:#FFFFFF;--navy:#243670;--deep:#28378C;--cyan:#1DA8E1;--cyan-soft:#E2F4FC;
+  --ink:#1A2444;--muted:#515D7C;--line:#24367024;--ok:#167A4B;--ok-soft:#DCF2E7;
   --warn:#B42318;--warn-soft:#FEE4E2;--amber:#F5B700;
-  --font-display:"Plus Jakarta Sans",Inter,system-ui,sans-serif;
-  --font-body:Inter,system-ui,-apple-system,sans-serif;
+  --font-display:"Google Sans",system-ui,sans-serif;
+  --font-body:"Google Sans",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
 @media (hover:none) and (pointer:coarse){input,select,textarea{font-size:16px!important}}
@@ -105,14 +104,14 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
 .pick a:hover{border-color:var(--cyan)}
 .empty{text-align:center;color:var(--muted);padding:18px 0}
 [hidden]{display:none!important}
-.lgt{font:800 25px/1 var(--font-display);letter-spacing:-.04em;color:var(--deep)}.lgt i{font-style:normal;color:#9A4B00}
+.btn,.cprow button{border-radius:999px}[data-loja=multseg] .brand img{height:42px}
 :root{  }
 </style>
 </head>
 <body>
 <header>
   <div class="hin">
-    <a class="brand" href="../"><img src="../../img/logo-multclean.webp" alt="MultClean"></a>
+    <a class="brand" href="../"><img src="../../img/logo-multclean.svg" alt="MultClean"></a>
     <a class="back" href="../">← Catálogo</a>
   </div>
 </header>
@@ -164,7 +163,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
   const asc=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
   function pixPayload(valor,txid){
     const f=(id,v)=>id+pad(v.length)+v,P=LJ.pix||{};
-    const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',P.chave||''))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||CFG.nome).slice(0,25))+f('60',asc(P.cidade||'GOIANIA').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
+    const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',P.chave||''))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||CFG.nome).slice(0,25))+f('60',asc(P.cidade||'ANAPOLIS').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
     return s+crc16(s);
   }
   const STATUS_LBL={pre_venda:'Pré-venda',novo:'Pedido confirmado',preparo:'Em separação',saiu:'Saiu para entrega',pronto:'Pronto para retirada',concluido:'Concluído',cancelado:'Cancelado'};

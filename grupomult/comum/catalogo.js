@@ -280,7 +280,14 @@ function atualizar() { const E = vw.querySelector('[data-lista]'); if (E && E.re
 
 /* ---------- início ---------- */
 document.body.insertAdjacentHTML('beforeend', '<div id="mst" hidden></div>');
-$('pv0').textContent = CFG.aviso; $('me').href = zap('Olá! Estou no catálogo da ' + CFG.nome + ' e procuro um produto.'); $('ptB').textContent = 'Falar com a ' + CFG.nome + ' no WhatsApp';
+{ const R = CFG.redes || {}, I = {
+  mapa: ['Como chegar', R.mapa, '<path d="M12 21s-6.500-6.200-6.500-11.200a6.500 6.500 0 0 1 13 0C18.500 14.800 12 21 12 21Z"/><circle class="f" cx="12" cy="9.800" r="2.300"/>'],
+  instagram: ['Instagram', R.instagram, '<rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.700"/><circle class="f" cx="16.700" cy="7.300" r="1.200"/>'],
+  whatsapp: ['WhatsApp', zap(''), '<path d="M4 20l1.200-4.200A8.300 8.300 0 1 1 8.300 19Z"/><path d="M9 8.700c-.3 3 3 6.300 6.200 6.200l.9-1.700-2.200-1.100-.9 1c-1-.4-1.900-1.300-2.300-2.300l1-.9L10.600 7.800Z" class="f"/>'],
+  facebook: ['Facebook', R.facebook, '<path class="f" d="M13.700 21v-7.600h2.600l.4-3h-3V8.500c0-.9.300-1.500 1.500-1.500h1.600V4.300c-.3 0-1.200-.1-2.300-.1-2.300 0-3.900 1.400-3.900 4v2.200H8v3h2.600V21Z"/>'],
+  email: ['E-mail', R.email && 'mailto:' + R.email, '<rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>'] };
+  $('redes').innerHTML = Object.keys(I).filter(k => I[k][1]).map(k => `<a target="_blank" rel="noopener" href="${esc(I[k][1])}" aria-label="${I[k][0]} da ${esc(CFG.nome)}" title="${I[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[k][2]}</svg></a>`).join(''); }
+$('pv0').textContent = CFG.aviso; $('me').href = zap('Olá! Estou no catálogo da ' + CFG.nome + ' e procuro um produto.'); $('ptB').textContent = 'Falar no WhatsApp';
 (CFG.infos || []).forEach(([h, p]) => { const a = document.createElement('article'); a.innerHTML = `<h3>${esc(h)}</h3><p>${esc(p)}</p>`; $('ig').appendChild(a); });
 (CFG.regras || []).forEach(([h, p]) => { const a = document.createElement('article'); a.innerHTML = `<h3>${esc(h)}</h3><p>${esc(p)}</p>`; $('rg').appendChild(a); });
 const mini = f => { const x = faixa(f); return `<button type="button" class="up" data-f="${f.i}"><span class="mim">${figura(f)}</span><b>${esc(f.n)}</b><span class="upf"><span class="price">${x ? brl(x[0]) : ''}</span><i aria-hidden="true">+</i></span></button>`; };

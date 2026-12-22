@@ -1,18 +1,18 @@
 /* Grupo Mult · base visual (veio da MultClean aprovada) */
 :root{
   color-scheme:light;
-  /* cores da loja: cada loja troca estas em config.js */
-  --bg:#EEF4F9;--cream:#F4F7FA;--deep:#0D1E78;--navy:#0A154E;--nrgb:10 21 78;--acc:#009FE3;--argb:0 159 227;--brgb:238 244 249;
-  --acc-soft:#E3F4FC;--acc-txt:#0077B6;--acc-claro:#BFE8FB;--ink:#142038;--muted:#4E5E7A;--line:#0D1E781F;
-  --ir-bg:#FFE9C2;--ir-tx:#20293A;
+  /* cores e fontes de grupomult.carrd.co: azul #243670 e #28378C no grupo todo, ciano #1DA8E1 na MultClean e amarelo #ECB122 na MultSeg */
+  --bg:#F1F7FB;--cream:#F8FBFD;--deep:#28378C;--navy:#243670;--nrgb:36 54 112;--acc:#1DA8E1;--argb:29 168 225;--brgb:241 247 251;
+  --acc-soft:#E2F4FC;--acc-txt:#0A6F9E;--acc-claro:#BFE8FA;--ink:#1A2444;--muted:#515D7C;--line:#24367024;
+  --ir-bg:#FBECC4;--ir-tx:#243670;
   --ok:#167A4B;--ok-soft:#DCF2E7;--warn:#B42318;--warn-soft:#FEE4E2;--amber:#F5B700;
-  --font-display:"Plus Jakarta Sans",Inter,system-ui,sans-serif;--font-body:Inter,system-ui,-apple-system,sans-serif;
+  --font-display:"Google Sans",system-ui,-apple-system,sans-serif;--font-body:"Google Sans",system-ui,-apple-system,sans-serif;--font-texto:"Gothic A1","Google Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 var(--font-body);overflow-x:clip;transition:background-color var(--t),color var(--t);-webkit-font-smoothing:antialiased}
-h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:800;line-height:1.05;letter-spacing:-.025em}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:700;line-height:1.1;letter-spacing:-.012em}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .price,.nw{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -65,7 +65,7 @@ footer{background:var(--navy);color:#fff;padding:12px max(16px,6vw) calc(110px +
 footer .wm{display:grid;justify-items:center;gap:10px}
 footer .ft-logo{background:#fff;border-radius:20px;padding:14px 24px;box-shadow:0 16px 36px rgba(0,0,0,.25);display:inline-flex;align-items:center;justify-content:center}
 footer .ft-logo img{height:68px;width:auto;display:block;object-fit:contain}
-footer .wm b{display:block;font:800 clamp(32px,6vw,56px)/1.05 var(--font-display);color:#fff;letter-spacing:-.03em}
+footer .wm b{display:block;font:800 clamp(32px,6vw,56px)/1.05 var(--font-display);color:#fff;letter-spacing:-.015em}
 footer .wm small{display:block;font:700 12px/1 var(--font-body);letter-spacing:.26em;text-transform:uppercase;color:var(--acc-claro)}
 footer .big{font:800 clamp(24px,4vw,42px)/1.12 var(--font-display);max-width:22ch;text-wrap:balance;letter-spacing:-.025em}
 footer .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-size:13.5px;color:rgba(255,255,255,.78)}
@@ -157,7 +157,7 @@ footer .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;fo
 .opts2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt{display:grid;gap:3px;text-align:left;padding:12px 14px;min-height:64px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);align-content:center}
 .opt b{font-size:14.5px;color:var(--deep)}.opt small{font-size:12px;color:var(--muted);line-height:1.25}
-.opt[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc);background:#F0FAFF}
+.opt[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc);background:var(--acc-soft)}
 .opt[aria-pressed=true] b::before{content:"● ";color:var(--acc)}
 .opt[disabled]{opacity:.45;cursor:default}
 .pays{display:grid;gap:8px}
@@ -293,25 +293,23 @@ main{display:block;min-height:60vh}
 .hd{position:sticky;top:0;z-index:45;background:rgb(var(--brgb) / .95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .hd .wrap{display:flex;align-items:center;gap:10px;min-height:var(--hdh);padding-top:8px;padding-bottom:8px}
 .lg{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 11px;min-height:48px;flex:none;text-decoration:none}
-.lg img{height:38px;width:auto;display:block}
-.lgt{font:800 21px/1 var(--font-display);letter-spacing:-.04em;color:var(--navy)}
-.lgt i{font-style:normal;color:var(--acc-txt)}
+.lg img{height:38px;width:auto;display:block}[data-loja=multseg] .lg img{height:34px}
 .hq{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:12px;background:#fff;border:1.5px solid var(--line);color:var(--muted);font-weight:600;font-size:15px;text-align:left;white-space:nowrap;overflow:hidden}
 .hq:hover{border-color:var(--acc)}
 .hq svg,.bq svg{width:20px;height:20px;flex:none;color:var(--acc-txt)}
 .hd .bag{min-height:48px;flex:none}
 .bag b{background:var(--acc);color:var(--acc-ink)}
 @media (max-width:640px){.hq{padding:0;justify-content:center;flex:0 0 48px;margin-left:auto}.hq span{display:none}.hd .bag{padding:0 13px}}
-@media (min-width:641px){.lg img{height:44px}.hq{max-width:620px;margin:0 auto}}
+@media (min-width:641px){.lg img{height:44px}[data-loja=multseg] .lg img{height:40px}.hq{max-width:620px;margin:0 auto}}
 
 /* Aviso de prévia: no fluxo, sem cobrir nada */
 .pv0{margin:0;background:var(--acc-soft);color:var(--ink);font-size:12.5px;line-height:1.35;text-align:center;padding:7px 14px}
 
 /* Abertura */
 .hr{position:relative;overflow:hidden;padding:26px 0 22px}
-.hr .gw{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font:800 min(calc(150vw / var(--n,8)),270px)/.9 var(--font-display);letter-spacing:-.05em;color:var(--deep);opacity:.05;white-space:nowrap;pointer-events:none;user-select:none}
+.hr .gw{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font:800 min(calc(150vw / var(--n,8)),270px)/.9 var(--font-display);letter-spacing:-.025em;color:var(--deep);opacity:.05;white-space:nowrap;pointer-events:none;user-select:none}
 .hr .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:4px 12px;align-items:center}
-.hr h1{font-size:clamp(29px,8vw,60px);color:var(--deep);letter-spacing:-.035em;text-wrap:balance}
+.hr h1{font-size:clamp(29px,8vw,60px);color:var(--deep);letter-spacing:-.018em;text-wrap:balance}
 .hr .sb{margin:10px 0 0;color:var(--muted);font-size:clamp(14.5px,1.4vw,17px);max-width:44ch}
 .hr .fx{position:relative;aspect-ratio:1/1;align-self:center}
 .hr .fx img{position:absolute;object-fit:contain;filter:drop-shadow(0 16px 18px rgb(var(--nrgb) / .2))}
@@ -584,3 +582,19 @@ main{display:block;min-height:60vh}
 @media (min-width:900px){.bar{left:auto;right:22px;transform:translateY(130%);width:380px}.bar.on{transform:none}}
 footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 :root[data-loja=multseg] .gsw a[aria-current]{color:var(--navy)}
+
+/* ================= Identidade do Grupo Mult ================= */
+/* botões principais em pílula, como no site do grupo */
+.bag,.go,.send,.add,.bar button,.btn1,.tdo,.pitch .pbtn,.cprow button,.bq em{border-radius:999px}
+.go,.send,.add,.bar button,.btn1,.tdo,.pitch .pbtn{letter-spacing:.02em}
+.gsw,.gsw a{border-radius:999px}
+.hr .sb,.infos p,.rules p,.pitch p,.sh p,.pv0{font-family:var(--font-texto)}
+.gr .gh{display:inline-flex;align-items:center;padding:0}.gr .gh img{height:30px;width:auto;display:block}
+/* contatos da loja: círculos vazados, mesma ordem do site do grupo */
+.redes{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.redes a{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:2px solid var(--acc);color:var(--acc);transition:background-color .2s,color .2s}
+.redes a:hover{background:var(--acc);color:var(--navy)}
+.redes svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.redes svg .f{fill:currentColor;stroke:none}
+[data-loja=multseg] footer .wm small{display:none}
+.pitch .pbtn{letter-spacing:0;font-size:15px;padding:10px 18px}

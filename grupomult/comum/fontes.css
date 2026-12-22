@@ -1,0 +1,4 @@
+/* Fontes da identidade do Grupo Mult (as mesmas de grupomult.carrd.co). Títulos e botões: Google Sans. Textos corridos: Gothic A1. */
+@font-face{font-family:"Google Sans";src:url(fontes/google-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Gothic A1";src:url(fontes/gothic-a1-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Gothic A1";src:url(fontes/gothic-a1-700.woff2) format("woff2");font-weight:700;font-display:swap}

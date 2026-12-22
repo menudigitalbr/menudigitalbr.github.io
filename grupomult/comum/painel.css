@@ -1,10 +1,10 @@
 /* Grupo Mult · acréscimos do painel: troca de loja e catálogo com muitos produtos */
-.brand-pill .lgt{font:800 23px/1.6 var(--font-display);letter-spacing:-.04em;color:#1B2433}.brand-pill .lgt i{font-style:normal;color:#9A4B00}
+.brand-pill img{height:38px!important}[data-loja=multseg] .brand-pill img{height:34px!important}
 .tsw{display:flex;gap:3px;padding:4px;border-radius:13px;background:rgba(255,255,255,.13);margin:0 auto}
 .tsw a{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 17px;border-radius:10px;color:#fff;font-weight:700;font-size:14px;text-decoration:none}
 .tsw a:hover{background:rgba(255,255,255,.14)}
 .tsw a[aria-current]{background:#fff;color:var(--navy)}
-.tbd{font-style:normal;display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:8px;background:#F5B700;color:#142038;font-size:12px;font-weight:800}
+.tbd{font-style:normal;display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:8px;background:#ECB122;color:#1A2444;font-size:12px;font-weight:800}
 .tbd[hidden]{display:none}
 @media (max-width:760px){
   .tsw{order:3;width:100%;margin:0}.tsw a{flex:1;padding:0 8px}
@@ -62,9 +62,9 @@
 .im-d td:last-child{text-align:right;white-space:nowrap;font-weight:700}
 .gp{display:grid;gap:14px}@media (min-width:860px){.gp{grid-template-columns:1fr 1fr}}
 .gl{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;display:grid;align-content:start}
-.gl-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;color:#fff;background:#0A154E}.gl[data-l=multseg] .gl-h{background:#1B2433}
-.gl-h h2{margin:0;font:800 21px/1.2 var(--font-display);color:#fff}
-.gl-h .btn{border-color:transparent}
+.gl-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#fff;border-bottom:3px solid #1DA8E1}.gl[data-l=multseg] .gl-h{border-color:#ECB122}
+.gl-h h2{margin:0;display:flex}.gl-h h2 img{height:44px;width:auto;display:block}
+.gl-h .btn{background:var(--navy);border-color:var(--navy);color:#fff}
 .gl-n{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
 .gl-n a{display:grid;gap:3px;padding:13px 14px;background:var(--card);color:inherit;text-decoration:none}.gl-n a:hover{background:var(--bg)}
 .gl-n b{font:800 23px/1.1 var(--font-display);font-variant-numeric:tabular-nums}.gl-n .q b{color:#B45309}.gl-n span{font-size:12.5px;color:var(--muted);font-weight:600}
@@ -73,3 +73,7 @@
 .gl-p a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.gl-p a:last-of-type{border:0}
 .gl-p a:hover b{text-decoration:underline}.gl-p b{font-size:14.5px;overflow-wrap:anywhere}.gl-p small{color:var(--muted);font-size:12.5px;grid-column:1/-1}.gl-p em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
 .gl-p p{margin:10px 0 0;color:var(--muted);font-size:14px}
+
+.btn,.hbtn,.chip,.tsw,.tsw a{border-radius:999px}
+.hbtn.pri,.hbtn.pri:hover{background:#fff;border-color:#fff;color:var(--navy)}
+.btn.cyan{background:var(--navy);border-color:var(--navy);color:#fff}

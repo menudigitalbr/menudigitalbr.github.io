@@ -10,22 +10,21 @@
 <meta property="og:description" content="Escolha a loja, monte o pedido e envie pelo WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://menudigitalbr.github.io/grupomult/img/og-grupomult.jpg">
-<meta name="theme-color" content="#0A154E">
-<link rel="icon" href="img/logo-multclean.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="comum/loja.css">
+<meta name="theme-color" content="#243670">
+<link rel="icon" href="img/icone-grupomult.svg">
+<link rel="preload" href="comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="comum/fontes.css?v=3">
+<link rel="stylesheet" href="comum/loja.css?v=3">
 <style>
-body{background:#EEF2F7}
-.top{background:var(--navy);color:#fff}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
-.top b{font:800 20px/1 var(--font-display);letter-spacing:-.03em}
-.top a{color:#fff;font-weight:700;font-size:14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;opacity:.9}
-.top a:hover{text-decoration:underline;opacity:1}
+body{background:#fff}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:12px}
+.top img{height:54px;width:auto;display:block}
+.top a.fc0{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
+.top a.fc0:hover{background:var(--deep)}
 .ab{padding:34px 0 24px}
-.ab h1{font-size:clamp(32px,6vw,62px);color:var(--deep);letter-spacing:-.04em;max-width:15ch;text-wrap:balance}
-.ab p{margin:12px 0 0;color:var(--muted);font-size:17px;max-width:50ch}
+.ab h1{font-size:clamp(29px,5.4vw,56px);font-weight:400;color:var(--deep);line-height:1.14;letter-spacing:-.015em}.ab h1 b,.ab h1 span{display:block;text-wrap:balance}.ab h1 b{font-weight:700}
+.ab p{font-family:var(--font-texto);margin:14px 0 0;color:var(--muted);font-size:17px;max-width:50ch}
 .bh{position:relative;max-width:720px;margin-top:22px}
 .bh label{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 18px;border-radius:16px;background:#fff;border:2px solid var(--acc);box-shadow:0 12px 30px rgb(var(--nrgb) / .1)}
 .bh svg{width:21px;height:21px;flex:none;color:var(--acc-txt)}
@@ -40,53 +39,60 @@ body{background:#EEF2F7}
 .rh .li0 .ic{width:38px;height:38px;margin:3px}
 .rh .li0 b{font:700 14.5px/1.3 var(--font-body)}.rh .li0 small{display:block;color:var(--muted);font-size:12.5px;font-weight:500}
 .rh .li0 .v{font-weight:800;color:var(--preco);font-size:14px;white-space:nowrap}
-.rh [data-l=multseg]{--ib:#FFD483;--deep:#27344A;--acc-txt:#9A4B00;--preco:#9A4B00}
+.rh [data-l=multseg]{--ib:#FAD985;--acc-txt:#855800;--preco:#28378C}
 @media (min-width:860px){.rh.dois{grid-template-columns:1fr 1fr;align-items:start}.bh.ab1{max-width:none}}
 .lj{display:grid;gap:16px;padding:4px 0 44px}
 @media (min-width:800px){.lj{grid-template-columns:1fr 1fr;gap:22px}.lc .cena span{font-size:calc(min(100vw,1240px) / var(--n) * .92)}}
 .lc{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 10px 28px rgb(var(--nrgb) / .07);transition:transform .22s,box-shadow .22s}
 .lc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgb(var(--nrgb) / .14)}
 .lc .cena{position:relative;aspect-ratio:1.9/1;overflow:hidden;background:var(--c1)}
-.lc .cena span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 calc(min(100vw,1240px) / var(--n) * .72)/1 var(--font-display);letter-spacing:-.05em;color:var(--c2);opacity:.09;white-space:nowrap}
+.lc .cena span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 calc(min(100vw,1240px) / var(--n) * 1.4)/1 var(--font-display);letter-spacing:-.05em;color:var(--c2);opacity:.09;white-space:nowrap}
 .lc .cena img{position:absolute;object-fit:contain;filter:drop-shadow(0 16px 18px rgb(var(--nrgb) / .22));transition:transform .3s}
 .lc:hover .cena img{transform:translateY(-4px)}
 .lc .cena img:nth-of-type(1){left:29%;top:5%;width:42%;height:88%}
 .lc .cena img:nth-of-type(2){left:5%;bottom:6%;width:29%;height:58%}
 .lc .cena img:nth-of-type(3){right:5%;bottom:6%;width:29%;height:58%}
 .lc .tx{display:flex;flex-direction:column;gap:9px;padding:20px 20px 22px;flex:1}
-.lc h2{font-size:clamp(27px,3.4vw,38px);letter-spacing:-.04em;color:var(--c2)}.lc h2 i{font-style:normal;color:var(--c3)}
-.lc p{margin:0;color:var(--muted);font-size:15.5px}
+.lc h2{display:flex;align-items:center;min-height:74px}.lc h2 img{height:74px;width:auto;max-width:100%;display:block}.lc[data-l=multseg] h2 img{height:66px}
+.lc p{font-family:var(--font-texto);margin:0;color:var(--muted);font-size:15.5px}
 .lc .tg0{display:flex;flex-wrap:wrap;gap:6px}
-.lc .tg0 em{font-style:normal;font-weight:700;font-size:13px;padding:5px 11px;border-radius:9px;background:var(--c1);color:var(--c2)}
-.lc .ir0{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--c2);color:#fff;font-weight:700;font-size:16px}
+.lc .tg0 em{font-style:normal;font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px;background:var(--c1);color:var(--c2)}
+.lc .ir0{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:14.5px;letter-spacing:.05em;text-transform:uppercase}
 .lc .qt{font-weight:700;color:var(--c2);font-size:14px}
-.fim{background:var(--navy);color:#fff;padding:30px 0 calc(38px + env(safe-area-inset-bottom));font-size:14.5px}
-.fim .wrap{display:grid;gap:8px}
-.fim p{margin:0;color:rgba(255,255,255,.82);max-width:70ch}
+.fim{display:block;background:var(--navy);color:#fff;padding:36px 0 calc(38px + env(safe-area-inset-bottom));font-size:14.5px;text-align:left}
+.fim .wrap{display:grid;gap:22px}
+.fim .lj2{display:grid;gap:18px}@media (min-width:760px){.fim .wrap{grid-template-columns:auto 1fr;gap:50px;align-items:start}.fim .lj2{grid-template-columns:1fr 1fr;gap:34px}}
+.fim img{height:74px;width:auto;display:block}
+.fim h3{font:700 16px/1.3 var(--font-display);letter-spacing:0;margin:0 0 5px}
+.fim p{font-family:var(--font-texto);margin:0;color:rgba(255,255,255,.84);line-height:1.55}
+.fim a{color:#fff;display:inline-block;padding:5px 0}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>Grupo Mult</b><a target="_blank" rel="noopener" href="https://wa.me/5562995641055?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20do%20Grupo%20Mult.">WhatsApp (62) 99564-1055</a></div></header>
+<header class="top"><div class="wrap"><img src="img/logo-grupomult.svg" alt="Grupo Mult" width="112" height="54"><a class="fc0" target="_blank" rel="noopener" href="https://wa.me/5562991668825?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20do%20Grupo%20Mult.">Fale conosco</a></div></header>
 <p class="pv0">Prévia: produtos e preços ainda serão atualizados pelas lojas. Nada é cobrado aqui.</p>
 <main>
   <section class="ab"><div class="wrap">
-    <h1>Limpeza e segurança para a sua operação</h1>
-    <p>Duas lojas do mesmo grupo. Escolha uma delas ou procure direto o que você precisa.</p>
+    <h1><span>Qualidade que gera confiança,</span> <b>soluções que fazem a diferença.</b></h1>
+    <p>Escolha uma das lojas ou procure direto o que você precisa.</p>
     <div class="bh"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Buscar nas duas lojas" aria-label="Buscar nas duas lojas"></label></div>
     <div class="rh" id="r" hidden aria-live="polite"></div>
   </div></section>
   <div class="wrap"><div class="lj">
-    <a class="lc" href="multclean/" style="--n:9;--c1:#E6F1FA;--c2:#0A154E;--c3:#0077B6"><div class="cena" aria-hidden="true"><span>LIMPEZA</span><img src="img/balde-mop-360.webp" alt=""><img src="img/espuma-limpadora-azulim.webp" alt=""><img src="img/papel-higienico-rolao-start.webp" alt=""></div>
-      <div class="tx"><h2>Mult<i>Clean</i></h2><p>Químicos, papéis, descartáveis, utensílios, máquinas e tudo para limpar e abastecer.</p><div class="tg0"><em>Limpeza</em><em>Papel e higiene</em><em>Descartáveis</em><em>Máquinas</em></div><span class="qt" id="n-multclean">&nbsp;</span><span class="ir0">Entrar na MultClean</span></div></a>
-    <a class="lc" href="multseg/" style="--n:11;--c1:#F3EEE3;--c2:#1B2433;--c3:#9A4B00"><div class="cena" aria-hidden="true"><span>PROTEÇÃO</span><img src="img/luva-latex-top-sanro.webp" alt=""><img src="img/respirador-dobravel-3m.webp" alt=""><img src="img/oculos-virtua-3m.webp" alt=""></div>
-      <div class="tx"><h2>Mult<i>Seg</i></h2><p>Luvas, máscaras, toucas, botas, óculos e sinalização para proteger a equipe.</p><div class="tg0"><em>Luvas</em><em>Máscaras</em><em>Calçados</em><em>Sinalização</em></div><span class="qt" id="n-multseg">&nbsp;</span><span class="ir0">Entrar na MultSeg</span></div></a>
+    <a class="lc" href="multclean/" data-l="multclean" style="--n:9;--c1:#E2F4FC;--c2:#28378C"><div class="cena" aria-hidden="true"><span>LIMPEZA</span><img src="img/balde-mop-360.webp" alt=""><img src="img/espuma-limpadora-azulim.webp" alt=""><img src="img/papel-higienico-rolao-start.webp" alt=""></div>
+      <div class="tx"><h2><img src="img/logo-multclean.svg" alt="MultClean"></h2><p>Químicos, papéis, descartáveis, utensílios, máquinas e tudo para limpar e abastecer.</p><div class="tg0"><em>Limpeza</em><em>Papel e higiene</em><em>Descartáveis</em><em>Máquinas</em></div><span class="qt" id="n-multclean">&nbsp;</span><span class="ir0">Entrar na MultClean</span></div></a>
+    <a class="lc" href="multseg/" data-l="multseg" style="--n:11;--c1:#FCF1D3;--c2:#28378C"><div class="cena" aria-hidden="true"><span>PROTEÇÃO</span><img src="img/luva-latex-top-sanro.webp" alt=""><img src="img/respirador-dobravel-3m.webp" alt=""><img src="img/oculos-virtua-3m.webp" alt=""></div>
+      <div class="tx"><h2><img src="img/logo-multseg.svg" alt="MultSeg Equipamentos de Segurança e Descartáveis"></h2><p>Luvas, máscaras, toucas, botas, óculos e sinalização para proteger a equipe.</p><div class="tg0"><em>Luvas</em><em>Máscaras</em><em>Calçados</em><em>Sinalização</em></div><span class="qt" id="n-multseg">&nbsp;</span><span class="ir0">Entrar na MultSeg</span></div></a>
   </div></div>
 </main>
-<footer class="fim" style="display:block;text-align:left"><div class="wrap"><p>MultClean e MultSeg são empresas do mesmo grupo. Cada loja recebe o próprio pedido, com entrega ou retirada em Goiânia e região.</p><p>Segunda a sexta, das 08:00 às 18:00. Sábado, das 08:00 às 12:00.</p></div></footer>
-<script src="comum/motor.js"></script>
-<script src="comum/busca.js"></script>
-<script src="comum/icones.js"></script>
-<script src="comum/dados.js"></script>
+<footer class="fim"><div class="wrap"><img src="img/logo-grupomult-branca.svg" alt="Grupo Mult" width="154" height="74"><div class="lj2">
+  <div><h3>MultClean Distribuidora</h3><p>Rua João Mariano da Silva, Qd. 33, Lt. 7, Jundiaí, Anápolis/GO<br><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/sm2DLDWBHyM3xEjUA">Como chegar</a> · <a target="_blank" rel="noopener" href="https://wa.me/5562995641055">(62) 99564-1055</a></p></div>
+  <div><h3>MultSeg Equipamentos</h3><p>Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO<br><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/CxpM1811YtSdiE126">Como chegar</a> · <a target="_blank" rel="noopener" href="https://wa.me/556293322415">(62) 99332-2415</a></p></div>
+  <p>Segunda a sexta, das 08:00 às 18:00. Sábado, das 08:00 às 12:00.</p><p>Cada loja recebe o próprio pedido, com entrega ou retirada.</p></div></div></footer>
+<script src="comum/motor.js?v=3"></script>
+<script src="comum/busca.js?v=3"></script>
+<script src="comum/icones.js?v=3"></script>
+<script src="comum/dados.js?v=3"></script>
 <script>
 (async function () {
   const $ = i => document.getElementById(i), M = MOTOR, NOME = { multclean: 'MultClean', multseg: 'MultSeg' };
