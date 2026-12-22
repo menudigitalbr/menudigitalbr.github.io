@@ -8,7 +8,7 @@
 <!-- Página gerada por ferramentas/montar-paginas.js. Mudar em ferramentas/modelos/grupo-painel.html. -->
 <title>Painel · Grupo Mult</title>
 <link rel="icon" href="../img/icone-grupomult.svg">
-<link rel="stylesheet" href="../comum/fontes.css?v=6">
+<link rel="stylesheet" href="../comum/fontes.css?v=7">
 <style>
 :root{
   color-scheme:light;
@@ -441,21 +441,22 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../comum/painel.css?v=6">
+<link rel="stylesheet" href="../comum/painel.css?v=7">
 </head>
 <body>
 <header class="top"><div class="hin">
   <a class="brand" href="../"><span class="brand-pill"><img src="../img/logo-grupomult.svg" alt="Grupo Mult"></span>
     <span class="brand-txt"><span class="brand-meta"><span class="mode-pill">Prévia · sem senha</span></span></span></a>
   <nav class="tsw" aria-label="Trocar de painel"><a href="#" aria-current="page">Grupo</a><a href="../multclean/painel/">MultClean<i class="tbd" id="tbd-multclean" hidden></i></a><a href="../multseg/painel/">MultSeg<i class="tbd" id="tbd-multseg" hidden></i></a></nav>
-  <div class="hact"><a class="hbtn pri" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg><span>Ver site do grupo</span></a></div>
+  <div class="hact"><a class="hbtn pri" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg><span>Ver o site</span></a></div>
 </div></header>
 <main class="main" style="max-width:1320px;margin:0 auto;padding:22px 16px 60px;display:grid;gap:18px">
   <div class="sec-head"><div><h1 style="margin:0;font:800 26px/1.2 var(--font-display);color:var(--deep)">As duas lojas hoje</h1><p id="sub" style="margin:4px 0 0;color:var(--muted)"></p></div></div>
+  <p class="nota">Prévia: aqui só aparecem pedidos feitos <b>neste aparelho</b>. Os pedidos feitos no celular dos clientes chegam pelo WhatsApp.</p>
   <div class="gp" id="gp"></div>
 </main>
-<script src="../comum/motor.js?v=6"></script>
-<script src="../comum/dados.js?v=6"></script>
+<script src="../comum/motor.js?v=7"></script>
+<script src="../comum/dados.js?v=7"></script>
 <script>
 (function () {
   'use strict';
@@ -463,18 +464,18 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const brl = n => Number(n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const ped = l => { try { const a = JSON.parse(localStorage.getItem('gm-' + l + '-pedidos') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
-  const quando = d => { const m = Math.round((Date.now() - new Date(d)) / 6e4); return !(m >= 1) ? 'agora' : m < 60 ? 'há ' + m + ' min' : m < 1440 ? 'há ' + Math.floor(m / 60) + ' h' : 'há ' + Math.floor(m / 1440) + ' dia(s)'; };
+  const quando = d => { const m = Math.round((Date.now() - new Date(d)) / 6e4); return !(m >= 1) ? 'agora' : m < 60 ? 'há ' + m + ' min' : m < 1440 ? 'há ' + Math.floor(m / 60) + ' h' : 'há ' + Math.floor(m / 1440) + (m < 2880 ? ' dia' : ' dias'); };
   const semPreco = {};
   function pintar() {
     let tot = 0;
     $('gp').innerHTML = DADOS.LOJAS.map(l => {
       const o = ped(l), pre = o.filter(x => x.status === 'pre_venda'), at = o.filter(x => ['novo', 'preparo', 'pronto', 'saiu'].includes(x.status)), hj = new Date().toDateString(), v = o.filter(x => x.status !== 'cancelado' && x.status !== 'pre_venda' && new Date(x.criado_em).toDateString() === hj), p = '../' + l + '/painel/';
       tot += pre.length; const b = $('tbd-' + l); b.hidden = !pre.length; b.textContent = pre.length;
-      return `<section class="gl" data-l="${l}"><div class="gl-h"><h2><img src="../img/logo-${l === 'multseg' ? 'multseg-curta' : l}.svg" alt="${NOME[l]}"></h2><a class="btn sm" href="${p}">Abrir painel</a></div>
-      <div class="gl-n"><a href="${p}#prevendas"${pre.length ? ' class="q"' : ''}><b>${pre.length}</b><span>Pré-vendas esperando</span></a><a href="${p}#pedidos"><b>${at.length}</b><span>Pedidos em andamento</span></a><a href="${p}#resumo"><b>${brl(v.reduce((s, x) => s + Number(x.total || 0), 0))}</b><span>Aprovado hoje</span></a><a href="${p}#catalogo"><b>${semPreco[l] == null ? '…' : semPreco[l]}</b><span>Produtos sem preço</span></a></div>
-      <div class="gl-p">${pre.sort((a, b) => new Date(a.criado_em) - new Date(b.criado_em)).slice(0, 6).map(x => `<a href="${p}#prevendas"><b>Nº ${esc(x.numero)} · ${esc(x.nome)}</b><em>${x.valor_pendente ? 'a confirmar' : brl(x.total)}</em><small>${quando(x.criado_em)} · ${(x.itens || []).length} produto(s) · ${x.tipo === 'entrega' ? 'entrega' : 'retirada'}</small></a>`).join('') || '<p>Nenhuma pré-venda esperando.</p>'}${pre.length > 6 ? `<p>E mais ${pre.length - 6}.</p>` : ''}</div></section>`;
+      return `<section class="gl" data-l="${l}"><div class="gl-h"><h2><img src="../img/logo-${l === 'multseg' ? 'multseg-curta' : l}.svg" alt="${NOME[l]}"></h2><a class="btn sm" href="${p}">Abrir ${NOME[l]}</a></div>
+      <div class="gl-n"><a href="${p}#prevendas"${pre.length ? ' class="q"' : ''}><b>${pre.length}</b><span>Pedidos novos</span></a><a href="${p}#pedidos"><b>${at.length}</b><span>Em andamento</span></a><a href="${p}#ajustes/resumo"><b>${brl(v.reduce((s, x) => s + Number(x.total || 0), 0))}</b><span>Vendeu hoje</span></a><a href="${p}#catalogo"><b>${semPreco[l] == null ? '…' : semPreco[l]}</b><span>Produtos sem preço</span></a></div>
+      <div class="gl-p">${pre.sort((a, b) => new Date(a.criado_em) - new Date(b.criado_em)).slice(0, 6).map(x => `<a href="${p}#prevendas"><b>Nº ${esc(x.numero)} · ${esc(x.nome)}</b><em>${x.valor_pendente ? 'falta preço' : brl(x.total)}</em><small>${quando(x.criado_em)} · ${(x.itens || []).length} ${(x.itens || []).length === 1 ? 'produto' : 'produtos'} · ${x.tipo === 'entrega' ? 'entrega' : 'retirada'}</small></a>`).join('') || '<p>Nenhum pedido novo.</p>'}${pre.length > 6 ? `<p>E mais ${pre.length - 6}.</p>` : ''}</div></section>`;
     }).join('');
-    $('sub').textContent = tot ? tot + (tot > 1 ? ' pré-vendas esperam' : ' pré-venda espera') + ' aprovação.' : 'Nenhuma pré-venda esperando aprovação.';
+    $('sub').textContent = tot ? tot + (tot > 1 ? ' pedidos novos esperando' : ' pedido novo esperando') + ' você conferir. Toque em um para abrir.' : 'Nenhum pedido novo agora.';
   }
   pintar();
   DADOS.LOJAS.forEach(l => DADOS.carregar(l).then(f => { semPreco[l] = f.filter(x => x.s.some(s => !(s[1] > 0))).length; pintar(); }).catch(() => { semPreco[l] = '—'; pintar(); }));

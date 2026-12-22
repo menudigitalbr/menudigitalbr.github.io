@@ -8,10 +8,10 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multseg.svg">
-<script src="../config.js?v=6"></script>
-<script src="../../comum/qrcode.js?v=6"></script>
+<script src="../config.js?v=7"></script>
+<script src="../../comum/qrcode.js?v=7"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=6">
+<link rel="stylesheet" href="../../comum/fontes.css?v=7">
 <style>
 :root{
   --bg:#F1F7FB;--card:#FFFFFF;--navy:#243670;--deep:#28378C;--cyan:#1DA8E1;--cyan-soft:#E2F4FC;
@@ -75,6 +75,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
 .cprow input{width:100%;font:13px var(--font-body);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
 .cprow button{min-height:44px;padding:0 16px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;border:0;cursor:pointer;white-space:nowrap}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:12px;font-weight:700;font-size:15px;text-align:center;line-height:1.25;text-decoration:none;border:0;cursor:pointer;padding:10px 16px}
+.btn,.cprow button,.opt,.bolx button{font-family:var(--font-body)}
 .btn.wa{background:var(--ok);color:#fff}
 .btn.sec{background:#fff;color:var(--deep);border:1.5px solid var(--line);margin-top:8px}
 .btn.cyan{background:var(--cyan-soft);color:var(--deep);border:1.5px solid var(--cyan);margin-top:10px}
@@ -102,6 +103,10 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
 .pick a>span:first-child{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
 @media (max-width:440px){.pick a{flex-wrap:wrap;gap:8px 12px}}
 .pick a:hover{border-color:var(--cyan)}
+.btn.nv{background:var(--navy);color:#fff}
+.pxp{margin:14px 0 0;padding:0 0 0 24px;text-align:left;font-size:15px;line-height:1.45}.pxp li{padding:3px 0 3px 4px}.pxp li::marker{font-weight:800;color:var(--deep)}
+.pxq{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}.pxq summary{cursor:pointer;min-height:44px;display:grid;place-items:center;font-weight:700;color:var(--deep);text-decoration:underline;text-underline-offset:3px;list-style:none}.pxq summary::-webkit-details-marker{display:none}.pxq p{margin:0;color:var(--muted);font-size:14px}
+.fora{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;padding:0;border:0}
 .empty{text-align:center;color:var(--muted);padding:18px 0}
 [hidden]{display:none!important}
 .btn,.cprow button{border-radius:999px}[data-loja=multseg] .brand img{height:42px}
@@ -112,13 +117,10 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
 <header>
   <div class="hin">
     <a class="brand" href="../"><img src="../../img/logo-multseg-curta.svg" alt="MultSeg"></a>
-    <a class="back" href="../">← Catálogo</a>
+    <a class="back" href="../">← Voltar para a loja</a>
   </div>
 </header>
 <main>
-  <div class="note-top">
-    <span>Prévia local: este acompanhamento sincroniza com o navegador em tempo real.</span>
-  </div>
   <div id="app"></div>
 </main>
 <script>
@@ -166,13 +168,13 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
     const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',P.chave||''))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||CFG.nome).slice(0,25))+f('60',asc(P.cidade||'ANAPOLIS').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
     return s+crc16(s);
   }
-  const STATUS_LBL={pre_venda:'Pré-venda',novo:'Pedido confirmado',preparo:'Em separação',saiu:'Saiu para entrega',pronto:'Pronto para retirada',concluido:'Concluído',cancelado:'Cancelado'};
+  const STATUS_LBL={pre_venda:'Esperando a loja',novo:'Pedido confirmado',preparo:'Separando',saiu:'Saiu para entrega',pronto:'Pronto para retirada',concluido:'Concluído',cancelado:'Cancelado'};
   const ETAPAS={
-    retirada:[['pre_venda','Pré-venda registrada'],['novo','Pedido confirmado'],['preparo','Em separação'],['pronto','Pronto para retirada'],['concluido','Retirado']],
-    entrega:[['pre_venda','Pré-venda registrada'],['novo','Pedido confirmado'],['preparo','Em separação'],['saiu','Saiu para entrega'],['concluido','Entregue']]
+    retirada:[['pre_venda','Pedido feito'],['novo','Pedido confirmado'],['preparo','Separando os produtos'],['pronto','Pronto para você buscar'],['concluido','Retirado']],
+    entrega:[['pre_venda','Pedido feito'],['novo','Pedido confirmado'],['preparo','Separando os produtos'],['saiu','Saiu para entrega'],['concluido','Entregue']]
   };
   const NAENT=o=>o.pagamento==='dinheiro'||o.pagamento==='cartao_entrega';
-  const etapas=o=>(ETAPAS[o.tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],o.status!=='pre_venda'?'Pré-venda registrada':o.pagamento==='boleto'?'Pré-venda · aguardando aprovação do boleto':NAENT(o)?'Pré-venda · aguardando confirmação da loja':'Pré-venda · aguardando confirmação do pagamento']:x[0]==='novo'&&o.pagamento==='boleto'&&o.faturamento_aprovado?[x[0],'Boleto aprovado']:x);
+  const etapas=o=>(ETAPAS[o.tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],o.status!=='pre_venda'?'Pedido feito':o.valor_pendente?'Esperando a loja avisar o preço que falta':o.pagamento==='boleto'?'Esperando a loja aprovar o boleto':NAENT(o)?'Esperando a loja confirmar':'Esperando a loja confirmar o pagamento']:x[0]==='novo'&&o.pagamento==='boleto'&&o.faturamento_aprovado?[x[0],'Boleto aprovado']:x);
   const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   const hoje12=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
   const addDias=n=>{const d=hoje12();d.setDate(d.getDate()+n);return ymd(d)};
@@ -195,8 +197,8 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
   const payLabel=o=>{
     const l=o.tipo==='entrega'?'na entrega':'na retirada';
     if(o.pagamento==='boleto')return 'Boleto bancário'+(o.boleto?' · '+bolTxt(o.boleto):'')+(o.boleto&&o.boleto.cnpj?' · '+o.boleto.cnpj:'');
-    if(o.pagamento==='pix')return 'Pix (QR Code / copia e cola)';
-    if(o.pagamento==='cartao_online')return 'Cartão pelo catálogo (ilustrativo)';
+    if(o.pagamento==='pix')return 'Pix';
+    if(o.pagamento==='cartao_online')return 'Cartão pela internet (teste)';
     if(o.pagamento==='dinheiro')return 'Dinheiro '+l+(o.troco?' · troco p/ '+brl(o.troco):' · sem troco');
     return 'Cartão '+l;
   };
@@ -208,83 +210,84 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
     if(eb.modo==='dias'){const n=eb.dias;return n>=1&&n<=180&&Number.isInteger(n)?{modo:'dias',dias:n,vencimento:addDias(n)}:null}
     if(!/^\d{4}-\d{2}-\d{2}$/.test(eb.data||''))return null;const n=diasAte(eb.data);return n>=1&&n<=180?{modo:'data',dias:n,vencimento:eb.data}:null;
   }
-  function ebRes(){const c=ebCalc(),r=document.getElementById('bxR');if(!r)return;r.textContent=c?(eb.modo==='dias'?'Vence em '+dBR(c.vencimento):'Prazo: '+c.dias+' dias'):''}
+  function ebRes(){const c=ebCalc(),r=document.getElementById('bxR');if(!r)return;r.textContent=c?(eb.modo==='dias'?'Vence em '+dBR(c.vencimento):'Daqui a '+c.dias+' dias'):''}
   function bolEditHTML(o){
     const B=bolCfg();
-    return `<div class="bolx"><div class="bm"><button type="button" data-ebm="dias" aria-pressed="${eb.modo==='dias'}">Por nº de dias</button><button type="button" data-ebm="data" aria-pressed="${eb.modo==='data'}">Por data de vencimento</button></div>
-      ${eb.modo==='dias'?`<div class="bz">${B.prazos.map(n=>`<button type="button" data-ebd="${n}" aria-pressed="${eb.dias===n}">${n}</button>`).join('')}</div><label for="bxN">Prazo em dias (1 a 180)</label><input class="in" id="bxN" type="number" inputmode="numeric" min="1" max="180" value="${eb.dias||''}">`
-      :`<label for="bxD">Data de vencimento</label><input class="in" id="bxD" type="date" min="${addDias(1)}" max="${addDias(180)}" value="${esc(eb.data)}">`}
+    return `<div class="bolx"><div class="bm"><button type="button" data-ebm="dias" aria-pressed="${eb.modo==='dias'}">Escolher os dias</button><button type="button" data-ebm="data" aria-pressed="${eb.modo==='data'}">Escolher a data</button></div>
+      ${eb.modo==='dias'?`<div class="bz">${B.prazos.map(n=>`<button type="button" data-ebd="${n}" aria-pressed="${eb.dias===n}">${n}</button>`).join('')}</div><label for="bxN">Em quantos dias quer pagar?</label><input class="in" id="bxN" type="number" inputmode="numeric" min="1" max="180" value="${eb.dias||''}">`
+      :`<label for="bxD">Pagar até o dia</label><input class="in" id="bxD" type="date" min="${addDias(1)}" max="${addDias(180)}" value="${esc(eb.data)}">`}
       <p class="br" id="bxR"></p>
-      <label for="bxC">CNPJ/CPF para emissão ${B.exigirCnpj?'(obrigatório)':'(opcional)'}</label><input class="in" id="bxC" inputmode="numeric" maxlength="18" value="${esc(eb.cnpj)}">
-      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Sujeito à análise e aprovação da loja.</p></div>`;
+      <label for="bxC">CNPJ ou CPF para o boleto ${B.exigirCnpj?'(precisa preencher)':'(se quiser)'}</label><input class="in" id="bxC" inputmode="numeric" maxlength="18" value="${esc(eb.cnpj)}">
+      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">A loja precisa aprovar o boleto.</p></div>`;
   }
 
   function render(){
     const orders=readOrders();
     let o=pid?orders.find(x=>x.id===pid):null;
     if(!pid&&orders.length){
-      app.innerHTML=`<div class="card"><h1>Seus pedidos nesta prévia</h1><p class="sub">Selecione um pedido para acompanhar o andamento.</p><div class="pick" style="margin-top:14px">${orders.map(x=>`<a href="?p=${encodeURIComponent(x.id)}"><span><b>Pedido nº ${x.numero}</b><br><small style="color:var(--muted)">${esc(x.nome)} · <span style="white-space:nowrap">${brl(x.total)}</span></small></span><span class="badge st-${esc(x.status)}">${esc(STATUS_LBL[x.status]||x.status)}</span></a>`).join('')}</div></div>`;
+      app.innerHTML=`<div class="card"><h1>Seus pedidos</h1><p class="sub">Toque em um pedido para ver o andamento.</p><div class="pick" style="margin-top:14px">${orders.map(x=>`<a href="?p=${encodeURIComponent(x.id)}"><span><b>Pedido nº ${x.numero}</b><br><small style="color:var(--muted)">${esc(x.nome)} · <span style="white-space:nowrap">${brl(x.total)}</span></small></span><span class="badge st-${esc(x.status)}">${esc(STATUS_LBL[x.status]||x.status)}</span></a>`).join('')}</div></div>`;
       return;
     }
     if(!o){
-      app.innerHTML=`<div class="card empty"><h1>Pedido não encontrado</h1><p class="sub" style="margin:8px 0 16px">Nesta prévia, os pedidos ficam salvos localmente neste navegador. Confira se abriu o link no mesmo aparelho em que fez o pedido, ou faça um pedido pelo catálogo.</p><a class="btn wa" href="../">Ir para o catálogo</a></div>`;
+      app.innerHTML=`<div class="card empty"><h1>Pedido não encontrado</h1><p class="sub" style="margin:8px 0 16px">Abra este link no mesmo celular ou computador em que você fez o pedido. Se não der certo, fale com a loja.</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${encodeURIComponent('Olá! Quero saber do meu pedido.')}">Falar com a loja no WhatsApp</a><a class="btn sec" href="../">Ir para a loja</a></div>`;
       return;
     }
     const steps=etapas(o);
     const idx=steps.findIndex(x=>x[0]===o.status);
     const pix=o.pagamento==='pix'&&o.status==='pre_venda'&&!o.pago&&!o.valor_pendente?pixPayload(o.total,'MC'+o.numero):'';
-    const waText=['Olá, equipe '+LOJA_NOME+'! Estou acompanhando o *'+(o.status==='pre_venda'?'Pré-venda':'Pedido')+' nº '+o.numero+'* ('+brl(o.total)+').','Status atual: '+(STATUS_LBL[o.status]||o.status),'Acompanhar: '+location.href].join('\n');
+    const waText=['Olá, equipe '+LOJA_NOME+'! Quero saber do meu *pedido nº '+o.numero+'* ('+brl(o.total)+').','Situação no site: '+(STATUS_LBL[o.status]||o.status)].join('\n');
     const podeTrocar=PODE.includes(o.status);
 
     app.innerHTML=`
       <section class="card">
         <div class="hd">
           <div>
-            <h1>${o.status==='pre_venda'?'Pré-venda':'Pedido'} nº ${o.numero}</h1>
+            <h1>Pedido nº ${o.numero}</h1>
             <p class="sub">${esc(o.tipo==='entrega'?'Entrega · '+(o.bairro||''):'Retirada na loja')} · ${esc(o.quando_txt||'')}</p>
           </div>
           <span class="badge st-${esc(o.status)}">${esc(STATUS_LBL[o.status]||o.status)}</span>
         </div>
         <h2 style="margin-top:18px">Andamento</h2>
-        <ol class="trk">${o.status==='cancelado'?'<li class="x">Pedido cancelado pela distribuidora</li>':steps.map((s,k)=>`<li class="${k<=idx?'ok':''} ${k===idx?'now':''}">${esc(s[1])}</li>`).join('')}</ol>
-        ${o.status==='pre_venda'?`<p class="sub" style="margin:10px 0 0">${o.pagamento==='boleto'?'Seu pedido segue para separação assim que a loja aprovar o boleto.':NAENT(o)?'Assim que a loja confirmar, o pedido segue para separação. Você paga só '+(o.tipo==='entrega'?'na entrega.':'na retirada.'):'Seu pedido segue para separação assim que a loja confirmar o pagamento.'}</p>`:''}
-        <p class="meta-u">Atualizado às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · atualiza automaticamente quando a loja altera o status.</p>
+        <ol class="trk">${o.status==='cancelado'?'<li class="x">Pedido cancelado pela loja</li>':steps.map((s,k)=>`<li class="${k<=idx?'ok':''} ${k===idx?'now':''}">${esc(s[1])}</li>`).join('')}</ol>
+        ${o.status==='pre_venda'?`<p class="sub" style="margin:10px 0 0">${o.valor_pendente?'A loja vai avisar o preço que falta. Depois você paga.':o.pagamento==='boleto'?'A loja começa a separar assim que aprovar o boleto.':NAENT(o)?'A loja vai confirmar e começar a separar. Você paga só '+(o.tipo==='entrega'?'na entrega.':'na retirada.'):'A loja começa a separar assim que o pagamento cair.'}</p>`:''}
+        <p class="meta-u">Atualizado às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</p>
       </section>
 
+      ${pix?`<section class="card pixbox"><h2>Pague com Pix</h2><p style="font:800 24px var(--font-display);color:var(--deep);margin:4px 0 10px">${brl(o.total)}</p><button type="button" class="btn nv" id="pxCopy">Copiar código Pix</button><ol class="pxp"><li>Toque em “Copiar código Pix”.</li><li>Abra o app do seu banco e escolha <b>Pix copia e cola</b>.</li><li>Cole o código, confira o valor e confirme.</li></ol><details class="pxq"><summary>Pagar usando outro celular</summary><p>Abra o app do banco no outro celular e aponte a câmera para o desenho.</p><div class="qr" id="qrBox"></div></details><input id="pxc" class="fora" readonly tabindex="-1" aria-label="Código Pix" value="${esc(pix)}"><p style="font-size:12px;color:var(--warn);font-weight:600;margin:10px 0 0">Prévia: não pague de verdade.</p></section>`:''}
+
       <section class="card">
-        <h2>Itens do pedido</h2>
+        <h2>O que você pediu</h2>
         <div class="items">${o.itens.map(c=>`<div class="it"><div><b>${c.q}× ${esc(c.nome)}</b>${c.det?`<small>${esc(c.det)}</small>`:''}</div><span>${c.preco==null?'a confirmar':brl(c.preco*c.q)}</span></div>`).join('')}</div>
         <dl class="sum">
           <dt>Subtotal</dt><dd>${brl(o.subtotal)}</dd>
           ${o.desconto>0?`<dt>Desconto${o.cupom?' ('+esc(o.cupom)+')':''}</dt><dd class="neg">− ${brl(o.desconto)}</dd>`:''}
           <dt>${o.tipo==='entrega'?'Entrega ('+esc(o.bairro)+')':'Retirada na loja'}</dt><dd>${o.taxa===0?'Grátis':brl(o.taxa)}</dd>
-          ${o.valor_pendente?'<dt>Itens sem preço no sistema</dt><dd>a confirmar</dd>':''}<dt class="tot">${o.valor_pendente?'Total parcial':'Total'}</dt><dd class="tot">${brl(o.total)}</dd>
+          ${o.valor_pendente?'<dt>Produtos sem preço</dt><dd>a confirmar</dd>':''}<dt class="tot">${o.valor_pendente?'Total parcial':'Total'}</dt><dd class="tot">${brl(o.total)}</dd>
         </dl>
       </section>
 
       <section class="card">
-        <h2>Dados & pagamento</h2>
+        <h2>Seus dados e pagamento</h2>
         <div class="info-grid">
           <div><small>Cliente</small><b>${esc(o.nome)}</b><br>${esc(o.tel_fmt||o.tel)}</div>
-          <div><small>${o.tipo==='entrega'?'Endereço de entrega':'Local de retirada'}</small>${o.tipo==='entrega'?esc(o.endereco)+' — '+esc(o.bairro):esc(RET_END)}</div>
+          <div><small>${o.tipo==='entrega'?'Endereço de entrega':'Onde buscar'}</small>${o.tipo==='entrega'?esc(o.endereco)+' — '+esc(o.bairro):esc(RET_END)}</div>
           <div><small>Pagamento</small><b>${esc(payLabel(o))}</b></div>
-          ${o.obs?`<div><small>Observações</small>${esc(o.obs)}</div>`:''}
+          ${o.obs?`<div><small>Seu recado</small>${esc(o.obs)}</div>`:''}
         </div>
         ${podeTrocar&&!showPayEdit?`<button type="button" class="btn cyan" id="btnTrp">Trocar forma de pagamento</button>`:''}
-        ${podeTrocar&&showPayEdit?`<div id="trpBox"><div class="pays">${[['pix','Pix','QR Code ou copia e cola'],['cartao_online','Cartão pelo catálogo','Ilustrativo nesta prévia'],['cartao_entrega',o.tipo==='entrega'?'Cartão na entrega':'Cartão na retirada','Maquininha de crédito ou débito'],['dinheiro','Dinheiro',o.tipo==='entrega'?'Pago na entrega':'Pago na retirada']].concat(bolCfg().ativo&&!(bolCfg().minimo>0&&o.total<bolCfg().minimo)?[['boleto','Boleto bancário','Prazo em dias ou data de vencimento']]:[]).map(([k,t,s])=>`<button type="button" class="opt" data-p="${k}" aria-pressed="${editPay===k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>${editPay==='dinheiro'?`<input class="in" id="trIn" inputmode="decimal" placeholder="Troco para quanto? (opcional)">`:''}${editPay==='boleto'?bolEditHTML(o):''}<p class="err" id="trErr" hidden></p><button type="button" class="btn wa" style="margin-top:10px" id="btnTrpSave">Confirmar troca</button><button type="button" class="btn sec" id="btnTrpCancel">Cancelar</button></div>`:''}
+        ${podeTrocar&&showPayEdit?`<div id="trpBox"><div class="pays">${[['pix','Pix','Pague agora pelo app do seu banco'],['cartao_online','Cartão pela internet','Ainda não funciona nesta prévia'],['cartao_entrega',o.tipo==='entrega'?'Cartão na entrega':'Cartão na retirada','Na maquininha, crédito ou débito'],['dinheiro','Dinheiro',o.tipo==='entrega'?'Pago na entrega':'Pago na retirada']].concat(bolCfg().ativo&&!(bolCfg().minimo>0&&o.total<bolCfg().minimo)?[['boleto','Boleto bancário','Para pagar depois. A loja precisa aprovar']]:[]).map(([k,t,s])=>`<button type="button" class="opt" data-p="${k}" aria-pressed="${editPay===k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>${editPay==='dinheiro'?`<input class="in" id="trIn" inputmode="decimal" placeholder="Troco para quanto? (se precisar)">`:''}${editPay==='boleto'?bolEditHTML(o):''}<p class="err" id="trErr" hidden></p><button type="button" class="btn wa" style="margin-top:10px" id="btnTrpSave">Trocar para esta</button><button type="button" class="btn sec" id="btnTrpCancel">Deixar como estava</button></div>`:''}
       </section>
 
-      ${pix?`<section class="card pixbox"><h2>Pix copia e cola (prévia)</h2><div class="qr" id="qrBox"></div><p style="font:800 20px var(--font-display);color:var(--deep);margin:4px 0">${brl(o.total)}</p><div class="cprow"><input id="pxc" readonly value="${esc(pix)}"><button type="button" id="pxCopy">Copiar</button></div><p style="font-size:12px;color:var(--warn);font-weight:600;margin:10px 0 0">Chave ilustrativa de prévia: não efetue pagamento real.</p></section>`:''}
 
-      ${o.status==='concluido'?`<section class="card" style="text-align:center"><h2>Avalie seu atendimento</h2>${o.avaliado?`<p class="okmsg">Obrigado! Você avaliou este pedido com ${'★'.repeat(o.nota)} (${o.nota}/5).</p>`:`<div class="stars" id="stBox">${[1,2,3,4,5].map(v=>`<button type="button" data-v="${v}" aria-pressed="${v<=nota}" aria-label="${v} estrela${v>1?'s':''}">★</button>`).join('')}</div><textarea class="in" id="stTxt" rows="2" maxlength="280" placeholder="Conte em poucas palavras (opcional)"></textarea><button type="button" class="btn wa" style="margin-top:10px" id="stSend" ${nota?'':'disabled'}>Enviar avaliação</button>`}</section>`:''}
+      ${o.status==='concluido'?`<section class="card" style="text-align:center"><h2>Como foi seu atendimento?</h2>${o.avaliado?`<p class="okmsg">Obrigado! Você avaliou este pedido com ${'★'.repeat(o.nota)} (${o.nota}/5).</p>`:`<div class="stars" id="stBox">${[1,2,3,4,5].map(v=>`<button type="button" data-v="${v}" aria-pressed="${v<=nota}" aria-label="${v} estrela${v>1?'s':''}">★</button>`).join('')}</div><textarea class="in" id="stTxt" rows="2" maxlength="280" placeholder="Conte em poucas palavras (opcional)"></textarea><button type="button" class="btn wa" style="margin-top:10px" id="stSend" ${nota?'':'disabled'}>Enviar avaliação</button>`}</section>`:''}
 
-      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${encodeURIComponent(waText)}"><span>Falar sobre este pedido no WhatsApp <span style="white-space:nowrap">${esc(PHONE_FMT)}</span></span></a>
+      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${PHONE}?text=${encodeURIComponent(waText)}"><span>Falar com a loja no WhatsApp <span style="white-space:nowrap">${esc(PHONE_FMT)}</span></span></a>
     `;
 
     const qrBox=document.getElementById('qrBox');
     if(qrBox&&pix){try{const q=qrcode(0,'M');q.addData(pix);q.make();qrBox.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){}}
     const pxCopy=document.getElementById('pxCopy');
-    if(pxCopy)pxCopy.onclick=async()=>{const inp=document.getElementById('pxc');try{await navigator.clipboard.writeText(inp.value)}catch(e){inp.select();document.execCommand&&document.execCommand('copy')}pxCopy.textContent='Copiado ✓';setTimeout(()=>pxCopy.textContent='Copiar',1800)};
+    if(pxCopy)pxCopy.onclick=async()=>{const inp=document.getElementById('pxc');try{await navigator.clipboard.writeText(inp.value)}catch(e){inp.select();document.execCommand&&document.execCommand('copy')}pxCopy.textContent='Código copiado ✓ Agora abra o app do banco';setTimeout(()=>pxCopy.textContent='Copiar código Pix de novo',6000)};
     const bt=document.getElementById('btnTrp');
     if(bt)bt.onclick=()=>{showPayEdit=true;editPay=o.pagamento;if(editPay==='boleto'&&!bolCfg().ativo)editPay='';const b=o.boleto;eb={modo:b&&b.modo==='data'?'data':'dias',dias:b&&b.modo!=='data'?b.dias:null,data:b&&b.modo==='data'?b.vencimento:'',cnpj:(b&&b.cnpj)||''};render()};
     document.querySelectorAll('[data-ebm]').forEach(b=>b.onclick=()=>{eb.modo=b.dataset.ebm;render()});
@@ -308,10 +311,10 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
       if(editPay==='boleto'){
         const er=document.getElementById('trErr'),c=ebCalc(),dg=String(eb.cnpj||'').replace(/\D/g,''),B=bolCfg();
         const fail=m=>{er.textContent=m;er.hidden=false};
-        if(!B.ativo||(B.minimo>0&&o.total<B.minimo))return fail('Boleto indisponível para este pedido. Escolha outra forma.');
-        if(!c)return fail(eb.modo==='dias'?'Informe o prazo do boleto (1 a 180 dias).':'Escolha uma data de vencimento válida.');
-        if(B.exigirCnpj&&!dg)return fail('Informe o CNPJ ou CPF para emissão do boleto.');
-        if(dg&&!docOk(dg))return fail('CNPJ/CPF inválido. Confira os números.');
+        if(!B.ativo||(B.minimo>0&&o.total<B.minimo))return fail('Não dá para pagar este pedido com boleto. Escolha outra forma.');
+        if(!c)return fail(eb.modo==='dias'?'Escolha em quantos dias quer pagar o boleto.':'Escolha o dia para pagar o boleto.');
+        if(B.exigirCnpj&&!dg)return fail('Escreva o CNPJ ou CPF para o boleto.');
+        if(dg&&!docOk(dg))return fail('Este CNPJ ou CPF não está certo. Confira os números.');
         bol=Object.assign(c,{cnpj:dg?docFmt(dg):''});
       }
       const all=readOrders(),tgt=all.find(x=>x.id===o.id);

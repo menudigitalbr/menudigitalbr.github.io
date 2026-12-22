@@ -35,15 +35,15 @@ window.CARDAPIO = {
   irma: { id: 'multclean', nome: 'MultClean', url: '../multclean/', titulo: 'E os produtos de limpeza?', texto: 'Químicos, papéis, utensílios e máquinas estão na MultClean, do mesmo grupo.' },
   infos: [
     ['Atendimento', 'Segunda a sexta, das 08:00 às 18:00. Sábado, das 08:00 às 12:00. Domingo fechado.'],
-    ['Entrega e retirada', 'Retirada na Av. São Francisco de Assis, 921, Jundiaí, Anápolis, em até 2 horas úteis ou entrega programada em Anápolis e região. Entrega grátis acima de R$ 100,00.'],
-    ['Pagamento', 'Pix, cartão na entrega ou retirada, dinheiro com troco ou boleto a prazo (sujeito a aprovação).'],
-    ['Pedido no WhatsApp', 'O resumo com itens, códigos e quantidades vai direto para (62) 99332-2415.']
+    ['Entrega e retirada', 'Retirada na Av. São Francisco de Assis, 921, Jundiaí, Anápolis, em cerca de 2 horas, ou entrega em Anápolis e região. Entrega grátis acima de R$ 100,00.'],
+    ['Pagamento', 'Pix, cartão na entrega ou retirada, dinheiro ou boleto para pagar depois (a loja precisa aprovar).'],
+    ['Pedido no WhatsApp', 'Seu pedido chega pronto no WhatsApp da loja: (62) 99332-2415.']
   ],
   regras: [
     ['Preços em atualização', 'Os preços desta prévia vêm do cadastro atual da loja e ainda serão conferidos. O valor final é confirmado pela equipe.'],
     ['Itens sem preço', 'Produtos com “preço a confirmar” entram no pedido normalmente. A loja informa o valor antes de cobrar.'],
     ['Pedido mínimo para entrega', 'Entrega a partir de R$ 80,00. Retirada no balcão sem mínimo.'],
-    ['Boleto a prazo', 'Escolha 7, 14, 21, 28 ou 30 dias, ou uma data de vencimento. O boleto é enviado depois da aprovação.'],
+    ['Boleto para pagar depois', 'Escolha em quantos dias quer pagar. A loja aprova e envia o boleto para você.'],
     ['Uma empresa, um pedido', 'MultClean e MultSeg são do mesmo grupo, mas cada uma recebe o próprio pedido.'],
     ['Pedidos nesta prévia', 'Os pedidos de teste ficam salvos só neste aparelho.']
   ],
@@ -58,9 +58,9 @@ window.CARDAPIO = {
       porDia: { 1: ['08:00', '18:00'], 2: ['08:00', '18:00'], 3: ['08:00', '18:00'], 4: ['08:00', '18:00'], 5: ['08:00', '18:00'], 6: ['08:00', '12:00'] },
       intervalo: 30, preparoMin: 60, diasParaFrente: 10, fechado: ['12-25', '01-01']
     },
-    retirada: { tempo: 'Pronto em ~2h úteis', endereco: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO, 75110-815' },
+    retirada: { tempo: 'Pronto em cerca de 2 horas', endereco: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO, 75110-815' },
     entrega: {
-      tempo: 'Entrega em até 24h úteis', minimo: 80, gratisAcima: 100,
+      tempo: 'Chega até o próximo dia útil', minimo: 80, gratisAcima: 100,
       bairros: [['Jundiaí', 10], ['Centro', 10], ['Cidade Jardim', 12], ['Maracanã', 12], ['Bairro de Lourdes', 15], ['Vila Jaiara', 18], ['Recanto do Sol', 18], ['DAIA', 25], ['Outro bairro / a combinar', 20]]      // valores de exemplo até a loja informar
     },
     cupons: [

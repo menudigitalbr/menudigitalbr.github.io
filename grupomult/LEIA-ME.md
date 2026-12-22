@@ -38,9 +38,16 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 
 ## Onde mexer
 
-- Explicação que aparece na janela do produto: `comum/descricoes.js` (texto por tipo) ou, para um produto só, painel > Catálogo > Explicação para o cliente.
+- Explicação que aparece na janela do produto: `comum/descricoes.js` (texto por tipo) ou, para um produto só, painel > Produtos > Explicação para o cliente.
 
 - Corredores, tipos e regras de separação: `comum/motor.js`. O campo `loja` do corredor decide em qual empresa ele aparece.
 - Visual das lojas: `comum/loja.css` e `ferramentas/modelos/`. Depois de mudar um modelo: `node ferramentas/montar-paginas.js 2` (aumentar o número a cada publicação).
 - Fotos: pôr em `fotos/` com o código do Saurus ou de barras no nome e rodar `node ferramentas/fotos.js`.
 - Pedidos: cada loja guarda os seus (`gm-multclean-*` e `gm-multseg-*`). Cada item leva o ID do Saurus, o código de barras e a unidade, prontos para a integração.
+
+## Painel (pensado para quem nunca usou um sistema)
+- Cinco partes: Novos pedidos, Em andamento, Produtos, Histórico e Ajustes. Em Ajustes, cada assunto abre em uma tela só dele.
+- Cada pedido mostra um "Agora" com o que fazer e **um** botão verde. O resto fica em "Mais opções". Todo passo tem "Desfazer".
+- Ações que não dá para desfazer passam por `pergunta()` (cancelar, trocar a chave Pix, apagar pedidos).
+- Os textos da tela mudaram, os nomes internos não: status (`pre_venda`, `novo`, `preparo`...) e as colunas da planilha do Saurus (`STATUS_ERP`, `PAY_ERP`) continuam iguais por causa da integração.
+- No pedido do cliente, "enviado" só aparece depois que a pessoa confirma que tocou em enviar no WhatsApp.

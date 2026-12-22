@@ -661,3 +661,39 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
   .cmo b{font-size:13.5px}.cmo span{display:none}
 }
 .cktop .x{width:52px;height:46px;display:grid;place-items:center;align-content:center;line-height:1}.cktop .x small{font-size:11px;font-weight:700;margin-top:2px}
+/* ===== pedido passo a passo (auditoria para quem nunca comprou pela internet) ===== */
+.steps li{text-transform:none;letter-spacing:0;font-size:13px}
+.pane label{font-size:14.5px;margin:14px 0 6px}.pane label small{font-weight:400;color:var(--muted)}
+.hint,.fine,.sendh{font-size:13.5px}.sum{font-size:15.5px}.err{font-size:15px}.box{font-size:14.5px}
+.line .t{font-size:15.5px}.line .s{font-size:14.5px;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+.line .qty button{min-width:42px;height:44px}.line .qty button:disabled{opacity:.3}
+.tir{min-height:40px;padding:0 4px;font-weight:700;color:var(--warn);text-decoration:underline;text-underline-offset:3px}
+.cup summary,.pxq summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--deep);text-decoration:underline;text-underline-offset:3px;list-style:none}
+.cup summary::-webkit-details-marker,.pxq summary::-webkit-details-marker{display:none}
+.pgt{margin:4px 0 10px;font:700 19px/1.25 var(--font-display);color:var(--deep)}
+#go1,#go2,#fin{position:sticky;bottom:-10px;z-index:3;min-height:58px;font-size:17px;box-shadow:0 0 0 10px var(--cream),0 26px 0 12px var(--cream),0 -12px 18px 8px var(--cream)}
+.go:disabled{opacity:1;background:#C9D0E0;color:#46506E}
+.pane .ruim{border-color:var(--warn)!important;background:#FFF5F4!important;box-shadow:0 0 0 3px rgb(180 35 24 / .14)}
+.ef{margin:6px 0 0;font-weight:700;font-size:15px;line-height:1.35;color:var(--warn)}.ef::before{content:"↑ "}
+.empty .btn1{margin:10px auto 0}.empty p{margin:4px 0}
+.dn{font-size:clamp(23px,6vw,28px)!important}.ds{font-size:15.5px!important}
+.pzz{margin:14px 0 0;padding:16px;border-radius:18px;background:#fff;border:2px solid var(--navy);text-align:left}
+.pzz[hidden]{display:none}
+.pzt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:11px;align-items:center;margin:0;font:700 18px/1.25 var(--font-display);color:var(--deep)}
+.pzt i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-size:16px}
+.pzz .send,.pzz .go{min-height:58px;font-size:17px;margin-top:14px}
+.pzs{margin:12px 0 0;font-weight:700;font-size:16px;color:var(--deep)}.pzs[hidden],.pzz .go[hidden]{display:none}
+.pzz.feito{border:1px solid var(--line);background:var(--ok-soft)}.pzz.feito .pzt i{background:var(--ok)}.pzz.meio .send{background:#fff;color:var(--deep);border:1.5px solid var(--navy);margin-top:10px}
+.pzz.feito .send{background:#fff;color:var(--ok);border:1.5px solid var(--ok);min-height:46px;font-size:15px}
+.pzz .pv{margin:10px 0 0 45px;font-size:25px}
+.pxp{margin:14px 0 0;padding:0 0 0 24px;font-size:15.5px;line-height:1.45}.pxp li{padding:4px 0 4px 4px}.pxp li::marker{font-weight:800;color:var(--deep)}
+.pxq{margin-top:10px;border-top:1px solid var(--line)}.pxq p{margin:0;color:var(--muted);font-size:14.5px}
+#pxc,#lkI{position:absolute;opacity:0;pointer-events:none;width:1px!important;height:1px;min-height:0;padding:0;border:0}
+.lkb{border:1px solid var(--line)}.lkb .lka{width:100%;font-size:15px;min-height:50px;border-radius:999px;background:#fff}
+.trk li{font-size:15.5px}
+.ajd{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:36;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;border-radius:999px;background:var(--ok);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;box-shadow:0 8px 22px rgb(var(--nrgb) / .3);transition:bottom .3s}
+.ajd.off{opacity:0;visibility:hidden;pointer-events:none}
+.ajl{margin:-8px 0 22px;font-size:15px;color:var(--muted);text-align:center}.ajl a{display:inline-block;padding:8px 0;color:var(--acc-txt);font-weight:700}
+.ajd svg{width:23px;height:23px}
+@media (max-width:899px){body:has(.bar.on) .ajd{bottom:calc(84px + env(safe-area-inset-bottom))}}
+body:has(.sheet.on) .ajd,body:has(#pd.on) .ajd{display:none}
