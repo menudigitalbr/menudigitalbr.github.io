@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-loja="multclean">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Página gerada por ferramentas/montar-paginas.js a partir de ferramentas/modelos/loja.html. Mudar no modelo, não aqui. -->
+<title>MultClean · Catálogo digital</title>
+<meta name="description" content="Limpeza, higiene, descartáveis e manutenção. Busque, monte o pedido e envie pelo WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="MultClean · Catálogo digital">
+<meta property="og:description" content="Limpeza, higiene, descartáveis e manutenção. Busque, monte o pedido e envie pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://menudigitalbr.github.io/multclean/img/og-multclean-v2.jpg">
+<meta name="theme-color" content="#0A154E">
+<link rel="icon" href="../../multclean/img/logo-multclean.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/loja.css?v=1">
+<style>:root{  }</style>
+<script src="config.js?v=1"></script>
+<script src="../comum/estado.js?v=1"></script>
+</head>
+<body>
+<nav class="gr" aria-label="Lojas do Grupo Mult"><div class="wrap">
+  <a class="gh" href="../">Grupo Mult</a>
+  <div class="gsw"><a href="#/" aria-current="page">MultClean</a><a href="../multseg/">MultSeg</a></div>
+</div></nav>
+<header class="hd"><div class="wrap">
+  <a class="lg" href="#/" aria-label="MultClean, início"><img src="../img/logo-multclean.webp" alt="MultClean Distribuidora"></a>
+  <button type="button" class="hq" data-busca aria-label="Buscar produto, marca ou código"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg><span>Buscar produto, marca ou código</span></button>
+  <button type="button" class="bag" id="bagBtn" aria-label="Ver pedido">Pedido <b id="bagN">0</b></button>
+</div></header>
+<p class="pv0" id="pv0"></p>
+
+<main id="vw" aria-live="off"></main>
+<div class="toast" id="toast" role="status"></div>
+
+<section class="infos" aria-label="Informações da loja">
+  <div class="ig" id="ig"></div>
+  <div class="avs" id="avs" hidden><p class="ey">Avaliações</p><p class="avh" id="avsH"></p><div class="avl" id="avsL"></div></div>
+</section>
+<section class="rules" aria-labelledby="rh"><details><summary><h2 id="rh">Condições do pedido</h2><span class="rtog"></span></summary><div class="rg" id="rg"></div></details></section>
+<footer>
+  <div class="wm"><div class="ft-logo"><img src="../img/logo-multclean.webp" alt="MultClean Distribuidora"></div><small>Distribuidora de Limpeza</small></div>
+  <div class="pitch"><h2>Não achou o que procura?</h2><p>Mande o nome ou a foto do produto. Nossa equipe confere e responde pelo WhatsApp.</p>
+    <a class="pbtn" id="me" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200c-1.600 0-3.100-.4-4.400-1.200l-.3-.2-3 .8.800-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.700 11.800 11.800 0 0 0 4.500 4c1.700.7 2.300.8 3.200.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3Z"/></svg><span id="ptB"></span></a></div>
+  <div class="meta"></div>
+</footer>
+
+<div class="sync-bar" id="syncBar" role="status" aria-live="polite" hidden>
+  <button type="button" class="sync-go" id="syncGo"><span class="sync-dot" aria-hidden="true"></span><span>Catálogo atualizado: toque para ver</span></button>
+  <button type="button" class="sync-x" id="syncX" aria-label="Dispensar aviso">✕</button>
+</div>
+<div class="bar" id="bar"><button id="barBtn"><span id="barN">Ver pedido</span><span class="price" id="barT">R$ 0,00</span></button></div>
+
+<div class="bs0" id="bs" role="dialog" aria-modal="true" aria-label="Buscar no catálogo"><div class="bsp">
+  <div class="bst"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg><input id="bq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Produto, marca ou código" aria-label="Buscar produto, marca ou código"></label><button type="button" id="bsX">Fechar</button></div>
+  <div class="bsr" id="bsr"></div>
+</div></div>
+
+<div class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pdN"><div class="bg" id="pdBg"></div><div class="pdp"><button type="button" class="x pdx" id="pdX" aria-label="Fechar">✕</button><div class="pdc" id="pdc"></div><div class="pdb" id="pdb"></div></div></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+  <div class="bg" id="shBg"></div>
+  <div class="pane" id="pane">
+    <div class="cktop"><button class="x" id="ckB" aria-label="Voltar" hidden>‹</button><h2 id="sh">Seu pedido</h2><button class="x" id="shX" aria-label="Fechar">✕</button></div>
+    <ol class="steps" id="ckS" aria-label="Etapas do pedido"><li>Sacola</li><li>Entrega</li><li>Pagamento</li></ol>
+
+    <section class="st" data-st="1">
+      <p class="box warn" id="pzW" hidden></p>
+      <p class="box warn" id="cxM" hidden></p>
+      <button type="button" class="box ultb" id="ultB" hidden></button>
+      <div class="fg" id="fg" hidden></div>
+      <div class="again" id="again" hidden><p><b>Quer repetir o último pedido?</b><span id="agL"></span></p><button type="button" id="agB">Pedir de novo</button><p class="hint" id="agM" hidden></p></div>
+      <div id="lines"></div>
+      <div class="upw" id="upW" hidden><h3 class="rh">Complemente seu pedido</h3><div class="ups" id="ups"></div></div>
+      <div class="cup">
+        <label for="cp">Cupom de desconto</label>
+        <div class="cprow"><input id="cp" autocomplete="off" autocapitalize="characters" placeholder="Ex.: BEMVINDO10"><button type="button" id="cpA">Aplicar</button></div>
+        <p class="cpm" id="cpM" hidden></p>
+        <p class="hint" id="cpH"></p>
+      </div>
+      <dl class="sum" id="sum1"></dl>
+      <div class="tot"><span>Total</span><span class="price" id="tot">R$ 0,00</span></div>
+      <p class="pend" id="pend" hidden>Itens sem preço no sistema entram como “a confirmar”: a loja informa o valor antes de cobrar.</p>
+      <p class="box irma" id="irmaW" hidden></p>
+      <button type="button" class="go" id="go1">Continuar</button>
+    </section>
+
+    <section class="st" data-st="2" hidden>
+      <div class="box hi" id="hiW" hidden><span id="hiT"></span> <button type="button" id="hiX">Não é você?</button></div>
+      <label for="nm">Seu nome ou empresa</label><input id="nm" autocomplete="name" maxlength="80" placeholder="Ex.: João Silva / Cond. Solaris">
+      <label for="tel">Seu WhatsApp</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(62) 99999-9999">
+      <label id="rcL">Como quer receber?</label>
+      <div class="opts2" id="rec" role="group" aria-labelledby="rcL">
+        <button type="button" class="opt" data-r="ret" aria-pressed="true"><b>Retirar na loja</b><small id="retT"></small></button>
+        <button type="button" class="opt" data-r="ent" aria-pressed="false"><b>Entrega</b><small id="entT"></small></button>
+      </div>
+      <p class="box" id="retW"></p>
+      <div id="entW" hidden>
+        <label for="bai">Bairro / região</label><select id="bai"><option value="">Escolha o bairro</option></select>
+        <p class="fine" id="baiH">Não encontrou seu bairro? Escolha "Outro bairro / a combinar" ou combine pelo WhatsApp.</p>
+        <label for="en">Rua e número</label><input id="en" autocomplete="street-address" maxlength="120" placeholder="Ex.: Av. T-10, 420">
+        <label for="cpl">Complemento, CNPJ ou referência</label><input id="cpl" maxlength="70" placeholder="Sala, galpão, condomínio, ponto de referência">
+      </div>
+      <label id="qdL">Quando?</label>
+      <div class="opts2" id="qd" role="group" aria-labelledby="qdL">
+        <button type="button" class="opt" data-q="agora" aria-pressed="true"><b>O quanto antes</b><small id="agoraT"></small></button>
+        <button type="button" class="opt" data-q="agendado" aria-pressed="false"><b>Agendar</b><small>Escolha dia e horário</small></button>
+      </div>
+      <p class="box warn" id="qdI" hidden></p>
+      <div id="agW" hidden>
+        <div class="dias" id="dias" role="group" aria-label="Dia"></div>
+        <label for="hr">Horário</label><select id="hr"></select>
+      </div>
+      <label for="ob">Observações do pedido</label><textarea id="ob" rows="2" maxlength="300" placeholder="Nota fiscal, horário de recebimento, instruções…"></textarea>
+      <dl class="sum" id="sum2"></dl>
+      <p class="err" id="er2" hidden></p>
+      <button type="button" class="go" id="go2">Ir para o pagamento</button>
+    </section>
+
+    <section class="st" data-st="3" hidden>
+      <div class="pays" id="pays" role="group" aria-label="Forma de pagamento">
+        <button type="button" class="opt pay" data-p="pix" aria-pressed="true"><b>Pix</b><small>QR Code ou copia e cola, na hora</small></button>
+        <button type="button" class="opt pay" data-p="cartao_online" aria-pressed="false"><b>Cartão pelo catálogo</b><small>Crédito ou débito (ilustrativo nesta prévia)</small></button>
+        <button type="button" class="opt pay" data-p="cartao_entrega" aria-pressed="false"><b id="ceT">Cartão na entrega</b><small>Maquininha de crédito ou débito</small></button>
+        <button type="button" class="opt pay" data-p="dinheiro" aria-pressed="false"><b>Dinheiro</b><small id="dnT">Pago na entrega</small></button>
+        <button type="button" class="opt pay" data-p="boleto" aria-pressed="false" id="pBol"><b>Boleto bancário</b><small>Informe prazo em dias ou data de vencimento</small></button>
+      </div>
+      <div class="box" id="coW" hidden><b>Como funciona na versão final:</b> o cliente paga com cartão em ambiente seguro e o pedido já chega confirmado para a loja. Nesta prévia esta opção é apenas ilustrativa — nenhum cartão é solicitado e nada é cobrado.</div>
+      <div id="bolW" hidden></div>
+      <div id="trW" hidden><label for="tr">Troco para quanto?</label><input id="tr" inputmode="decimal" maxlength="10" placeholder="Ex.: 200 (deixe vazio se não precisar)"></div>
+      <h3 class="rh">Resumo do pedido</h3>
+      <div class="mini" id="mini"></div>
+      <dl class="sum" id="sum3"></dl>
+      <div class="tot"><span>Total</span><span class="price" id="tot3">R$ 0,00</span></div>
+      <p class="box warn" id="pendW" hidden>Há itens sem preço no sistema. A loja confirma o valor deles antes de cobrar; nada é pago agora.</p>
+      <p class="err" id="er3" hidden></p>
+      <button type="button" class="go fin" id="fin">Registrar pedido</button>
+      <p class="fine" id="coFine">Prévia: o pedido fica salvo neste navegador (para testar o acompanhamento) e gera a mensagem completa para o WhatsApp {fone}.</p>
+    </section>
+
+    <section class="st" data-st="4" hidden>
+      <div class="done"><span class="ok" aria-hidden="true">✓</span><p class="dn" id="dn"></p><p class="ds" id="ds"></p></div>
+      <div class="lkb" id="lkW">
+        <p class="lkt">Acompanhamento do pedido</p>
+        <p class="lks">Veja o andamento do seu pedido. Nesta prévia, o link só abre neste mesmo aparelho e navegador.</p>
+        <div class="cprow"><input id="lkI" readonly aria-label="Link para acompanhar o pedido"><button type="button" id="lkC">Copiar link</button></div>
+        <a class="lka" id="lkA" target="_blank" rel="noopener">Abrir acompanhamento</a>
+      </div>
+      <div class="payb" id="payB">
+        <p class="payl">Forma de pagamento</p>
+        <div class="payc"><span class="payi" id="payI" aria-hidden="true"></span><span class="payt"><b id="payN"></b><small id="payS"></small></span></div>
+        <p class="payok" id="payOk" hidden>✓ Forma de pagamento atualizada</p>
+        <div class="trp" id="trpW" hidden>
+          <button type="button" class="trpb" id="trpB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15"/><path d="m15 3 4 4-4 4"/><path d="M20 17H5"/><path d="m9 13-4 4 4 4"/></svg>Trocar forma de pagamento</button>
+          <div id="trpF" hidden>
+            <p class="trpt">Escolha a nova forma de pagamento</p>
+            <div class="pays" id="pays2" role="group" aria-label="Nova forma de pagamento"></div>
+            <div id="trW2" hidden><label for="tr2">Troco para quanto?</label><input id="tr2" inputmode="decimal" maxlength="10" placeholder="Ex.: 200 (deixe vazio se não precisar)"></div>
+            <div id="bolW2" hidden></div>
+            <p class="err" id="er4" hidden></p>
+            <button type="button" class="go" id="trpS">Confirmar troca</button>
+            <button type="button" class="go sec" id="trpX">Manter como está</button>
+          </div>
+        </div>
+        <p class="payno" id="payNo" hidden>A loja já iniciou a separação do seu pedido. Para alterar o pagamento, fale no WhatsApp {fone}.</p>
+      </div>
+      <div class="pixbox" id="pixW" hidden>
+        <p class="pt">Pague com Pix</p>
+        <div class="qr" id="qr"></div>
+        <p class="pv" id="pv"></p>
+        <label for="pxc">Pix copia e cola</label>
+        <div class="cprow"><input id="pxc" readonly><button type="button" id="pxB">Copiar</button></div>
+        <p class="pvnote">Prévia: chave ilustrativa. Não efetue pagamento real — na versão definitiva entra a chave oficial da MultClean.</p>
+      </div>
+      <h3 class="rh">Acompanhe o andamento</h3>
+      <ol class="trk" id="trk"></ol>
+      <p class="fine" id="trkU"></p>
+      <div class="rate" id="rate" hidden>
+        <div id="rfm"><p class="rq">Como foi seu atendimento?</p>
+          <div class="stars" id="stars" role="group" aria-label="Sua nota"><button type="button" data-v="1" aria-pressed="false" aria-label="1 de 5">★</button><button type="button" data-v="2" aria-pressed="false" aria-label="2 de 5">★</button><button type="button" data-v="3" aria-pressed="false" aria-label="3 de 5">★</button><button type="button" data-v="4" aria-pressed="false" aria-label="4 de 5">★</button><button type="button" data-v="5" aria-pressed="false" aria-label="5 de 5">★</button></div>
+          <textarea id="rcm" rows="2" maxlength="280" placeholder="Conte em poucas palavras (opcional)"></textarea>
+          <button type="button" class="go" id="rsend" disabled>Enviar avaliação</button><p class="err" id="rmsg" hidden></p></div>
+        <p class="rok" id="rok" hidden>Obrigado pela avaliação! ★</p>
+      </div>
+      <a class="send" id="wa" target="_blank" rel="noopener" href="#">Enviar pedido no WhatsApp</a>
+      <p class="sendh" id="sendH">Envia o resumo completo formatado para {fone}.</p>
+      <button type="button" class="go sec" id="nov">Fazer outro pedido</button>
+    </section>
+  </div>
+</div>
+
+<script src="../comum/motor.js?v=1"></script>
+<script src="../comum/busca.js?v=1"></script>
+<script src="../comum/icones.js?v=1"></script>
+<script src="../comum/dados.js?v=1"></script>
+<script src="../comum/qrcode.js?v=1"></script>
+<script src="../comum/checkout.js?v=1"></script>
+<script src="../comum/catalogo.js?v=1"></script>
+</body>
+</html>

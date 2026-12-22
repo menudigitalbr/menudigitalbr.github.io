@@ -1,0 +1,31 @@
+# Grupo Mult (MultClean + MultSeg)
+
+Site do grupo com duas lojas que usam o mesmo código. Tudo que muda entre elas fica em `multclean/config.js` e `multseg/config.js`.
+
+| Página | Endereço |
+|---|---|
+| Site do grupo | `/grupomult/` |
+| MultClean | `/grupomult/multclean/` |
+| MultSeg | `/grupomult/multseg/` |
+| Painel do grupo | `/grupomult/painel/` |
+| Painel de cada loja | `/grupomult/multclean/painel/` e `/grupomult/multseg/painel/` |
+
+## Quando chegar um inventário novo do Saurus
+
+1. `cd grupomult`
+2. `node ferramentas/atualizar-inventario.js planilha.xlsx --conferencia conferencia.xlsx`
+   (precisa do pacote `xlsx`; o script usa a cópia em `comum/xlsx.full.min.js`)
+3. Ler o resumo na tela: novos, que saíram, preços que mudaram, sem preço, repetidos e a classificar.
+4. Publicar `dados/multclean.json` e `dados/multseg.json`.
+
+Para corrigir nome, tipo ou loja: preencher as colunas "Corrigir tipo", "Corrigir nome" e "Ocultar" da conferência e rodar de novo com `--correcoes conferencia.xlsx`.
+Sem computador: painel de qualquer loja > Catálogo > Escolher planilha. Mostra o que mudou e deixa baixar os dois arquivos.
+
+**A planilha do Saurus e a conferência têm custo. Nunca publicar aqui.** Os arquivos em `dados/` levam só código, nome, preço de venda, código de barras e unidade.
+
+## Onde mexer
+
+- Corredores, tipos e regras de separação: `comum/motor.js`. O campo `loja` do corredor decide em qual empresa ele aparece.
+- Visual das lojas: `comum/loja.css` e `ferramentas/modelos/`. Depois de mudar um modelo: `node ferramentas/montar-paginas.js 2` (aumentar o número a cada publicação).
+- Fotos: pôr em `fotos/` com o código do Saurus ou de barras no nome e rodar `node ferramentas/fotos.js`.
+- Pedidos: cada loja guarda os seus (`gm-multclean-*` e `gm-multseg-*`). Cada item leva o ID do Saurus, o código de barras e a unidade, prontos para a integração.

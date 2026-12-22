@@ -1,0 +1,1 @@
+Fotos dos produtos: um arquivo por produto, com o nome igual ao código do Saurus (ID_Produto) ou ao código de barras. Ex.: 656.webp ou 7896007540617.webp. Depois rode: node ferramentas/fotos.js
