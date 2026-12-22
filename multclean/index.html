@@ -15,7 +15,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A154E">
 <link rel="icon" type="image/png" href="img/logo-multclean.png">
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script src="qrcode.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -792,7 +792,7 @@ footer .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;fo
       <div id="entW" hidden>
         <label for="bai">Bairro / região</label><select id="bai"><option value="">Escolha o bairro</option></select>
         <p class="fine" id="baiH">Não encontrou seu bairro? Escolha "Outro bairro / a combinar" ou combine pelo WhatsApp.</p>
-        <label for="en">Rua e número</label><input id="en" autocomplete="street-address" maxlength="120" placeholder="Ex.: Av. T-10, 420">
+        <label for="en">Rua e número</label><input id="en" autocomplete="street-address" maxlength="120" placeholder="Ex.: Av. Brasil, 420">
         <label for="cpl">Complemento, CNPJ ou referência</label><input id="cpl" maxlength="70" placeholder="Sala, galpão, condomínio, ponto de referência">
       </div>
       <label id="qdL">Quando?</label>
@@ -1557,7 +1557,7 @@ function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8
 const asc=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
 function pixPayload(valor,txid){
   const f=(id,v)=>id+pad(v.length)+v,P=LJ.pix||{};
-  const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',P.chave||''))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||'MULTCLEAN').slice(0,25))+f('60',asc(P.cidade||'GOIANIA').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
+  const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',P.chave||''))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||'MULTCLEAN').slice(0,25))+f('60',asc(P.cidade||'ANAPOLIS').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
   return s+crc16(s);
 }
 

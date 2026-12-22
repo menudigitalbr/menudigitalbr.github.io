@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0A154E">
 <link rel="icon" href="../img/logo-multclean.png">
-<script src="../config.js?v=4"></script>
+<script src="../config.js?v=5"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -611,7 +611,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       <div class="grid-2">
         <div class="fg">
           <label for="retEnd">Endereço de retirada</label>
-          <input class="in" type="text" id="retEnd" placeholder="Ex.: Av. Exemplo, 100 · Setor Central">
+          <input class="in" type="text" id="retEnd" placeholder="Ex.: Av. Exemplo, 100 · Centro">
         </div>
         <div class="fg">
           <label for="retTempo">Prazo de retirada</label>
@@ -629,7 +629,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         </div>
         <div class="fg">
           <label for="entGratis">Frete grátis acima de <small>(0 = sem)</small></label>
-          <div class="money"><span>R$</span><input id="entGratis" inputmode="decimal" placeholder="400,00"></div>
+          <div class="money"><span>R$</span><input id="entGratis" inputmode="decimal" placeholder="100,00"></div>
         </div>
       </div>
     </div>
@@ -720,7 +720,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         </div>
         <div class="fg">
           <label for="ljEnd">Endereço institucional</label>
-          <input class="in" type="text" id="ljEnd" placeholder="Goiânia / GO · WhatsApp (62) 99564-1055">
+          <input class="in" type="text" id="ljEnd" placeholder="Rua, número, bairro, Anápolis/GO">
         </div>
       </div>
 
@@ -743,7 +743,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           </div>
           <div class="fg">
             <label for="pixCidade">Cidade <small id="pixCidCnt">0/15</small></label>
-            <input class="in" type="text" id="pixCidade" maxlength="15" placeholder="GOIANIA">
+            <input class="in" type="text" id="pixCidade" maxlength="15" placeholder="ANAPOLIS">
           </div>
         </div>
       </div>
@@ -1125,12 +1125,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       whatsappFormatado: CFG.whatsappFormatado || fmtPhoneBR(CFG.whatsapp || '5562995641055'),
       nome: CFG.nome || 'MultClean',
       subtitulo: CFG.subtitulo || 'Distribuidora de Limpeza',
-      empresa_endereco: E.endereco || 'Goiânia / GO',
+      empresa_endereco: E.endereco || 'Anápolis/GO',
       empresa_cnpj: E.cnpj || '',
       pix: {
         chave: P.chave || '62995641055',
         nome: P.nome || 'MULTCLEAN DISTRIBUIDORA',
-        cidade: P.cidade || 'GOIANIA'
+        cidade: P.cidade || 'ANAPOLIS'
       },
       retirada: {
         endereco: RT.endereco || 'Balcão MultClean Distribuidora',
@@ -1138,11 +1138,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       },
       entrega: {
         minimo: EN.minimo != null ? Number(EN.minimo) : 80,
-        gratisAcima: EN.gratisAcima != null ? Number(EN.gratisAcima) : 400,
+        gratisAcima: EN.gratisAcima != null ? Number(EN.gratisAcima) : 100,
         tempo: EN.tempo || 'Entrega em até 24h úteis',
-        bairros: clone(EN.bairros || [['Setor Bueno', 15]])
+        bairros: clone(EN.bairros || [['Centro', 10]])
       },
-      frete_gratis: EN.gratisAcima != null ? Number(EN.gratisAcima) : 400,
+      frete_gratis: EN.gratisAcima != null ? Number(EN.gratisAcima) : 100,
       boleto: Object.assign({ ativo: true, prazos: [7, 14, 21, 28, 30], minimo: 0, exigirCnpj: false }, clone(LJ.boleto || {})),
       cupons: cupons.filter(c => c.ativo !== false),
       cuponsAdmin: cupons,
@@ -1437,12 +1437,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   // Example Order Generator (uses real products from current catalog)
   function createExampleOrder(){
     const clients = [
-      ['Condomínio Solaris', '62991234567', 'Setor Bueno', 'Av. T-10, 420 · Portaria B', 'Emitir NF-e para o CNPJ do condomínio.'],
-      ['Clínica Vida Plena', '62998765432', 'Setor Marista', 'Rua 135, 280 · Sala 04', 'Entregar na recepção.'],
-      ['Restaurante Brasa Viva', '62994442211', 'Setor Oeste', 'Rua 9, 1180 · Fundos', ''],
-      ['Academia Corpo Ativo', '62993338899', 'Jardim Goiás', 'Av. Deputado Jamel Cecílio, 2100', 'Favor ligar antes de chegar.'],
-      ['Escritório Vértice', '62997776655', 'Setor Central', 'Av. Goiás, 530 · 7º andar', 'Retirada pelo mensageiro.'],
-      ['Clube Horizonte', '62995551234', 'Alphaville Flamboyant', 'Al. das Paineiras, 890', 'Portaria de serviços.']
+      ['Condomínio Solaris', '62991234567', 'Jundiaí', 'Av. Brasil, 420 · Portaria B', 'Emitir NF-e para o CNPJ do condomínio.'],
+      ['Clínica Vida Plena', '62998765432', 'Centro', 'Rua 15, 280 · Sala 04', 'Entregar na recepção.'],
+      ['Restaurante Brasa Viva', '62994442211', 'Maracanã', 'Rua 9, 1180 · Fundos', ''],
+      ['Academia Corpo Ativo', '62993338899', 'Cidade Jardim', 'Av. São Francisco, 2100', 'Favor ligar antes de chegar.'],
+      ['Escritório Vértice', '62997776655', 'Centro', 'Rua Goiás, 530 · 7º andar', 'Retirada pelo mensageiro.'],
+      ['Clube Horizonte', '62995551234', 'Vila Jaiara', 'Rua das Paineiras, 890', 'Portaria de serviços.']
     ];
     const pool = [];
     (EST.telas || []).forEach(t => (t.itens || []).forEach(x => {
@@ -1473,7 +1473,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const subtotal = Math.round(chosen.reduce((s, c) => s + c.preco * c.q, 0) * 100) / 100;
     const cl = clients[Math.floor(Math.random() * clients.length)];
     const isEntrega = Math.random() > 0.28;
-    const bairros = (EST.loja.entrega && EST.loja.entrega.bairros) || [['Setor Bueno', 15]];
+    const bairros = (EST.loja.entrega && EST.loja.entrega.bairros) || [['Centro', 10]];
     const bPair = bairros.find(b => b[0] === cl[2]) || bairros[0];
     const gratis = Number((EST.loja.entrega && EST.loja.entrega.gratisAcima) || 0);
 

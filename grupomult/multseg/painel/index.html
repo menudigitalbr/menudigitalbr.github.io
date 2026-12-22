@@ -8,13 +8,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multseg.svg">
-<script src="../config.js?v=3"></script>
-<script src="../../comum/motor.js?v=3"></script>
-<script src="../../comum/busca.js?v=3"></script>
-<script src="../../comum/icones.js?v=3"></script>
-<script src="../../comum/dados.js?v=3"></script>
+<script src="../config.js?v=5"></script>
+<script src="../../comum/motor.js?v=5"></script>
+<script src="../../comum/busca.js?v=5"></script>
+<script src="../../comum/icones.js?v=5"></script>
+<script src="../../comum/dados.js?v=5"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=3">
+<link rel="stylesheet" href="../../comum/fontes.css?v=5">
 <style>
 :root{
   color-scheme:light;
@@ -447,7 +447,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=3">
+<link rel="stylesheet" href="../../comum/painel.css?v=5">
 <style>:root{ --bg:#F7F5EE;--cyan:#ECB122;--cyan-soft:#FCF1D3;--ib:#FAD985 }</style>
 </head>
 <body>
@@ -579,7 +579,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       <div class="grid-2">
         <div class="fg">
           <label for="retEnd">Endereço de retirada</label>
-          <input class="in" type="text" id="retEnd" placeholder="Ex.: Av. Exemplo, 100 · Setor Central">
+          <input class="in" type="text" id="retEnd" placeholder="Ex.: Av. Exemplo, 100 · Centro">
         </div>
         <div class="fg">
           <label for="retTempo">Prazo de retirada</label>
@@ -597,7 +597,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         </div>
         <div class="fg">
           <label for="entGratis">Frete grátis acima de <small>(0 = sem)</small></label>
-          <div class="money"><span>R$</span><input id="entGratis" inputmode="decimal" placeholder="400,00"></div>
+          <div class="money"><span>R$</span><input id="entGratis" inputmode="decimal" placeholder="100,00"></div>
         </div>
       </div>
     </div>
@@ -901,7 +901,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=3"></script>
+<script src="../../comum/painel-catalogo.js?v=5"></script>
 <script>
 (function(){
   'use strict';
@@ -1072,11 +1072,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       },
       entrega: {
         minimo: EN.minimo != null ? Number(EN.minimo) : 80,
-        gratisAcima: EN.gratisAcima != null ? Number(EN.gratisAcima) : 400,
+        gratisAcima: EN.gratisAcima != null ? Number(EN.gratisAcima) : 100,
         tempo: EN.tempo || 'Entrega em até 24h úteis',
         bairros: clone(EN.bairros || [['Centro', 10]])
       },
-      frete_gratis: EN.gratisAcima != null ? Number(EN.gratisAcima) : 400,
+      frete_gratis: EN.gratisAcima != null ? Number(EN.gratisAcima) : 100,
       boleto: Object.assign({ ativo: true, prazos: [7, 14, 21, 28, 30], minimo: 0, exigirCnpj: false }, clone(LJ.boleto || {})),
       cupons: cupons.filter(c => c.ativo !== false),
       cuponsAdmin: cupons,

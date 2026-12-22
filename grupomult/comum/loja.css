@@ -598,3 +598,13 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .redes svg .f{fill:currentColor;stroke:none}
 [data-loja=multseg] footer .wm small{display:none}
 .pitch .pbtn{letter-spacing:0;font-size:15px;padding:10px 18px}
+/* lista pronta: logo abaixo da busca, para ninguém precisar rolar */
+.lpt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 12px 10px 16px;border-radius:16px;background:var(--acc-soft);border:1.5px solid var(--acc);color:var(--deep);text-decoration:none;transition:box-shadow .2s}
+.lpt:hover{box-shadow:0 10px 24px rgb(var(--nrgb) / .14)}
+.lpt svg{width:30px;height:30px;color:var(--navy)}
+.lpt b{display:block;font:700 16px/1.25 var(--font-display)}
+.lpt small{display:block;margin-top:2px;font:400 13.5px/1.35 var(--font-texto);color:var(--ink)}
+.lpt em{font-style:normal;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+.lpt:hover em{background:var(--deep)}
+@media (max-width:520px){.lpt{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 10px 10px 16px}.lpt svg{display:none}.lpt b{font-size:15.5px}.lpt small{font-size:13px}.lpt em{padding:0 14px;font-size:13.5px}}
+.bn.ir{margin-top:4px}

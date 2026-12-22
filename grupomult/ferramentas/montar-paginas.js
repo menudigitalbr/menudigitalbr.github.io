@@ -5,10 +5,10 @@ const fs = require('fs'), path = require('path'), raiz = path.join(__dirname, '.
 const V = process.argv[2] || JSON.parse(fs.readFileSync(path.join(__dirname, 'versao.json'), 'utf8')).v;
 fs.writeFileSync(path.join(__dirname, 'versao.json'), JSON.stringify({ v: +V }));
 const L = {
-  multclean: { ID: 'multclean', NOME: 'MultClean', SUB: 'Higiene e limpeza profissional', DESC: 'Limpeza, higiene, descartáveis e manutenção. Busque, monte o pedido e envie pelo WhatsApp.', TEMA: '#243670', ICONE: '../img/icone-multclean.svg',
+  multclean: { ID: 'multclean', NOME: 'MultClean', SUB: 'Higiene e limpeza profissional', DESC: 'Limpeza, higiene, utensílios e manutenção. Busque, monte o pedido e envie pelo WhatsApp.', TEMA: '#243670', ICONE: '../img/icone-multclean.svg',
     OG: 'https://menudigitalbr.github.io/grupomult/img/og-multclean.jpg', LOGO: '<img src="../img/logo-multclean.svg" alt="MultClean">', LOGORODAPE: '<div class="ft-logo"><img src="../img/logo-multclean.svg" alt="MultClean"></div>',
     LOGOAC: '<img src="../../img/logo-multclean.svg" alt="MultClean">', LOGOPN: '<img src="../../img/logo-multclean.svg" alt="MultClean">', CSSVARS: '', CSSAC: '', CSSPN: '' },
-  multseg: { ID: 'multseg', NOME: 'MultSeg', SUB: 'Equipamentos de segurança e descartáveis', DESC: 'Luvas, máscaras, toucas, calçados, óculos e sinalização. Busque, monte o pedido e envie pelo WhatsApp.', TEMA: '#243670', ICONE: '../img/icone-multseg.svg',
+  multseg: { ID: 'multseg', NOME: 'MultSeg', SUB: 'Equipamentos de segurança e descartáveis', DESC: 'EPIs, luvas, máscaras, calçados, copos e embalagens. Busque, monte o pedido e envie pelo WhatsApp.', TEMA: '#243670', ICONE: '../img/icone-multseg.svg',
     OG: 'https://menudigitalbr.github.io/grupomult/img/og-multseg.jpg', LOGO: '<img src="../img/logo-multseg-curta.svg" alt="MultSeg">', LOGORODAPE: '<div class="ft-logo"><img src="../img/logo-multseg.svg" alt="MultSeg Equipamentos de Segurança e Descartáveis"></div>',
     CSSVARS: '--bg:#F7F5EE;--cream:#FBFAF5;--brgb:247 245 238;--acc:#ECB122;--argb:236 177 34;--acc-soft:#FCF1D3;--acc-txt:#855800;--acc-claro:#F9DE98;--acc-ink:#243670;--preco:#28378C;--ib:#FAD985;--ir-bg:#DFF3FC;--ir-tx:#243670',
     LOGOAC: '<img src="../../img/logo-multseg-curta.svg" alt="MultSeg">', LOGOPN: '<img src="../../img/logo-multseg-curta.svg" alt="MultSeg">',

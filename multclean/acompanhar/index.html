@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A154E">
 <link rel="icon" type="image/png" href="../img/logo-multclean.png">
-<script src="../config.js?v=4"></script>
+<script src="../config.js?v=5"></script>
 <script src="../qrcode.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,7 +161,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
   const asc=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
   function pixPayload(valor,txid){
     const f=(id,v)=>id+pad(v.length)+v,P=LJ.pix||{};
-    const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',P.chave||''))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||'MULTCLEAN').slice(0,25))+f('60',asc(P.cidade||'GOIANIA').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
+    const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',P.chave||''))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||'MULTCLEAN').slice(0,25))+f('60',asc(P.cidade||'ANAPOLIS').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
     return s+crc16(s);
   }
   const STATUS_LBL={pre_venda:'Pré-venda',novo:'Pedido confirmado',preparo:'Em separação',saiu:'Saiu para entrega',pronto:'Pronto para retirada',concluido:'Concluído',cancelado:'Cancelado'};

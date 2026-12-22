@@ -23,6 +23,11 @@ Sem computador: painel de qualquer loja > Catálogo > Escolher planilha. Mostra 
 
 **A planilha do Saurus e a conferência têm custo. Nunca publicar aqui.** Os arquivos em `dados/` levam só código, nome, preço de venda, código de barras e unidade.
 
+## Regras confirmadas pela loja (22/12/2026)
+
+- As duas lojas ficam em Anápolis. Frete grátis acima de R$ 100,00.
+- Descartáveis e embalagens são da MultSeg.
+
 ## Identidade visual
 
 A mesma de https://grupomult.carrd.co: azul `#243670` e `#28378C` no grupo, ciano `#1DA8E1` na MultClean, amarelo `#ECB122` na MultSeg, títulos em Google Sans e textos em Gothic A1 (arquivos em `comum/fontes`). Logos em SVG na pasta `img/`, redesenhadas a partir das imagens do site; se a loja mandar os arquivos originais, trocar mantendo o nome.

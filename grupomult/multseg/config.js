@@ -12,29 +12,30 @@ window.CARDAPIO = {
   abertura: {
     palavra: 'PROTEÇÃO',
     titulo: 'Proteção para cada função da equipe',
-    texto: 'Mais de {itens} itens entre luvas, máscaras, toucas, botas, óculos e sinalização.',
+    texto: 'Mais de {itens} itens entre luvas, máscaras, toucas, calçados, sinalização, copos e embalagens.',
     busca: 'Luva nitrílica M, bota 40…',
     fotos: ['../img/luva-latex-top-sanro.webp', '../img/respirador-dobravel-3m.webp', '../img/oculos-virtua-3m.webp']
   },
-  rapidas: ['luva-nitrilica', 'luva-procedimento', 'luva-latex-limp', 'mascara', 'respirador', 'touca', 'botina', 'bota', 'sapato', 'oculos', 'avental'],
+  rapidas: ['luva-nitrilica', 'luva-procedimento', 'luva-latex-limp', 'mascara', 'copo-desc', 'touca', 'sacola', 'botina', 'respirador', 'bota', 'sapato', 'oculos', 'avental'],
   apelidos: { 'luva-nitrilica': 'Luva nitrílica', 'luva-procedimento': 'Luva de látex', 'luva-latex-limp': 'Luva de limpeza', respirador: 'PFF2 e respiradores', sapato: 'Sapato antiderrapante', oculos: 'Óculos' },
   ambientes: {
     titulo: 'Compre por atividade',
     texto: 'O conjunto de proteção que cada trabalho costuma pedir. Confirme com o responsável pela segurança da sua empresa.',
     lista: [
       { id: 'limpeza', nome: 'Equipe de limpeza', icone: 'luva2', texto: 'Luvas reutilizáveis, botas e placas', tipos: ['luva-latex-limp', 'luva-nitrilica-limp', 'bota', 'sapato', 'avental', 'respirador', 'sinalizacao'] },
-      { id: 'cozinha', nome: 'Cozinha e alimentos', icone: 'touca', texto: 'Touca, luva, avental e calçado', tipos: ['touca', 'luva-vinil', 'luva-plastica', 'luva-nitrilica', 'mascara', 'avental', 'sapato'] },
+      { id: 'cozinha', nome: 'Cozinha e alimentos', icone: 'touca', texto: 'Touca, luva, avental e calçado', tipos: ['touca', 'luva-vinil', 'luva-plastica', 'luva-nitrilica', 'mascara', 'avental', 'sapato', 'filme'] },
+      { id: 'delivery', nome: 'Lanchonete e delivery', icone: 'copo', texto: 'Copos, pratos, sacolas e embalagens', tipos: ['embalagem', 'copo-desc', 'prato-desc', 'sacola', 'filme', 'mexedor', 'luva-plastica', 'touca'] },
       { id: 'saude', nome: 'Clínica e saúde', icone: 'cruz', texto: 'Procedimento, curativo e descarte', tipos: ['luva-procedimento', 'luva-nitrilica', 'mascara', 'respirador', 'touca', 'sapatilha', 'vestimenta', 'lencol', 'procedimentos', 'perfuro'] },
       { id: 'obra', nome: 'Obra e manutenção', icone: 'capacete', texto: 'Capacete, óculos, botina e luvas', tipos: ['capacete', 'oculos', 'auricular', 'luva-trabalho', 'botina', 'respirador', 'vestimenta', 'sinalizacao', 'fita-seguranca'] },
       { id: 'area', nome: 'Sinalizar a área', icone: 'cone', texto: 'Cones, placas e fitas de piso', tipos: ['sinalizacao', 'fita-seguranca'] }
     ]
   },
   redes: { mapa: 'https://maps.app.goo.gl/CxpM1811YtSdiE126', instagram: 'https://www.instagram.com/multsegequipamentos', facebook: 'https://www.facebook.com/multsegequipamentos/', email: 'multseganapolis@hotmail.com' },
-  exemploLista: ['3 cx luva nitrílica M', '2 cx máscara tripla', '100 touca descartável', 'botina 42 - 2', '1 placa piso molhado', '4 desinfetante lavanda 5L'],
-  irma: { id: 'multclean', nome: 'MultClean', url: '../multclean/', titulo: 'E os produtos de limpeza?', texto: 'Químicos, papéis, descartáveis, utensílios e máquinas estão na MultClean, do mesmo grupo.' },
+  exemploLista: ['3 cx luva nitrílica M', '2 cx máscara tripla', '100 touca descartável', 'botina 42 - 2', '5 copo descartável 200 ml', '1 placa piso molhado', '4 desinfetante lavanda 5L'],
+  irma: { id: 'multclean', nome: 'MultClean', url: '../multclean/', titulo: 'E os produtos de limpeza?', texto: 'Químicos, papéis, utensílios e máquinas estão na MultClean, do mesmo grupo.' },
   infos: [
     ['Atendimento', 'Segunda a sexta, das 08:00 às 18:00. Sábado, das 08:00 às 12:00. Domingo fechado.'],
-    ['Entrega e retirada', 'Retirada na Av. São Francisco de Assis, 921, Jundiaí, Anápolis, em até 2 horas úteis ou entrega programada em Anápolis e região. Entrega grátis acima de R$ 400,00.'],
+    ['Entrega e retirada', 'Retirada na Av. São Francisco de Assis, 921, Jundiaí, Anápolis, em até 2 horas úteis ou entrega programada em Anápolis e região. Entrega grátis acima de R$ 100,00.'],
     ['Pagamento', 'Pix, cartão na entrega ou retirada, dinheiro com troco ou boleto a prazo (sujeito a aprovação).'],
     ['Pedido no WhatsApp', 'O resumo com itens, códigos e quantidades vai direto para (62) 99332-2415.']
   ],
@@ -59,7 +60,7 @@ window.CARDAPIO = {
     },
     retirada: { tempo: 'Pronto em ~2h úteis', endereco: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO, 75110-815' },
     entrega: {
-      tempo: 'Entrega em até 24h úteis', minimo: 80, gratisAcima: 400,
+      tempo: 'Entrega em até 24h úteis', minimo: 80, gratisAcima: 100,
       bairros: [['Jundiaí', 10], ['Centro', 10], ['Cidade Jardim', 12], ['Maracanã', 12], ['Bairro de Lourdes', 15], ['Vila Jaiara', 18], ['Recanto do Sol', 18], ['DAIA', 25], ['Outro bairro / a combinar', 20]]      // valores de exemplo até a loja informar
     },
     cupons: [

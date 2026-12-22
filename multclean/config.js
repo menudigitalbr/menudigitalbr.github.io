@@ -67,14 +67,14 @@ window.CARDAPIO = {
   },
   infos: [
     ['Atendimento B2B e varejo', 'Segunda a sexta, das 08:00 às 18:00. Sábado, das 08:00 às 12:00. Domingo fechado.'],
-    ['Entrega e retirada', 'Retirada no balcão em até 2 horas úteis ou entrega programada na região. Frete grátis acima de R$ 400,00.'],
+    ['Entrega e retirada', 'Retirada no balcão em até 2 horas úteis ou entrega programada em Anápolis e região. Frete grátis acima de R$ 100,00.'],
     ['Pagamento facilitado', 'Pix com QR Code na hora, cartão na entrega/retirada, dinheiro com troco, boleto bancário a prazo (sujeito a aprovação) ou simulação de cartão pelo catálogo.'],
     ['Pedidos no WhatsApp', 'Ao finalizar, o resumo estruturado com itens, variações e código do pedido vai direto para (62) 99564-1055.']
   ],
   regras: [
     ['Preços e códigos de prévia', 'Os códigos (Cód.) e nomes são reais do catálogo MultClean; os preços exibidos são ilustrativos para validação visual e de fluxo.'],
     ['Pedido mínimo para entrega', 'Entrega a partir de R$ 80,00. Para pedidos abaixo desse valor, a retirada no balcão está sempre disponível sem mínimo.'],
-    ['Frete grátis e cupons', 'Entrega grátis automática em pedidos a partir de R$ 400,00. Cupons desta prévia: BEMVINDO10 (10% acima de R$ 200) e CLEAN25 (R$ 25 acima de R$ 350).'],
+    ['Frete grátis e cupons', 'Entrega grátis automática em pedidos a partir de R$ 100,00. Cupons desta prévia: BEMVINDO10 (10% acima de R$ 200) e CLEAN25 (R$ 25 acima de R$ 350).'],
     ['Horário de agendamento', 'Agendamentos seguem o expediente comercial: seg–sex 08:00–18:00 e sábado 08:00–12:00.'],
     ['Boleto bancário a prazo', 'Escolha o prazo em dias (7, 14, 21, 28 ou 30) ou uma data de vencimento. O pedido entra como pré-venda e o boleto é enviado após a aprovação da MultClean.'],
     ['Pedidos nesta prévia', 'Nesta prévia, os pedidos ficam salvos neste navegador para você testar o fechamento e o acompanhamento na prática.']
@@ -86,12 +86,12 @@ window.CARDAPIO = {
     empresa: {
       nome: 'MultClean Distribuidora',
       cnpj: '',
-      endereco: 'Goiânia / GO · WhatsApp (62) 99564-1055'
+      endereco: 'Rua João Mariano da Silva, Qd. 33, Lt. 7, Jundiaí, Anápolis/GO · WhatsApp (62) 99564-1055'
     },
     pix: {
       chave: '62995641055',
       nome: 'MULTCLEAN DISTRIBUIDORA',
-      cidade: 'GOIANIA'
+      cidade: 'ANAPOLIS'
     },
     horario: {
       dias: [1, 2, 3, 4, 5, 6],
@@ -112,24 +112,21 @@ window.CARDAPIO = {
     },
     retirada: {
       tempo: 'Pronto em ~2h úteis',
-      endereco: 'Balcão MultClean Distribuidora — consulte o endereço confirmado no WhatsApp (62) 99564-1055'
+      endereco: 'Rua João Mariano da Silva, Qd. 33, Lt. 7, JK Nova Capital, Jundiaí, Anápolis/GO, 75114-300'
     },
     entrega: {
       tempo: 'Entrega em até 24h úteis',
       minimo: 80,
-      gratisAcima: 400,
+      gratisAcima: 100,
       bairros: [
-        ['Setor Bueno', 15],
-        ['Setor Marista', 15],
-        ['Setor Oeste', 15],
-        ['Setor Central', 15],
-        ['Setor Pedro Ludovico', 18],
-        ['Jardim Goiás', 18],
-        ['Jardim América', 18],
-        ['Setor Campinas', 20],
-        ['Setor Coimbra', 18],
-        ['Alphaville Flamboyant', 28],
-        ['Aparecida de Goiânia (região)', 30],
+        ['Jundiaí', 10],
+        ['Centro', 10],
+        ['Cidade Jardim', 12],
+        ['Maracanã', 12],
+        ['Bairro de Lourdes', 15],
+        ['Vila Jaiara', 18],
+        ['Recanto do Sol', 18],
+        ['DAIA', 25],
         ['Outro bairro / a combinar', 25]
       ]
     },
