@@ -48,10 +48,10 @@
       if(LJ.empresa&&typeof LJ.empresa==='object'){
         if(LJ.empresa.nome!==undefined)L.empresa.nome=String(LJ.empresa.nome);
         if(LJ.empresa.endereco!==undefined)L.empresa.endereco=String(LJ.empresa.endereco);
-        if(LJ.empresa.cnpj!==undefined)L.empresa.cnpj=String(LJ.empresa.cnpj);
+        if(LJ.empresa.cnpj)L.empresa.cnpj=String(LJ.empresa.cnpj);
       }
       if(LJ.empresa_endereco!==undefined)L.empresa.endereco=String(LJ.empresa_endereco);
-      if(LJ.empresa_cnpj!==undefined)L.empresa.cnpj=String(LJ.empresa_cnpj);
+      if(LJ.empresa_cnpj)L.empresa.cnpj=String(LJ.empresa_cnpj);
       if(LJ.pix&&typeof LJ.pix==='object'){
         L.pix=PIX.junta(L.pix,LJ.pix);
       }

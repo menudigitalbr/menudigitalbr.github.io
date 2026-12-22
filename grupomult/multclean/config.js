@@ -49,7 +49,7 @@ window.CARDAPIO = {
     pausada: false,
     avisoPausa: '',
     dicaCupom: 'Cupons de teste: BEMVINDO10 (10% acima de R$ 200) ou CLEAN25 (R$ 25 acima de R$ 350).',
-    empresa: { nome: 'MultClean Distribuidora', cnpj: '', endereco: 'Rua João Mariano da Silva, Qd. 33, Lt. 7, Jundiaí, Anápolis/GO · WhatsApp (62) 99564-1055' },
+    empresa: { nome: 'MultClean Distribuidora', cnpj: '05.404.254/0001-99', endereco: 'Rua João Mariano da Silva, Qd. 33, Lt. 7, Jundiaí, Anápolis/GO · WhatsApp (62) 99564-1055' },
     pix: { chave: '05404254000199', nome: 'MULTCLEAN DISTRIBUIDORA', cidade: 'ANAPOLIS', oficial: true, exemplo: '62995641055' },      // CNPJ da MultClean Distribuidora Ltda, informado pela dona em 22/12/2026. exemplo = chave antiga da prévia, ignorada se ainda estiver salva no aparelho
     horario: {
       dias: [1, 2, 3, 4, 5], abre: '08:00', fecha: '18:00',

@@ -613,7 +613,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         <div class="fg"><label for="ljNome">Nome da loja</label><input class="in" type="text" maxlength="50" id="ljNome" placeholder=""></div>
         <div class="fg"><label for="ljWa">WhatsApp que recebe os pedidos</label><input class="in" type="tel" id="ljWa" placeholder="(62) 99999-9999"></div>
         <div class="fg"><label for="ljSub">Subtítulo</label><input class="in" type="text" maxlength="60" id="ljSub" placeholder=""></div>
-        <div class="fg"><label for="ljCnpj">CNPJ <small>(opcional)</small></label><input class="in" type="text" id="ljCnpj" placeholder="00.000.000/0001-00"></div>
+        <div class="fg"><label for="ljCnpj">CNPJ <small>(aparece no rodapé)</small></label><input class="in" type="text" id="ljCnpj" placeholder="00.000.000/0001-00"></div>
       </div>
         <div class="fg"><label for="ljEnd">Endereço da loja</label><input class="in" type="text" id="ljEnd" placeholder="Rua, número, bairro, cidade"></div>
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveId" data-salva>Salvar</button></div>
@@ -885,6 +885,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     }
     const rl = raw.loja || {};
     const loja = Object.assign({}, baseLoja, rl, {
+      empresa_cnpj: rl.empresa_cnpj || baseLoja.empresa_cnpj, // vazio salvo antes não esconde o do config.js
       pix: PIX.junta(Object.assign({}, CFG.loja && CFG.loja.pix, baseLoja.pix), rl.pix),
       boleto: BOLETO.cfg(CFG.loja && CFG.loja.boleto, rl.boleto),
       retirada: Object.assign({}, baseLoja.retirada, rl.retirada || {}),
