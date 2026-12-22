@@ -33,7 +33,7 @@ window.DADOS = (function () {
         if (s.oc && !completo) return; f.s.push(s);
       });
       if (!f.s.length) return;
-      f.img = af.img || (f.s.find(s => s.foto) || {}).foto || '';
+      f.img = af.img || (f.s.find(s => s.foto) || {}).foto || ''; f.tx = af.tx || '';
       out.push(f);
     });
     return out;

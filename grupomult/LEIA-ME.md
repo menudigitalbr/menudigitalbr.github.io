@@ -32,7 +32,13 @@ Sem computador: painel de qualquer loja > Catálogo > Escolher planilha. Mostra 
 
 A mesma de https://grupomult.carrd.co: azul `#243670` e `#28378C` no grupo, ciano `#1DA8E1` na MultClean, amarelo `#ECB122` na MultSeg, títulos em Google Sans e textos em Gothic A1 (arquivos em `comum/fontes`). Logos em SVG na pasta `img/`, redesenhadas a partir das imagens do site; se a loja mandar os arquivos originais, trocar mantendo o nome.
 
+## Jeito de escrever as telas
+
+O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada de "+" ou ícone sozinho), um passo de cada vez e sempre um "Voltar" ou "Fechar" escrito.
+
 ## Onde mexer
+
+- Explicação que aparece na janela do produto: `comum/descricoes.js` (texto por tipo) ou, para um produto só, painel > Catálogo > Explicação para o cliente.
 
 - Corredores, tipos e regras de separação: `comum/motor.js`. O campo `loja` do corredor decide em qual empresa ele aparece.
 - Visual das lojas: `comum/loja.css` e `ferramentas/modelos/`. Depois de mudar um modelo: `node ferramentas/montar-paginas.js 2` (aumentar o número a cada publicação).

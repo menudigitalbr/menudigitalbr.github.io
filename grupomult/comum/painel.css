@@ -77,3 +77,4 @@
 .btn,.hbtn,.chip,.tsw,.tsw a{border-radius:999px}
 .hbtn.pri,.hbtn.pri:hover{background:#fff;border-color:#fff;color:var(--navy)}
 .btn.cyan{background:var(--navy);border-color:var(--navy);color:#fff}
+.ct-tx{display:grid;gap:5px;font-weight:700;font-size:13px}.ct-tx small{font-weight:500;color:var(--muted)}.ct-tx textarea{width:100%;padding:10px 12px;font-size:15px;line-height:1.45;resize:vertical}
