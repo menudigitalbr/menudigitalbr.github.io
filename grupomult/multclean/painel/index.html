@@ -8,17 +8,17 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multclean.svg">
-<script src="../config.js?v=17"></script>
-<script src="../../comum/motor.js?v=17"></script>
-<script src="../../comum/busca.js?v=17"></script>
-<script src="../../comum/icones.js?v=17"></script>
-<script src="../../comum/dados.js?v=17"></script>
-<script src="../../comum/boleto.js?v=17"></script>
-<script src="../../comum/pix.js?v=17"></script>
-<script src="../../comum/cancelamento.js?v=17"></script>
-<script src="../../comum/mensagens.js?v=17"></script>
+<script src="../config.js?v=18"></script>
+<script src="../../comum/motor.js?v=18"></script>
+<script src="../../comum/busca.js?v=18"></script>
+<script src="../../comum/icones.js?v=18"></script>
+<script src="../../comum/dados.js?v=18"></script>
+<script src="../../comum/boleto.js?v=18"></script>
+<script src="../../comum/pix.js?v=18"></script>
+<script src="../../comum/cancelamento.js?v=18"></script>
+<script src="../../comum/mensagens.js?v=18"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=17">
+<link rel="stylesheet" href="../../comum/fontes.css?v=18">
 <style>
 :root{
   color-scheme:light;
@@ -451,7 +451,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=17">
+<link rel="stylesheet" href="../../comum/painel.css?v=18">
 <style>:root{  }</style>
 </head>
 <body>
@@ -658,7 +658,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=17"></script>
+<script src="../../comum/painel-catalogo.js?v=18"></script>
 <script>
 (function(){
   'use strict';
@@ -885,7 +885,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     }
     const rl = raw.loja || {};
     const loja = Object.assign({}, baseLoja, rl, {
-      pix: Object.assign({}, baseLoja.pix, rl.pix || {}),
+      pix: PIX.junta(Object.assign({}, CFG.loja && CFG.loja.pix, baseLoja.pix), rl.pix),
       boleto: BOLETO.cfg(CFG.loja && CFG.loja.boleto, rl.boleto),
       retirada: Object.assign({}, baseLoja.retirada, rl.retirada || {}),
       entrega: Object.assign({}, baseLoja.entrega, rl.entrega || {}, {
@@ -1910,6 +1910,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (k.duvida && k.valor !== (EST.loja.pix || {}).chave) { const v = await pergunta({ t: 'Esta chave é um telefone ou um CPF?', p: ch, sim: 'Telefone ' + k.ver, nao: 'CPF ' + k.cpf.ver }); if (v == null) return; if (!v) k = k.cpf; }
     if (k.valor !== ((EST.loja.pix || {}).chave || '') && !(await pergunta({ t: 'Confirmar chave Pix', html: '<p class="pxk">' + esc(k.ver) + '</p><p>Tipo da chave: <b>' + esc(k.tipo) + '</b>.</p><p>Em nome de <b>' + esc(nm) + '</b>. Os pagamentos dos clientes serão enviados para esta chave.</p>', sim: 'Confirmar e salvar', nao: 'Corrigir' }))) return;
     EST.loja.pix = {
+      conf: true,
       chave: k.valor,
       nome: $('pixNome').value.trim().slice(0, 25),
       cidade: $('pixCidade').value.trim().slice(0, 15)

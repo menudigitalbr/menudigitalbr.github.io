@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="../comum/loja.css?v={{V}}">
 <style>:root{ {{CSSVARS}} }</style>
 <script src="config.js?v={{V}}"></script>
+<script src="../comum/pix.js?v={{V}}"></script>
 <script src="../comum/estado.js?v={{V}}"></script>
 </head>
 <body>
@@ -155,7 +156,7 @@
         <ol class="pxp"><li>Toque em “Copiar código Pix”.</li><li>Abra o app do seu banco e escolha <b>Pix copia e cola</b>.</li><li>Cole o código, confira o valor e confirme.</li></ol>
         <details class="pxq"><summary>Pagar com QR Code</summary><p>Em outro celular, abra o app do banco e aponte a câmera para o QR Code.</p><div class="qr" id="qr"></div></details>
         <input id="pxc" readonly tabindex="-1" aria-label="Código Pix">
-        <p class="pvnote">Prévia: não pague de verdade. A chave Pix oficial da {{NOME}} ainda será colocada.</p>
+        <p class="pvnote" id="pvPix"></p>
       </div>
       <h3 class="rh">Status do pedido</h3>
       <ol class="trk" id="trk"></ol>
@@ -203,7 +204,6 @@
 <script src="../comum/dados.js?v={{V}}"></script>
 <script src="../comum/qrcode.js?v={{V}}"></script>
 <script src="../comum/boleto.js?v={{V}}"></script>
-<script src="../comum/pix.js?v={{V}}"></script>
 <script src="../comum/cancelamento.js?v={{V}}"></script>
 <script src="../comum/checkout.js?v={{V}}"></script>
 <script src="../comum/catalogo.js?v={{V}}"></script>

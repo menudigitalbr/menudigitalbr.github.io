@@ -22,5 +22,14 @@ window.PIX = (function () {
     }
     return fixo(d) ? tel(d) : { ok: false };
   }
-  return { chave, paraCodigo: v => { const c = chave(v); return c.ok ? c.valor : String(v || '').trim(); } };
+  // junta o config.js com o que foi salvo no painel, sem deixar a chave de exemplo da prévia esconder a chave real
+  function junta(base, salvo) {
+    const r = Object.assign({}, base); if (!salvo || typeof salvo !== 'object') return r;
+    if (r.exemplo && !salvo.conf && dig(salvo.chave).slice(-11) === r.exemplo) return r;
+    ['chave', 'nome', 'cidade'].forEach(k => { if (salvo[k] !== undefined) r[k] = String(salvo[k]); });
+    if (salvo.conf) r.conf = r.oficial = true;
+    return r;
+  }
+  const nota = (P, loja) => P && P.oficial ? 'Prévia: não pague ainda. Este Pix já vai para a conta da ' + loja + '.' : 'Prévia: não pague de verdade. A chave Pix oficial da ' + loja + ' ainda será colocada.';
+  return { chave, junta, nota, paraCodigo: v => { const c = chave(v); return c.ok ? c.valor : String(v || '').trim(); } };
 })();

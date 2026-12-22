@@ -53,10 +53,7 @@
       if(LJ.empresa_endereco!==undefined)L.empresa.endereco=String(LJ.empresa_endereco);
       if(LJ.empresa_cnpj!==undefined)L.empresa.cnpj=String(LJ.empresa_cnpj);
       if(LJ.pix&&typeof LJ.pix==='object'){
-        L.pix=Object.assign({},L.pix||{});
-        if(LJ.pix.chave!==undefined)L.pix.chave=String(LJ.pix.chave);
-        if(LJ.pix.nome!==undefined)L.pix.nome=String(LJ.pix.nome);
-        if(LJ.pix.cidade!==undefined)L.pix.cidade=String(LJ.pix.cidade);
+        L.pix=PIX.junta(L.pix,LJ.pix);
       }
       if(LJ.retirada&&typeof LJ.retirada==='object'){
         L.retirada=Object.assign({},L.retirada||{});

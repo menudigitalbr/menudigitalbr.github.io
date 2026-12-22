@@ -454,7 +454,8 @@ function showDone(){
   $('payOk').hidden=true;
   $('pixW').hidden=!ULT.pix||(!!ULT.st&&ULT.st!=='pre_venda')||!!ULT.pago;
   if(ULT.pix){
-    $('pxc').value=ULT.pix;$('pv').textContent=brl(ULT.total);
+    ULT.pix=pixPayload(ULT.total,'MC'+ULT.numero); // pedido salvo antes de a chave mudar
+    $('pvPix').textContent=PIX.nota(LJ.pix,CFG.nome);$('pxc').value=ULT.pix;$('pv').textContent=brl(ULT.total);
     try{const q=qrcode(0,'M');q.addData(ULT.pix);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('qr').textContent=''}
   }
   $('rate').hidden=true;$('trpF').hidden=true;$('trpB').hidden=false;$('er4').hidden=true;
