@@ -22,10 +22,10 @@ window.PIX = (function () {
     }
     return fixo(d) ? tel(d) : { ok: false };
   }
-  // junta o config.js com o que foi salvo no painel, sem deixar a chave de exemplo da prévia esconder a chave real
+  // junta o config.js com o que foi salvo no painel, sem deixar uma chave antiga ou vazia esconder a que vale
   function junta(base, salvo) {
     const r = Object.assign({}, base); if (!salvo || typeof salvo !== 'object') return r;
-    if (r.exemplo && !salvo.conf && dig(salvo.chave).slice(-11) === r.exemplo) return r;
+    const d = dig(salvo.chave); if (!salvo.conf && (!String(salvo.chave || '').trim() || (r.antigas || []).some(a => d === a || d === '55' + a))) return r;
     ['chave', 'nome', 'cidade'].forEach(k => { if (salvo[k] !== undefined) r[k] = String(salvo[k]); });
     if (salvo.conf) r.conf = r.oficial = true;
     return r;

@@ -1279,7 +1279,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (o.status === 'pre_venda') {
       if (o.valor_pendente) return ['Informe o preço do item em destaque.', '', ''];
       if (o.pago) return ['Pagamento confirmado.', 'Iniciar separação', `data-liberar="${id}"`];
-      if (o.pagamento === 'pix') return ['Confira no app do banco se o Pix de ' + v + ' foi recebido.', 'Confirmar pagamento', `data-liberar="${id}"`];
+      if (o.pagamento === 'pix') return [((EST.loja.pix || {}).chave ? 'Confira' : 'Envie a chave Pix ao cliente pelo WhatsApp. Depois, confira') + ' no app do banco se o Pix de ' + v + ' foi recebido.', 'Confirmar pagamento', `data-liberar="${id}"`];
       if (o.pagamento === 'cartao_online') return ['Confira se o pagamento de ' + v + ' no cartão foi aprovado.', 'Confirmar pagamento', `data-liberar="${id}"`];
       if (o.pagamento === 'boleto') return ['Aprovar boleto de ' + v + (o.boleto ? ' com prazo de ' + o.boleto.dias + ' dia' + (o.boleto.dias > 1 ? 's' : '') : '') + '?', 'Aprovar boleto', `data-aprovarbol="${id}"`, 'Não aprovar', `data-negarbol="${id}"`, bolHist(o)];
       return ['Pagamento de ' + v + ' na ' + (ent ? 'entrega' : 'retirada') + '. Confira a disponibilidade dos itens.', 'Aceitar pedido', `data-aprovarbol="${id}"`];

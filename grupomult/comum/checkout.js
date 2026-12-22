@@ -62,6 +62,7 @@ const fdia=s=>{const d=new Date(s+'T12:00');return {w:d.toLocaleDateString('pt-B
 const telD=()=>$('tel').value.replace(/\D/g,'');
 // ---------- Boleto bancário ----------
 // regras em comum/boleto.js: só CNPJ, prazo conforme o valor da compra
+if(!(LJ.pix||{}).chave)document.querySelector('#pays [data-p=pix] small').textContent='A loja envia a chave pelo WhatsApp';
 const BT=window.BOLETO,BOL=BT.cfg(LJ.boleto);
 const dBR=s=>{if(!s)return '';const [y,m,d]=String(s).slice(0,10).split('-');return d+'/'+m+'/'+y};
 const docFmt=v=>{const d=String(v||'').replace(/\D/g,'').slice(0,14);
@@ -270,6 +271,7 @@ function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8
 const asc=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
 function pixPayload(valor,txid){
   const f=(id,v)=>id+pad(v.length)+v,P=LJ.pix||{};
+  if(!P.chave)return ''; // loja ainda sem chave: o site não mostra código
   const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',PIX.paraCodigo(P.chave)))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||CFG.nome).slice(0,25))+f('60',asc(P.cidade||'ANAPOLIS').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
   return s+crc16(s);
 }
@@ -433,6 +435,7 @@ addEventListener('storage',e=>{
 
 function showDone(){
   if(!ULT)return ckGo(1);
+  ULT.pix=ULT.pay==='pix'&&!ULT.pend?pixPayload(ULT.total,'MC'+ULT.numero):''; // a chave pode ter mudado depois do pedido
   const pre=(ULT.st||'pre_venda')==='pre_venda';
   const env=ULT.env===2,meio=ULT.env===1,can=ULT.st==='cancelado';
   $('dOk').textContent=can?'×':'✓';$('dOk').classList.toggle('can',can);$('payB').hidden=can;$('nov').classList.toggle('sec',!can);
@@ -450,11 +453,10 @@ function showDone(){
   };
   $('payI').innerHTML=PI[ULT.pay]||'';$('payI').className='payi p-'+ULT.pay;
   $('payN').textContent=ULT.pay==='boleto'?'Boleto bancário':ULT.pay==='pix'?'Pix':ULT.pay==='cartao_online'?'Cartão online':ULT.pay==='dinheiro'?'Dinheiro '+lugar:'Cartão '+lugar;
-  $('payS').textContent=ULT.pay==='boleto'?(ULT.bol?bolTxt(ULT.bol)+(ULT.bol.cnpj?' · '+ULT.bol.cnpj:'')+'. ':'')+'Em análise do CNPJ. O boleto é enviado depois da aprovação.':ULT.pay==='pix'?(ULT.pend?'O código Pix aparece aqui depois que a loja confirmar o valor.':'Use o botão “Copiar código Pix” acima.'):ULT.pay==='cartao_online'?'Indisponível nesta prévia.':ULT.pay==='dinheiro'?(ULT.troco?'Troco para '+brl(ULT.troco)+'.':'Sem troco.'):'Na maquininha, '+lugar+'.';
+  $('payS').textContent=ULT.pay==='boleto'?(ULT.bol?bolTxt(ULT.bol)+(ULT.bol.cnpj?' · '+ULT.bol.cnpj:'')+'. ':'')+'Em análise do CNPJ. O boleto é enviado depois da aprovação.':ULT.pay==='pix'?(ULT.pend&&(LJ.pix||{}).chave?'O código Pix aparece aqui depois que a loja confirmar o valor.':ULT.pix?'Use o botão “Copiar código Pix” acima.':'A loja envia a chave Pix pelo WhatsApp.'):ULT.pay==='cartao_online'?'Indisponível nesta prévia.':ULT.pay==='dinheiro'?(ULT.troco?'Troco para '+brl(ULT.troco)+'.':'Sem troco.'):'Na maquininha, '+lugar+'.';
   $('payOk').hidden=true;
   $('pixW').hidden=!ULT.pix||(!!ULT.st&&ULT.st!=='pre_venda')||!!ULT.pago;
   if(ULT.pix){
-    ULT.pix=pixPayload(ULT.total,'MC'+ULT.numero); // pedido salvo antes de a chave mudar
     $('pvPix').textContent=PIX.nota(LJ.pix,CFG.nome);$('pxc').value=ULT.pix;$('pv').textContent=brl(ULT.total);
     try{const q=qrcode(0,'M');q.addData(ULT.pix);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('qr').textContent=''}
   }

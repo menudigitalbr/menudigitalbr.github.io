@@ -8,13 +8,13 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multseg.svg">
-<script src="../config.js?v=20"></script>
-<script src="../../comum/qrcode.js?v=20"></script>
-<script src="../../comum/boleto.js?v=20"></script>
-<script src="../../comum/pix.js?v=20"></script>
-<script src="../../comum/cancelamento.js?v=20"></script>
+<script src="../config.js?v=21"></script>
+<script src="../../comum/qrcode.js?v=21"></script>
+<script src="../../comum/boleto.js?v=21"></script>
+<script src="../../comum/pix.js?v=21"></script>
+<script src="../../comum/cancelamento.js?v=21"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=20">
+<link rel="stylesheet" href="../../comum/fontes.css?v=21">
 <style>
 :root{
   --bg:#F1F7FB;--card:#FFFFFF;--navy:#243670;--deep:#28378C;--cyan:#1DA8E1;--cyan-soft:#E2F4FC;
@@ -165,6 +165,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
   const asc=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
   function pixPayload(valor,txid){
     const f=(id,v)=>id+pad(v.length)+v,P=LJ.pix||{};
+    if(!P.chave)return '';
     const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',PIX.paraCodigo(P.chave)))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||CFG.nome).slice(0,25))+f('60',asc(P.cidade||'ANAPOLIS').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
     return s+crc16(s);
   }
@@ -237,7 +238,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
         </div>
         <h2 style="margin-top:18px">Andamento</h2>
         <ol class="trk">${o.status==='cancelado'?'<li class="x">Pedido cancelado</li>':steps.map((s,k)=>`<li class="${k<=idx?'ok':''} ${k===idx?'now':''}">${esc(s[1])}</li>`).join('')}</ol>
-        ${o.status==='pre_venda'?`<p class="sub" style="margin:10px 0 0">${o.valor_pendente?'A loja vai confirmar o preço dos itens sob consulta. O pagamento é feito depois.':o.pagamento==='boleto'?'O CNPJ está em análise. O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(o)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(o.tipo==='entrega'?'na entrega.':'na retirada.'):'O pedido entra em separação assim que o pagamento for confirmado.'}</p>`:''}
+        ${o.status==='pre_venda'?`<p class="sub" style="margin:10px 0 0">${o.valor_pendente?'A loja vai confirmar o preço dos itens sob consulta. O pagamento é feito depois.':o.pagamento==='boleto'?'O CNPJ está em análise. O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(o)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(o.tipo==='entrega'?'na entrega.':'na retirada.'):(o.pagamento==='pix'&&!LJ.pix.chave?'A loja envia a chave Pix pelo WhatsApp. ':'')+'O pedido entra em separação assim que o pagamento for confirmado.'}</p>`:''}
         ${o.status==='pre_venda'&&o.boleto_negado&&o.pagamento!=='boleto'?`<p class="neg">O boleto não foi aprovado para este pedido. A forma de pagamento agora é ${esc(BOLETO.frase(o.pagamento,o.tipo))}, a segunda opção que você escolheu.</p>`:''}
         ${o.status==='cancelado'?`<p class="neg">${esc(CANCELAR.cliente(o))}</p>`:''}
         <p class="meta-u">Atualizado às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</p>
@@ -265,7 +266,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
           ${o.obs?`<div><small>Observações</small>${esc(o.obs)}</div>`:''}
         </div>
         ${podeTrocar&&!showPayEdit?`<button type="button" class="btn cyan" id="btnTrp">Alterar forma de pagamento</button>`:''}
-        ${podeTrocar&&showPayEdit?`<div id="trpBox"><div class="pays">${[['pix','Pix','Pagamento pelo app do seu banco'],['cartao_entrega',o.tipo==='entrega'?'Cartão na entrega':'Cartão na retirada','Na maquininha, crédito ou débito'],['dinheiro','Dinheiro',o.tipo==='entrega'?'Pago na entrega':'Pago na retirada']].concat(bolCfg().ativo&&!o.boleto_negado&&BOLETO.dias(bolCfg(),BOLETO.valor(o))?[['boleto','Boleto bancário',bolCfg().soCnpj?'Só para empresas, sujeito à análise do CNPJ':'Sujeito à análise da loja']]:[]).map(([k,t,s])=>`<button type="button" class="opt" data-p="${k}" aria-pressed="${editPay===k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>${editPay==='dinheiro'?`<input class="in" id="trIn" inputmode="decimal" placeholder="Troco para quanto? (opcional)">`:''}${editPay==='boleto'?bolEditHTML(o):''}<p class="err" id="trErr" hidden></p><button type="button" class="btn wa" style="margin-top:10px" id="btnTrpSave">Confirmar troca</button><button type="button" class="btn sec" id="btnTrpCancel">Cancelar</button></div>`:''}
+        ${podeTrocar&&showPayEdit?`<div id="trpBox"><div class="pays">${[['pix','Pix',LJ.pix.chave?'Pagamento pelo app do seu banco':'A loja envia a chave pelo WhatsApp'],['cartao_entrega',o.tipo==='entrega'?'Cartão na entrega':'Cartão na retirada','Na maquininha, crédito ou débito'],['dinheiro','Dinheiro',o.tipo==='entrega'?'Pago na entrega':'Pago na retirada']].concat(bolCfg().ativo&&!o.boleto_negado&&BOLETO.dias(bolCfg(),BOLETO.valor(o))?[['boleto','Boleto bancário',bolCfg().soCnpj?'Só para empresas, sujeito à análise do CNPJ':'Sujeito à análise da loja']]:[]).map(([k,t,s])=>`<button type="button" class="opt" data-p="${k}" aria-pressed="${editPay===k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>${editPay==='dinheiro'?`<input class="in" id="trIn" inputmode="decimal" placeholder="Troco para quanto? (opcional)">`:''}${editPay==='boleto'?bolEditHTML(o):''}<p class="err" id="trErr" hidden></p><button type="button" class="btn wa" style="margin-top:10px" id="btnTrpSave">Confirmar troca</button><button type="button" class="btn sec" id="btnTrpCancel">Cancelar</button></div>`:''}
       </section>
 
 

@@ -52,7 +52,8 @@ window.CARDAPIO = {
     avisoPausa: '',
     dicaCupom: 'Cupons de teste: BEMVINDO10 (10% acima de R$ 200) ou CLEAN25 (R$ 25 acima de R$ 350).',
     empresa: { nome: 'MultSeg Equipamentos', cnpj: '42.927.416/0001-08', endereco: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO · WhatsApp (62) 99332-2415' },
-    pix: { chave: '42927416000108', nome: 'MULTSEG', cidade: 'ANAPOLIS', oficial: true, exemplo: '62993322415' },      // CNPJ da MultSeg Equipamentos de Segurança e Descartáveis Ltda, informado pela dona em 22/12/2026. exemplo = chave antiga da prévia, ignorada se ainda estiver salva no aparelho
+    // sem chave até a loja abrir a conta no banco novo: o site não mostra código, a loja envia a chave pelo WhatsApp. Ao receber: preencher chave e trocar oficial para true
+    pix: { chave: '', nome: 'MULTSEG', cidade: 'ANAPOLIS', oficial: false, antigas: ['62993322415', '42927416000108'] },
     horario: {
       dias: [1, 2, 3, 4, 5], abre: '08:00', fecha: '18:00',
       porDia: { 1: ['08:00', '18:00'], 2: ['08:00', '18:00'], 3: ['08:00', '18:00'], 4: ['08:00', '18:00'], 5: ['08:00', '18:00'] },
