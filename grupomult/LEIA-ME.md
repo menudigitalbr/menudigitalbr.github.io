@@ -25,7 +25,7 @@ Sem computador: painel de qualquer loja > Catálogo > Escolher planilha. Mostra 
 
 ## Regras confirmadas pela loja (22/12/2026)
 
-- As duas lojas ficam em Anápolis. Frete grátis acima de R$ 100,00.
+- As duas lojas ficam em Anápolis. Entrega só a partir de R$ 100,00 em qualquer bairro, e grátis a partir desse valor: na prática, nenhuma taxa de bairro é cobrada.
 - Descartáveis e embalagens são da MultSeg.
 - Ferragens e manutenção (elétrica, hidráulica, fitas, pintura, ferramentas, cadeados e utilidades) são da MultSeg.
 - Doces, balas e chocolates não são mais vendidos: ficam no cadastro, fora do site (`FORA_DO_SITE` em `comum/motor.js`). No painel aparecem em Produtos > Ocultos.

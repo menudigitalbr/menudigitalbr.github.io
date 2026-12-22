@@ -62,7 +62,7 @@
       }
       if(LJ.entrega&&typeof LJ.entrega==='object'){
         L.entrega=Object.assign({},L.entrega||{});
-        if(LJ.entrega.minimo!=null&&!isNaN(+LJ.entrega.minimo))L.entrega.minimo=+LJ.entrega.minimo;
+        if(LJ.entrega.minimo!=null&&!isNaN(+LJ.entrega.minimo)&&+LJ.entrega.minimo!==80/* exemplo antigo da prévia */)L.entrega.minimo=+LJ.entrega.minimo;
         if(LJ.entrega.gratisAcima!=null&&!isNaN(+LJ.entrega.gratisAcima))L.entrega.gratisAcima=+LJ.entrega.gratisAcima;
         if(LJ.entrega.tempo!==undefined)L.entrega.tempo=String(LJ.entrega.tempo);
         if(Array.isArray(LJ.entrega.bairros)){

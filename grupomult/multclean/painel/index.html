@@ -8,17 +8,17 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multclean.svg">
-<script src="../config.js?v=21"></script>
-<script src="../../comum/motor.js?v=21"></script>
-<script src="../../comum/busca.js?v=21"></script>
-<script src="../../comum/icones.js?v=21"></script>
-<script src="../../comum/dados.js?v=21"></script>
-<script src="../../comum/boleto.js?v=21"></script>
-<script src="../../comum/pix.js?v=21"></script>
-<script src="../../comum/cancelamento.js?v=21"></script>
-<script src="../../comum/mensagens.js?v=21"></script>
+<script src="../config.js?v=22"></script>
+<script src="../../comum/motor.js?v=22"></script>
+<script src="../../comum/busca.js?v=22"></script>
+<script src="../../comum/icones.js?v=22"></script>
+<script src="../../comum/dados.js?v=22"></script>
+<script src="../../comum/boleto.js?v=22"></script>
+<script src="../../comum/pix.js?v=22"></script>
+<script src="../../comum/cancelamento.js?v=22"></script>
+<script src="../../comum/mensagens.js?v=22"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=21">
+<link rel="stylesheet" href="../../comum/fontes.css?v=22">
 <style>
 :root{
   color-scheme:light;
@@ -451,7 +451,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=21">
+<link rel="stylesheet" href="../../comum/painel.css?v=22">
 <style>:root{  }</style>
 </head>
 <body>
@@ -554,7 +554,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     <div class="box" data-aj="entrega" hidden>
       <div class="box-head"><div><h3>Entrega e retirada</h3><p>Exibido ao cliente na finalização do pedido.</p></div></div>
       <div class="grid-2">
-        <div class="fg"><label for="entMin">Pedido mínimo para entrega</label><div class="money"><span>R$</span><input id="entMin" inputmode="decimal" placeholder="80,00"></div><small class=dica>0 = sem mínimo</small></div>
+        <div class="fg"><label for="entMin">Pedido mínimo para entrega</label><div class="money"><span>R$</span><input id="entMin" inputmode="decimal" placeholder="100,00"></div><small class=dica>0 = sem mínimo</small></div>
         <div class="fg"><label for="entGratis">Entrega grátis acima de</label><div class="money"><span>R$</span><input id="entGratis" inputmode="decimal" placeholder="100,00"></div><small class=dica>0 = sem entrega grátis</small></div>
         <div class="fg"><label for="entTempo">Prazo de entrega</label><input class="in" type="text" id="entTempo" placeholder="Ex.: Chega até o próximo dia útil"></div>
         <div class="fg"><label for="retTempo">Prazo de retirada</label><input class="in" type="text" id="retTempo" placeholder="Ex.: Pronto em cerca de 2 horas"></div>
@@ -564,6 +564,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     </div>
     <div class="box" data-aj="bairros" hidden>
       <div class="box-head"><div><h3>Taxa de entrega por bairro</h3><p>Bairros atendidos e valor da entrega em cada um.</p></div></div>
+      <p class="nota" id="baiNota" hidden></p>
       <div class="list-rows" id="bairrosList"></div>
       <button type="button" class="btn" id="btnAddBairro">+ Adicionar bairro</button>
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveBairros" data-salva>Salvar</button></div>
@@ -658,7 +659,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=21"></script>
+<script src="../../comum/painel-catalogo.js?v=22"></script>
 <script>
 (function(){
   'use strict';
@@ -834,7 +835,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         tempo: RT.tempo || 'Pronto em cerca de 2 horas'
       },
       entrega: {
-        minimo: EN.minimo != null ? Number(EN.minimo) : 80,
+        minimo: EN.minimo != null ? Number(EN.minimo) : 100,
         gratisAcima: EN.gratisAcima != null ? Number(EN.gratisAcima) : 100,
         tempo: EN.tempo || 'Chega até o próximo dia útil',
         bairros: clone(EN.bairros || [['Centro', 10]])
@@ -897,6 +898,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         fechado: (rl.horario && Array.isArray(rl.horario.fechado)) ? clone(rl.horario.fechado) : baseLoja.horario.fechado
       })
     });
+    if (Number(loja.entrega.minimo) === 80) loja.entrega.minimo = baseLoja.entrega.minimo; // exemplo antigo da prévia
     if (rl.frete_gratis != null) loja.entrega.gratisAcima = Number(rl.frete_gratis);
     loja.frete_gratis = Number(loja.entrega.gratisAcima || 0);
     if (Array.isArray(rl.cuponsAdmin)) {
@@ -1648,7 +1650,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     $('retEnd').value = RT.endereco || '';
     $('retTempo').value = RT.tempo || '';
     $('entTempo').value = EN.tempo || '';
-    $('entMin').value = fmtNum(EN.minimo != null ? EN.minimo : 80);
+    { const m = Number(EN.minimo || 0), g = Number(EN.gratisAcima || 0); $('baiNota').hidden = !(g > 0 && m >= g); $('baiNota').textContent = 'Hoje estas taxas não são cobradas: o pedido mínimo para entrega é ' + brl(m) + ', e a entrega é grátis a partir de ' + brl(g) + '. Para cobrar, mude em Entrega e retirada.'; }
+    $('entMin').value = fmtNum(EN.minimo != null ? EN.minimo : 100);
     $('entGratis').value = fmtNum(EN.gratisAcima != null ? EN.gratisAcima : 0);
     draftBairros = clone(EN.bairros || []);
     draftCupons = clone(L.cuponsAdmin || L.cupons || []).map(c => Object.assign({}, c, { ativo: c.ativo !== false }));

@@ -35,14 +35,14 @@ window.CARDAPIO = {
   irma: { id: 'multclean', nome: 'MultClean', url: '../multclean/', titulo: 'E os produtos de limpeza?', texto: 'Químicos, papéis, utensílios e máquinas estão na MultClean, do mesmo grupo.' },
   infos: [
     ['Atendimento', 'Segunda a sexta, das 08:00 às 18:00. Fechado aos sábados e domingos.'],
-    ['Entrega e retirada', 'Retirada na Av. São Francisco de Assis, 921, Jundiaí, Anápolis, em cerca de 2 horas, ou entrega em Anápolis e região. Entrega grátis acima de R$ 100,00. Você também pode agendar a partir do dia seguinte, de manhã ou à tarde.'],
+    ['Entrega e retirada', 'Retirada na Av. São Francisco de Assis, 921, Jundiaí, Anápolis, em cerca de 2 horas, ou entrega em Anápolis e região. Entrega grátis a partir de R$ 100,00. Você também pode agendar a partir do dia seguinte, de manhã ou à tarde.'],
     ['Pagamento', 'Pix, cartão na entrega ou retirada, dinheiro ou boleto para empresas (sujeito à análise do CNPJ).'],
     ['Pedido no WhatsApp', 'Seu pedido chega pronto no WhatsApp da loja: (62) 99332-2415.']
   ],
   regras: [
     ['Preços em atualização', 'Os preços desta prévia vêm do cadastro atual da loja e ainda serão conferidos. O valor final é confirmado pela equipe.'],
     ['Itens sem preço', 'Produtos com “preço sob consulta” entram no pedido normalmente. A loja informa o valor antes de cobrar.'],
-    ['Pedido mínimo para entrega', 'Entrega a partir de R$ 80,00. Retirada no balcão sem mínimo.'],
+    ['Pedido mínimo para entrega', 'Entrega a partir de R$ 100,00, grátis em todos os bairros atendidos. Retirada no balcão sem mínimo.'],
     ['Boleto a prazo', 'Para empresas com CNPJ, com prazo conforme o valor da compra. Passa por análise do CNPJ e é enviado depois da aprovação da loja.'],
     ['Uma empresa, um pedido', 'MultClean e MultSeg são do mesmo grupo, mas cada uma recebe o próprio pedido.'],
     ['Pedidos nesta prévia', 'Os pedidos de teste ficam salvos só neste aparelho.']
@@ -62,7 +62,7 @@ window.CARDAPIO = {
     },
     retirada: { tempo: 'Pronto em cerca de 2 horas', endereco: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO, 75110-815' },
     entrega: {
-      tempo: 'Chega até o próximo dia útil', minimo: 80, gratisAcima: 100,
+      tempo: 'Chega até o próximo dia útil', minimo: 100, gratisAcima: 100,      // definido pela dona em 22/12/2026, para qualquer bairro. Com os dois iguais, nenhuma taxa de bairro é cobrada
       bairros: [['Jundiaí', 10], ['Centro', 10], ['Cidade Jardim', 12], ['Maracanã', 12], ['Bairro de Lourdes', 15], ['Vila Jaiara', 18], ['Recanto do Sol', 18], ['DAIA', 25], ['Outro bairro / a combinar', 20]]      // valores de exemplo até a loja informar
     },
     cupons: [

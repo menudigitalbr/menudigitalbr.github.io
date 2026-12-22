@@ -124,16 +124,16 @@ function calc(){
     if(c.tipo==='valor')desc=Math.min(t,c.valor);
     if(c.tipo==='frete')frete=true;
   }
-  if(ck.rec==='ent'){const tb=taxaBairro();taxa=tb==null?null:(frete||(GA()>0&&t-desc>=GA())?0:tb)}
+  if(ck.rec==='ent'){const tb=taxaBairro();taxa=tb==null?null:(frete||semTaxa()||(GA()>0&&t-desc>=GA())?0:tb)}
   return {sub:t,pend,desc,taxa,frete,total:r2(t-desc+(taxa||0))};
 }
 // com entrega grátis, a lista de bairros não mostra taxa
-function baiUI(){const k=calc(),g=GA()>0&&k.sub-k.desc>=GA();[...$('bai').options].slice(1).forEach((o,i)=>{const b=EN.bairros[i];o.textContent=b[0]+(g?' · entrega grátis':' · entrega '+brl(b[1]))})}
+function baiUI(){const k=calc(),g=semTaxa()||(GA()>0&&k.sub-k.desc>=GA());[...$('bai').options].slice(1).forEach((o,i)=>{const b=EN.bairros[i];o.textContent=b[0]+(g?' · entrega grátis':' · entrega '+brl(b[1]))})}
 function sumHTML(id,etapa){
   const k=calc(),rows=[['Subtotal',brl(k.sub)]];
   if(k.desc)rows.push(['Desconto ('+ck.cup.codigo+')','− '+brl(k.desc),'neg']);
   if(ck.cup&&ck.cup.tipo==='frete'&&k.sub>=(ck.cup.minimo||0))rows.push(['Cupom '+ck.cup.codigo,'entrega grátis','neg']);
-  if(etapa===1)rows.push(['Entrega',GA()>0&&k.sub-k.desc>=GA()?'grátis':'calculada na próxima etapa']);
+  if(etapa===1)rows.push(['Entrega',GA()>0&&k.sub-k.desc>=GA()?'grátis':semTaxa()?'grátis a partir de '+brl(GA()):'calculada na próxima etapa']);
   else if(ck.rec==='ent')rows.push(['Entrega'+($('bai').value!==''?' ('+EN.bairros[+$('bai').value][0]+')':''),k.taxa==null?'escolha o bairro':k.taxa===0?'grátis':brl(k.taxa)]);
   else rows.push(['Retirada na loja','grátis']);
   if(k.pend)rows.push(['Itens sob consulta','a confirmar']);
@@ -515,6 +515,7 @@ $('envS').onclick=()=>{marcaEnv(2);$('pane').scrollTop=0};
 $('nov').onclick=()=>{ULT=null;ck.st=1;try{localStorage.removeItem(PK+'-ultimo')}catch(e){}clearTimeout(trkT);bag();close();scrollTo({top:0,behavior:'smooth'})};
 // Status aberto/fechado B2B, frete grátis, avaliações
 const GA=()=>+(EN.gratisAcima||0);
+const semTaxa=()=>GA()>0&&+(EN.minimo||0)>=GA(); // o mínimo já dá entrega grátis: nenhuma taxa de bairro é cobrada
 const hTx=m=>pad(Math.floor(m/60))+'h'+(m%60?pad(m%60):'');
 function proxAbre(){
   const d=new Date();
@@ -529,7 +530,7 @@ function status(){
   const A=LJ.aval,bs=[],j=janelaDia(new Date().getDay());
   if(LJ.pausada)bs.push('<span class="pz">Pedidos pausados</span>');
   else bs.push(abertoAgora()?`<span class="ab">Aberto agora · até ${esc(hTx(j[1]))}</span>`:`<span class="fc">Fechado agora · abre ${esc(proxAbre())}</span>`);
-  if(GA())bs.push(`<span>Entrega grátis acima de ${esc(brl(GA()))}</span>`);
+  if(GA())bs.push(`<span>Entrega grátis ${semTaxa()?'a partir':'acima'} de ${esc(brl(GA()))}</span>`);
   if(A&&A.total)bs.push(`<a href="#avs" class="av">★ ${esc(String(A.media).replace('.',','))} <small>(${A.total} ${A.total>1?'avaliações':'avaliação'})</small></a>`);
   $('mst').innerHTML=bs.join('');
   const pw=$('pzW');pw.hidden=!LJ.pausada;if(LJ.pausada)pw.textContent=(LJ.avisoPausa||'A loja está pausada no momento.')+' Você pode montar o pedido e finalizar quando a loja reabrir.';
