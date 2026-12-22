@@ -11,7 +11,7 @@ window.CARDAPIO = {
   abertura: {
     palavra: 'LIMPEZA',
     titulo: 'O que falta repor hoje?',
-    texto: 'Mais de {itens} itens de limpeza, higiene, utensílios e manutenção para empresas, condomínios e casas. Há mais de 20 anos no mercado.',
+    texto: 'Mais de {itens} itens de limpeza, higiene, utensílios e cozinha para empresas, condomínios e casas. Há mais de 20 anos no mercado.',
     busca: 'Detergente, papel toalha, código…',
     fotos: ['../img/balde-mop-360.webp', '../img/espuma-limpadora-azulim.webp', '../img/papel-higienico-rolao-start.webp']
   },
@@ -24,13 +24,13 @@ window.CARDAPIO = {
       { id: 'banheiro', nome: 'Banheiro', icone: 'banheiro', texto: 'Papel, sabonete, odor e limpeza pesada', tipos: ['higienico', 'toalha', 'sabonete-liq-prof', 'desinfetante', 'banheiro', 'mictorio', 'odorizador', 'disp-toalha', 'disp-higienico', 'disp-sabonete', 'escova'] },
       { id: 'cozinha', nome: 'Cozinha', icone: 'panela', texto: 'Louça, gordura, panos e lixo', tipos: ['detergente-louca', 'desengordurante', 'esponja', 'palha-aco', 'metais', 'pano-prato', 'guardanapo', 'saco-lixo', 'alcool', 'preparo'] },
       { id: 'escritorio', nome: 'Escritório', icone: 'cafe', texto: 'Copa, café e limpeza leve', tipos: ['cafe', 'disp-copos', 'guardanapo', 'toalha', 'multiuso', 'limpa-vidros', 'microfibra', 'odorizador', 'escritorio'] },
-      { id: 'condominio', nome: 'Condomínio', icone: 'lixeira', texto: 'Áreas comuns, garagem e coleta', tipos: ['saco-lixo', 'coletor', 'vassoura', 'rodo', 'mop', 'desinfetante', 'desincrustante', 'cera', 'enceradeira', 'escada', 'eletrica'] },
+      { id: 'condominio', nome: 'Condomínio', icone: 'lixeira', texto: 'Áreas comuns, garagem e coleta', tipos: ['saco-lixo', 'coletor', 'vassoura', 'rodo', 'mop', 'desinfetante', 'desincrustante', 'cera', 'enceradeira', 'escada'] },
       { id: 'lavanderia', nome: 'Lavanderia', icone: 'galao', texto: 'Roupas, enxoval e uniformes', tipos: ['sabao-po', 'sabao-liquido', 'amaciante', 'tira-manchas', 'agua-sanitaria', 'sabao-barra', 'banheiro-casa', 'balde'] }
     ]
   },
   redes: { mapa: 'https://maps.app.goo.gl/sm2DLDWBHyM3xEjUA', instagram: 'https://www.instagram.com/multcleandistribuidora/', facebook: 'https://www.facebook.com/muItcleandistribuidora/', email: 'multclean@hotmail.com' },
   exemploLista: ['10 detergente neutro 5L', '4 fardos papel toalha interfolhado', 'desinfetante lavanda 5L - 6', '2 saco de lixo 100L preto', '3 cx luva nitrílica M', '5 pano microfibra azul'],
-  irma: { id: 'multseg', nome: 'MultSeg', url: '../multseg/', titulo: 'Precisa de EPIs ou descartáveis?', texto: 'Luvas, máscaras, toucas, botas, copos, pratos e embalagens estão na MultSeg, do mesmo grupo.' },
+  irma: { id: 'multseg', nome: 'MultSeg', url: '../multseg/', titulo: 'Precisa de EPIs, descartáveis ou ferragens?', texto: 'Luvas, máscaras, botas, copos, embalagens, ferramentas, elétrica e hidráulica estão na MultSeg, do mesmo grupo.' },
   infos: [
     ['Atendimento', 'Segunda a sexta, das 08:00 às 18:00. Fechado aos sábados e domingos.'],
     ['Entrega e retirada', 'Retirada na Rua João Mariano da Silva, Qd. 33, Lt. 7, Jundiaí, Anápolis, em cerca de 2 horas, ou entrega em Anápolis e região. Entrega grátis acima de R$ 100,00.'],
@@ -39,7 +39,7 @@ window.CARDAPIO = {
   ],
   regras: [
     ['Preços em atualização', 'Os preços desta prévia vêm do cadastro atual da loja e ainda serão conferidos. O valor final é confirmado pela equipe.'],
-    ['Itens sem preço', 'Produtos com “preço a confirmar” entram no pedido normalmente. A loja informa o valor antes de cobrar.'],
+    ['Itens sem preço', 'Produtos com “preço sob consulta” entram no pedido normalmente. A loja informa o valor antes de cobrar.'],
     ['Pedido mínimo para entrega', 'Entrega a partir de R$ 80,00. Retirada no balcão sem mínimo.'],
     ['Boleto a prazo', 'Para empresas com CNPJ, com prazo conforme o valor da compra. Passa por análise do CNPJ e é enviado depois da aprovação da loja.'],
     ['Uma empresa, um pedido', 'MultClean e MultSeg são do mesmo grupo, mas cada uma recebe o próprio pedido.'],

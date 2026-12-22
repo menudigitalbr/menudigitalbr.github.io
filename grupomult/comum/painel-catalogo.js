@@ -63,7 +63,7 @@ window.PAINEL_CATALOGO = function (P) {
   }
   function gravar(fn, msg) { const a = aj(); fn(a); ['s', 'f'].forEach(k => Object.keys(a[k]).forEach(i => { const o = a[k][i]; Object.keys(o).forEach(c => { if (o[c] === undefined || o[c] === false || o[c] === '') delete o[c]; }); if (!Object.keys(o).length) delete a[k][i]; })); if (!D.salvarAjustes(a)) { toast('A memória deste aparelho encheu. Use menos fotos.', 'er'); return false; } $('ctSt').textContent = 'Salvo ✓'; if (msg) toast(msg, 'ok'); return true; }
   // apaga o que a loja mudou neste produto; diz antes o que vai perder
-  const NOMES = { f: { n: 'nome', t: 'categoria', tx: 'descrição', img: 'foto', top: 'destaque', oc: 'produto oculto' }, s: { p: 'preço', d: 'oferta', e: 'esgotado', o: 'opção oculta' } };
+  const NOMES = { f: { n: 'nome', t: 'categoria', tx: 'descrição', img: 'foto', top: 'destaque', oc: 'produto oculto', vis: 'produto visível no site' }, s: { p: 'preço', d: 'oferta', e: 'esgotado', o: 'opção oculta' } };
   async function desfazer(f) {
     const a0 = aj(), l = new Set(); Object.keys(a0.f[f.i] || {}).forEach(k => l.add(NOMES.f[k])); f.s.forEach(s => Object.keys(a0.s[s[0]] || {}).forEach(k => l.add(NOMES.s[k])));
     if (!(await P.pergunta({ t: 'Descartar alterações?', p: 'O produto volta aos dados do Saurus. Serão descartados: ' + [...l].filter(Boolean).join(', ') + '.', sim: 'Descartar', perigo: 1 }))) return;
@@ -88,7 +88,7 @@ window.PAINEL_CATALOGO = function (P) {
       else if (k === 'tx') { if (!gravar(a => { A(a).tx = el.value.trim() || undefined; }, 'Descrição salva.')) return; }
       else if (k === 't') { const v = el.value; if (!gravar(a => { A(a).t = v !== f.t0 ? v : undefined; }, M.lojaDoTipo(v) !== L ? 'Produto levado para a ' + NOME[M.lojaDoTipo(v)] + '.' : 'Categoria salva.')) return; }
       else if (k === 'foto') { const g = el.files[0]; if (!g) return; let u; try { u = await reduzir(g); } catch (x) { toast('Não consegui ler esta imagem.', 'er'); return; } if (!gravar(a => { A(a).img = u; }, 'Foto salva.')) return; }
-      else if (!gravar(a => { A(a)[k] = el.checked; }, k === 'top' ? 'Destaque atualizado.' : el.checked ? 'Oculto no site.' : 'Visível no site.')) return;
+      else if (!gravar(a => { if (k === 'oc' && f.fora) { A(a).oc = undefined; A(a).vis = !el.checked; } else A(a)[k] = el.checked; }, k === 'top' ? 'Destaque atualizado.' : el.checked ? 'Oculto no site.' : 'Visível no site.')) return;
     }
     recarregar();
   }

@@ -121,7 +121,8 @@ function listar(base, chave) {
 }
 const barraTipos = (d, at) => `<div class="fb"><div class="wrap"><nav class="tb" aria-label="Tipos em ${esc(d.nome)}"><a href="#/c/${d.id}"${at ? '' : ' aria-current="page"'}>Tudo</a>${tiposDe(d.id).map(t => `<a href="#/c/${d.id}/${t}"${t === at ? ' aria-current="page"' : ''}>${esc(M.TIPOS[t].nome)} <small>${porTipo[t].length}</small></a>`).join('')}</nav></div></div>`;
 function telaCorredor(id, tipo) {
-  const d = DEPS.find(x => x.id === id), l = d && porDep[id]; if (!l) return telaVazia('Este corredor não existe mais', 'Os produtos podem ter mudado de lugar.');
+  const d = DEPS.find(x => x.id === id), l = d && porDep[id]; if (!l && IR && M.DEP[id] && M.DEP[id].loja === IR.id) return telaVazia(M.DEP[id].nome + ' agora fica na ' + IR.nome, 'As duas lojas são do mesmo grupo.', `<a class="btn1" href="${esc(IR.url)}#/c/${esc(id)}">Ver na ${esc(IR.nome)}</a>`);
+  if (!l) return telaVazia('Este corredor não existe mais', 'Os produtos podem ter mudado de lugar.');
   const ts = tiposDe(id), t = tipo && porTipo[tipo] && M.TIPOS[tipo].depto === id ? tipo : '';
   if (!t && ts.length > 1) {
     vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">‹ Corredores</a></div><h1>${esc(d.nome)}</h1><p class="ct">${pl(l.length, 'produto', 'produtos')} em ${pl(ts.length, 'tipo', 'tipos')}</p>
@@ -142,7 +143,7 @@ function telaBusca(q) {
 const AJ = 'Olá! Estou no site da ' + CFG.nome + ' e preciso de ajuda para fazer meu pedido.';
 const zap = t => 'https://wa.me/' + String(CFG.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
 const semNada = q => `<div class="vz"><p>Confira a escrita ou tente uma palavra só, como “detergente”. Também dá para buscar pelo código de barras.</p><a class="btn1" target="_blank" rel="noopener" href="${esc(zap('Olá! Procuro por "' + q + '" e não achei no catálogo da ' + CFG.nome + '. Vocês têm?'))}">Perguntar no WhatsApp</a><a class="lk" href="#/">Ver os corredores</a></div>`;
-const telaVazia = (h, p) => { vw.innerHTML = `<div class="wrap"><div class="vz"><h2>${esc(h)}</h2><p>${esc(p)}</p><a class="btn1" href="#/">Ver os corredores</a></div></div>`; };
+const telaVazia = (h, p, bt) => { vw.innerHTML = `<div class="wrap"><div class="vz"><h2>${esc(h)}</h2><p>${esc(p)}</p>${bt || '<a class="btn1" href="#/">Ver os corredores</a>'}</div></div>`; };
 function telaAmbiente(id) {
   const a = CFG.ambientes.lista.find(x => x.id === id); if (!a) return telaVazia('Página não encontrada', 'Escolha um corredor para continuar.');
   const ts = a.tipos.filter(t => porTipo[t]);

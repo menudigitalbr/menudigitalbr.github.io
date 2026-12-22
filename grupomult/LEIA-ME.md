@@ -27,6 +27,8 @@ Sem computador: painel de qualquer loja > Catálogo > Escolher planilha. Mostra 
 
 - As duas lojas ficam em Anápolis. Frete grátis acima de R$ 100,00.
 - Descartáveis e embalagens são da MultSeg.
+- Ferragens e manutenção (elétrica, hidráulica, fitas, pintura, ferramentas, cadeados e utilidades) são da MultSeg.
+- Doces, balas e chocolates não são mais vendidos: ficam no cadastro, fora do site (`FORA_DO_SITE` em `comum/motor.js`). No painel aparecem em Produtos > Ocultos.
 
 ## Identidade visual
 

@@ -22,8 +22,10 @@ window.DADOS = (function () {
   function aplicar(itens, aj, fts, loja, completo) {
     const out = [];
     itens.forEach(o => {
-      const af = aj.f[o.i] || {}, f = { i: o.i, n: af.n || o.n, t: M.TIPOS[af.t] ? af.t : o.t, m: o.m, e: o.e, b: o.b, c: o.c, x: o.x, top: !!af.top, oc: !!af.oc, n0: o.n, t0: o.t };
+      const af = aj.f[o.i] || {}, f = { i: o.i, n: af.n || o.n, t: M.TIPOS[af.t] ? af.t : o.t, m: o.m, e: o.e, b: o.b, c: o.c, x: o.x, top: !!af.top, oc: false, n0: o.n, t0: o.t };
       if (loja && M.lojaDoTipo(f.t) !== loja) return;
+      // vis = a loja decidiu mostrar um produto de um tipo que está fora do site
+      f.fora = !!M.FORA_DO_SITE[f.t]; f.oc = !!af.oc || (f.fora && !af.vis);
       if (f.oc && !completo) return;
       f.s = [];
       o.s.forEach(z => {

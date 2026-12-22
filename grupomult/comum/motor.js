@@ -21,7 +21,6 @@
     { id: 'higiene',     loja: 'multclean', nome: 'Higiene pessoal',          curto: 'Higiene',      icone: 'sabonete' },
     { id: 'casa',        loja: 'multclean', nome: 'Cozinha e casa',           curto: 'Cozinha e casa', icone: 'panela' },
     { id: 'copa',        loja: 'multclean', nome: 'Café, copa e escritório',  curto: 'Copa',         icone: 'cafe' },
-    { id: 'ferragens',   loja: 'multclean', nome: 'Ferragens e manutenção',   curto: 'Ferragens',    icone: 'ferramenta' },
     { id: 'outros',      loja: 'multclean', nome: 'Outros produtos',          curto: 'Outros',       icone: 'caixa' },
 
     { id: 'luvas-desc',  loja: 'multseg',   nome: 'Luvas descartáveis',       curto: 'Luvas descartáveis', icone: 'luva', foto: 'luva-procedimento-descarpack' },
@@ -32,6 +31,7 @@
     { id: 'calcados',    loja: 'multseg',   nome: 'Calçados de segurança',    curto: 'Calçados',     icone: 'bota' },
     { id: 'cabeca',      loja: 'multseg',   nome: 'Olhos, ouvidos e cabeça',  curto: 'Olhos e ouvidos', icone: 'oculos', foto: 'oculos-virtua-3m' },
     { id: 'sinalizacao', loja: 'multseg',   nome: 'Sinalização',              curto: 'Sinalização',  icone: 'cone' },
+    { id: 'ferragens',   loja: 'multseg',   nome: 'Ferragens e manutenção',   curto: 'Ferragens',    icone: 'ferramenta' },
     { id: 'hospitalar',  loja: 'multseg',   nome: 'Hospitalar e procedimentos', curto: 'Hospitalar', icone: 'cruz' }
   ];
 
@@ -178,7 +178,7 @@
     ['mercearia', 'Mercearia', 'copa', 'pote', /^(SUCO|BEB |BISC|ROSQ|AZEITE|VINAGRE|BICARB|CORANTE ALIM|CORANTE DUAS|PIPOCA)/],
     ['escritorio', 'Papelaria e escritório', 'copa', 'lapis', /^(CANETA|LAPIS|PINCEL (ATOM|MARC)|CHAMEX|COLA BAST|ELASTICO (AMAR|MERC)|LIGUINHA|FITA (ADESIVA|DUREX|SCOTCH|CREPE BRANCA)|APLICADOR DE FITA|TESOURA USO|PASTA|GRAMP)/],
 
-    /* ---- MultClean · ferragens ---- */
+    /* ---- MultSeg · ferragens (a loja confirmou em 22/12/2026) ---- */
     ['eletrica', 'Elétrica e iluminação', 'ferragens', 'tomada', /^(ADAPTADOR (?!CURTO|FEM|PARA)|BATERIA|CONECTOR FEMEA DAN|ENERGIZER|EXTENSAO|INTERRUP|LAMPADA|LANTERNA|LUMINARIA|PILHA|PINO|14050|PLUG|TE PINO|TOMADA|SOQUETE|PROTETOR P EQUIP|RESISTENCIA|FITA ISOL|CAIXA DE LIG|BENJ)/],
     ['hidraulica', 'Hidráulica e jardim', 'ferragens', 'torneira', /^(ADAPTADOR|CONECTOR|ENGATE|ESGUICHO|JOGO ESG|FERRAMENTA VONDER ESG|MANGUEIRA|MANG |LIGACAO|NIPEL|CAP |REGISTRO|SIFAO|TORNEIRA|CHUVEIRINHO|VALVULA|VEDANTE|RALINHO|RALO|TAMPAO|TAMPA PIA|TAMPA|FILTRO DE TORN|FITA VEDA|SUPORTE P MANG|CARRINHO ENR|RASTELO|TESOURA P PODA|PA GALV|FACAO|LIMA P ENX|TELA ALAMB|ANCINHO|BAINHA)/],
     ['fitas', 'Fitas, colas e selantes', 'ferragens', 'fita', /^(FITA|ADESIVO|COLA|SUPER BONDER|LOCTITE|SELANTE|ESPUMA EXP|SILICONE|VEDA|DUREPOXI|CORANTE)/],
@@ -204,6 +204,8 @@
   TIPOS['diversos'] = { id: 'diversos', nome: 'Diversos', depto: 'outros', icone: 'caixa', ordem: 900 };
   TIPOS['a-definir'] = { id: 'a-definir', nome: 'A classificar', depto: 'outros', icone: 'caixa', ordem: 999 };
   var DEP = {}; DEPTOS.forEach(function (d, i) { d.ordem = i; DEP[d.id] = d; });
+  // Tipos que a loja parou de vender: ficam no cadastro e no painel (filtro Ocultos), mas fora do site. Para voltar a vender, tire daqui.
+  var FORA_DO_SITE = { doces: 1 };
   var lojaDoTipo = function (id) { var t = TIPOS[id]; return t ? DEP[t.depto].loja : 'multclean'; };
 
   /* ------------------------------------------------------------------ 2. Texto */
@@ -522,5 +524,5 @@
   // Arquivo publicado: nunca leva custo, imposto ou qualquer dado interno
   function arquivo(loja, fams, quando) { return { v: 1, loja: loja, gerado: quando || new Date().toISOString(), itens: fams }; }
 
-  return { DEPTOS: DEPTOS, TIPOS: TIPOS, DEP: DEP, T: T, EIXOS: EIXOS, HEX: HEX, norm: norm, chave: chave, expandir: expandir, classificar: classificar, lojaDoTipo: lojaDoTipo, semAcento: semAcento, bonito: bonito, preparar: preparar, marcaDe: marcaDe, atributos: atributos, lerPlanilha: lerPlanilha, montar: montar, arquivo: arquivo, conferencia: conferencia, lerCorrecoes: lerCorrecoes };
+  return { DEPTOS: DEPTOS, TIPOS: TIPOS, DEP: DEP, FORA_DO_SITE: FORA_DO_SITE, T: T, EIXOS: EIXOS, HEX: HEX, norm: norm, chave: chave, expandir: expandir, classificar: classificar, lojaDoTipo: lojaDoTipo, semAcento: semAcento, bonito: bonito, preparar: preparar, marcaDe: marcaDe, atributos: atributos, lerPlanilha: lerPlanilha, montar: montar, arquivo: arquivo, conferencia: conferencia, lerCorrecoes: lerCorrecoes };
 });

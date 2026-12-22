@@ -12,7 +12,7 @@ window.CARDAPIO = {
   abertura: {
     palavra: 'PROTEÇÃO',
     titulo: 'Proteção para cada função da equipe',
-    texto: 'Mais de {itens} itens entre luvas, máscaras, toucas, calçados, sinalização, copos e embalagens.',
+    texto: 'Mais de {itens} itens entre luvas, máscaras, calçados, sinalização, ferragens, copos e embalagens.',
     busca: 'Luva nitrílica M, bota 40…',
     fotos: ['../img/luva-latex-top-sanro.webp', '../img/respirador-dobravel-3m.webp', '../img/oculos-virtua-3m.webp']
   },
@@ -26,7 +26,7 @@ window.CARDAPIO = {
       { id: 'cozinha', nome: 'Cozinha e alimentos', icone: 'touca', texto: 'Touca, luva, avental e calçado', tipos: ['touca', 'luva-vinil', 'luva-plastica', 'luva-nitrilica', 'mascara', 'avental', 'sapato', 'filme'] },
       { id: 'delivery', nome: 'Lanchonete e delivery', icone: 'copo', texto: 'Copos, pratos, sacolas e embalagens', tipos: ['embalagem', 'copo-desc', 'prato-desc', 'sacola', 'filme', 'mexedor', 'luva-plastica', 'touca'] },
       { id: 'saude', nome: 'Clínica e saúde', icone: 'cruz', texto: 'Procedimento, curativo e descarte', tipos: ['luva-procedimento', 'luva-nitrilica', 'mascara', 'respirador', 'touca', 'sapatilha', 'vestimenta', 'lencol', 'procedimentos', 'perfuro'] },
-      { id: 'obra', nome: 'Obra e manutenção', icone: 'capacete', texto: 'Capacete, óculos, botina e luvas', tipos: ['capacete', 'oculos', 'auricular', 'luva-trabalho', 'botina', 'respirador', 'vestimenta', 'sinalizacao', 'fita-seguranca'] },
+      { id: 'obra', nome: 'Obra e manutenção', icone: 'capacete', texto: 'EPIs, ferramentas, elétrica e pintura', tipos: ['capacete', 'oculos', 'auricular', 'luva-trabalho', 'botina', 'respirador', 'ferramentas', 'eletrica', 'hidraulica', 'pintura', 'fixacao', 'fitas', 'vestimenta', 'sinalizacao', 'fita-seguranca'] },
       { id: 'area', nome: 'Sinalizar a área', icone: 'cone', texto: 'Cones, placas e fitas de piso', tipos: ['sinalizacao', 'fita-seguranca'] }
     ]
   },
@@ -41,7 +41,7 @@ window.CARDAPIO = {
   ],
   regras: [
     ['Preços em atualização', 'Os preços desta prévia vêm do cadastro atual da loja e ainda serão conferidos. O valor final é confirmado pela equipe.'],
-    ['Itens sem preço', 'Produtos com “preço a confirmar” entram no pedido normalmente. A loja informa o valor antes de cobrar.'],
+    ['Itens sem preço', 'Produtos com “preço sob consulta” entram no pedido normalmente. A loja informa o valor antes de cobrar.'],
     ['Pedido mínimo para entrega', 'Entrega a partir de R$ 80,00. Retirada no balcão sem mínimo.'],
     ['Boleto a prazo', 'Para empresas com CNPJ, com prazo conforme o valor da compra. Passa por análise do CNPJ e é enviado depois da aprovação da loja.'],
     ['Uma empresa, um pedido', 'MultClean e MultSeg são do mesmo grupo, mas cada uma recebe o próprio pedido.'],
