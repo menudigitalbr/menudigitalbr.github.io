@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A2E44" flood-opacity="0.16"/>
+    </filter>
+    <linearGradient id="gPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2EFE8"/>
+    </linearGradient>
+    <linearGradient id="gNavy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#264366"/>
+      <stop offset="100%" stop-color="#152639"/>
+    </linearGradient>
+    <linearGradient id="gTerra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D96B42"/>
+      <stop offset="100%" stop-color="#B04823"/>
+    </linearGradient>
+    <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DCE2E8"/>
+      <stop offset="50%" stop-color="#B8C3CE"/>
+      <stop offset="100%" stop-color="#8A98A8"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#sh)">
+    
+    <rect x="132" y="180" width="210" height="260" rx="14" fill="url(#gNavy)" transform="rotate(-6 237 310)"/>
+    <rect x="160" y="216" width="154" height="38" rx="6" fill="#FFFFFF" opacity="0.16" transform="rotate(-6 237 310)"/>
+    <rect x="258" y="220" width="196" height="218" rx="12" fill="url(#gPaper)" stroke="#D9D5CC" stroke-width="2" transform="rotate(6 356 329)"/>
+    <rect x="288" y="250" width="22" height="142" rx="5" fill="#C85A32" transform="rotate(6 356 329)"/>
+    <rect x="318" y="250" width="22" height="142" rx="5" fill="#E8A838" transform="rotate(6 356 329)"/>
+    <rect x="348" y="250" width="22" height="142" rx="5" fill="#3D7068" transform="rotate(6 356 329)"/>
+    <rect x="378" y="250" width="22" height="142" rx="5" fill="#1E3A5F" transform="rotate(6 356 329)"/>
+    <rect x="408" y="250" width="22" height="142" rx="5" fill="#6D4C7D" transform="rotate(6 356 329)"/>
+    <rect x="150" y="392" width="136" height="58" rx="10" fill="#F6D576"/>
+    <rect x="150" y="392" width="44" height="58" rx="10" fill="#C85A32"/>
+    
+  </g>
+</svg>

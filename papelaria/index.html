@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Papel Exemplo · Catálogo Digital de Papelaria</title>
+<meta name="description" content="Catálogo digital Papel Exemplo: material escolar, escritório, cadernos, agendas, artes, lettering e suprimentos de impressão com pedido direto no WhatsApp.">
+<meta property="og:title" content="Papel Exemplo · Catálogo Digital de Papelaria">
+<meta property="og:description" content="Monte sua lista escolar ou pedido de escritório com busca, variações, cupom, agendamento, Pix e boleto a prazo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://menudigitalbr.github.io/papelaria/img/og-papelaria-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://menudigitalbr.github.io/papelaria/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1A2E44">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="config.js?v=1"></script>
+<script src="qrcode.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Papel Exemplo — Catálogo Digital Premium Sóbrio / Papelaria */
+:root{
+  color-scheme:light;
+  --bg:#EEF3F8;
+  --deep:#1E3A5F;
+  --navy:#1A2E44;
+  --cyan:#C85A32;
+  --cyan-soft:#F9EAE3;
+  --ink:#1E293B;
+  --muted:#526071;
+  --soft:#FFFFFF;
+  --line:#1E3A5F1F;
+  --gold:#1E3A5F;
+  --acc:#C85A32;
+  --ttl:#1E3A5F;
+  --ok:#167A4B;
+  --ok-soft:#DCF2E7;
+  --warn:#B42318;
+  --warn-soft:#FEE4E2;
+  --amber:#F5B700;
+  --cream:#F7F6F2;
+  --choc:#1A2E44;
+  --t:.55s cubic-bezier(.22,.8,.2,1);
+  --font-display:"Plus Jakarta Sans",Inter,system-ui,sans-serif;
+  --font-body:Inter,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 var(--font-body);overflow-x:clip;transition:background-color var(--t),color var(--t);-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:800;line-height:1.05;letter-spacing:-.025em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.price,.nw{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Cabeçalho fixo sóbrio */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) max(16px,4vw) 10px;pointer-events:none;transition:background-color .25s,box-shadow .25s,opacity .25s,visibility .25s}
+.nav>*{pointer-events:auto}
+.nav.solid{background:rgba(247,246,242,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line),0 8px 24px rgba(26,46,68,.06)}
+.nav.solid.pst{background:rgba(247,246,242,.96)}
+.nav.hid,body:has(.sheet.on) .nav{opacity:0;visibility:hidden;pointer-events:none}
+.logo{max-width:var(--lw,62vw);display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep);transition:opacity .25s,transform .25s}
+.logo-pill{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 14px;box-shadow:0 6px 18px rgba(26,46,68,.1)}
+.logo-pill img{height:50px;width:auto;display:block;object-fit:contain;transition:height .25s ease}
+.logo-pill .ls{display:none;font:700 11.5px/1.2 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-left:1.5px solid var(--line);padding-left:12px;white-space:nowrap}
+@media (min-width:640px){.logo-pill{padding:8px 16px}.logo-pill img{height:62px}.logo-pill .ls{display:block}}
+@media (min-width:1080px){.logo-pill{padding:8px 18px;border-radius:18px}.logo-pill img{height:70px}}
+.logo-txt{display:grid;justify-items:start;line-height:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px 13px;box-shadow:0 4px 14px rgba(26,46,68,.08)}
+.logo-txt b{font:800 var(--lf,clamp(20px,3vw,28px))/1.05 var(--font-display);letter-spacing:-.03em;color:var(--deep);white-space:nowrap}
+.logo-txt small{font:700 10px/1.1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.nav.small .logo-pill{padding:5px 12px;border-radius:13px;box-shadow:0 3px 12px rgba(26,46,68,.07)}
+.nav.small .logo-pill img{height:40px}
+@media (min-width:640px){.nav.small .logo-pill img{height:48px}}
+.nav.small .logo-txt{padding:5px 10px;border-radius:11px}
+.nav.small .logo-txt b{font-size:clamp(16px,2.4vw,22px)}
+.navr{display:flex;align-items:center;gap:8px;flex:none}
+.sbtn{height:44px;min-width:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;background:#fff;color:var(--deep);border:1.5px solid var(--line);box-shadow:0 4px 14px rgba(26,46,68,.08);font-weight:700;font-size:13.5px;white-space:nowrap;transition:border-color .2s,background-color .2s}
+.sbtn:hover{border-color:var(--cyan);background:var(--cyan-soft)}
+.sbtn svg{width:19px;height:19px;flex:none}
+.sbtn .sbl{display:none}
+@media (min-width:640px){.sbtn{padding:0 18px 0 15px;border-radius:999px;border-color:rgba(200,90,50,.45);font-size:14px;color:var(--muted);font-weight:600;min-width:min(250px,30vw);justify-content:flex-start}.sbtn svg{color:var(--cyan)}.sbtn .sbs{display:none}.sbtn .sbl{display:inline}}
+@media (max-width:359px){.sbtn .sbs{display:none}.sbtn{padding:0;width:44px}}
+.bag{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(26,46,68,.2);transition:background-color .2s,transform .15s}
+.bag:hover{background:var(--deep)}
+.bag:active{transform:scale(.98)}
+.bag b{background:var(--cyan);color:#fff;border-radius:8px;min-width:24px;height:24px;padding:0 6px;display:grid;place-items:center;font-size:12px;font-weight:800}
+
+/* Faixa de aviso de prévia (sempre abaixo da logo, nunca cobre logo nem botões) */
+.proto{position:absolute;left:50%;top:calc(74px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;width:max-content;max-width:92vw;text-align:center;background:var(--navy);color:#fff;font-size:11.5px;font-weight:500;line-height:1.35;padding:6px 14px;border-radius:10px;border:1px solid rgba(200,90,50,.45);box-shadow:0 6px 18px rgba(26,46,68,.18);pointer-events:none}
+/* Banner discreto de sincronização em outra aba */
+.sync-bar{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 24px);background:var(--navy);color:#fff;border:1px solid rgba(200,90,50,.6);border-radius:999px;padding:4px 6px 4px 14px;box-shadow:0 10px 28px rgba(26,46,68,.28);font:600 12.5px/1.2 var(--font-body)}
+.sync-bar .sync-go{color:#fff;padding:6px 8px 6px 0;text-align:left;display:inline-flex;align-items:center;gap:8px}
+.sync-bar .sync-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:none;box-shadow:0 0 0 3px rgba(200,90,50,.28)}
+.sync-bar .sync-x{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.78);font-size:13px;flex:none}
+.sync-bar .sync-x:hover{background:rgba(255,255,255,.14);color:#fff}
+
+/* Hero principal */
+.hero{position:relative}
+.stage{position:relative;min-height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:calc(126px + env(safe-area-inset-top)) max(16px,4vw) 20px}
+.word{position:absolute;left:0;right:0;top:var(--wt,18%);text-align:center;font:800 calc(86vw / (var(--n,10) * .72))/.92 var(--font-display);letter-spacing:-.04em;color:var(--deep);opacity:.08;white-space:nowrap;pointer-events:none;user-select:none;transition:color var(--t),opacity var(--t);text-transform:uppercase}
+.word span{display:inline-block;transition:transform var(--t),opacity var(--t)}
+.scene{position:relative;grid-row:2;min-height:min(46svh,480px);display:grid;place-items:center;padding-top:var(--sp,12px)}
+.prod{position:relative;z-index:3;width:calc(min(84vw,430px) * var(--w,1));max-width:94vw;transition:transform var(--t),opacity var(--t);filter:drop-shadow(0 28px 34px rgba(26,46,68,.22))}
+.prod img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block;animation:bob 6.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.out .prod{transform:translateX(var(--dir)) scale(.92);opacity:0}
+.out .word span{transform:translateY(22px);opacity:0}
+
+/* Área de informações e configurador */
+.info{position:relative;z-index:5;margin-top:6px;padding:0 max(16px,4vw) 36px;display:grid;gap:20px}
+.num{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.num::after{content:"";height:2px;width:36px;flex:none;border-radius:2px;background:var(--cyan);opacity:.55}
+@media (max-width:1280px){.num{white-space:normal;line-height:1.25}.num::after{display:none}}
+.hotb{display:inline-flex;align-items:center;gap:5px;margin:10px 0 4px;padding:5px 11px;border-radius:8px;background:var(--amber);color:#1E293B;font:800 11px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;box-shadow:inset 0 0 0 1.5px #1E293B}
+.hotb[hidden]{display:none}
+.name{font:800 clamp(30px,8.5vw,56px)/1.05 var(--font-display);margin:8px 0 10px;color:var(--deep);letter-spacing:-.03em}
+.desc{max-width:44ch;margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--deep);letter-spacing:.03em;box-shadow:0 2px 6px rgba(26,46,68,.04)}
+
+/* Painel configurador de produto */
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 18px 42px rgba(26,46,68,.09)}
+.panel h3{font:800 13px/1.2 var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.panel h3 i{font:700 14.5px/1.2 var(--font-display);letter-spacing:-.01em;text-transform:none;text-align:right;color:var(--deep)}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lbl em{font-style:normal;letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.lbl em.req{background:var(--navy);color:#fff;border-radius:6px;padding:3px 8px;font-weight:700;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.lbl em.okb{color:var(--ok);font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:14px 8px;padding-top:8px}
+.seg button{position:relative;min-height:66px;border-radius:12px;background:var(--cream);border:1.5px solid var(--line);font-weight:700;font-size:13.5px;line-height:1.2;padding:10px 9px;text-align:left;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:5px;transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.seg button:hover{border-color:var(--cyan)}
+.seg button .sgt{display:block;font-weight:700;font-size:13px;line-height:1.2}
+.seg button .sgm{display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums}
+.seg button .sgc{display:block;font-weight:600;font-size:10.5px;line-height:1.15;color:var(--muted)}
+.seg button .sgp{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 5px;line-height:1.15}
+.seg button .sgp b{font:800 14px/1.15 var(--font-display);color:#0E5A8A;white-space:nowrap}
+.seg button .sgp s{font-size:11px;font-weight:500;color:var(--muted);opacity:.85;white-space:nowrap}
+.seg button small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);margin-top:0;font-variant-numeric:tabular-nums}
+.seg button s,.mp s{opacity:.6;font-weight:500;margin-right:4px}
+.seg button s{margin-right:0}
+.seg button.so{opacity:.55}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 14px rgba(26,46,68,.18)}
+.seg button[aria-pressed=true] .sgc,.seg button[aria-pressed=true] small{color:#F3CDBB}
+.seg button[aria-pressed=true] .sgp b{color:#7CE2FF}
+.seg button[aria-pressed=true] .sgp s{color:#F4DFD4;opacity:.68}
+.seg .hot{position:absolute;top:-9px;right:8px;padding:3px 7px;border-radius:6px;font:800 9.5px/1.1 var(--font-body);letter-spacing:.04em;text-transform:uppercase;font-style:normal;white-space:nowrap}
+.seg .hot:not(.so):not(.nw){background:var(--amber);color:#1E293B;box-shadow:inset 0 0 0 1.25px #1E293B}
+.seg .hot:not(.so):not(.nw)::before{content:"★ "}
+.seg .hot.nw{background:var(--cyan);color:#fff}
+.seg .hot.so{background:#475467;color:#fff}
+
+.sab{display:flex;flex-wrap:wrap;gap:6px}
+.sab button{min-height:40px;padding:7px 14px;border-radius:10px;background:var(--cream);border:1.5px solid var(--line);font-weight:700;font-size:13px;line-height:1.2;color:var(--ink);transition:background-color .2s,color .2s,border-color .2s}
+.sab button:hover{border-color:var(--cyan)}
+.sab button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.sab button:disabled{opacity:.4;cursor:default}
+.opg button small{font-weight:800;color:#0E5A8A;white-space:nowrap}
+.opg button[aria-pressed=true] small{color:#7CE2FF}
+.iob{width:100%;font:16px var(--font-body);padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);color:var(--ink);resize:vertical;min-height:44px}
+.iob:focus{background:#fff;border-color:var(--cyan)}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0;min-height:0}
+.note:empty{display:none}
+.inc{margin:8px 0 0;padding-left:18px;font-size:14px}
+
+.buy{display:flex;gap:10px;margin-top:16px}
+.qty{flex:none;display:flex;align-items:center;border-radius:12px;background:var(--cream);border:1.5px solid var(--line)}
+.qty button{width:42px;height:48px;font-size:20px;font-weight:700;color:var(--deep)}
+.qty output{min-width:28px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.add{flex:1;min-width:0;min-height:50px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 18px;transition:background-color .2s,transform .15s,opacity .2s}
+.add:hover:not(:disabled){background:var(--deep)}
+.add:active{transform:scale(.98)}
+.add:disabled{opacity:.5;cursor:default;justify-content:center}
+.add:disabled #addp{display:none}
+.add.ok{background:var(--ok);color:#fff}
+#addl{min-width:0;white-space:normal;text-align:left;line-height:1.2}
+#addp{flex:none;white-space:nowrap}
+@media (max-width:400px){.qty button{width:36px}.qty output{min-width:22px}.add{font-size:14px;padding:8px 13px}.buy{gap:8px}}
+
+/* Miniaturas seletor de categorias */
+.pick{grid-row:3;position:relative;z-index:6;margin-top:10px;pointer-events:none}
+.picker{display:flex;align-items:center;gap:10px;justify-content:center;pointer-events:auto;width:fit-content;max-width:100%;margin:0 auto}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:6px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:none;display:grid;justify-items:center;gap:4px;width:68px;padding:0;scroll-snap-align:center;background:none;border:0}
+.thumbs .tb{display:block;width:60px;height:60px;border-radius:16px;padding:4px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 12px rgba(26,46,68,.08);transition:border-color .25s,transform .25s,box-shadow .25s}
+.thumbs button[aria-current=true] .tb{border-color:var(--cyan);transform:translateY(-2px) scale(1.06);box-shadow:0 8px 18px rgba(200,90,50,.22)}
+.thumbs .tb span{display:block;width:100%;height:100%;border-radius:11px;background:var(--c,var(--cream));overflow:hidden}
+.thumbs .tl{display:block;max-width:100%;font:700 10.5px/1.15 var(--font-body);letter-spacing:-.01em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:1080px){.thumbs button{width:60px}.thumbs .tl{display:none}}
+.thumbs button[aria-current=true] .tl{color:var(--deep)}
+.thumbs img{width:100%;height:100%;object-fit:contain;transform:scale(1.12);filter:drop-shadow(0 3px 4px rgba(26,46,68,.16))}
+.arr{flex:none;width:42px;height:42px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:20px;font-weight:700;color:var(--deep);box-shadow:0 4px 12px rgba(26,46,68,.07)}
+.arr:hover{border-color:var(--cyan);background:var(--cyan-soft)}
+@media (max-width:600px){.arr{display:none}}
+.count{text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* Aviso de prévia: só a 1ª linha no celular */
+.proto .pl{display:block}
+@media (max-width:639px){.proto .pl+.pl{display:none}}
+/* Atalho de busca no hero (celular) */
+.qsc{display:none}
+@media (max-width:380px){.qsb{font-size:14px;padding:0 11px;gap:7px}.qsl{padding:0 11px}}
+@media (max-width:639px){
+  .count{display:none}
+  .qsc{display:flex;gap:8px;max-width:520px;margin:10px auto 0;pointer-events:auto}
+  .qsb{flex:1;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 14px;border-radius:12px;background:#fff;border:1.5px solid rgba(200,90,50,.45);box-shadow:0 4px 14px rgba(26,46,68,.08);color:var(--muted);font-size:15px;text-align:left}
+  .qsb svg{width:19px;height:19px;flex:none;color:var(--cyan)}
+  .qsb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qsl{flex:none;min-height:48px;padding:0 14px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:13.5px}
+}
+/* Mobile hero spacing */
+@media (max-width:1079px){
+  .proto{top:var(--pt,72px);font-size:11px;padding:5px 12px;max-width:calc(100vw - 24px)}
+}
+@media (max-width:639px){
+  .proto{font-size:10.5px;padding:4px 10px;border-radius:8px;line-height:1.3}
+}
+@media (max-width:1079px){
+  .stage{padding-top:var(--st,128px);min-height:auto;max-width:100vw}
+  .word{top:var(--wt,128px);font-size:min(calc(88vw / (var(--n,10) * .72)),14vw)}
+  .scene{min-height:280px;padding-top:var(--sp,18px);padding-bottom:10px}
+  .pick,.info,.counter,.menu{max-width:100vw;overflow-x:clip}
+  .thumbs{max-width:100%}
+  .thumbs{gap:4px;padding:6px 2px}
+  .thumbs button{width:clamp(56px,17.4vw,68px)}
+  .thumbs .tb{width:54px;height:54px;border-radius:14px}
+}
+
+/* Desktop duas colunas */
+@media (min-width:1080px){
+  :root{--pw:calc(400px + 4vw + 28px)}
+  .stage{min-height:100vh;padding:120px var(--pw) 118px 4vw}
+  .word{right:var(--pw);top:13%;font-size:min(calc((100vw - var(--pw)) * .92 / (var(--n,10) * .72)),20vh);opacity:.08}
+  .scene{width:calc((100vw - var(--pw) - 4vw) * .52);justify-self:end;min-height:0;padding-top:var(--sp,24px)}
+  .prod{width:calc(min(29vw,430px) * var(--w,1))}
+  .info{position:absolute;inset:0;margin:0;padding:156px 4vw 40px;grid-template-columns:minmax(0,1fr) 400px;column-gap:28px;align-items:center;pointer-events:none}
+  .info>*{pointer-events:auto}
+  .copy{grid-column:1;grid-row:1;max-width:calc((100vw - var(--pw) - 4vw) * .45);align-self:center;padding-bottom:76px}
+  .num{font-size:clamp(10.5px,1vw,12px);letter-spacing:.12em}
+  .num::after{width:28px}
+  .name{font-size:clamp(28px,3.1vw,50px)}
+  .panel{grid-column:2;grid-row:1;position:relative;z-index:7;align-self:center;max-height:calc(100vh - 208px);overflow:auto;scrollbar-width:thin}
+  .pick{position:absolute;left:4vw;right:var(--pw);bottom:20px;margin-top:0}
+  .thumbs{max-width:calc(100vw - var(--pw) - 4vw - 120px)}
+  .proto{left:auto;right:4vw;transform:none;width:400px;max-width:400px;text-align:left;top:var(--pt,calc(112px + env(safe-area-inset-top)))}
+}
+/* Computador largo: miniaturas centralizadas na viewport, barra da sacola no canto esquerdo */
+@media (min-width:1340px){
+  .pick{left:50%;right:auto;transform:translateX(-50%);width:fit-content;max-width:calc(100vw - 2 * var(--pw) - 16px)}
+  .thumbs{max-width:calc(100vw - 2 * var(--pw) - 120px)}
+  .bar{left:4vw;width:min(390px,calc(50vw - 4vw - 240px));transform:translateY(130%)}
+  .bar.on{transform:none}
+}
+
+/* Divisor geométrico limpo e corporativo (substitui qualquer ondinha doce) */
+.divider{position:relative;display:block;width:100%;height:52px;line-height:0;overflow:hidden;margin:-1px 0}
+.divider svg{display:block;width:100%;height:100%}
+.divider.to-navy{background:var(--cream)}
+
+/* Barra de busca e lista completa */
+.menu{position:relative;z-index:2;background:var(--cream);color:var(--ink);padding:20px max(16px,4vw) 16px}
+.mhd{max-width:1040px;margin:0 auto;text-align:center}
+.mhd h2{font:800 clamp(32px,6vw,56px)/1.05 var(--font-display);color:var(--deep)}
+.mst{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 0}
+.mst>*{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:none;box-shadow:0 2px 6px rgba(26,46,68,.04)}
+.mst .ab::before,.mst .fc::before,.mst .pz::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.mst .fc::before{background:#D97706}
+.mst .pz{background:var(--warn-soft);color:var(--warn)}
+.mst .pz::before{background:var(--warn)}
+.mst .av small{font-weight:500;color:var(--muted)}
+.mbar{position:sticky;top:70px;z-index:20;max-width:1040px;margin:16px auto 0;padding:10px 0 8px;background:var(--cream);display:grid;gap:10px}
+.menu:not(.lst) .mhd h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.menu:not(.lst) .mbar{position:static;margin-top:12px}
+.mrow{display:flex;gap:8px;align-items:center}
+.srch{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 16px;border-radius:12px;background:#fff;border:1.5px solid var(--line);box-shadow:0 3px 10px rgba(26,46,68,.04)}
+.srch svg{width:19px;height:19px;flex:none;color:var(--muted)}
+.srch input{flex:1;border:0;background:none;font:16px var(--font-body);color:var(--ink);outline:none;min-height:46px}
+.srch:focus-within{border-color:var(--cyan)}
+.mlb{flex:none;min-height:50px;padding:0 18px;border-radius:12px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:700;font-size:14px;white-space:nowrap;line-height:1.2}
+.mlb:hover{background:var(--deep)}
+.menu.lst .mlb{background:#fff;color:var(--navy)}
+.mlb .sh{display:none}
+@media (max-width:560px){
+  .mbar{gap:8px;padding:8px 0 6px}
+  .srch{min-height:46px;padding:0 12px;gap:8px}
+  .srch input{min-height:42px}
+  .mlb{min-height:46px;padding:0 13px;font-size:13.5px}
+  .mlb .lg{display:none}.mlb .sh{display:inline}
+  .mfil button{min-height:40px;padding:6px 10px;font-size:13px}
+  .mcats button{min-height:36px}
+}
+.mfil{display:flex;gap:8px;flex-wrap:wrap;max-width:1040px;margin:4px auto 0}
+.mfil button{flex:1 1 0;min-height:42px;padding:8px 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:1.5px solid var(--line);background:#fff;color:var(--deep)}
+.mfil .fpro{color:var(--warn);border-color:rgba(180,35,24,.35)}
+.mfil .ftop{color:#7A4B00;border-color:rgba(122,75,0,.35)}
+.mfil .fpro[aria-pressed=true]{background:var(--warn);color:#fff;border-color:var(--warn)}
+.mfil .ftop[aria-pressed=true]{background:var(--amber);color:#1E293B;border-color:#1E293B}
+.mcats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.mcats::-webkit-scrollbar{display:none}
+.mcats button{flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:13px;background:#fff;color:var(--ink)}
+.mcats button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mcats[hidden],#mlist[hidden],.mfil [hidden],.payb [hidden]{display:none!important}
+#mlist{max-width:1040px;margin:0 auto}
+.mgrp{padding-top:16px}
+.mgrp h3{display:flex;justify-content:space-between;align-items:baseline;font:800 22px/1.15 var(--font-display);color:var(--deep);margin:8px 2px 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.mgrp h3 span{font:700 12px var(--font-body);color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+@media (min-width:760px){.mgrp{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.mgrp h3{grid-column:1/-1}}
+.mi{position:relative;display:grid;grid-template-columns:1fr 104px;gap:14px;align-items:center;width:100%;text-align:left;padding:14px;margin-bottom:10px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px rgba(26,46,68,.04);transition:transform .15s,box-shadow .2s,border-color .2s}
+.mi .mio{all:unset;cursor:pointer;font:700 15.5px/1.25 var(--font-display);color:var(--ink)}
+.mi .mio::after{content:"";position:absolute;inset:0;border-radius:16px;z-index:1}
+.mi .mio:focus-visible::after{outline:3px solid var(--cyan);outline-offset:2px}
+.mqa{position:relative;z-index:2;justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;padding:0 16px;border-radius:11px;background:var(--navy);color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap;transition:background-color .2s,transform .15s}
+.mqa:hover{background:var(--deep)}
+.mqa:active{transform:scale(.97)}
+.mqa.qsel{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.mqa.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.mqa b{font-weight:800}
+.mi:hover{box-shadow:0 10px 24px rgba(26,46,68,.09);border-color:rgba(200,90,50,.45);transform:translateY(-1px)}
+.mi.off{opacity:.6}
+.mt{display:grid;gap:5px;align-content:start}
+.mt>b{font:700 15.5px/1.25 var(--font-display);color:var(--ink)}
+.mt small{font-size:13px;line-height:1.4;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bs{display:flex;flex-wrap:wrap;gap:4px}
+.bs i{font:800 10px/1 var(--font-body);font-style:normal;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:var(--cyan);color:#fff}
+.bs .tp{background:var(--amber);color:#1E293B;box-shadow:inset 0 0 0 1px #1E293B}
+.bs .pc{background:var(--warn);color:#fff}
+.bs .so{background:#475467;color:#fff}
+.mp{display:flex;align-items:baseline;gap:8px;margin-top:4px;flex-wrap:wrap}
+.mp b{font-size:16.5px;font-weight:800;color:#0E5A8A}.mp em{font-size:11.5px;font-weight:700;color:var(--deep);font-style:normal}
+.mim{position:relative;width:104px;height:104px;border-radius:14px;background:var(--c,var(--cream));border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;padding:4px}
+.mim img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(26,46,68,.16))}
+.mvz{text-align:center;color:var(--muted);margin:24px 0}
+.mback{display:block;margin:18px auto 0;min-height:46px;padding:0 22px;border-radius:12px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:14px}
+.mback[hidden]{display:none}
+
+/* Vitrine: 5 cards sóbrios em UMA linha no desktop */
+.counter{position:relative;z-index:2;background:var(--cream);color:var(--ink);padding:26px max(16px,4vw) 64px;text-align:center}
+.counter h2{font:800 clamp(34px,7vw,68px)/1 var(--font-display);letter-spacing:-.035em;color:var(--deep);margin:0 0 10px}
+.counter p{margin:0 auto 28px;max-width:52ch;color:var(--muted);font-size:15.5px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:1420px;margin:0 auto}
+.grid .card{flex:0 1 264px;width:264px;max-width:100%}
+@media (min-width:1080px){.grid{flex-wrap:nowrap}.grid .card{flex:1 1 0;width:auto;min-width:0;max-width:268px;min-height:clamp(330px,29vw,408px);padding-top:94px}}
+.card{container-type:inline-size;position:relative;border-radius:24px;overflow:hidden;background:var(--c);border:1px solid var(--line);color:var(--k);min-height:408px;display:flex;flex-direction:column;justify-content:flex-start;padding:102px 18px 20px;text-align:left;box-shadow:0 10px 26px rgba(26,46,68,.07);transition:transform .28s,box-shadow .28s,border-color .28s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(26,46,68,.13);border-color:rgba(200,90,50,.55)}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--deep),var(--cyan));opacity:.85}
+.card .pr{position:absolute;top:24px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--k);z-index:1}
+.card .pr small{font:700 10.5px/1 var(--font-body);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.card .pr b{font:800 19px/1 var(--font-display);background:var(--navy);color:#fff;border-radius:10px;padding:8px 16px;min-width:118px;box-sizing:border-box;text-align:center;box-shadow:0 6px 14px rgba(26,46,68,.16);white-space:nowrap}
+.card .cimg{position:relative;width:100%;aspect-ratio:1/1;margin:auto 0;display:grid;place-items:center;transition:transform .35s}
+.card:hover .cimg{transform:translateY(-5px) scale(1.05)}
+.card .cimg img{width:100%;height:100%;object-fit:contain;display:block;transform:scale(1.16);filter:drop-shadow(0 18px 20px rgba(26,46,68,.2))}
+.card .nm{position:relative;display:block;margin-top:14px;text-align:center;font:800 var(--nmf,28px)/1.05 var(--font-display);letter-spacing:-.025em;color:var(--deep);opacity:.68;white-space:nowrap;text-transform:uppercase;transition:opacity .25s}
+.card:hover .nm{opacity:.95}
+
+/* Seção institucional azul-marinho */
+.marq{background:var(--navy);color:#fff;overflow:hidden;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.marq div{display:flex;gap:38px;width:max-content;animation:mq 32s linear infinite;font:800 clamp(28px,5.2vw,54px)/1 var(--font-display);letter-spacing:-.02em}
+.marq span:nth-child(even){color:var(--cyan)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.quote{background:var(--navy);color:#fff;padding:56px max(16px,6vw) 46px;display:grid;gap:22px;justify-items:center;text-align:center}
+.qimg{width:min(86vw,430px);height:auto;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 28px 36px rgba(0,0,0,.48))}
+.quote blockquote{margin:0;font:800 clamp(26px,4.6vw,46px)/1.12 var(--font-display);max-width:22ch;text-wrap:balance;letter-spacing:-.03em}
+.quote p{max-width:54ch;color:rgba(255,255,255,.78);margin:0;font-size:15.5px}
+
+.infos{background:var(--navy);color:#fff;padding:24px max(16px,6vw) 36px;text-align:center}
+.infos .ey{font:700 12px/1.2 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:0 0 18px}
+.infos .ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;max-width:1100px;margin:0 auto;text-align:left}
+.infos article{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px;background:rgba(255,255,255,.04)}
+.infos h3{font:700 12px/1.2 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin:0 0 8px}
+.infos p{font-size:14.5px;color:rgba(255,255,255,.88);margin:0;line-height:1.5}
+.avs{max-width:1100px;margin:30px auto 0}
+.avh{margin:0 0 14px;font-size:15px}.avh b{font-size:20px;color:var(--amber)}
+.avl{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));text-align:left}
+.avl figure{margin:0;padding:18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.avl .st{margin:0;color:var(--amber);letter-spacing:2px}.avl .st span{opacity:.3}
+.avl blockquote{margin:8px 0;font:600 15.5px/1.4 var(--font-body)}
+.avl figcaption{font-size:12.5px;color:rgba(255,255,255,.7)}
+
+.rules{background:var(--navy);color:#fff;padding:10px max(16px,6vw) 40px}
+.rules details{max-width:1100px;margin:0 auto}
+.rules summary{list-style:none;cursor:pointer;display:grid;justify-items:center;gap:10px;margin-bottom:20px}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary h2{font:800 clamp(26px,4.5vw,40px)/1.05 var(--font-display);margin:0}
+.rules summary span{border:1px solid var(--cyan);border-radius:10px;padding:7px 16px;font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#F4DFD4}
+.rules summary .rtog::before{content:"ver detalhes"}
+.rules details[open] summary .rtog::before{content:"fechar"}
+.rules .rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+@media (min-width:900px){.rules .rg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rules article{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;background:rgba(255,255,255,.03)}
+.rules h3{font:700 12px/1.2 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.rules p{font-size:14px;color:rgba(255,255,255,.86);margin:0;line-height:1.5}
+
+/* Faixa de miniaturas no rodapé */
+.trail{background:var(--navy);overflow:hidden}
+.trail .m{overflow:hidden;padding:24px 0 42px;-webkit-mask:linear-gradient(90deg,#0000,#000 10%,#000 90%,#0000);mask:linear-gradient(90deg,#0000,#000 10%,#000 90%,#0000)}
+.trail .tk{display:flex;align-items:center;gap:18px;width:max-content;animation:tr 28s linear infinite}
+.trail .ti{width:108px;height:108px;display:grid;place-items:center;flex:none}
+.trail img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 12px 16px rgba(0,0,0,.42));animation:fl 5.5s ease-in-out infinite alternate}
+.trail .ti:nth-child(even) img{animation-delay:-2.7s}
+@media (min-width:760px){.trail .ti{width:136px;height:136px}}
+@keyframes fl{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+@keyframes tr{to{transform:translateX(-50%)}}
+
+/* Rodapé */
+footer{background:var(--navy);color:#fff;padding:12px max(16px,6vw) calc(110px + env(safe-area-inset-bottom));display:grid;gap:20px;justify-items:center;text-align:center}
+footer .wm{display:grid;justify-items:center;gap:10px}
+footer .ft-logo{background:#fff;border-radius:20px;padding:14px 24px;box-shadow:0 16px 36px rgba(0,0,0,.25);display:inline-flex;align-items:center;justify-content:center}
+footer .ft-logo img{height:68px;width:auto;display:block;object-fit:contain}
+footer .wm b{display:block;font:800 clamp(32px,6vw,56px)/1.05 var(--font-display);color:#fff;letter-spacing:-.03em}
+footer .wm small{display:block;font:700 12px/1 var(--font-body);letter-spacing:.26em;text-transform:uppercase;color:#F4DFD4}
+footer .big{font:800 clamp(24px,4vw,42px)/1.12 var(--font-display);max-width:22ch;text-wrap:balance;letter-spacing:-.025em}
+footer .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-size:13.5px;color:rgba(255,255,255,.78)}
+.pitch{width:min(640px,100%);background:#fff;color:var(--ink);border-radius:24px;padding:30px clamp(20px,5vw,40px);display:grid;gap:14px;justify-items:center;margin-top:6px;box-shadow:0 22px 48px rgba(0,0,0,.25)}
+.pitch h2{margin:0;font:800 clamp(24px,4vw,34px)/1.12 var(--font-display);color:var(--deep);text-wrap:balance}
+.pitch p{margin:0;font-size:15px;max-width:46ch;color:var(--muted);line-height:1.5}
+.pitch .pbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;max-width:100%;padding:10px 24px;border-radius:12px;background:var(--ok);color:#fff;font-weight:700;text-align:center;line-height:1.25;text-decoration:none;transition:filter .2s}
+.pitch .pbtn:hover{filter:brightness(1.08)}
+.pitch .pbtn svg{width:21px;height:21px;flex:none}
+.pitch .plk{display:inline;text-align:center;line-height:1.35;color:var(--deep);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.pitch small{font-size:12.5px;color:var(--muted)}
+
+/* Barra inferior flutuante da sacola */
+.bar{position:fixed;left:50%;bottom:0;transform:translate(-50%,130%);width:min(560px,100%);padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:35;transition:transform .3s}
+.bar:not(.on){visibility:hidden;transition:transform .3s,visibility 0s .3s}
+.bar.on{transform:translate(-50%,0)}
+.bar button{width:100%;min-height:56px;border-radius:14px;background:var(--navy);color:#fff;border:1px solid rgba(200,90,50,.5);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;font-weight:700;box-shadow:0 12px 30px rgba(26,46,68,.32)}
+.bar button .price{flex:none;white-space:nowrap}
+#barN{text-align:left;min-width:0;overflow-wrap:anywhere}
+
+/* Drawer da sacola / checkout em etapas */
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(26,46,68,.58);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pane{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--cream);color:var(--ink);border-radius:24px 24px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -12px 48px rgba(26,46,68,.28)}
+@media (min-width:900px){.pane{left:auto;right:0;top:0;bottom:0;transform:none;width:480px;max-height:none;height:100%;border-radius:24px 0 0 24px;padding:22px 24px 28px}}
+.cktop{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px;margin-bottom:8px}
+.cktop h2{grid-column:2;margin:0;font:800 clamp(22px,5.6vw,26px)/1.12 var(--font-display);text-align:center;color:var(--deep)}
+.cktop #ckB{grid-column:1}
+.cktop #ckB[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+.cktop #shX{grid-column:3;justify-self:end}
+.x{width:42px;height:42px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:18px;font-weight:700;color:var(--deep)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;list-style:none;margin:4px 0 14px;padding:0;counter-reset:s}
+.steps li{counter-increment:s;font:700 11.5px/1.2 var(--font-body);text-align:center;padding-top:8px;border-top:4px solid var(--line);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.steps li::before{content:counter(s) ". "}
+.steps li.on{border-color:var(--cyan);color:var(--deep)}
+.steps li.ok{border-color:var(--ok);color:var(--ok)}
+.steps[hidden],.st[hidden]{display:none}
+.line{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .t{font-weight:700;font-size:14.5px;color:var(--ink)}
+.line .s{color:var(--muted);font-size:13px;line-height:1.35}
+.line .qty{grid-row:span 2;align-self:center;background:#fff}
+.line .qty button{min-width:34px;height:40px}
+.empty{color:var(--muted);text-align:center;padding:24px 0}
+.tot{display:flex;justify-content:space-between;font:800 20px var(--font-display);color:var(--deep);padding:14px 0 4px}
+.pend{font-size:13px;color:var(--muted);margin:0 0 6px}
+.pane label{display:block;font-weight:700;font-size:12.5px;color:var(--deep);margin:12px 0 5px}
+.pane input,.pane textarea,.pane select{width:100%;font:16px var(--font-body);padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+.pane input:focus,.pane textarea:focus,.pane select:focus{border-color:var(--cyan);outline:none}
+.cup{margin-top:8px}
+.cprow{display:grid;grid-template-columns:1fr auto;gap:8px}
+.cprow button{min-height:48px;padding:0 16px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;white-space:nowrap}
+.cpm{margin:6px 0 0;font-size:13.5px;font-weight:700}
+.cpm.ok{color:var(--ok)}.cpm.no{color:var(--warn)}
+.hint{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.sum{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:14px 0 0;font-size:14.5px}
+.sum dt{color:var(--muted)}.sum dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum .neg{color:var(--ok)}
+.sum:empty{display:none}
+.go,.send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:16px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;text-align:center;line-height:1.25;padding:10px 16px}
+.go:hover:not(:disabled){background:var(--deep)}
+.go[disabled]{opacity:.45;cursor:default}
+.go.fin,.send{background:var(--ok);color:#fff}
+.go.fin:hover,.send:hover{filter:brightness(1.06)}
+.go.sec{background:#fff;color:var(--deep);border:1.5px solid var(--line);min-height:48px;margin-top:10px}
+.sendh{margin:6px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+.fine{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 0 0;line-height:1.4}
+.opts2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:grid;gap:3px;text-align:left;padding:12px 14px;min-height:64px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);align-content:center}
+.opt b{font-size:14.5px;color:var(--deep)}.opt small{font-size:12px;color:var(--muted);line-height:1.25}
+.opt[aria-pressed=true]{border-color:var(--cyan);box-shadow:inset 0 0 0 1.5px var(--cyan);background:#FDF4F0}
+.opt[aria-pressed=true] b::before{content:"● ";color:var(--cyan)}
+.opt[disabled]{opacity:.45;cursor:default}
+.pays{display:grid;gap:8px}
+.box{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13.5px;line-height:1.45;color:var(--ink)}
+.box.warn{background:#FEF3C7;border-color:#F59E0B;color:#78350F}
+.box.hi{background:var(--ok-soft);border-color:rgba(22,122,75,.3);color:#0F5132;margin:0 0 8px}
+.box.hi button{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit;padding:0}
+.box[hidden]{display:none}
+.ultb{display:block;width:100%;text-align:left;font-weight:700;color:var(--deep);margin:0 0 10px;border-color:var(--cyan);background:var(--cyan-soft)}
+.dias{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:thin}
+.dias button{flex:0 0 auto;display:grid;justify-items:center;gap:2px;min-width:64px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.dias button b{font-size:17px}.dias button small{font-size:11.5px;color:var(--muted);text-transform:capitalize}
+.dias button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dias button[aria-pressed=true] small{color:#F4DFD4}
+.err{margin:12px 0 0;color:var(--warn);font-weight:700;font-size:13.5px}
+.err[hidden]{display:none}
+.rh{font:700 12px/1.2 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.mini{font-size:13.5px;display:grid;gap:5px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.mini p{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline}
+.mini p span:first-child{min-width:0;overflow-wrap:anywhere}
+.mini p span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.mini p.mt{grid-template-columns:1fr}
+.mini p.mt span:last-child:empty{display:none}
+.mini .mt{color:var(--muted);font-size:13px}
+.fg{margin:4px 0 10px;padding:11px 14px;border-radius:12px;background:var(--ok-soft);font-size:13.5px;color:#0F5132}
+.fg span{display:block;margin-bottom:6px}
+.fg i{display:block;height:6px;border-radius:9px;background:rgba(22,122,75,.22);position:relative;overflow:hidden}
+.fg i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--ok);border-radius:9px;transition:width .35s}
+.again{margin:4px 0 12px;padding:14px;border-radius:14px;background:#fff;border:1.5px solid var(--line)}
+.again p{margin:0 0 10px;font-size:13.5px;line-height:1.4}.again p b{display:block;color:var(--deep)}
+.again button{min-height:42px;padding:0 16px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700}
+.ups{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.ups::-webkit-scrollbar{display:none}
+.up{position:relative;flex:0 0 138px;display:flex;flex-direction:column;gap:6px;text-align:left;padding:8px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:12.5px;line-height:1.25}
+.up .mim{width:100%;height:88px;border-radius:10px;padding:4px}
+.up b{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;color:var(--ink)}
+.upf{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.up .price{font-weight:800;color:var(--deep)}
+.up i{position:relative;flex:none;width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 17px/1 var(--font-body);font-style:normal}
+.up.ok i{background:var(--ok);color:transparent}.up.ok i::before{content:"✓";position:absolute;color:#fff;font-size:14px}
+
+/* Boleto bancário: prazo por dias ou por data de vencimento */
+.bolw{margin:10px 0 0;padding:14px;border-radius:14px;background:#fff;border:1.5px solid var(--cyan);display:grid;gap:4px}
+.bolw .lbx{margin:0 0 6px;font:700 12px/1.2 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bmode{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:var(--cream);border:1px solid var(--line)}
+.bmode button{min-height:44px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--deep);line-height:1.15;padding:4px 8px}
+.bmode button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:0 4px 10px rgba(26,46,68,.18)}
+.bpz{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bpz button{flex:1 0 56px;display:grid;justify-items:center;gap:1px;min-height:52px;padding:6px 8px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.bpz button b{font:800 18px/1 var(--font-display);color:var(--deep)}
+.bpz button small{font-size:11px;color:var(--muted)}
+.bpz button[aria-pressed=true]{background:var(--navy);border-color:var(--navy)}
+.bpz button[aria-pressed=true] b,.bpz button[aria-pressed=true] small{color:#fff}
+.bolw label{margin-top:12px}
+.bolw label small{font-weight:600;color:var(--muted)}
+.bres{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--cyan-soft);color:var(--deep);font-weight:700;font-size:14px}
+.bres:empty{display:none}
+.bres.no{background:var(--warn-soft);color:var(--warn)}
+.bolw .box.warn{margin-top:10px}
+.opt .bmin{display:block;color:var(--warn);font-weight:700}
+.payi.p-boleto{background:#334155}
+
+/* Escolha rápida de opções a partir da lista (sem voltar ao topo) */
+.qo{position:fixed;inset:0;z-index:70;display:none}
+.qo.on{display:block}
+.qo .bg{position:absolute;inset:0;background:rgba(26,46,68,.55)}
+.qo .qp{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:22px 22px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(26,46,68,.25)}
+@media (min-width:700px){.qo .qp{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:22px}}
+.qoh{display:grid;grid-template-columns:64px 1fr 42px;gap:12px;align-items:center}
+.qoh .mim{width:64px;height:64px}
+.qoh b{font:800 16px/1.2 var(--font-display);color:var(--deep)}
+.qoh small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.qo .buy{margin-top:14px}
+
+/* Etapa 4: confirmação, link, pagamento, Pix, acompanhamento e avaliação */
+.done{text-align:center;display:grid;justify-items:center;gap:4px;padding:4px 0 6px}
+.done .ok{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--ok);color:#fff;font-size:28px;font-weight:800}
+.dn{font:800 24px/1.15 var(--font-display);color:var(--deep);margin:8px 0 0}
+.ds{margin:0;color:var(--muted);font-size:14px;max-width:38ch}
+.lkb{margin:14px 0 6px;padding:15px;border-radius:14px;background:#fff;border:1.5px solid var(--navy);text-align:left}
+.lkt{margin:0;font-weight:800;font-size:15px;color:var(--deep)}
+.lks{margin:4px 0 10px;font-size:13px;color:var(--muted)}
+.lkb input{font-size:12.5px!important;text-overflow:ellipsis}
+@media (hover:none) and (pointer:coarse){input,select,textarea,.lkb input,.pixbox input{font-size:16px!important}}
+.lka{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:10px;border-radius:10px;border:1.5px solid var(--navy);color:var(--navy);font-weight:700;text-decoration:none}
+.lka:hover{background:var(--cyan-soft)}
+.payb{margin:14px 0 6px;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.payl{margin:0 0 8px;font:700 11px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.payc{display:flex;align-items:center;gap:12px}
+.payi{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff}
+.payi.p-pix{background:#0D9488}.payi.p-dinheiro{background:var(--ok)}.payi svg{width:24px;height:24px}
+.payt{display:grid;gap:2px;text-align:left}.payt b{font-size:16.5px;color:var(--deep)}.payt small{font-size:13px;color:var(--muted);line-height:1.35}
+.payok{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--ok-soft);color:#0F5132;font-weight:700;font-size:13.5px}
+.payno{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.trp{margin:12px 0 0}
+.trpb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:12px;background:var(--cyan-soft);color:var(--deep);border:1.5px solid var(--cyan);font-weight:700;font-size:14.5px;padding:8px 14px}
+.trpb svg{width:19px;height:19px;flex:none}
+#trpF{text-align:left;margin-top:8px}.trpt{margin:0 0 10px;font-weight:700;color:var(--deep)}
+.pixbox{margin-top:12px;padding:16px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:center}
+.pixbox .pt{margin:0;font-weight:800;color:var(--deep)}
+.qr{width:min(220px,68vw);margin:10px auto 4px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.qr svg{width:100%;height:auto;display:block}
+.pv{margin:6px 0 8px;font:800 21px var(--font-display);color:var(--deep);font-variant-numeric:tabular-nums}
+.pixbox label{text-align:left}
+.pixbox input{font-size:12.5px!important;text-overflow:ellipsis}
+.pvnote{margin:10px 0 0;font-size:12px;font-weight:600;color:var(--warn)}
+.trk{list-style:none;margin:6px 0 0;padding:0;display:grid}
+.trk li{position:relative;padding:0 0 14px 30px;font-size:14.5px;color:var(--muted)}
+.trk li::before{content:"";position:absolute;left:5px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.trk li::after{content:"";position:absolute;left:10px;top:18px;bottom:0;width:2px;background:var(--line)}
+.trk li:last-child::after{display:none}
+.trk li.ok{color:var(--ink)}.trk li.ok::before{background:var(--ok)}
+.trk li.now{font-weight:700;color:var(--deep)}.trk li.now::before{box-shadow:0 0 0 5px rgba(22,122,75,.2)}
+.trk li.x{color:var(--warn);font-weight:700}.trk li.x::before{background:var(--warn)}
+.rate{margin-top:14px;padding:16px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:center}
+.rq{margin:0 0 6px;font:800 18px/1.2 var(--font-display);color:var(--deep)}
+.stars{display:flex;justify-content:center;gap:4px;margin-bottom:8px}
+.stars button{font-size:32px;line-height:1;color:var(--line);width:44px;height:46px}
+.stars button[aria-pressed=true]{color:var(--amber)}
+.rate textarea{width:100%;font:16px var(--font-body);padding:10px;border:1.5px solid var(--line);border-radius:10px}
+.rok{margin:0;font-weight:700;color:var(--ok)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#stage" id="logo" aria-label="Papel Exemplo">
+    <span class="logo-pill" id="lgImgW" hidden><img id="lgImg" src="" alt=""><span class="ls">Papelaria</span></span>
+    <span class="logo-txt" id="lgTxtW"><b id="lgN">Papel Exemplo</b><small id="lgS">Papelaria &amp; Escritório</small></span>
+  </a>
+  <div class="navr">
+    <button class="sbtn" id="sbtn" aria-label="Buscar caderno, caneta ou código"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="sbs">Buscar</span><span class="sbl">Buscar caderno, caneta ou código</span></button>
+    <button class="bag" id="bagBtn" aria-label="Ver pedido">Pedido <b id="bagN">0</b></button>
+  </div>
+</header>
+<div class="proto" id="proto"></div>
+
+<div class="hero">
+  <section class="stage" id="stage" aria-label="Linha em destaque">
+    <div class="word" aria-hidden="true"><span id="word">DOMÉSTICA</span></div>
+    <div></div>
+    <div class="scene" id="scene"></div>
+    <div class="pick">
+      <div class="picker">
+        <button class="arr" id="prev" aria-label="Linha anterior">‹</button>
+        <div class="thumbs" id="thumbs" role="tablist" aria-label="Escolher linha"></div>
+        <button class="arr" id="next" aria-label="Próxima linha">›</button>
+      </div>
+      <div class="count" id="count"></div>
+      <div class="qsc" id="qsc">
+        <button type="button" class="qsb" id="qsb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>Buscar caderno, caneta ou código</button>
+        <button type="button" class="qsl" id="qsl">Ver lista</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="info">
+    <div class="copy">
+      <div class="num" id="num"></div>
+      <span class="hotb" id="hot" hidden>★ Mais pedido</span>
+      <h1 class="name" id="name"></h1>
+      <p class="desc" id="desc"></p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="panel">
+      <h3>Monte seu pedido <i id="pname"></i></h3>
+      <div id="groups"></div>
+      <div class="buy">
+        <div class="qty"><button id="qm" aria-label="Menos">−</button><output id="qv">1</output><button id="qp" aria-label="Mais">+</button></div>
+        <button class="add" id="add"><span id="addl">Adicionar</span><span class="price" id="addp"></span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Divisor geométrico minimalista e corporativo -->
+<div class="divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 52" preserveAspectRatio="none">
+    <path d="M0,26 C360,52 1080,0 1440,26 L1440,52 L0,52 Z" fill="#F7F6F2"/>
+    <path d="M0,26 C360,52 1080,0 1440,26" fill="none" stroke="#C85A32" stroke-width="2" stroke-opacity=".35"/>
+  </svg>
+</div>
+
+<section class="menu" id="menu" aria-labelledby="mnT">
+  <div class="mhd"><h2 id="mnT">Catálogo completo</h2><div class="mst" id="mst"></div></div>
+  <div class="mbar" id="mbar">
+    <div class="mrow">
+      <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="q" type="search" placeholder="Buscar caderno, caneta ou código" aria-label="Buscar caderno, caneta ou código" autocomplete="off"></label>
+      <button type="button" class="mlb" id="mlB" aria-controls="mlist" aria-expanded="false"><span class="lg">Ver tudo em lista</span><span class="sh">Lista</span></button>
+    </div>
+    <nav class="mcats" id="mcats" aria-label="Categorias" hidden></nav>
+  </div>
+    <nav class="mfil" id="mfil" aria-label="Atalhos">
+      <button type="button" class="fpro" data-f="promo" aria-pressed="false">% Promoções</button>
+      <button type="button" class="ftop" data-f="top" aria-pressed="false">★ Mais pedidos</button>
+    </nav>
+  <div id="mlist" hidden></div>
+  <p class="mvz" id="mvz" hidden></p>
+  <button type="button" class="mback" id="mBk" hidden>← Voltar para a vitrine</button>
+</section>
+
+<section class="counter" id="vitrine">
+  <h2>LINHAS DE PRODUTOS</h2>
+  <p id="vtx"></p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="divider to-navy" aria-hidden="true">
+  <svg viewBox="0 0 1440 52" preserveAspectRatio="none">
+    <path d="M0,18 L1440,46 L1440,52 L0,52 Z" fill="#1A2E44"/>
+    <path d="M0,12 L1440,40 L1440,46 L0,18 Z" fill="#C85A32" fill-opacity=".85"/>
+  </svg>
+</div>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="quote">
+  <img class="qimg" id="qimg" alt="Linha Papel Exemplo em destaque" loading="lazy" hidden>
+  <blockquote id="fr"></blockquote>
+  <p id="frs"></p>
+</section>
+
+<section class="infos" aria-label="Informações da papelaria">
+  <p class="ey">Informações</p>
+  <div class="ig" id="ig"></div>
+  <div class="avs" id="avs" hidden><p class="ey">Avaliações</p><p class="avh" id="avsH"></p><div class="avl" id="avsL"></div></div>
+</section>
+
+<section class="rules" aria-labelledby="rh">
+  <details>
+    <summary><h2 id="rh">Condições e informações do pedido</h2><span class="rtog"></span></summary>
+    <div class="rg" id="rg"></div>
+  </details>
+</section>
+
+<div class="trail" aria-hidden="true"><div class="m"><div class="tk" id="trail"></div></div></div>
+
+<footer>
+  <div class="wm">
+    <div class="ft-logo" id="ftImgW" hidden><img src="" alt=""></div>
+    <b id="ftN">Papel Exemplo</b>
+    <small id="ftS"></small>
+  </div>
+  <div class="big" id="ftB"></div>
+  <div class="meta"><span>Prévia comercial · preços ilustrativos.</span></div>
+  <div class="pitch" id="pitch">
+    <h2 id="ptT"></h2>
+    <p id="ptX"></p>
+    <a class="pbtn" id="me" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span id="ptB"></span></a>
+    <small>Catálogo digital desenvolvido por Renato · <span class="nw">(62) 99402-4674</span></small>
+  </div>
+</footer>
+
+<div class="sync-bar" id="syncBar" role="status" aria-live="polite" hidden>
+  <button type="button" class="sync-go" id="syncGo"><span class="sync-dot" aria-hidden="true"></span><span>Catálogo atualizado — toque para ver</span></button>
+  <button type="button" class="sync-x" id="syncX" aria-label="Dispensar aviso">✕</button>
+</div>
+<div class="bar" id="bar"><button id="barBtn"><span id="barN">Ver pedido</span><span class="price" id="barT">R$ 0,00</span></button></div>
+
+<div class="qo" id="qo" role="dialog" aria-modal="true" aria-labelledby="qoN">
+  <div class="bg" id="qoBg"></div>
+  <div class="qp">
+    <div class="qoh"><span class="mim" id="qoI"></span><div><b id="qoN"></b><small id="qoC"></small></div><button type="button" class="x" id="qoX" aria-label="Fechar">✕</button></div>
+    <div id="qoG"></div>
+    <div class="buy">
+      <div class="qty"><button type="button" id="qoM" aria-label="Menos">−</button><output id="qoV">1</output><button type="button" id="qoP" aria-label="Mais">+</button></div>
+      <button type="button" class="add" id="qoA"><span id="qoL">Adicionar</span><span class="price" id="qoT"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+  <div class="bg" id="shBg"></div>
+  <div class="pane" id="pane">
+    <div class="cktop"><button class="x" id="ckB" aria-label="Voltar" hidden>‹</button><h2 id="sh">Seu pedido</h2><button class="x" id="shX" aria-label="Fechar">✕</button></div>
+    <ol class="steps" id="ckS" aria-label="Etapas do pedido"><li>Sacola</li><li>Entrega</li><li>Pagamento</li></ol>
+
+    <section class="st" data-st="1">
+      <p class="box warn" id="pzW" hidden></p>
+      <p class="box warn" id="cxM" hidden></p>
+      <button type="button" class="box ultb" id="ultB" hidden></button>
+      <div class="fg" id="fg" hidden></div>
+      <div class="again" id="again" hidden><p><b>Quer repetir o último pedido?</b><span id="agL"></span></p><button type="button" id="agB">Pedir de novo</button><p class="hint" id="agM" hidden></p></div>
+      <div id="lines"></div>
+      <div class="upw" id="upW" hidden><h3 class="rh">Complemente seu pedido</h3><div class="ups" id="ups"></div></div>
+      <div class="cup">
+        <label for="cp">Cupom de desconto</label>
+        <div class="cprow"><input id="cp" autocomplete="off" autocapitalize="characters" placeholder="Ex.: BEMVINDO10"><button type="button" id="cpA">Aplicar</button></div>
+        <p class="cpm" id="cpM" hidden></p>
+        <p class="hint" id="cpH"></p>
+      </div>
+      <dl class="sum" id="sum1"></dl>
+      <div class="tot"><span>Total</span><span class="price" id="tot">R$ 0,00</span></div>
+      <p class="pend" id="pend" hidden>Alguns itens entram com valor a confirmar.</p>
+      <button type="button" class="go" id="go1">Continuar</button>
+    </section>
+
+    <section class="st" data-st="2" hidden>
+      <div class="box hi" id="hiW" hidden><span id="hiT"></span> <button type="button" id="hiX">Não é você?</button></div>
+      <label for="nm">Seu nome ou empresa</label><input id="nm" autocomplete="name" maxlength="80" placeholder="Ex.: João Silva / Cond. Solaris">
+      <label for="tel">Seu WhatsApp</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(62) 99999-9999">
+      <label id="rcL">Como quer receber?</label>
+      <div class="opts2" id="rec" role="group" aria-labelledby="rcL">
+        <button type="button" class="opt" data-r="ret" aria-pressed="true"><b>Retirar na loja</b><small id="retT"></small></button>
+        <button type="button" class="opt" data-r="ent" aria-pressed="false"><b>Entrega</b><small id="entT"></small></button>
+      </div>
+      <p class="box" id="retW"></p>
+      <div id="entW" hidden>
+        <label for="bai">Bairro / região</label><select id="bai"><option value="">Escolha o bairro</option></select>
+        <p class="fine" id="baiH">Não encontrou seu bairro? Escolha "Outro bairro / a combinar" ou combine pelo WhatsApp.</p>
+        <label for="en">Rua e número</label><input id="en" autocomplete="street-address" maxlength="120" placeholder="Ex.: Av. T-10, 420">
+        <label for="cpl">Complemento, CNPJ ou referência</label><input id="cpl" maxlength="70" placeholder="Sala, galpão, condomínio, ponto de referência">
+      </div>
+      <label id="qdL">Quando?</label>
+      <div class="opts2" id="qd" role="group" aria-labelledby="qdL">
+        <button type="button" class="opt" data-q="agora" aria-pressed="true"><b>O quanto antes</b><small id="agoraT"></small></button>
+        <button type="button" class="opt" data-q="agendado" aria-pressed="false"><b>Agendar</b><small>Escolha dia e horário</small></button>
+      </div>
+      <p class="box warn" id="qdI" hidden></p>
+      <div id="agW" hidden>
+        <div class="dias" id="dias" role="group" aria-label="Dia"></div>
+        <label for="hr">Horário</label><select id="hr"></select>
+      </div>
+      <label for="ob">Observações do pedido</label><textarea id="ob" rows="2" maxlength="300" placeholder="Nota fiscal, horário de recebimento, instruções…"></textarea>
+      <dl class="sum" id="sum2"></dl>
+      <p class="err" id="er2" hidden></p>
+      <button type="button" class="go" id="go2">Ir para o pagamento</button>
+    </section>
+
+    <section class="st" data-st="3" hidden>
+      <div class="pays" id="pays" role="group" aria-label="Forma de pagamento">
+        <button type="button" class="opt pay" data-p="pix" aria-pressed="true"><b>Pix</b><small>QR Code ou copia e cola, na hora</small></button>
+        <button type="button" class="opt pay" data-p="cartao_online" aria-pressed="false"><b>Cartão pelo catálogo</b><small>Crédito ou débito (ilustrativo nesta prévia)</small></button>
+        <button type="button" class="opt pay" data-p="cartao_entrega" aria-pressed="false"><b id="ceT">Cartão na entrega</b><small>Maquininha de crédito ou débito</small></button>
+        <button type="button" class="opt pay" data-p="dinheiro" aria-pressed="false"><b>Dinheiro</b><small id="dnT">Pago na entrega</small></button>
+        <button type="button" class="opt pay" data-p="boleto" aria-pressed="false" id="pBol"><b>Boleto bancário</b><small>Informe prazo em dias ou data de vencimento</small></button>
+      </div>
+      <div class="box" id="coW" hidden><b>Como funciona na versão final:</b> o cliente paga com cartão em ambiente seguro e o pedido já chega confirmado para a loja. Nesta prévia esta opção é apenas ilustrativa — nenhum cartão é solicitado e nada é cobrado.</div>
+      <div id="bolW" hidden></div>
+      <div id="trW" hidden><label for="tr">Troco para quanto?</label><input id="tr" inputmode="decimal" maxlength="10" placeholder="Ex.: 200 (deixe vazio se não precisar)"></div>
+      <h3 class="rh">Resumo do pedido</h3>
+      <div class="mini" id="mini"></div>
+      <dl class="sum" id="sum3"></dl>
+      <div class="tot"><span>Total</span><span class="price" id="tot3">R$ 0,00</span></div>
+      <p class="err" id="er3" hidden></p>
+      <button type="button" class="go fin" id="fin">Registrar pedido</button>
+      <p class="fine" id="coFine">Prévia: o pedido fica salvo neste navegador (para testar o acompanhamento) e gera a mensagem completa para o WhatsApp (62) 99402-4674.</p>
+    </section>
+
+    <section class="st" data-st="4" hidden>
+      <div class="done"><span class="ok" aria-hidden="true">✓</span><p class="dn" id="dn"></p><p class="ds" id="ds"></p></div>
+      <div class="lkb" id="lkW">
+        <p class="lkt">Acompanhamento do pedido</p>
+        <p class="lks">Veja o andamento do seu pedido. Nesta prévia, o link só abre neste mesmo aparelho e navegador.</p>
+        <div class="cprow"><input id="lkI" readonly aria-label="Link para acompanhar o pedido"><button type="button" id="lkC">Copiar link</button></div>
+        <a class="lka" id="lkA" target="_blank" rel="noopener">Abrir acompanhamento</a>
+      </div>
+      <div class="payb" id="payB">
+        <p class="payl">Forma de pagamento</p>
+        <div class="payc"><span class="payi" id="payI" aria-hidden="true"></span><span class="payt"><b id="payN"></b><small id="payS"></small></span></div>
+        <p class="payok" id="payOk" hidden>✓ Forma de pagamento atualizada</p>
+        <div class="trp" id="trpW" hidden>
+          <button type="button" class="trpb" id="trpB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15"/><path d="m15 3 4 4-4 4"/><path d="M20 17H5"/><path d="m9 13-4 4 4 4"/></svg>Trocar forma de pagamento</button>
+          <div id="trpF" hidden>
+            <p class="trpt">Escolha a nova forma de pagamento</p>
+            <div class="pays" id="pays2" role="group" aria-label="Nova forma de pagamento"></div>
+            <div id="trW2" hidden><label for="tr2">Troco para quanto?</label><input id="tr2" inputmode="decimal" maxlength="10" placeholder="Ex.: 200 (deixe vazio se não precisar)"></div>
+            <div id="bolW2" hidden></div>
+            <p class="err" id="er4" hidden></p>
+            <button type="button" class="go" id="trpS">Confirmar troca</button>
+            <button type="button" class="go sec" id="trpX">Manter como está</button>
+          </div>
+        </div>
+        <p class="payno" id="payNo" hidden>A loja já iniciou a separação do seu pedido. Para alterar o pagamento, fale no WhatsApp (62) 99402-4674.</p>
+      </div>
+      <div class="pixbox" id="pixW" hidden>
+        <p class="pt">Pague com Pix</p>
+        <div class="qr" id="qr"></div>
+        <p class="pv" id="pv"></p>
+        <label for="pxc">Pix copia e cola</label>
+        <div class="cprow"><input id="pxc" readonly><button type="button" id="pxB">Copiar</button></div>
+        <p class="pvnote">Prévia: chave ilustrativa. Não efetue pagamento real — na versão definitiva entra a chave oficial da Papel Exemplo.</p>
+      </div>
+      <h3 class="rh">Acompanhe o andamento</h3>
+      <ol class="trk" id="trk"></ol>
+      <p class="fine" id="trkU"></p>
+      <div class="rate" id="rate" hidden>
+        <div id="rfm"><p class="rq">Como foi seu atendimento?</p>
+          <div class="stars" id="stars" role="group" aria-label="Sua nota"><button type="button" data-v="1" aria-pressed="false" aria-label="1 de 5">★</button><button type="button" data-v="2" aria-pressed="false" aria-label="2 de 5">★</button><button type="button" data-v="3" aria-pressed="false" aria-label="3 de 5">★</button><button type="button" data-v="4" aria-pressed="false" aria-label="4 de 5">★</button><button type="button" data-v="5" aria-pressed="false" aria-label="5 de 5">★</button></div>
+          <textarea id="rcm" rows="2" maxlength="280" placeholder="Conte em poucas palavras (opcional)"></textarea>
+          <button type="button" class="go" id="rsend" disabled>Enviar avaliação</button><p class="err" id="rmsg" hidden></p></div>
+        <p class="rok" id="rok" hidden>Obrigado pela avaliação! ★</p>
+      </div>
+      <a class="send" id="wa" target="_blank" rel="noopener" href="#">Enviar pedido no WhatsApp</a>
+      <p class="sendh" id="sendH">Envia o resumo completo formatado para (62) 99402-4674.</p>
+      <button type="button" class="go sec" id="nov">Fazer outro pedido</button>
+    </section>
+  </div>
+</div>
+
+<script>
+// Estado local (sem backend externo): sincroniza com as edições da loja em
+// localStorage['papelaria-estado'] e calcula avaliações reais a partir de localStorage['papelaria-pedidos'].
+(function(){
+  var C=window.CARDAPIO,L=C.loja=C.loja||{},K_EST='papelaria-estado',K_PED='papelaria-pedidos';
+  var HAS_LOJA_URL=false;
+  try{HAS_LOJA_URL=!!(new URLSearchParams(location.search).get('loja')||'').trim()}catch(e){}
+  function fmtBrPhone(d){
+    var s=String(d||'').replace(/\D/g,'');
+    if(s.length>=12&&s.slice(0,2)==='55')s=s.slice(2);
+    if(s.length===11)return '('+s.slice(0,2)+') '+s.slice(2,7)+'-'+s.slice(7);
+    if(s.length===10)return '('+s.slice(0,2)+') '+s.slice(2,6)+'-'+s.slice(6);
+    return s;
+  }
+  function normTelas(arr){
+    if(!Array.isArray(arr))return [];
+    return arr.filter(function(t){return t&&typeof t==='object'&&Array.isArray(t.itens)}).map(function(t,ti){
+      var nt=Object.assign({},t);
+      nt.id=nt.id?String(nt.id):'cat-'+ti;
+      nt.nome=nt.nome?String(nt.nome):'Linha '+(ti+1);
+      nt.palavra=nt.palavra?String(nt.palavra):nt.nome.toUpperCase().slice(0,12);
+      if(nt.escala!=null&&+nt.escala>0)nt.escala=+nt.escala;else delete nt.escala;
+      var defOps=Array.isArray(nt.opcoes)?nt.opcoes:null;
+      nt.itens=nt.itens.filter(function(x){return x&&typeof x==='object'&&x.oculto!==true}).map(function(x,xi){
+        var nx=Object.assign({},x);
+        nx.id=nx.id?String(nx.id):(nx.img?String(nx.img):('item-'+ti+'-'+xi));
+        nx.nome=nx.nome?String(nx.nome):'Produto';
+        nx.img=nx.img!=null?String(nx.img):'';
+        nx.fundo=nx.fundo||'#EEF3F8';
+        nx.preco=nx.preco!=null&&!isNaN(+nx.preco)?+nx.preco:0;
+        var pd=nx.precoDe!==undefined?nx.precoDe:nx.preco_de;
+        nx.precoDe=pd!=null&&!isNaN(+pd)&&+pd>nx.preco?+pd:null;
+        delete nx.preco_de;
+        if(nx.cod!==undefined){
+          var cs=String(nx.cod||'').trim();
+          nx.tam=cs?(/^c[oó]d\.?\s/i.test(cs)?cs:'Cód. '+cs):'';
+        }
+        nx.esgotado=!!nx.esgotado;
+        nx.destaque=!!nx.destaque;
+        if(nx.antecedencia!=null)nx.antecedencia=+nx.antecedencia||0;
+        var ops=Array.isArray(nx.opcoes)?nx.opcoes:(defOps||[]);
+        ops=ops.filter(function(g){return g&&typeof g==='object'&&Array.isArray(g.itens)&&g.itens.length});
+        if(ops.length)nx.opcoes=ops;else delete nx.opcoes;
+        if(!nx.selo)delete nx.selo;
+        return nx;
+      });
+      return nt;
+    }).filter(function(t){return t.itens.length>0});
+  }
+  function defaultCouponText(cp){
+    if(cp.tipo==='pct')return cp.valor+'% de desconto';
+    if(cp.tipo==='frete')return 'entrega grátis';
+    return 'R$ '+Number(cp.valor||0).toFixed(2).replace('.',',')+' de desconto';
+  }
+  function buildCouponHint(cupons){
+    if(!cupons||!cupons.length)return '';
+    return 'Cupons disponíveis: '+cupons.map(function(cp){
+      var v=cp.tipo==='pct'?cp.valor+'%':(cp.tipo==='frete'?'frete grátis':'R$ '+Number(cp.valor||0).toFixed(2).replace('.',','));
+      return cp.codigo+' ('+v+(cp.minimo>0?' acima de R$ '+Number(cp.minimo).toFixed(0):'')+')';
+    }).join(' ou ')+'.';
+  }
+  var OLD_WA_FMT=C.whatsappFormatado||'(62) 99402-4674';
+  var E=null;
+  try{E=JSON.parse(localStorage.getItem(K_EST)||'null')}catch(e){}
+  if(E&&typeof E==='object'){
+    if(Array.isArray(E.telas)&&E.telas.length){
+      try{
+        var deep=JSON.parse(JSON.stringify(E.telas));
+        var nextTelas=normTelas(deep);
+        if(nextTelas.length)C.telas=nextTelas;
+      }catch(e){}
+    }
+    C.telas=normTelas(C.telas);
+    if(E.itens&&typeof E.itens==='object'){
+      var it=E.itens;
+      var filtered=C.telas.map(function(t){
+        var nt=Object.assign({},t);
+        nt.itens=t.itens.filter(function(x){
+          var o=it[x.id];if(!o||typeof o!=='object')return true;
+          if(o.preco!=null&&!isNaN(+o.preco))x.preco=+o.preco;
+          if(o.preco_de!==undefined)x.precoDe=o.preco_de!=null&&!isNaN(+o.preco_de)?+o.preco_de:null;
+          if(o.esgotado!==undefined)x.esgotado=!!o.esgotado;
+          return !o.oculto;
+        });
+        nt.itens.forEach(function(x){if(!(x.precoDe>x.preco))x.precoDe=null});
+        return nt;
+      }).filter(function(t){return t.itens.length>0});
+      if(filtered.length)C.telas=filtered;
+    }
+    if(E.loja&&typeof E.loja==='object'){
+      var LJ=E.loja;
+      if(LJ.pausada!==undefined)L.pausada=!!LJ.pausada;
+      if(LJ.aviso!==undefined)L.avisoPausa=String(LJ.aviso||'');
+      if(LJ.whatsapp!==undefined){
+        var wa=String(LJ.whatsapp||'').replace(/\D/g,'');
+        if(wa.length>=10)C.whatsapp=wa;
+      }
+      if(LJ.whatsappFormatado!==undefined&&String(LJ.whatsappFormatado).trim()){
+        C.whatsappFormatado=String(LJ.whatsappFormatado).trim();
+      }else if(LJ.whatsapp!==undefined){
+        var wf=fmtBrPhone(C.whatsapp);
+        if(wf)C.whatsappFormatado=wf;
+      }
+      if(!HAS_LOJA_URL&&LJ.nome!==undefined&&String(LJ.nome).trim()){
+        C.nome=String(LJ.nome).trim();
+      }
+      if(LJ.subtitulo!==undefined&&String(LJ.subtitulo).trim()){
+        C.subtitulo=String(LJ.subtitulo).trim();
+      }
+      L.empresa=L.empresa||{};
+      if(LJ.empresa&&typeof LJ.empresa==='object'){
+        if(LJ.empresa.nome!==undefined)L.empresa.nome=String(LJ.empresa.nome);
+        if(LJ.empresa.endereco!==undefined)L.empresa.endereco=String(LJ.empresa.endereco);
+        if(LJ.empresa.cnpj!==undefined)L.empresa.cnpj=String(LJ.empresa.cnpj);
+      }
+      if(LJ.empresa_endereco!==undefined)L.empresa.endereco=String(LJ.empresa_endereco);
+      if(LJ.empresa_cnpj!==undefined)L.empresa.cnpj=String(LJ.empresa_cnpj);
+      if(LJ.pix&&typeof LJ.pix==='object'){
+        L.pix=Object.assign({},L.pix||{});
+        if(LJ.pix.chave!==undefined)L.pix.chave=String(LJ.pix.chave);
+        if(LJ.pix.nome!==undefined)L.pix.nome=String(LJ.pix.nome);
+        if(LJ.pix.cidade!==undefined)L.pix.cidade=String(LJ.pix.cidade);
+      }
+      if(LJ.retirada&&typeof LJ.retirada==='object'){
+        L.retirada=Object.assign({},L.retirada||{});
+        if(LJ.retirada.endereco!==undefined)L.retirada.endereco=String(LJ.retirada.endereco);
+        if(LJ.retirada.tempo!==undefined)L.retirada.tempo=String(LJ.retirada.tempo);
+      }
+      if(LJ.entrega&&typeof LJ.entrega==='object'){
+        L.entrega=Object.assign({},L.entrega||{});
+        if(LJ.entrega.minimo!=null&&!isNaN(+LJ.entrega.minimo))L.entrega.minimo=+LJ.entrega.minimo;
+        if(LJ.entrega.gratisAcima!=null&&!isNaN(+LJ.entrega.gratisAcima))L.entrega.gratisAcima=+LJ.entrega.gratisAcima;
+        if(LJ.entrega.tempo!==undefined)L.entrega.tempo=String(LJ.entrega.tempo);
+        if(Array.isArray(LJ.entrega.bairros)){
+          L.entrega.bairros=LJ.entrega.bairros
+            .filter(function(b){return Array.isArray(b)&&b[0]!=null&&String(b[0]).trim()!==''})
+            .map(function(b){return [String(b[0]).trim(),+b[1]||0]});
+        }
+      }
+      if(LJ.frete_gratis!=null&&!isNaN(+LJ.frete_gratis)){
+        L.entrega=L.entrega||{};
+        L.entrega.gratisAcima=+LJ.frete_gratis;
+      }
+      if(Array.isArray(LJ.cupons)){
+        L.cupons=LJ.cupons
+          .filter(function(cp){return cp&&cp.codigo&&String(cp.codigo).trim()&&cp.ativo!==false})
+          .map(function(cp){
+            var tipo=(cp.tipo==='valor'||cp.tipo==='frete')?cp.tipo:'pct';
+            var out={codigo:String(cp.codigo).trim().toUpperCase(),tipo:tipo,valor:+cp.valor||0,minimo:+cp.minimo||0};
+            out.texto=cp.texto?String(cp.texto):defaultCouponText(out);
+            return out;
+          });
+        L.dicaCupom=buildCouponHint(L.cupons);
+      }
+      if(LJ.boleto&&typeof LJ.boleto==='object'){
+        var B0=L.boleto||{},B1=LJ.boleto;
+        L.boleto={
+          ativo:B1.ativo!==undefined?!!B1.ativo:B0.ativo!==false,
+          prazos:Array.isArray(B1.prazos)?B1.prazos.map(Number).filter(function(n){return n>=1&&n<=180}):(B0.prazos||[7,14,21,28,30]),
+          minimo:B1.minimo!=null&&!isNaN(+B1.minimo)?+B1.minimo:(+B0.minimo||0),
+          exigirCnpj:B1.exigirCnpj!==undefined?!!B1.exigirCnpj:!!B0.exigirCnpj
+        };
+      }
+      if(LJ.horario&&typeof LJ.horario==='object'){
+        L.horario=Object.assign({},L.horario||{});
+        if(Array.isArray(LJ.horario.dias))L.horario.dias=LJ.horario.dias.map(Number).filter(function(n){return n>=0&&n<=6});
+        if(LJ.horario.abre)L.horario.abre=String(LJ.horario.abre);
+        if(LJ.horario.fecha)L.horario.fecha=String(LJ.horario.fecha);
+        if(LJ.horario.porDia&&typeof LJ.horario.porDia==='object'){
+          try{L.horario.porDia=JSON.parse(JSON.stringify(LJ.horario.porDia))}catch(e){}
+        }
+        if(LJ.horario.intervalo!=null&&+LJ.horario.intervalo>0)L.horario.intervalo=+LJ.horario.intervalo;
+        if(LJ.horario.preparoMin!=null&&+LJ.horario.preparoMin>=0)L.horario.preparoMin=+LJ.horario.preparoMin;
+        if(LJ.horario.diasParaFrente!=null&&+LJ.horario.diasParaFrente>0)L.horario.diasParaFrente=+LJ.horario.diasParaFrente;
+        if(Array.isArray(LJ.horario.fechado))L.horario.fechado=LJ.horario.fechado.map(String);
+      }
+      if(C.whatsappFormatado&&C.whatsappFormatado!==OLD_WA_FMT){
+        var swap=function(s){return String(s||'').split(OLD_WA_FMT).join(C.whatsappFormatado)};
+        if(C.convite&&C.convite.botao)C.convite.botao=swap(C.convite.botao);
+        if(C.textos){
+          if(Array.isArray(C.textos.aviso))C.textos.aviso=C.textos.aviso.map(swap);
+          if(Array.isArray(C.textos.avisoLoja))C.textos.avisoLoja=C.textos.avisoLoja.map(swap);
+        }
+        if(Array.isArray(C.infos))C.infos=C.infos.map(function(a){return [a[0],swap(a[1])]});
+      }
+    }
+  }else{
+    C.telas=normTelas(C.telas);
+  }
+  try{
+    var peds=JSON.parse(localStorage.getItem(K_PED)||'[]');
+    if(Array.isArray(peds)){
+      var avs=peds.filter(function(o){return o&&o.avaliado&&o.nota>=1&&o.nota<=5});
+      if(avs.length){
+        var sum=avs.reduce(function(a,b){return a+b.nota},0);
+        L.aval={
+          total:avs.length,
+          media:(sum/avs.length).toFixed(1),
+          ultimas:avs.slice(0,6).map(function(o){return {nota:o.nota,comentario:o.comentario||'',nome:o.nome||'Cliente',criado_em:o.avaliado_em||o.criado_em}})
+        };
+      }
+    }
+  }catch(e){}
+  window.ESTADO_OK=true;
+})();
+</script>
+<script>
+window.BOOT=function(){
+const CFG=window.CARDAPIO,CO=CFG.cores;
+const PHONE=String(CFG.whatsapp||'5562994024674').replace(/\D/g,'');
+const PHONE_FMT=CFG.whatsappFormatado||'(62) 99402-4674';
+const K_PED='papelaria-pedidos',K_SEQ='papelaria-seq',K_EST='papelaria-estado';
+
+// Suporte a ?loja=nome-da-loja (sempre textContent, máx 40 chars)
+const LOJA_URL=(()=>{let s='';try{s=new URLSearchParams(location.search).get('loja')||''}catch(e){}
+  s=s.replace(/[\u0000-\u001F\u007F-\u009F\u00AD\u200B-\u200F\u2028-\u202E\u2060-\u206F\uFEFF<>]/g,'').replace(/\s+/g,' ').trim();
+  if(s&&!/\s/.test(s))s=s.replace(/[-_]+/g,' ').trim();
+  if(s&&s===s.toLocaleLowerCase('pt-BR')){const sm=new Set(['de','da','do','das','dos','e','em','com','na','no']);s=s.split(' ').map((w,i)=>i&&sm.has(w)?w:w.charAt(0).toLocaleUpperCase('pt-BR')+w.slice(1)).join(' ')}
+  const c=Array.from(s);if(c.length<=40)return s;const t=c.slice(0,40).join('');return (t.slice(0,t.lastIndexOf(' '))||t).trim()})();
+const LOJA=LOJA_URL||CFG.nome;
+const fill=t=>String(t).split('{loja}').join(LOJA);
+
+const EXT=CFG.imgExt||'webp';
+const IMG=f=>{f=String(f||'');return !f?'':/^(https?:|data:image\/)/i.test(f)?f:/^img\//i.test(f)?f:'img/'+f+'.'+EXT+'?v='+(CFG.v||1)};
+const brl=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const C=bg=>({bg,deep:CO.destaque,ink:CO.tinta,soft:CO.suave,gold:CO.titulo});
+const scr=(id,name,word,list)=>{const min=Math.min(...list.map(x=>x[1]));return {
+  id,name,word,c:C(list[0][3]),bgOf:sel=>list[sel.d||0][3],
+  desc:sel=>{const x=list[sel.d||0];return x[4]||x[0]},
+  file:sel=>list[sel.d||0][2],
+  chips:list.length>1?[list.length+' produtos','a partir de '+brl(min)]:[brl(min)],
+  from:min,fromL:list.length>1?'a partir de':'por',
+  groups:()=>[{k:'d',lbl:'Escolha o produto',cols:2,opts:list.map(x=>[x[5]||x[0],(x[6]?x[6]+' · ':'')+brl(x[1]),x[7],x[9]])}],
+  note:()=>'',
+  price:sel=>list[sel.d||0][1]+optSum(list[sel.d||0][9],sel),
+  det:sel=>(list[sel.d||0][6]?list[sel.d||0][6]:name)+optDet(list[sel.d||0][9],sel),
+  pid:sel=>(list[sel.d||0][9]||{}).id||'',
+  nm:sel=>list[sel.d||0][0],
+  ant:sel=>list[sel.d||0][8]||0
+}};
+const ALL=CFG.telas.map(t=>Object.assign(scr(t.id,t.nome,t.palavra,t.itens.map(x=>[x.nome,x.preco,x.img,x.fundo,x.desc||'',x.rotulo||x.nome,x.tam||'',!!x.destaque,x.antecedencia||0,x])),t.escala?{w:t.escala}:{}));
+
+// Aplica cores e textos do config
+(()=>{const r=document.documentElement.style,set=(k,v)=>v&&r.setProperty(k,v);
+  set('--cream',CO.creme);set('--choc',CO.chocolate);set('--navy',CO.chocolate);set('--deep',CO.destaque);set('--cyan',CO.acento);set('--acc',CO.acento);set('--ttl',CO.tituloVitrine||CO.destaque);set('--line',CO.destaque+'1F');
+  const T=CFG.textos,tx=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v||''};
+  document.title=LOJA+' · Catálogo Digital';
+  if(LOJA_URL || !CFG.logo){
+    document.getElementById('lgImgW').hidden=true;
+    document.getElementById('lgTxtW').hidden=false;
+    document.getElementById('ftImgW').hidden=true;
+    document.getElementById('ftN').hidden=false;
+    tx('lgN',LOJA);tx('lgS',LOJA_URL?CFG.subtituloLoja:CFG.subtitulo);tx('ftN',LOJA);tx('ftS',LOJA_URL?CFG.subtituloLoja:CFG.subtitulo);
+  }else{
+    document.getElementById('lgImgW').hidden=false;
+    document.getElementById('lgTxtW').hidden=true;
+    document.getElementById('ftImgW').hidden=false;
+    document.getElementById('ftN').hidden=true;
+    tx('ftS',CFG.subtitulo);
+  }
+  document.getElementById('logo').setAttribute('aria-label',LOJA);
+  const pr=document.getElementById('proto');pr.textContent='';
+  (LOJA_URL?T.avisoLoja:T.aviso).forEach(l=>{const sp=document.createElement('span');sp.className='pl';sp.textContent=fill(l);pr.appendChild(sp)});
+  tx('vtx',T.vitrine);tx('fr',T.frase);tx('frs',T.fraseSub);tx('ftB',T.rodape);
+  const rg=document.getElementById('rg');
+  (CFG.regras||[]).forEach(([h,p])=>{const a=document.createElement('article'),H=document.createElement('h3'),P=document.createElement('p');H.textContent=h;P.textContent=p;a.append(H,P);rg.appendChild(a)});
+})();
+
+const P=ALL,N=P.length,NN=String(N).padStart(2,'0');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=0,sel={s:[],d:0,o:{},ob:''},qty=1,busy=false,cart=[],okT=0;
+const CK_CART='papelaria-cart';
+try{cart=JSON.parse(localStorage.getItem(CK_CART)||'[]');cart=Array.isArray(cart)?cart.filter(c=>c&&typeof c==='object'&&c.name&&c.q>0):[]}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem(CK_CART,JSON.stringify(cart))}catch(e){}};
+const fn=(v,d)=>typeof v==='function'?v(d===undefined?sel:d):v;
+const minQ=p=>fn(p.min)||1,stepQ=p=>fn(p.step)||1;
+const fileOf=(p,s)=>fn(p.file,s||{s:[]});
+
+function scene(p){
+  return `<div class="prod" style="--w:${p.w||1}"><img src="${IMG(fileOf(p,sel))}" alt="${esc(p.nm?p.nm(sel):p.name)}"></div>`;
+}
+function paint(p,s){const r=document.documentElement.style;for(const k in p.c)r.setProperty('--'+k,p.c[k]);if(p.bgOf)r.setProperty('--bg',p.bgOf(s||{s:[]}))}
+function groups(){
+  const p=P[cur];
+  $('groups').innerHTML=p.groups(sel).map(g=>
+    `<div class="lbl">${esc(g.lbl)}</div><div class="seg" style="--cols:${g.cols}" data-g="${g.k}">${g.opts.map((o,i)=>{
+      const it=o[3],hasObj=it&&typeof it==='object';
+      const meta=hasObj?`<span class="sgm">${it.tam?`<small class="sgc">${esc(it.tam)}</small>`:''}<span class="sgp">${it.precoDe?`<s>${esc(brl(it.precoDe))}</s>`:''}<b>${esc(brl(it.preco))}</b></span></span>`:`<small class="price">${esc(o[1])}</small>`;
+      return `<button type="button" aria-pressed="${i===(sel[g.k]||0)}" data-i="${i}"${hasObj&&it.esgotado?' class="so"':''}>${hasObj&&it.esgotado?'<i class="hot so">Esgotado</i>':hasObj&&it.selo?'<i class="hot nw">'+esc(it.selo)+'</i>':o[2]?'<i class="hot">Mais pedido</i>':''}<span class="sgt">${esc(o[0])}</span>${meta}</button>`;
+    }).join('')}</div>`
+  ).join('')+optHTML()+`<p class="note" id="note"></p><ul class="inc" id="inc" hidden></ul>`;
+  {const g0=p.groups(sel)[0],o=g0&&g0.opts&&g0.opts[sel.d||0];$('hot').hidden=!(o&&o[2])}
+  if(typeof p.desc==='function')$('desc').textContent=p.desc(sel);
+  const im=$('scene').querySelector('.prod img'),src=IMG(fileOf(p,sel));
+  if(im&&im.getAttribute('src')!==src){$('scene').innerHTML=scene(p)}
+  paint(p,sel);sub();
+}
+function ready(){return OPT_OK()}
+function sub(){
+  const p=P[cur],pr=p.price(sel);$('qv').textContent=qty;
+  const ok=ready();$('add').disabled=!ok;$('addl').textContent=ok?'Adicionar':OPT_MSG();
+  $('addp').textContent=pr==null?'a confirmar':brl(pr*qty);
+}
+function fitLogo(){
+  const bag=document.getElementById('bagBtn'),sb=document.getElementById('sbtn'),r=document.documentElement.style;
+  const pad=Math.max(16,innerWidth*.04),av=Math.max(120,innerWidth-2*pad-bag.offsetWidth-16-(sb?sb.offsetWidth+8:0));
+  r.setProperty('--lw',av+'px');
+  if(!LOJA_URL)return;
+  const b=document.getElementById('lgN'),max=Math.max(18,Math.min(28,innerWidth*.045));
+  b.style.whiteSpace='nowrap';r.setProperty('--lf',max+'px');
+  let f=max;if(b.scrollWidth>av-26)f=Math.max(15,Math.floor(max*(av-26)/b.scrollWidth));r.setProperty('--lf',f+'px');
+}
+function lay(){
+  fitLogo();
+  const r=document.documentElement.style;
+  const nav=document.querySelector('.nav'),pr=document.querySelector('.proto'),w=document.querySelector('.word');
+  const nh=nav.offsetHeight;
+  if(innerWidth>=1080){
+    ['--st','--wt'].forEach(k=>r.removeProperty(k));
+    const bagR=document.getElementById('bagBtn').getBoundingClientRect();
+    const sbtnR=document.getElementById('sbtn').getBoundingClientRect();
+    const pt=Math.max(nh+6,Math.round(Math.max(bagR.bottom,sbtnR.bottom)+10));
+    r.setProperty('--pt',pt+'px');
+    const st=document.querySelector('.stage');
+    if(w&&st)r.setProperty('--sp',Math.max(18,Math.round(w.offsetTop+w.offsetHeight*.72-parseFloat(getComputedStyle(st).paddingTop)))+'px');
+    return;
+  }
+  r.setProperty('--pt',(nh+4)+'px');
+  const ph=pr.offsetHeight;
+  r.setProperty('--wt',(nh+ph+26)+'px');
+  r.setProperty('--st',(nh+ph+28)+'px');
+  r.setProperty('--sp',Math.round((w?w.offsetHeight:40)*.64)+'px');
+}
+function render(){
+  const p=P[cur];
+  $('scene').innerHTML=scene(p);$('word').textContent=p.word;
+  document.querySelector('.word').style.setProperty('--n',Math.max(6,p.word.length));
+  lay();
+  const nn=String(cur+1).padStart(2,'0');
+  $('num').textContent=nn+' / '+NN+' · '+p.name;
+  $('count').textContent=nn+' / '+NN+' · deslize ou escolha a linha';
+  $('name').textContent=p.name;$('pname').textContent=p.name;$('desc').textContent=fn(p.desc);
+  $('chips').innerHTML=(p.chips||[]).map(c=>`<span>${esc(c)}</span>`).join('');
+  [...$('thumbs').children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
+  const t=$('thumbs').children[cur];
+  if(t)$('thumbs').scrollTo({left:t.offsetLeft-$('thumbs').clientWidth/2+t.clientWidth/2,behavior:'smooth'});
+  groups();paint(p,sel);
+}
+function go(n,dir){
+  if(busy)return;n=(n+N)%N;if(n===cur)return;busy=true;
+  const st=$('stage');st.style.setProperty('--dir',(dir>0?-1:1)*20+'vw');st.classList.add('out');
+  paint(P[n]);
+  setTimeout(()=>{cur=n;sel=selIni(n);qty=minQ(P[n]);render();st.style.setProperty('--dir',(dir>0?1:-1)*20+'vw');requestAnimationFrame(()=>requestAnimationFrame(()=>{st.classList.remove('out');setTimeout(()=>busy=false,360)}))},280);
+}
+
+const TLBL=w=>{w=String(w||'');return /^EPI/i.test(w)?'EPIs':w.charAt(0)+w.slice(1).toLocaleLowerCase('pt-BR')};
+$('thumbs').innerHTML=P.map((p,i)=>`<button role="tab" aria-label="${esc(p.name)}" data-go="${i}"><span class="tb"><span style="--c:${p.c.bg}"><img src="${IMG(fileOf(p))}" alt=""></span></span><span class="tl">${esc(TLBL(p.word))}</span></button>`).join('');
+$('grid').innerHTML=P.map((p,i)=>`<button type="button" class="card" data-go="${i}" style="--c:${p.c.bg};--k:${p.c.ink}"><span class="pr"><small>${p.fromL||'a partir de'}</small><b class="price">${brl(p.from)}</b></span><span class="cimg"><img src="${IMG(fileOf(p))}" alt="${esc(p.name)}" loading="lazy"></span><span class="nm">${esc(p.word)}</span></button>`).join('');
+$('mq').innerHTML=Array(2).fill(P.map(p=>`<span>${esc(p.word)}</span><span>/</span>`).join('')).join('');
+
+// Faixa horizontal de produtos no rodapé
+const TRI=(()=>{const im=[];CFG.telas.forEach(t=>t.itens.forEach(x=>{if(x.img)im.push(x.img)}));const r=(CFG.faixa||[]).filter(f=>im.includes(f));im.forEach(f=>{if(r.length<12&&!r.includes(f))r.push(f)});return r})();
+(function(){
+  const one=TRI.map(f=>`<span class="ti"><img src="${IMG(f)}" alt="" loading="lazy" decoding="async"></span>`).join('');
+  const t=$('trail');
+  function fit(){let n=1;t.innerHTML=one;while(t.scrollWidth<innerWidth*1.6&&n<6){t.innerHTML+=one;n++}t.innerHTML+=t.innerHTML}
+  fit();let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;fit()}});
+})();
+$('qimg').src=IMG(CFG.hero||'hero');$('qimg').hidden=false;
+
+// Informações e botão WhatsApp do rodapé
+(()=>{const C=CFG.convite||{},tx=(id,v)=>{const e=$(id);if(e)e.textContent=v||''};
+  tx('ptT',fill(LOJA_URL&&C.tituloLoja?C.tituloLoja:C.titulo));tx('ptX',C.texto);
+  {const pb=$('ptB');if(pb){pb.textContent='';const raw=String(C.botao||''),m=raw.match(/^(.*?)(\(\d{2}\)\s?\d{4,5}-\d{4})(.*)$/);if(m){pb.appendChild(document.createTextNode(m[1]));const sp=document.createElement('span');sp.className='nw';sp.textContent=m[2];pb.appendChild(sp);if(m[3])pb.appendChild(document.createTextNode(m[3]))}else pb.textContent=raw}}
+  $('me').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(fill(LOJA_URL&&C.mensagemLoja?C.mensagemLoja:C.mensagem));
+  const ig=$('ig');(CFG.infos||[]).forEach(([h,p])=>{const a=document.createElement('article'),hh=document.createElement('h3'),pp=document.createElement('p');hh.textContent=h;pp.textContent=p;a.append(hh,pp);ig.appendChild(a)});
+})();
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go!==undefined){const n=+t.dataset.go,fromCard=t.classList.contains('card');go(n,n>cur?1:-1);if(fromCard)scrollTo({top:0,behavior:'smooth'});return}
+  const box=t.parentElement;
+  if(box&&box.dataset.g&&t.dataset.i!==undefined){
+    const g=box.dataset.g,i=+t.dataset.i,p=P[cur];
+    if((sel[g]||0)===i)return;
+    sel[g]=i;if(g==='d'){sel.o={};sel.ob=''}
+    qty=Math.max(minQ(p),qty);groups();return;
+  }
+  if(t.dataset.lq!==undefined){const c=cart[+t.dataset.lq];c.q+=(c.step||1)*(+t.dataset.d);if(c.q<(c.min||1))cart.splice(+t.dataset.lq,1);save();bag()}
+});
+$('prev').onclick=()=>go(cur-1,-1);$('next').onclick=()=>go(cur+1,1);
+$('qm').onclick=()=>{const p=P[cur];qty=Math.max(minQ(p),qty-stepQ(p));sub()};
+$('qp').onclick=()=>{const p=P[cur];qty=Math.min(999,qty+stepQ(p));sub()};
+$('add').onclick=()=>{const p=P[cur];if(!ready())return;
+  const name=p.nm?p.nm(sel):p.name,det=p.det(sel),key=p.id+'|'+name+'|'+det,ex=cart.find(c=>c.key===key);
+  if(ex)ex.q+=qty;else cart.push({key,name,det,price:p.price(sel),q:qty,min:minQ(p),step:stepQ(p),ant:p.ant?p.ant(sel):0,pid:p.pid(sel),o:sel.o||{},ob:sel.ob||''});
+  save();bag();
+  const b=$('add'),at=cur;b.classList.add('ok');$('addl').textContent='Adicionado ✓';
+  clearTimeout(okT);okT=setTimeout(()=>{b.classList.remove('ok');if(cur===at)qty=minQ(p);sub()},1100);
+};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('qo').classList.contains('on')){qoClose();return}close()}if($('qo').classList.contains('on'))return;if($('sheet').classList.contains('on'))return;if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')go(cur+1,1);if(e.key==='ArrowLeft')go(cur-1,-1)});
+let sx=null,sy=0;
+$('stage').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('stage').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(cur+(dx<0?1:-1),dx<0?1:-1);sx=null},{passive:true});
+addEventListener('scroll',()=>{document.querySelector('.nav').classList.toggle('small',scrollY>80)},{passive:true});
+
+function sums(){let t=0,pend=false;cart.forEach(c=>{if(c.price==null)pend=true;else t+=c.price*c.q});return {t,pend}}
+function bag(){
+  const n=cart.reduce((a,c)=>a+c.q,0),{t,pend}=sums();
+  $('bagN').textContent=n;$('barN').textContent=n+(n===1?' item · Ver pedido':' itens · Ver pedido');$('barT').textContent=brl(t);$('tot').textContent=brl(t);$('pend').hidden=!pend;
+  $('bar').classList.toggle('on',cart.length>0);
+  $('lines').innerHTML=cart.map((c,k)=>`<div class="line"><span class="t">${esc(c.name)}</span><div class="qty"><button type="button" data-lq="${k}" data-d="-1" aria-label="Menos">−</button><output>${c.q}</output><button type="button" data-lq="${k}" data-d="1" aria-label="Mais">+</button></div><span class="s">${esc(c.det)} · <span class="price">${c.price==null?'a confirmar':brl(c.price*c.q)}</span></span></div>`).join('')||'<p class="empty">Sua sacola está vazia.</p>';
+  link();
+}
+
+// ---------- Checkout em etapas, cupom, entrega/retirada, horário B2B por dia, Pix local e acompanhamento ----------
+const LJ=CFG.loja||{},HO=LJ.horario||{},EN=LJ.entrega||{},RT=LJ.retirada||{};
+const PK='papelaria';
+const ck={st:1,cup:null,rec:'ret',qd:'agora',dia:'',pay:'pix',busy:false};
+let ULT=null;try{ULT=JSON.parse(localStorage.getItem(PK+'-ultimo')||'null')}catch(e){}
+if(ULT&&(!ULT.id||Date.now()-(ULT.em||0)>7*864e5))ULT=null;
+
+const r2=v=>Math.round(v*100)/100;
+const hm=t=>{const [h,m]=String(t||'08:00').split(':').map(Number);return h*60+(m||0)};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hhmm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const DIAS=HO.dias||[1,2,3,4,5,6],INT=HO.intervalo||30,PREP=HO.preparoMin||60,FECH=HO.fechado||[];
+function janelaDia(dow){
+  if(HO.porDia&&HO.porDia[dow])return [hm(HO.porDia[dow][0]),hm(HO.porDia[dow][1])];
+  if(!DIAS.includes(dow))return null;
+  return [hm(HO.abre||'08:00'),hm(HO.fecha||'18:00')];
+}
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+function abertoAgora(){
+  const d=new Date(),j=janelaDia(d.getDay());
+  if(!j||FECH.includes(ymd(d).slice(5)))return false;
+  return nowMin()>=j[0]&&nowMin()<j[1]-15;
+}
+const antMax=()=>cart.reduce((m,c)=>Math.max(m,c.ant||0),0);
+function slots(dstr){
+  const d=new Date(dstr+'T12:00'),j=janelaDia(d.getDay());
+  if(!j||FECH.includes(dstr.slice(5)))return [];
+  const out=[];let ini=j[0]+INT;
+  if(dstr===ymd(new Date()))ini=Math.max(ini,Math.ceil((nowMin()+PREP)/INT)*INT);
+  for(let m=ini;m<=j[1]-INT;m+=INT)out.push(hhmm(m));
+  return out;
+}
+function diasDisp(){
+  const out=[],d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+antMax());
+  for(let i=0;i<(HO.diasParaFrente||10)+7&&out.length<(HO.diasParaFrente||10);i++){
+    const s=ymd(d);if(slots(s).length)out.push(s);d.setDate(d.getDate()+1);
+  }
+  return out;
+}
+const fdia=s=>{const d=new Date(s+'T12:00');return {w:d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''),n:pad(d.getDate()),m:d.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''),l:d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})}};
+const telD=()=>$('tel').value.replace(/\D/g,'');
+// ---------- Boleto bancário ----------
+const BOL=Object.assign({ativo:true,prazos:[7,14,21,28,30],minimo:0,exigirCnpj:false},LJ.boleto||{});
+BOL.prazos=(BOL.prazos||[]).map(Number).filter(n=>n>=1&&n<=180);
+const hoje12=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const addDias=n=>{const d=hoje12();d.setDate(d.getDate()+n);return ymd(d)};
+const diasAte=s=>Math.round((new Date(s+'T12:00')-hoje12())/864e5);
+const dBR=s=>{if(!s)return '';const [y,m,d]=String(s).slice(0,10).split('-');return d+'/'+m+'/'+y};
+const docFmt=v=>{const d=String(v||'').replace(/\D/g,'').slice(0,14);
+  if(d.length<=11)return d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+  return d.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2')};
+function docOk(v){const d=String(v||'').replace(/\D/g,'');if(/^(\d)\1+$/.test(d))return false;
+  if(d.length===11){let s=0;for(let i=0;i<9;i++)s+=+d[i]*(10-i);let r=s*10%11%10;if(r!==+d[9])return false;s=0;for(let i=0;i<10;i++)s+=+d[i]*(11-i);r=s*10%11%10;return r===+d[10]}
+  if(d.length===14){const calc=n=>{let s=0,p=n-7;for(let i=0;i<n;i++){s+=+d[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};return calc(12)===+d[12]&&calc(13)===+d[13]}
+  return false}
+const bolTxt=b=>b?b.dias+' dia'+(b.dias>1?'s':'')+' · vence '+dBR(b.vencimento):'';
+function mkBol(root,idp){
+  const st={modo:'dias',dias:null,data:'',cnpj:''};
+  const minD=addDias(1),maxD=addDias(180);
+  root.className='bolw';
+  root.innerHTML=`<p class="lbx">Prazo do boleto</p>
+    <div class="bmode" role="group" aria-label="Como informar o prazo"><button type="button" data-bm="dias" aria-pressed="true">Por nº de dias</button><button type="button" data-bm="data" aria-pressed="false">Por data de vencimento</button></div>
+    <div data-bp="dias"><div class="bpz" role="group" aria-label="Prazos rápidos">${BOL.prazos.map(n=>`<button type="button" data-bd="${n}" aria-pressed="false"><b>${n}</b><small>dias</small></button>`).join('')}</div>
+      <label for="${idp}N">Ou digite o prazo <small>(1 a 180 dias)</small></label><input id="${idp}N" type="number" inputmode="numeric" min="1" max="180" step="1" placeholder="Ex.: 45"></div>
+    <div data-bp="data" hidden><label for="${idp}D">Data de vencimento</label><input id="${idp}D" type="date" min="${minD}" max="${maxD}"></div>
+    <p class="bres" id="${idp}R" aria-live="polite"></p>
+    <label for="${idp}C">CNPJ/CPF para emissão do boleto <small>(${BOL.exigirCnpj?'obrigatório':'opcional'})</small></label><input id="${idp}C" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off">
+    <p class="box warn">Sujeito à análise e aprovação da ${esc(LOJA)}. O boleto será enviado após a confirmação do pedido.</p>`;
+  const q=s=>root.querySelector(s),N=q('#'+idp+'N'),D=q('#'+idp+'D'),R=q('#'+idp+'R'),Cn=q('#'+idp+'C');
+  function calcSt(){
+    if(st.modo==='dias'){const n=st.dias;if(!(n>=1&&n<=180&&Number.isInteger(n)))return null;return {modo:'dias',dias:n,vencimento:addDias(n)}}
+    if(!st.data||!/^\d{4}-\d{2}-\d{2}$/.test(st.data))return null;const n=diasAte(st.data);if(!(n>=1&&n<=180))return null;return {modo:'data',dias:n,vencimento:st.data};
+  }
+  function ui(){
+    root.querySelectorAll('[data-bm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bm===st.modo));
+    root.querySelectorAll('[data-bp]').forEach(b=>b.hidden=b.dataset.bp!==st.modo);
+    root.querySelectorAll('[data-bd]').forEach(b=>b.setAttribute('aria-pressed',st.modo==='dias'&&+b.dataset.bd===st.dias));
+    const c=calcSt();R.className='bres';
+    if(c)R.textContent=st.modo==='dias'?'Vence em '+dBR(c.vencimento)+' ('+new Date(c.vencimento+'T12:00').toLocaleDateString('pt-BR',{weekday:'long'})+')':'Prazo: '+c.dias+' dia'+(c.dias>1?'s':'')+' a partir de hoje';
+    else if(st.modo==='dias'&&N.value!==''){R.className='bres no';R.textContent='Informe um prazo entre 1 e 180 dias.'}
+    else if(st.modo==='data'&&st.data){R.className='bres no';R.textContent='Escolha uma data entre amanhã e '+dBR(maxD)+'.'}
+    else R.textContent='';
+  }
+  root.addEventListener('click',e=>{
+    const m=e.target.closest('[data-bm]');if(m){st.modo=m.dataset.bm;ui();return}
+    const d=e.target.closest('[data-bd]');if(d){st.dias=+d.dataset.bd;N.value=String(st.dias);ui()}
+  });
+  N.addEventListener('input',()=>{const v=N.value.trim();st.dias=v===''?null:Number(v);ui()});
+  D.addEventListener('input',()=>{st.data=D.value;ui()});
+  Cn.addEventListener('input',()=>{Cn.value=docFmt(Cn.value);st.cnpj=Cn.value});
+  return {
+    set(b){st.modo=b&&b.modo==='data'?'data':'dias';st.dias=b&&b.modo!=='data'?b.dias:null;st.data=b&&b.modo==='data'?b.vencimento:'';st.cnpj=(b&&b.cnpj)||'';N.value=st.dias||'';D.value=st.data;Cn.value=st.cnpj;ui()},
+    get(){
+      const c=calcSt();
+      if(!c)return {ok:false,msg:st.modo==='dias'?'Boleto: escolha ou digite o prazo em dias (1 a 180).':'Boleto: escolha uma data de vencimento válida (a partir de amanhã).',foco:st.modo==='dias'?N:D};
+      const dg=String(st.cnpj||'').replace(/\D/g,'');
+      if(BOL.exigirCnpj&&!dg)return {ok:false,msg:'Boleto: informe o CNPJ ou CPF para emissão.',foco:Cn};
+      if(dg&&!docOk(dg))return {ok:false,msg:'Boleto: CNPJ/CPF inválido. Confira os números.',foco:Cn};
+      return {ok:true,data:Object.assign(c,{cnpj:dg?docFmt(dg):''})};
+    }
+  };
+}
+const BOL3=mkBol($('bolW'),'bol'),BOL4=mkBol($('bolW2'),'bol2');
+['input','click'].forEach(ev=>{$('bolW').addEventListener(ev,()=>{$('er3').hidden=true});$('bolW2').addEventListener(ev,()=>{$('er4').hidden=true})});
+function bolMinOk(total){return !(BOL.minimo>0&&total<BOL.minimo)}
+function bolBtnUI(total){
+  const b=$('pBol');if(!b)return;b.hidden=!BOL.ativo;
+  const ok=bolMinOk(total);b.disabled=!ok;
+  b.querySelector('small').innerHTML=ok?'Informe prazo em dias ou data de vencimento':`<span class="bmin">Disponível a partir de ${esc(brl(BOL.minimo))}</span>`;
+  if(!ok&&ck.pay==='boleto'){ck.pay='pix';press($('pays'),$('pays').querySelector('[data-p=pix]'));$('bolW').hidden=true}
+}
+function taxaBairro(){const i=$('bai').value;return i===''?null:(EN.bairros||[])[+i][1]}
+function calc(){
+  const {t,pend}=sums(),c=ck.cup;let desc=0,taxa=0,frete=false;
+  if(c&&t>=(c.minimo||0)){
+    if(c.tipo==='pct')desc=r2(t*c.valor/100);
+    if(c.tipo==='valor')desc=Math.min(t,c.valor);
+    if(c.tipo==='frete')frete=true;
+  }
+  if(ck.rec==='ent'){const tb=taxaBairro();taxa=tb==null?null:(frete||(GA()>0&&t-desc>=GA())?0:tb)}
+  return {sub:t,pend,desc,taxa,frete,total:r2(t-desc+(taxa||0))};
+}
+function sumHTML(id,etapa){
+  const k=calc(),rows=[['Subtotal',brl(k.sub)]];
+  if(k.desc)rows.push(['Desconto ('+ck.cup.codigo+')','− '+brl(k.desc),'neg']);
+  if(ck.cup&&ck.cup.tipo==='frete'&&k.sub>=(ck.cup.minimo||0))rows.push(['Cupom '+ck.cup.codigo,'entrega grátis','neg']);
+  if(etapa===1)rows.push(['Entrega','na próxima etapa']);
+  else if(ck.rec==='ent')rows.push(['Entrega'+($('bai').value!==''?' ('+EN.bairros[+$('bai').value][0]+')':''),k.taxa==null?'escolha o bairro':k.taxa===0?'grátis':brl(k.taxa)]);
+  else rows.push(['Retirada na loja','grátis']);
+  if(etapa===2)rows.push(['Total',brl(k.total)]);
+  $(id).innerHTML=rows.map(r=>`<dt>${esc(r[0])}</dt><dd class="${r[2]||''}">${esc(r[1])}</dd>`).join('');
+  return k;
+}
+function cupMsg(){
+  const m=$('cpM'),c=ck.cup;if(!c){m.hidden=true;return}
+  const {t}=sums();m.hidden=false;
+  if(t<(c.minimo||0)){m.className='cpm no';m.textContent='Cupom '+c.codigo+': válido a partir de '+brl(c.minimo)+'. Faltam '+brl(c.minimo-t)+'.'}
+  else{m.className='cpm ok';m.textContent='Cupom '+c.codigo+' aplicado: '+c.texto+'.'}
+}
+function link(){
+  cupMsg();const k=sumHTML('sum1',1);$('tot').textContent=brl(k.sub-k.desc);
+  extrasLink();
+  if(ck.st>=2)sumHTML('sum2',2);
+  if(ck.st===3)resumo();
+  if(!cart.length&&ULT){$('bar').classList.add('on');$('barN').textContent='Pedido nº '+ULT.numero+' · acompanhar';$('barT').textContent=brl(ULT.total)}
+}
+function ckGo(n){
+  ck.st=n;document.querySelectorAll('.st').forEach(s=>s.hidden=+s.dataset.st!==n);
+  $('sh').textContent=['','Seu pedido','Entrega','Pagamento','Pedido registrado'][n];
+  $('ckS').hidden=n===4;[...$('ckS').children].forEach((li,i)=>{li.className=i+1===n?'on':i+1<n?'ok':''});
+  $('ckB').hidden=!(n===2||n===3||(n===4&&cart.length));
+  if(n===2){preencher();prep2();sumHTML('sum2',2)}
+  if(n===3)resumo();
+  if(n===4)showDone();
+  $('pane').scrollTop=0;
+}
+$('ckB').onclick=()=>ckGo(ck.st===4?1:ck.st-1);
+
+// Cupom
+$('cpH').textContent=LJ.dicaCupom||'';
+if(Array.isArray(LJ.cupons)&&LJ.cupons.length)$('cp').placeholder='Ex.: '+LJ.cupons[0].codigo;
+if(PHONE_FMT&&PHONE_FMT!=='(62) 99402-4674'){
+  ['coFine','payNo','sendH'].forEach(id=>{const el=$(id);if(el)el.textContent=el.textContent.split('(62) 99402-4674').join(PHONE_FMT)});
+}
+function aplicar(){
+  const v=$('cp').value.trim().toUpperCase(),c=(LJ.cupons||[]).find(x=>x.codigo===v),m=$('cpM');
+  if(!v){ck.cup=null;m.hidden=true;link();return}
+  if(!c){ck.cup=null;link();m.hidden=false;m.className='cpm no';m.textContent='Cupom não encontrado.';return}
+  ck.cup=c;link();
+}
+$('cpA').onclick=aplicar;
+$('cp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();aplicar()}});
+$('go1').onclick=()=>{if(cart.length)ckGo(2)};
+
+// Etapa 2: entrega e agendamento B2B
+$('retT').textContent=RT.tempo||'';
+$('entT').textContent=(EN.tempo?EN.tempo:'')+(EN.minimo?' · mínimo '+brl(EN.minimo):'');
+$('retW').textContent='Retirada: '+(RT.endereco||'balcão da papelaria')+'.';
+$('bai').insertAdjacentHTML('beforeend',(EN.bairros||[]).map((b,i)=>`<option value="${i}">${esc(b[0])} · ${esc(brl(b[1]))}</option>`).join(''));
+const nomesDias=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function horarioTxt(){
+  const groups=[];
+  [1,2,3,4,5,6,0].forEach(d=>{
+    const j=janelaDia(d);if(!j)return;
+    const k=hhmm(j[0])+'-'+hhmm(j[1]);
+    const last=groups[groups.length-1];
+    if(last&&last.k===k&&last.days[last.days.length-1]!==0&&d===last.days[last.days.length-1]+1)last.days.push(d);
+    else groups.push({k,j,days:[d]});
+  });
+  if(!groups.length)return 'conforme agendamento';
+  return groups.map(g=>{
+    const ds=g.days.length>1?nomesDias[g.days[0]]+' a '+nomesDias[g.days[g.days.length-1]]:nomesDias[g.days[0]];
+    return ds+' das '+hhmm(g.j[0])+' às '+hhmm(g.j[1]);
+  }).join(' e ');
+}
+function press(box,b){[...box.children].forEach(x=>x.setAttribute('aria-pressed',x===b))}
+function prep2(){
+  const ant=antMax(),ab=abertoAgora(),agoraB=$('qd').querySelector('[data-q=agora]'),I=$('qdI');
+  agoraB.disabled=!ab||ant>0;
+  $('agoraT').textContent=ant>0?'Indisponível para encomendas':ab?(ck.rec==='ent'?(EN.tempo||'Em breve'):(RT.tempo||'')):'Fora do expediente agora';
+  if(agoraB.disabled&&ck.qd==='agora'){ck.qd='agendado';press($('qd'),$('qd').querySelector('[data-q=agendado]'))}
+  if(ant>0){I.hidden=false;I.textContent='Algum item exige '+ant+' dia(s) de antecedência. Escolha uma data abaixo.'}
+  else if(!ab){I.hidden=false;I.textContent='Fora do horário comercial agora. Atendemos '+horarioTxt()+'. Agende seu pedido abaixo.'}
+  else I.hidden=true;
+  $('agW').hidden=ck.qd!=='agendado';if(ck.qd==='agendado')diasUI();
+}
+function diasUI(){
+  const ds=diasDisp();if(!ds.includes(ck.dia))ck.dia=ds[0]||'';
+  $('dias').innerHTML=ds.map(s=>{const f=fdia(s);return `<button type="button" data-dia="${s}" aria-pressed="${s===ck.dia}" aria-label="${esc(f.l)}"><small>${esc(f.w)}</small><b>${esc(f.n)}</b><small>${esc(f.m)}</small></button>`}).join('');
+  const prev=$('hr').value,hs=ck.dia?slots(ck.dia):[];
+  $('hr').innerHTML=hs.map(h=>`<option${h===prev?' selected':''}>${h}</option>`).join('');
+}
+$('dias').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ck.dia=b.dataset.dia;diasUI()});
+function recLbl(){const e=ck.rec==='ent';$('ceT').textContent=e?'Cartão na entrega':'Cartão na retirada';$('dnT').textContent=e?'Pago na entrega':'Pago na retirada'}
+recLbl();
+$('rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('rec'),b);ck.rec=b.dataset.r;$('entW').hidden=ck.rec!=='ent';$('retW').hidden=ck.rec==='ent';recLbl();prep2();sumHTML('sum2',2);$('er2').hidden=true});
+$('qd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;press($('qd'),b);ck.qd=b.dataset.q;prep2()});
+$('bai').addEventListener('change',()=>{sumHTML('sum2',2);$('er2').hidden=true});
+$('tel').addEventListener('input',()=>{let d=telD().slice(0,11),v=d;if(d.length>2)v='('+d.slice(0,2)+') '+d.slice(2);if(d.length>7)v='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);$('tel').value=v});
+function erro(id,msg,foco){const e=$(id);e.textContent=msg;e.hidden=false;if(foco)$(foco).focus();return false}
+function val2(){
+  const k=calc();$('er2').hidden=true;
+  if($('nm').value.trim().length<2)return erro('er2','Informe seu nome ou empresa.','nm');
+  if(telD().length<10)return erro('er2','Informe seu WhatsApp com DDD.','tel');
+  if(ck.rec==='ent'){
+    if($('bai').value==='')return erro('er2','Escolha o bairro / região de entrega.','bai');
+    if($('en').value.trim().length<4)return erro('er2','Informe a rua e o número.','en');
+    if(EN.minimo&&k.sub<EN.minimo)return erro('er2','Para entrega, o pedido mínimo é '+brl(EN.minimo)+'. Faltam '+brl(EN.minimo-k.sub)+'.');
+  }
+  if(ck.qd==='agendado'&&(!ck.dia||!$('hr').value))return erro('er2','Escolha o dia e o horário.');
+  if(ck.qd==='agora'&&(!abertoAgora()||antMax()>0))return erro('er2','Fora do expediente agora — escolha uma data e horário para agendar.');
+  return true;
+}
+$('go2').onclick=()=>{if(val2())ckGo(3)};
+
+// Etapa 3: pagamento e resumo
+$('pays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;press($('pays'),b);ck.pay=b.dataset.p;$('coW').hidden=ck.pay!=='cartao_online';$('trW').hidden=ck.pay!=='dinheiro';$('bolW').hidden=ck.pay!=='boleto';$('er3').hidden=true});
+function quandoTxt(){return ck.qd==='agendado'?fdia(ck.dia).l+' às '+$('hr').value:(ck.rec==='ent'?'O quanto antes ('+(EN.tempo||'')+')':'O quanto antes ('+(RT.tempo||'').toLowerCase()+')')}
+function payLabel(pay,tipo,troco,bol){
+  const lugar=tipo==='entrega'?'na entrega':'na retirada';
+  if(pay==='boleto')return 'Boleto bancário'+(bol?' — '+bolTxt(bol):'');
+  if(pay==='pix')return 'Pix (QR Code / copia e cola)';
+  if(pay==='cartao_online')return 'Cartão pelo catálogo (ilustrativo na prévia)';
+  if(pay==='dinheiro')return 'Dinheiro '+lugar+(troco?' (troco p/ '+brl(troco)+')':' (sem troco)');
+  return 'Cartão '+lugar;
+}
+function resumo(){
+  const k=sumHTML('sum3',3);
+  $('mini').innerHTML=cart.map(c=>`<p><span>${c.q}× ${esc(c.name)}</span><span>${c.price==null?'a confirmar':esc(brl(c.price*c.q))}</span></p>`).join('')
+    +`<p class="mt"><span>${ck.rec==='ent'?'Entrega: '+esc(EN.bairros[+$('bai').value]?EN.bairros[+$('bai').value][0]:''):'Retirada na loja'}</span><span></span></p><p class="mt"><span>${esc(quandoTxt())}</span><span></span></p>`;
+  $('tot3').textContent=brl(k.total);$('fin').textContent='Registrar pedido · '+brl(k.total);bolBtnUI(k.total);
+}
+
+// Pix BR Code estático com CRC16 real
+function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+const asc=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
+function pixPayload(valor,txid){
+  const f=(id,v)=>id+pad(v.length)+v,P=LJ.pix||{};
+  const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',P.chave||''))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||'PAPEL EXEMPLO').slice(0,25))+f('60',asc(P.cidade||'GOIANIA').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
+  return s+crc16(s);
+}
+
+// Armazenamento 100% local (localStorage['papelaria-pedidos'])
+function readOrders(){try{const a=JSON.parse(localStorage.getItem(K_PED)||'[]');return Array.isArray(a)?a.filter(o=>o&&typeof o==='object'&&o.id&&Array.isArray(o.itens)):[]}catch(e){return []}}
+function writeOrders(a){try{localStorage.setItem(K_PED,JSON.stringify(a));return true}catch(e){return false}}
+function nextOrderNumber(){
+  let n=1000;
+  try{n=Math.max(1000,parseInt(localStorage.getItem(K_SEQ)||'1000',10)||1000)}catch(e){}
+  readOrders().forEach(o=>{if(o&&+o.numero>n)n=+o.numero});
+  n+=1;
+  try{localStorage.setItem(K_SEQ,String(n))}catch(e){}
+  return n;
+}
+function buildWaMsg(order,lk){
+  const lines=[fill(CFG.saudacao),''];
+  lines.push('*Pré-venda nº '+order.numero+'*'+(order.pagamento==='boleto'?' (aguardando aprovação do boleto)':NAENT(order.pagamento)?' (aguardando confirmação da loja)':' (aguardando confirmação do pagamento)'));
+  lines.push('────────────────');
+  order.itens.forEach(c=>{
+    const tot=c.preco==null?'a confirmar':brl(c.preco*c.q);
+    lines.push('• '+c.q+'× '+c.nome+(c.det?' ('+c.det+')':'')+' — '+tot);
+  });
+  lines.push('────────────────');
+  lines.push('Subtotal: '+brl(order.subtotal));
+  if(order.desconto>0)lines.push('Desconto'+(order.cupom?' ('+order.cupom+')':'')+': − '+brl(order.desconto));
+  if(order.tipo==='entrega')lines.push('Entrega ('+order.bairro+'): '+(order.taxa===0?'Grátis':brl(order.taxa)));
+  else lines.push('Retirada na loja: Grátis');
+  lines.push('*Total: '+brl(order.total)+'*');
+  lines.push('');
+  lines.push('*Pagamento:* '+payLabel(order.pagamento,order.tipo,order.troco,order.boleto));
+  if(order.pagamento==='boleto'&&order.boleto){
+    if(order.boleto.cnpj)lines.push('*CNPJ/CPF p/ boleto:* '+order.boleto.cnpj);
+    lines.push('_Boleto sujeito à análise e aprovação da loja._');
+  }
+  lines.push('*Recebimento:* '+(order.tipo==='entrega'?'Entrega — '+order.endereco+' ('+order.bairro+')':'Retirada na loja'));
+  lines.push('*Quando:* '+order.quando_txt);
+  lines.push('*Cliente:* '+order.nome);
+  lines.push('*WhatsApp:* '+order.tel_fmt);
+  if(order.obs)lines.push('*Observações:* '+order.obs);
+  // Na prévia o link só abre no aparelho do cliente; volta para a mensagem quando os pedidos estiverem na nuvem.
+  return lines.join('\n');
+}
+
+$('fin').onclick=()=>{
+  if(ck.busy)return;if(!cart.length)return ckGo(1);if(!val2())return ckGo(2);
+  let troco=null;
+  if(ck.pay==='dinheiro'&&$('tr').value.trim()){
+    troco=parseFloat($('tr').value.replace(/[^\d,.]/g,'').replace(',','.'));
+    const k0=calc();if(!(troco>=k0.total))return erro('er3','O troco precisa ser igual ou maior que o total do pedido.','tr');
+  }
+  let bol=null;
+  if(ck.pay==='boleto'){
+    if(!BOL.ativo||!bolMinOk(calc().total))return erro('er3','Boleto indisponível para este pedido. Escolha outra forma de pagamento.');
+    const r=BOL3.get();if(!r.ok){$('er3').textContent=r.msg;$('er3').hidden=false;r.foco&&r.foco.focus();return}
+    bol=r.data;
+  }
+  const k=calc(),bai=ck.rec==='ent'?EN.bairros[+$('bai').value][0]:'';
+  const ag=ck.qd==='agendado'?new Date(ck.dia+'T'+$('hr').value+':00').toISOString():null;
+  const numero=nextOrderNumber();
+  const id='mc-'+numero+'-'+Math.random().toString(36).slice(2,7);
+  const qtxt=quandoTxt();
+  const order={
+    id,numero,loja:LOJA,lid:CFG.id,
+    nome:$('nm').value.trim(),
+    tel:telD(),
+    tel_fmt:$('tel').value.trim(),
+    tipo:ck.rec==='ent'?'entrega':'retirada',
+    bairro:bai,
+    endereco:ck.rec==='ent'?$('en').value.trim()+($('cpl').value.trim()?' · '+$('cpl').value.trim():''):'',
+    quando:ck.qd,
+    quando_txt:qtxt,
+    agendado_para:ag,
+    itens:cart.map(c=>({pid:c.pid||'',nome:c.name,det:c.det,q:c.q,preco:c.price==null?null:c.price})),
+    subtotal:k.sub,
+    desconto:k.desc,
+    taxa:k.taxa||0,
+    total:k.total,
+    cupom:ck.cup&&(k.desc||k.frete)?ck.cup.codigo:'',
+    pagamento:ck.pay,
+    troco:ck.pay==='dinheiro'?troco:null,
+    boleto:bol,
+    obs:$('ob').value.trim(),
+    status:'pre_venda',
+    pago:false,
+    faturamento_aprovado:false,
+    avaliado:false,
+    criado_em:new Date().toISOString()
+  };
+  const all=readOrders();all.unshift(order);
+  if(!writeOrders(all))return erro('er3','Não foi possível registrar: o armazenamento deste navegador está cheio ou bloqueado (aba anônima?). Sua sacola continua salva. Tente em outra aba ou fale no WhatsApp '+PHONE_FMT+'.');
+  ULT={
+    id:order.id,numero:order.numero,total:order.total,pay:order.pagamento,troco:order.troco,bol:order.boleto,
+    tipo:order.tipo,quando:qtxt,em:Date.now(),st:'pre_venda',
+    pix:order.pagamento==='pix'?pixPayload(order.total,'MC'+order.numero):'',
+    msg:buildWaMsg(order,trkLink(order.id))
+  };
+  try{localStorage.setItem(PK+'-ultimo',JSON.stringify(ULT))}catch(e){}
+  lembrar();
+  cart.length=0;save();ck.cup=null;$('cp').value='';$('ob').value='';$('tr').value='';
+  bag();ckGo(4);
+};
+
+// Etapa 4: confirmação, Pix, acompanhamento em tempo real local e troca de pagamento
+let trkT=0;
+const NAENT=p=>p==='dinheiro'||p==='cartao_entrega';
+const PODE_TROCAR=['pre_venda','novo'];
+const ETAPAS={
+  retirada:[['pre_venda','Pré-venda registrada'],['novo','Pedido confirmado'],['preparo','Em separação'],['pronto','Pronto para retirada'],['concluido','Retirado']],
+  entrega:[['pre_venda','Pré-venda registrada'],['novo','Pedido confirmado'],['preparo','Em separação'],['saiu','Saiu para entrega'],['concluido','Entregue']]
+};
+function etapas(tipo,pay,st,fat){return (ETAPAS[tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],st!=='pre_venda'?'Pré-venda registrada':pay==='boleto'?'Pré-venda · aguardando aprovação do boleto':NAENT(pay)?'Pré-venda · aguardando confirmação da loja':'Pré-venda · aguardando confirmação do pagamento']:x[0]==='novo'&&pay==='boleto'&&fat?[x[0],'Boleto aprovado']:x)}
+function trk(st){
+  const L=etapas(ULT.tipo,ULT.pay,st,ULT.fat),i=L.findIndex(x=>x[0]===st);
+  $('trk').innerHTML=st==='cancelado'?'<li class="x">Pedido cancelado pela papelaria</li>':L.map((x,k)=>`<li class="${k<=i?'ok':''} ${k===i?'now':''}">${esc(x[1])}</li>`).join('');
+}
+function syncLocalStatus(){
+  if(!ULT)return;
+  const o=readOrders().find(x=>x.id===ULT.id);
+  if(!o)return;
+  const eraPre=(ULT.st||'pre_venda')==='pre_venda';
+  ULT.pago=!!o.pago;ULT.fat=!!o.faturamento_aprovado;
+  trk(o.status);rateUI(o);trpUI(o.status);
+  $('pixW').hidden=!ULT.pix||o.status!=='pre_venda'||!!o.pago;
+  if(eraPre&&o.status!=='pre_venda'){$('dn').textContent=o.status==='cancelado'?'Pré-venda nº '+ULT.numero+' cancelada':'Pedido nº '+ULT.numero+' confirmado!';$('ds').textContent=(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'.'}
+  if(o.pagamento!==ULT.pay||o.troco!==ULT.troco||JSON.stringify(o.boleto||null)!==JSON.stringify(ULT.bol||null)){
+    ULT.pay=o.pagamento;ULT.troco=o.troco;ULT.bol=o.boleto||null;
+    ULT.pix=o.pagamento==='pix'?pixPayload(ULT.total,'MC'+ULT.numero):'';
+    ULT.msg=buildWaMsg(o,trkLink(o.id));
+    try{localStorage.setItem(PK+'-ultimo',JSON.stringify(ULT))}catch(e){}
+    showDone();return;
+  }
+  $('trkU').textContent='Atualizado localmente às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · sincronizado com a loja.';
+}
+function poll(){
+  clearTimeout(trkT);
+  if(!ULT||ck.st!==4||!$('sheet').classList.contains('on'))return;
+  syncLocalStatus();
+  trkT=setTimeout(poll,3000);
+}
+let syncReloadT=0;
+function showSyncBanner(){
+  const b=$('syncBar');if(!b)return;
+  b.hidden=false;
+  clearTimeout(syncReloadT);
+  const typing=document.activeElement&&document.activeElement.matches&&document.activeElement.matches('input,textarea,select');
+  const sheetOn=$('sheet').classList.contains('on');
+  if(!cart.length&&!sheetOn&&!typing){
+    syncReloadT=setTimeout(()=>{if(!cart.length&&!$('sheet').classList.contains('on'))location.reload()},1200);
+  }
+}
+if($('syncGo'))$('syncGo').onclick=()=>{clearTimeout(syncReloadT);location.reload()};
+if($('syncX'))$('syncX').onclick=()=>{clearTimeout(syncReloadT);$('syncBar').hidden=true};
+addEventListener('storage',e=>{
+  if(e.key===K_PED&&ck.st===4&&$('sheet').classList.contains('on'))syncLocalStatus();
+  if(e.key===K_EST)showSyncBanner();
+});
+
+function showDone(){
+  if(!ULT)return ckGo(1);
+  const pre=(ULT.st||'pre_venda')==='pre_venda';
+  $('dn').textContent=pre?'Pré-venda nº '+ULT.numero+' registrada!':'Pedido nº '+ULT.numero+' confirmado!';
+  $('ds').textContent=(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'. '+(pre?(ULT.pay==='boleto'?'O pedido segue para separação assim que a loja aprovar o boleto.':NAENT(ULT.pay)?'Assim que a loja confirmar, o pedido segue para separação. Você paga só '+(ULT.tipo==='entrega'?'na entrega.':'na retirada.'):'O pedido segue para separação assim que a loja confirmar o pagamento.'):'');
+  const lugar=ULT.tipo==='entrega'?'na entrega':'na retirada';
+  const PI={
+    pix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20.5 12 12 20.5 3.5 12Z"/><path d="M8.5 12h7"/></svg>',
+    cartao_online:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></svg>',
+    cartao_entrega:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></svg>',
+    dinheiro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
+    boleto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5v14M6 5v14M9.5 5v14M12 5v14M15.5 5v14M18 5v14M21 5v14"/></svg>'
+  };
+  $('payI').innerHTML=PI[ULT.pay]||'';$('payI').className='payi p-'+ULT.pay;
+  $('payN').textContent=ULT.pay==='boleto'?'Boleto bancário':ULT.pay==='pix'?'Pix':ULT.pay==='cartao_online'?'Cartão pelo catálogo':ULT.pay==='dinheiro'?'Dinheiro '+lugar:'Cartão '+lugar;
+  $('payS').textContent=ULT.pay==='boleto'?(ULT.bol?bolTxt(ULT.bol)+(ULT.bol.cnpj?' · '+ULT.bol.cnpj:'')+'. ':'')+'Sujeito à aprovação; o boleto é enviado após a confirmação.':ULT.pay==='pix'?'QR Code e copia e cola gerados logo abaixo.':ULT.pay==='cartao_online'?'Nesta prévia o pagamento com cartão é ilustrativo.':ULT.pay==='dinheiro'?(ULT.troco?'Troco para '+brl(ULT.troco)+'.':'Sem troco.'):'Maquininha de crédito ou débito '+lugar+'.';
+  $('payOk').hidden=true;
+  $('pixW').hidden=!ULT.pix||(!!ULT.st&&ULT.st!=='pre_venda')||!!ULT.pago;
+  if(ULT.pix){
+    $('pxc').value=ULT.pix;$('pv').textContent=brl(ULT.total);
+    try{const q=qrcode(0,'M');q.addData(ULT.pix);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('qr').textContent=''}
+  }
+  $('rate').hidden=true;$('trpF').hidden=true;$('trpB').hidden=false;$('er4').hidden=true;
+  trpUI(ULT.st||'pre_venda');
+  const lk=trkLink(ULT.id);$('lkI').value=lk;$('lkA').href=lk;
+  $('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(ULT.msg||'');
+  trk(ULT.st||'pre_venda');poll();
+}
+
+let pay2='';
+function trpUI(st){
+  if(!ULT)return;ULT.st=st;
+  const pode=PODE_TROCAR.includes(st);
+  $('trpW').hidden=!pode;if(!pode)$('trpF').hidden=true;
+  $('payNo').hidden=pode||['concluido','cancelado'].includes(st);
+}
+$('trpB').onclick=()=>{
+  $('pays2').innerHTML=$('pays').innerHTML.replace(/ id="[^"]*"/g,'');
+  const e=ULT.tipo==='entrega',b2=$('pays2');
+  const c=b2.querySelector('[data-p=cartao_entrega] b'),d=b2.querySelector('[data-p=dinheiro] small');
+  if(c)c.textContent=e?'Cartão na entrega':'Cartão na retirada';
+  if(d)d.textContent=e?'Pago na entrega':'Pago na retirada';
+  pay2=ULT.pay;[...b2.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===pay2));
+  {const bb=b2.querySelector('[data-p=boleto]');if(bb){bb.hidden=!BOL.ativo;bb.disabled=!bolMinOk(ULT.total)}}
+  BOL4.set(ULT.bol||null);
+  $('trW2').hidden=pay2!=='dinheiro';$('bolW2').hidden=pay2!=='boleto';$('tr2').value='';$('er4').hidden=true;
+  $('trpF').hidden=false;$('trpB').hidden=true;$('trpF').scrollIntoView({block:'nearest',behavior:'smooth'});
+};
+$('trpX').onclick=()=>{$('trpF').hidden=true;$('trpB').hidden=false};
+$('pays2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;press($('pays2'),b);pay2=b.dataset.p;$('trW2').hidden=pay2!=='dinheiro';$('bolW2').hidden=pay2!=='boleto';$('er4').hidden=true});
+$('trpS').onclick=()=>{
+  if(!ULT)return;
+  if(pay2===ULT.pay&&pay2!=='dinheiro'&&pay2!=='boleto'){$('trpF').hidden=true;$('trpB').hidden=false;return}
+  let bol2=null;
+  if(pay2==='boleto'){const r=BOL4.get();if(!r.ok){$('er4').textContent=r.msg;$('er4').hidden=false;r.foco&&r.foco.focus();return}bol2=r.data}
+  let troco=null;
+  if(pay2==='dinheiro'&&$('tr2').value.trim()){
+    troco=parseFloat($('tr2').value.replace(/[^\d,.]/g,'').replace(',','.'));
+    if(!(troco>=ULT.total))return erro('er4','O troco precisa ser igual ou maior que o total do pedido.','tr2');
+  }
+  const all=readOrders(),o=all.find(x=>x.id===ULT.id);
+  if(o&&!PODE_TROCAR.includes(o.status)){trpUI(o.status);return}
+  if(o){o.pagamento=pay2;o.troco=pay2==='dinheiro'?troco:null;o.boleto=bol2;writeOrders(all);ULT.msg=buildWaMsg(o,trkLink(o.id))}
+  ULT.pay=pay2;ULT.troco=pay2==='dinheiro'?troco:null;ULT.bol=bol2;ULT.pix=pay2==='pix'?pixPayload(ULT.total,'MC'+ULT.numero):'';
+  try{localStorage.setItem(PK+'-ultimo',JSON.stringify(ULT))}catch(e){}
+  showDone();$('payOk').hidden=false;$('payB').scrollIntoView({block:'nearest',behavior:'smooth'});
+};
+function trkLink(id){return location.href.split(/[?#]/)[0].replace(/[^/]*$/,'')+'acompanhar/?p='+encodeURIComponent(id)}
+$('lkC').onclick=async()=>{try{await navigator.clipboard.writeText($('lkI').value)}catch(e){$('lkI').select();document.execCommand&&document.execCommand('copy')}$('lkC').textContent='Copiado ✓';setTimeout(()=>$('lkC').textContent='Copiar link',1800)};
+$('pxB').onclick=async()=>{try{await navigator.clipboard.writeText($('pxc').value)}catch(e){$('pxc').select();document.execCommand&&document.execCommand('copy')}$('pxB').textContent='Copiado ✓';setTimeout(()=>$('pxB').textContent='Copiar',1800)};
+$('nov').onclick=()=>{ULT=null;try{localStorage.removeItem(PK+'-ultimo')}catch(e){}clearTimeout(trkT);bag();close();scrollTo({top:0,behavior:'smooth'})};
+
+// ---------- Opções por produto, busca, lista completa, upsell e avaliação ----------
+const ITEMS=[];CFG.telas.forEach((t,n)=>t.itens.forEach((x,d)=>ITEMS.push({n,d,x,t})));
+const byId=id=>ITEMS.find(i=>i.x.id===id);
+const OP=x=>(x&&x.opcoes)||[];
+const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function optSum(x,s){let v=0;OP(x).forEach((g,gi)=>((s&&s.o&&s.o[gi])||[]).forEach(i=>{v+=+((g.itens[i]||[])[1])||0}));return v}
+function optDet(x,s){
+  const parts=[];OP(x).forEach((g,gi)=>{const a=(s&&s.o&&s.o[gi])||[];if(a.length)parts.push(g.nome+': '+a.map(i=>(g.itens[i]||[''])[0]).join(', '))});
+  const ob=((s&&s.ob)||'').trim();
+  return (parts.length?' · '+parts.join(' · '):'')+(ob?' · Obs: '+ob:'');
+}
+const curX=()=>{const t=CFG.telas[cur];return t&&t.itens[sel.d||0]};
+const falta=x=>OP(x).find((g,gi)=>((sel.o&&sel.o[gi])||[]).length<(g.min||0));
+function OPT_OK(){const x=curX();return !!x&&!x.esgotado&&!falta(x)}
+function OPT_MSG(){const x=curX();if(x&&x.esgotado)return 'Esgotado';const g=x&&falta(x);return g?'Selecione: '+g.nome:'Selecione as opções'}
+function optHTML(){
+  const x=curX();if(!x)return '';sel.o=sel.o||{};
+  return OP(x).map((g,gi)=>{
+    const a=sel.o[gi]||[],req=(g.min||0)>0,full=a.length>=g.max;
+    const b=req?(a.length>=g.min?'<em class="okb">✓ Escolhido</em>':'<em class="req">Obrigatório</em>'):'<em>'+(g.max>1?'Opcional · até '+g.max:'Opcional')+'</em>';
+    return `<div class="lbl">${esc(g.nome)}${b}</div><div class="sab opg" data-og="${gi}">${g.itens.map((o,i)=>{const on=a.includes(i);
+      return `<button type="button" aria-pressed="${on}" data-oi="${i}" ${!on&&full&&g.max>1?'disabled':''}>${esc(o[0])}${+o[1]?` <small>+ ${esc(brl(+o[1]))}</small>`:''}</button>`}).join('')}</div>`;
+  }).join('')+`<label class="lbl" for="iob">Observação do item<em>opcional</em></label><textarea id="iob" class="iob" rows="2" maxlength="140" placeholder="Ex.: emitir junto com pedido de limpeza, quantidade por caixa…">${esc(sel.ob||'')}</textarea>`;
+}
+$('groups').addEventListener('click',e=>{
+  const b=e.target.closest('[data-oi]');if(!b||b.disabled)return;
+  const x=curX(),gi=+b.closest('[data-og]').dataset.og,i=+b.dataset.oi,g=OP(x)[gi];if(!g)return;
+  sel.o=sel.o||{};let a=sel.o[gi]||[];
+  if(a.includes(i)){if(!(g.max===1&&g.min===1))a=a.filter(v=>v!==i)}else if(g.max===1)a=[i];else if(a.length<g.max)a=a.concat(i);
+  sel.o[gi]=a;groups();
+});
+$('groups').addEventListener('input',e=>{if(e.target.id==='iob'){sel.ob=e.target.value.slice(0,140);sub()}});
+let PEND=null;
+function selIni(n){const t=CFG.telas[n];let d=PEND;PEND=null;if(d==null)d=Math.max(0,t.itens.findIndex(x=>!x.esgotado));return {s:[],d,o:{},ob:''}}
+function abrir(n,d){scrollTo({top:0,behavior:'smooth'});if(n===cur){sel={s:[],d,o:{},ob:''};qty=minQ(P[n]);groups();return}PEND=d;go(n,n>cur?1:-1)}
+function addDireto(n,d,o,ob,q){
+  const p=P[n],s={s:[],d,o:o||{},ob:ob||''},name=p.nm?p.nm(s):p.name,det=p.det(s),key=p.id+'|'+name+'|'+det,ex=cart.find(c=>c.key===key);
+  if(ex)ex.q+=q||minQ(p);else cart.push({key,name,det,price:p.price(s),q:q||minQ(p),min:minQ(p),step:stepQ(p),ant:p.ant?p.ant(s):0,pid:p.pid(s),o:s.o,ob:s.ob});
+  save();bag();
+}
+
+// Lista completa com busca e filtros
+const pct=x=>x.precoDe?Math.round((1-x.preco/x.precoDe)*100):0;
+const qtdNoPedido=id=>cart.filter(c=>c.pid===id).reduce((a,c)=>a+c.q,0);
+function rowHTML(it){
+  const x=it.x,bs=[];
+  if(x.esgotado)bs.push('<i class="so">Esgotado</i>');
+  else{if(x.selo)bs.push(`<i class="nw">${esc(x.selo)}</i>`);if(x.destaque)bs.push('<i class="tp">★ Mais pedido</i>');if(pct(x)>0)bs.push(`<i class="pc">Promoção −${pct(x)}%</i>`)}
+  const req=OP(x).some(g=>(g.min||0)>0),qn=qtdNoPedido(x.id);
+  const qa=x.esgotado?'':`<button type="button" class="mqa${req?' qsel':''}" data-qa="1" data-n="${it.n}" data-d="${it.d}" aria-label="${esc((req?'Escolher opções e adicionar: ':'Adicionar ao pedido: ')+x.nome)}">${req?'Escolher e adicionar':'+ Adicionar'}${qn?` <b>· ${qn} no pedido</b>`:''}</button>`;
+  return `<div class="mi${x.esgotado?' off':''}" data-n="${it.n}" data-d="${it.d}"><span class="mt"><button type="button" class="mio" data-n="${it.n}" data-d="${it.d}">${esc(x.nome)}</button>${bs.length?`<span class="bs">${bs.join('')}</span>`:''}<small>${esc((x.tam&&!String(x.desc||'').includes(String(x.tam).replace(/^C[oó]d\.?\s*/i,''))?x.tam+' · ':'')+(x.desc||''))}</small><span class="mp">${x.precoDe?`<s>${esc(brl(x.precoDe))}</s>`:''}<b class="price">${esc(brl(x.preco))}</b>${OP(x).length?'<em>opções</em>':''}</span>${qa}</span><span class="mim"><img src="${IMG(x.img)}" alt="" loading="lazy"></span></div>`;
+}
+let LST=false,FIL='';
+const FOK={promo:x=>pct(x)>0&&!x.esgotado,top:x=>!!x.destaque};
+function lista(){
+  const qt=$('q').value.trim(),q=nrm(qt),on=LST||!!q||!!FIL;let h='',n=0;
+  if(on)CFG.telas.forEach((t,ti)=>{
+    const its=ITEMS.filter(i=>i.n===ti&&(!FIL||FOK[FIL](i.x))&&(!q||nrm(i.x.nome+' '+(i.x.tam||'')+' '+(i.x.ean||'')+' '+(i.x.marca||'')+' '+(i.x.desc||'')+' '+t.nome+' '+(i.x.selo||'')).includes(q)));
+    n+=its.length;
+    if(its.length)h+=`<div class="mgrp" id="mg-${esc(t.id)}" data-t="${ti}"><h3>${esc(t.nome)}<span>${its.length}</span></h3>${its.map(rowHTML).join('')}</div>`;
+  });
+  $('mlist').innerHTML=h;$('mlist').hidden=!on;$('mvz').hidden=!(on&&!n);
+  $('mvz').textContent=on&&!n?(qt?'Nada encontrado para “'+qt+'”. Tente outro nome ou código.':FIL==='promo'?'Nenhum item em promoção agora.':'Nenhum item marcado como mais pedido.'):'';
+  $('mcats').hidden=!LST||!!q||!!FIL;$('mBk').hidden=!on;$('menu').classList.toggle('lst',on);
+  [...$('mfil').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===FIL));
+  $('mfil').querySelector('[data-f=promo]').hidden=!ITEMS.some(i=>FOK.promo(i.x));
+  $('mfil').querySelector('[data-f=top]').hidden=!ITEMS.some(i=>FOK.top(i.x));
+  $('mlB').innerHTML=LST?'<span class="lg">Voltar para a vitrine</span><span class="sh">Vitrine</span>':'<span class="lg">Ver tudo em lista</span><span class="sh">Lista</span>';$('mlB').setAttribute('aria-expanded',LST);
+}
+function topMenu(){const m=$('menu');scrollTo({top:m.getBoundingClientRect().top+scrollY-navH(),behavior:'smooth'})}
+function abreLista(){if(LST)return;LST=true;try{history.pushState({lst:1},'')}catch(e){}lista();topMenu()}
+function fechaLista(viaBack){const era=LST||$('q').value||FIL;LST=false;FIL='';$('q').value='';lista();if(!viaBack&&history.state&&history.state.lst)try{history.back()}catch(e){}if(era&&!viaBack)topMenu()}
+$('mfil').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;if(FIL===f){FIL='';lista();return}FIL=f;if(!LST)abreLista();else{lista();topMenu()}});
+$('mlB').onclick=()=>LST?fechaLista():abreLista();
+$('mBk').onclick=()=>fechaLista();
+addEventListener('popstate',()=>{
+  const S=history.state||{};
+  if($('qo').classList.contains('on'))qoClose();
+  // Voltar com o pedido aberto: volta uma etapa; na primeira, só fecha (não sai do site)
+  if($('sheet').classList.contains('on')&&!S.sh){
+    if(ck.st===2||ck.st===3){ckGo(ck.st-1);try{history.pushState(Object.assign({},S,{sh:1}),'')}catch(e){}}
+    else close(true);
+    return;
+  }
+  if(LST&&!S.lst)fechaLista(true);
+});
+$('mcats').innerHTML=CFG.telas.map((t,i)=>`<button type="button" data-mc="${esc(t.id)}" aria-pressed="${i===0}">${esc(t.nome)}</button>`).join('');
+$('mcats').addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b)return;const g=$('mg-'+b.dataset.mc);if(g)scrollTo({top:g.getBoundingClientRect().top+scrollY-($('mbar').offsetHeight+navH()+8),behavior:'smooth'})});
+$('mlist').addEventListener('click',e=>{
+  const qa=e.target.closest('[data-qa]');
+  if(qa){quickAdd(+qa.dataset.n,+qa.dataset.d,qa);return}
+  const b=e.target.closest('.mi');if(!b)return;abrir(+b.dataset.n,+b.dataset.d)});
+// Adicionar direto da lista, sem perder o lugar
+function quickAdd(n,d,btn){
+  const x=CFG.telas[n].itens[d];if(!x||x.esgotado)return;
+  if(OP(x).some(g=>(g.min||0)>0)){qoOpen(n,d);return}
+  addDireto(n,d);flashRow(x.id);
+}
+function flashRow(id){
+  document.querySelectorAll('#mlist .mqa').forEach(b=>{
+    const it=ITEMS[ITEMS.findIndex(i=>i.n===+b.dataset.n&&i.d===+b.dataset.d)];if(!it||it.x.id!==id)return;
+    b.classList.add('ok');b.innerHTML='✓ Adicionado';
+    setTimeout(()=>{const req=OP(it.x).some(g=>(g.min||0)>0),qn=qtdNoPedido(id);b.classList.remove('ok');b.innerHTML=(req?'Escolher e adicionar':'+ Adicionar')+(qn?` <b>· ${qn} no pedido</b>`:'')},1100);
+  });
+}
+// Mini-janela de opções (itens com variação obrigatória)
+const qo={n:0,d:0,o:{},q:1,last:null};
+function qoSel(){return {s:[],d:qo.d,o:qo.o,ob:''}}
+function qoFalta(){const x=CFG.telas[qo.n].itens[qo.d];return OP(x).find((g,gi)=>((qo.o[gi])||[]).length<(g.min||0))}
+function qoRender(){
+  const x=CFG.telas[qo.n].itens[qo.d],p=P[qo.n];
+  $('qoG').innerHTML=OP(x).map((g,gi)=>{
+    const a=qo.o[gi]||[],req=(g.min||0)>0,full=a.length>=g.max;
+    const b=req?(a.length>=g.min?'<em class="okb">✓ Escolhido</em>':'<em class="req">Obrigatório</em>'):'<em>'+(g.max>1?'Opcional · até '+g.max:'Opcional')+'</em>';
+    return `<div class="lbl">${esc(g.nome)}${b}</div><div class="sab opg" data-qog="${gi}">${g.itens.map((o,i)=>{const on=a.includes(i);
+      return `<button type="button" aria-pressed="${on}" data-qoi="${i}" ${!on&&full&&g.max>1?'disabled':''}>${esc(o[0])}${+o[1]?` <small>+ ${esc(brl(+o[1]))}</small>`:''}</button>`}).join('')}</div>`;
+  }).join('');
+  const f=qoFalta(),pr=p.price(qoSel());
+  $('qoV').textContent=qo.q;$('qoA').disabled=!!f;$('qoL').textContent=f?'Selecione: '+f.nome:'Adicionar';$('qoT').textContent=pr==null?'a confirmar':brl(pr*qo.q);
+}
+function qoOpen(n,d){
+  const x=CFG.telas[n].itens[d];qo.n=n;qo.d=d;qo.o={};qo.q=minQ(P[n]);qo.last=document.activeElement;
+  $('qoI').innerHTML=`<img src="${IMG(x.img)}" alt="">`;$('qoI').style.setProperty('--c',x.fundo||'');
+  $('qoN').textContent=x.nome;$('qoC').textContent=[x.tam,brl(x.preco)].filter(Boolean).join(' · ');
+  qoRender();$('qo').classList.add('on');document.body.style.overflow='hidden';$('qoX').focus();
+}
+function qoClose(){$('qo').classList.remove('on');if(!$('sheet').classList.contains('on'))document.body.style.overflow='';if(qo.last&&qo.last.focus)try{qo.last.focus({preventScroll:true})}catch(e){}}
+$('qoG').addEventListener('click',e=>{
+  const b=e.target.closest('[data-qoi]');if(!b||b.disabled)return;
+  const x=CFG.telas[qo.n].itens[qo.d],gi=+b.closest('[data-qog]').dataset.qog,i=+b.dataset.qoi,g=OP(x)[gi];if(!g)return;
+  let a=qo.o[gi]||[];
+  if(a.includes(i)){if(!(g.max===1&&g.min===1))a=a.filter(v=>v!==i)}else if(g.max===1)a=[i];else if(a.length<g.max)a=a.concat(i);
+  qo.o[gi]=a;qoRender();
+});
+$('qoM').onclick=()=>{const p=P[qo.n];qo.q=Math.max(minQ(p),qo.q-stepQ(p));qoRender()};
+$('qoP').onclick=()=>{const p=P[qo.n];qo.q=Math.min(999,qo.q+stepQ(p));qoRender()};
+$('qoA').onclick=()=>{if(qoFalta())return;const x=CFG.telas[qo.n].itens[qo.d];addDireto(qo.n,qo.d,qo.o,'',qo.q);qoClose();flashRow(x.id)};
+$('qoX').onclick=qoClose;$('qoBg').onclick=qoClose;
+$('q').addEventListener('input',lista);
+function irBusca(){try{$('q').focus({preventScroll:true})}catch(e){$('q').focus()}topMenu()}
+$('sbtn').onclick=irBusca;
+$('qsb').onclick=irBusca;
+$('qsl').onclick=()=>{if(LST)topMenu();else abreLista()};
+const navH=()=>document.querySelector('.nav').offsetHeight;
+function catAtiva(){const top=navH()+$('mbar').offsetHeight+20;let on=null;document.querySelectorAll('.mgrp').forEach(g=>{if(g.getBoundingClientRect().top<=top)on=g.id.slice(3)});if(!on){const f=document.querySelector('.mgrp');on=f&&f.id.slice(3)}[...$('mcats').children].forEach(b=>{const v=b.dataset.mc===on;if(b.getAttribute('aria-pressed')!==String(v)){b.setAttribute('aria-pressed',v);if(v)$('mcats').scrollTo({left:b.offsetLeft-20,behavior:'smooth'})}})}
+addEventListener('scroll',()=>{$('mbar').style.top=navH()+'px';catAtiva()},{passive:true});
+$('mbar').style.top=navH()+'px';
+if(innerWidth<400)$('q').placeholder='Produto ou código';
+lista();
+
+// Status aberto/fechado B2B, frete grátis, avaliações
+const GA=()=>+(EN.gratisAcima||0);
+const hTx=m=>pad(Math.floor(m/60))+'h'+(m%60?pad(m%60):'');
+function proxAbre(){
+  const d=new Date();
+  for(let i=0;i<8;i++){
+    const j=janelaDia(d.getDay());
+    if(j&&!FECH.includes(ymd(d).slice(5))&&(i>0||nowMin()<j[0]))return (i===0?'hoje':i===1?'amanhã':nomesDias[d.getDay()])+' às '+hTx(j[0]);
+    d.setDate(d.getDate()+1);
+  }
+  return '';
+}
+function status(){
+  const A=LJ.aval,bs=[],j=janelaDia(new Date().getDay());
+  if(LJ.pausada)bs.push('<span class="pz">Pedidos pausados</span>');
+  else bs.push(abertoAgora()?`<span class="ab">Aberto agora · até ${esc(hTx(j[1]))}</span>`:`<span class="fc">Fechado agora · abre ${esc(proxAbre())}</span>`);
+  if(GA())bs.push(`<span>Entrega grátis acima de ${esc(brl(GA()))}</span>`);
+  if(A&&A.total)bs.push(`<a href="#avs" class="av">★ ${esc(String(A.media).replace('.',','))} <small>(${A.total} ${A.total>1?'avaliações':'avaliação'})</small></a>`);
+  $('mst').innerHTML=bs.join('');
+  const pw=$('pzW');pw.hidden=!LJ.pausada;if(LJ.pausada)pw.textContent=(LJ.avisoPausa||'A papelaria pausou novos pedidos temporariamente.')+' Você pode montar a sacola e finalizar quando o atendimento retornar.';
+}
+status();
+(function(){const A=LJ.aval,w=$('avs');if(!A||!A.total)return;w.hidden=false;
+  $('avsH').innerHTML=`<b>★ ${esc(String(A.media).replace('.',','))}</b> de 5 · ${A.total} ${A.total>1?'avaliações':'avaliação'}`;
+  $('avsL').innerHTML=(A.ultimas||[]).map(a=>`<figure><p class="st">${'★'.repeat(a.nota)}<span>${'★'.repeat(5-a.nota)}</span></p><blockquote>${esc(a.comentario||'Atendimento aprovado.')}</blockquote><figcaption>${esc(a.nome||'Cliente')} · ${esc(new Date(a.criado_em).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}))}</figcaption></figure>`).join('')})();
+(function(){const E=LJ.empresa,m=document.querySelector('footer .meta');if(!E||!m)return;
+  [E.nome,E.cnpj&&'CNPJ '+E.cnpj,E.endereco].filter(Boolean).forEach(t=>{const s=document.createElement('span');s.textContent=t;m.appendChild(s)})})();
+
+// Barra de frete grátis, upsell e repetir pedido
+function fgUI(){const w=$('fg'),g=GA();if(!g||!cart.length){w.hidden=true;return}w.hidden=false;
+  const k=calc(),v=k.sub-k.desc,f=g-v;
+  w.innerHTML=f>0?`<span>Faltam <b>${esc(brl(f))}</b> para a entrega grátis</span><i style="--p:${Math.min(100,v/g*100).toFixed(0)}%"></i>`:`<span><b>✓ Entrega grátis</b> liberada na modalidade entrega</span><i style="--p:100%"></i>`}
+function upsell(){const w=$('upW');if(!cart.length){w.hidden=true;return}
+  const tem=new Set(cart.map(c=>c.pid)),c=ITEMS.filter(i=>!i.x.esgotado&&!tem.has(i.x.id)&&i.x.preco<=60&&!i.x.antecedencia)
+    .sort((a,b)=>(!!b.x.destaque-!!a.x.destaque)||(!!b.x.selo-!!a.x.selo)||a.x.preco-b.x.preco).slice(0,6);
+  w.hidden=!c.length;$('ups').innerHTML=c.map(i=>`<button type="button" class="up" data-n="${i.n}" data-d="${i.d}"><span class="mim"><img src="${IMG(i.x.img)}" alt="" loading="lazy"></span><b>${esc(i.x.nome)}</b><span class="upf"><span class="price">${esc(brl(i.x.preco))}</span><i aria-hidden="true">+</i></span></button>`).join('')}
+$('ups').addEventListener('click',e=>{const b=e.target.closest('.up');if(!b)return;const n=+b.dataset.n,d=+b.dataset.d,x=CFG.telas[n].itens[d];
+  if(OP(x).some(g=>g.min>0)){close();abrir(n,d);return}addDireto(n,d);b.classList.add('ok')});
+const RK=PK+'-repetir';
+function againUI(){const w=$('again');let L=null;try{L=JSON.parse(localStorage.getItem(RK)||'null')}catch(e){}
+  if(cart.length||!L||!L.length){w.hidden=true;return}w.hidden=false;$('agL').textContent=L.map(i=>i.q+'× '+i.name).join(', ')}
+$('agB').onclick=()=>{let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}const fora=[];
+  L.forEach(i=>{const it=byId(i.pid);if(!it||it.x.esgotado){fora.push(i.name);return}addDireto(it.n,it.d,i.o,i.ob,i.q)});
+  const m=$('agM');m.hidden=!fora.length;m.textContent=fora.length?'Indisponível no momento: '+fora.join(', ')+'.':''};
+(function(){const fora=[];let mud=false;
+  for(let i=cart.length-1;i>=0;i--){const c=cart[i];if(!c.pid)continue;const it=byId(c.pid);
+    if(!it||it.x.esgotado){fora.push(c.name);cart.splice(i,1);mud=true;continue}
+    const np=P[it.n].price({s:[],d:it.d,o:c.o||{},ob:c.ob||''});if(np!==c.price){c.price=np;mud=true}}
+  if(mud){save();bag()}
+  if(fora.length){const m=$('cxM');m.hidden=false;m.textContent='Removido por indisponibilidade: '+fora.reverse().join(', ')+'.'}})();
+function extrasLink(){const u=$('ultB');u.hidden=!(ULT&&cart.length);if(ULT)u.textContent='Acompanhar o pedido nº '+ULT.numero+' →';fgUI();upsell();againUI();$('go1').disabled=!cart.length||!!LJ.pausada}
+$('ultB').onclick=()=>ckGo(4);
+
+// Cliente recorrente
+const CK=PK+'-cliente';
+function lembrar(){try{localStorage.setItem(CK,JSON.stringify({nm:$('nm').value.trim(),tel:$('tel').value,rec:ck.rec,bai:ck.rec==='ent'?EN.bairros[+$('bai').value][0]:'',en:$('en').value.trim(),cpl:$('cpl').value.trim()}));
+  localStorage.setItem(RK,JSON.stringify(cart.map(c=>({pid:c.pid,o:c.o||{},ob:c.ob||'',q:c.q,name:c.name}))))}catch(e){}}
+let preenchido=false;
+function preencher(){if(preenchido)return;preenchido=true;let C=null;try{C=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
+  if(!C||$('nm').value.trim())return;$('nm').value=C.nm||'';$('tel').value=C.tel||'';$('en').value=C.en||'';$('cpl').value=C.cpl||'';
+  const bi=(EN.bairros||[]).findIndex(b=>b[0]===C.bai);if(bi>=0)$('bai').value=String(bi);
+  if(C.rec==='ent'){const b=$('rec').querySelector('[data-r=ent]');b&&b.click()}
+  const w=$('hiW');w.hidden=false;$('hiT').textContent='Que bom te ver de novo, '+(C.nm||'').split(' ')[0]+'! Seus dados já estão preenchidos.'}
+$('hiX').onclick=()=>{try{localStorage.removeItem(CK);localStorage.removeItem(RK)}catch(e){}['nm','tel','en','cpl'].forEach(i=>$(i).value='');$('bai').value='';$('hiW').hidden=true;const b=$('rec').querySelector('[data-r=ret]');b&&b.click();$('nm').focus()};
+
+// Avaliação local após conclusão
+let nota=0;
+function rateUI(o){const w=$('rate');if(!o||o.status!=='concluido'||o.avaliado||!ULT){w.hidden=true;return}w.hidden=false;const ja=!!ULT.avaliou;$('rfm').hidden=ja;$('rok').hidden=!ja}
+$('stars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;nota=+b.dataset.v;[...$('stars').children].forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v<=nota));$('rsend').disabled=false});
+$('rsend').onclick=()=>{if(!nota||!ULT)return;const all=readOrders(),o=all.find(x=>x.id===ULT.id);
+  if(o){o.avaliado=true;o.nota=nota;o.comentario=$('rcm').value.trim();o.avaliado_em=new Date().toISOString();writeOrders(all)}
+  ULT.avaliou=true;try{localStorage.setItem(PK+'-ultimo',JSON.stringify(ULT))}catch(e){}
+  $('rfm').hidden=true;$('rok').hidden=false;nota=0;$('rcm').value='';[...$('stars').children].forEach(x=>x.setAttribute('aria-pressed','false'))};
+
+// Barra do topo sólida fora do hero
+(()=>{const nv=document.querySelector('.nav'),st=$('stage');const f=()=>{nv.classList.toggle('solid',scrollY>40);nv.classList.toggle('pst',!!st&&scrollY>st.offsetHeight-nv.offsetHeight)};const h=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');addEventListener('scroll',f,{passive:true});addEventListener('resize',()=>{f();h()});f();h()})();
+(()=>{const sh=$('sheet'),nv=document.querySelector('.nav');if(!sh||!nv)return;new MutationObserver(()=>nv.classList.toggle('hid',sh.classList.contains('on'))).observe(sh,{attributes:true,attributeFilter:['class']})})();
+
+const open=()=>{if(!$('sheet').classList.contains('on'))try{history.pushState(Object.assign({},history.state,{sh:1}),'')}catch(e){}
+  bag();$('sheet').classList.add('on');ckGo(!cart.length&&ULT?4:(ck.st===4?1:ck.st));document.body.style.overflow='hidden';$('shX').focus()};
+const close=viaBack=>{if(!$('sheet').classList.contains('on'))return;$('sheet').classList.remove('on');document.body.style.overflow='';if(viaBack!==true&&history.state&&history.state.sh)try{history.back()}catch(e){}};
+$('bagBtn').onclick=open;$('barBtn').onclick=open;$('shX').onclick=()=>close();$('shBg').onclick=()=>close();
+
+sel=selIni(0);render();bag();
+setTimeout(()=>{if(typeof fitNm==='function')fitNm()},0);
+document.fonts&&document.fonts.ready.then(()=>{lay();fitNm()});
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;lay();fitNm()}});
+};
+if(window.ESTADO_OK)window.BOOT();
+
+function fitNm(){
+  const ns=[...document.querySelectorAll('.card .nm')];if(!ns.length)return;
+  const g=document.getElementById('grid');g.style.setProperty('--nmf','80px');
+  let k=1e9;
+  ns.forEach(n=>{const c=n.parentElement,cs=getComputedStyle(c),av=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-8;if(n.scrollWidth>0)k=Math.min(k,80*av/n.scrollWidth)});
+  if(k<1e9)g.style.setProperty('--nmf',Math.max(16,Math.floor(Math.min(k,34)))+'px');
+}
+addEventListener('resize',fitNm);
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A2E44" flood-opacity="0.16"/>
+    </filter>
+    <linearGradient id="gPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2EFE8"/>
+    </linearGradient>
+    <linearGradient id="gNavy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#264366"/>
+      <stop offset="100%" stop-color="#152639"/>
+    </linearGradient>
+    <linearGradient id="gTerra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D96B42"/>
+      <stop offset="100%" stop-color="#B04823"/>
+    </linearGradient>
+    <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DCE2E8"/>
+      <stop offset="50%" stop-color="#B8C3CE"/>
+      <stop offset="100%" stop-color="#8A98A8"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#sh)">
+    <rect x="148.0" y="138" width="24" height="190" rx="4" fill="#C85A32"/><polygon points="148.0,138 172.0,138 160.0,100" fill="#F2DEC6"/><polygon points="155.0,115 165.0,115 160.0,100" fill="#C85A32"/><rect x="188.0" y="138" width="24" height="190" rx="4" fill="#E8A838"/><polygon points="188.0,138 212.0,138 200.0,100" fill="#F2DEC6"/><polygon points="195.0,115 205.0,115 200.0,100" fill="#E8A838"/><rect x="228.0" y="138" width="24" height="190" rx="4" fill="#3D7068"/><polygon points="228.0,138 252.0,138 240.0,100" fill="#F2DEC6"/><polygon points="235.0,115 245.0,115 240.0,100" fill="#3D7068"/><rect x="268.0" y="138" width="24" height="190" rx="4" fill="#1E3A5F"/><polygon points="268.0,138 292.0,138 280.0,100" fill="#F2DEC6"/><polygon points="275.0,115 285.0,115 280.0,100" fill="#1E3A5F"/><rect x="308.0" y="138" width="24" height="190" rx="4" fill="#6D4C7D"/><polygon points="308.0,138 332.0,138 320.0,100" fill="#F2DEC6"/><polygon points="315.0,115 325.0,115 320.0,100" fill="#6D4C7D"/><rect x="348.0" y="138" width="24" height="190" rx="4" fill="#D96B42"/><polygon points="348.0,138 372.0,138 360.0,100" fill="#F2DEC6"/><polygon points="355.0,115 365.0,115 360.0,100" fill="#D96B42"/><rect x="388.0" y="138" width="24" height="190" rx="4" fill="#526071"/><polygon points="388.0,138 412.0,138 400.0,100" fill="#F2DEC6"/><polygon points="395.0,115 405.0,115 400.0,100" fill="#526071"/><rect x="428.0" y="138" width="24" height="190" rx="4" fill="#E63946"/><polygon points="428.0,138 452.0,138 440.0,100" fill="#F2DEC6"/><polygon points="435.0,115 445.0,115 440.0,100" fill="#E63946"/><rect x="130" y="276" width="340" height="192" rx="20" fill="#1E3A5F"/><rect x="156" y="314" width="288" height="10" rx="5" fill="#FFFFFF" opacity="0.22"/><rect x="186" y="344" width="228" height="56" rx="10" fill="#FFFFFF" opacity="0.12"/>
+  </g>
+</svg>

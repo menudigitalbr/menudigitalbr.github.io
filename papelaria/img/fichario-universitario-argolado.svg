@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A2E44" flood-opacity="0.16"/>
+    </filter>
+    <linearGradient id="gPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2EFE8"/>
+    </linearGradient>
+    <linearGradient id="gNavy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#264366"/>
+      <stop offset="100%" stop-color="#152639"/>
+    </linearGradient>
+    <linearGradient id="gTerra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D96B42"/>
+      <stop offset="100%" stop-color="#B04823"/>
+    </linearGradient>
+    <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DCE2E8"/>
+      <stop offset="50%" stop-color="#B8C3CE"/>
+      <stop offset="100%" stop-color="#8A98A8"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#sh)">
+    <rect x="194" y="150" width="240" height="320" rx="14" fill="#E8E4DB"/><rect x="180" y="140" width="240" height="320" rx="16" fill="#526071"/><rect x="166" y="164" width="28" height="10" rx="5" fill="#9AA6B2"/><rect x="166" y="188" width="28" height="10" rx="5" fill="#9AA6B2"/><rect x="166" y="212" width="28" height="10" rx="5" fill="#9AA6B2"/><rect x="166" y="236" width="28" height="10" rx="5" fill="#9AA6B2"/><rect x="166" y="260" width="28" height="10" rx="5" fill="#9AA6B2"/><rect x="166" y="284" width="28" height="10" rx="5" fill="#9AA6B2"/><rect x="166" y="308" width="28" height="10" rx="5" fill="#9AA6B2"/><rect x="166" y="332" width="28" height="10" rx="5" fill="#9AA6B2"/><rect x="166" y="356" width="28" height="10" rx="5" fill="#9AA6B2"/><rect x="166" y="380" width="28" height="10" rx="5" fill="#9AA6B2"/><rect x="166" y="404" width="28" height="10" rx="5" fill="#9AA6B2"/><rect x="166" y="428" width="28" height="10" rx="5" fill="#9AA6B2"/><rect x="216" y="196" width="168" height="52" rx="8" fill="#FFFFFF" opacity="0.14"/><text x="300" y="229" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="19" fill="#FFFFFF" opacity="0.92">FICHÁRIO</text><path d="M352,458 L352,488 L362,478 L372,488 L372,458 Z" fill="#C85A32"/>
+  </g>
+</svg>
