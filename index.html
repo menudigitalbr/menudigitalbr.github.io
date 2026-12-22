@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Menu Digital BR · Vitrines de cardápios interativos</title>
-<meta name="description" content="Conheça os modelos de catálogo e cardápio digital interativo (Simples e Premium) para papelarias, docerias, hamburguerias, açaíterias, marmitas fit, floriculturas e salgaderias. Pedido pronto no WhatsApp.">
+<meta name="description" content="Conheça os modelos de catálogo e cardápio digital interativo (Simples e Premium) para papelarias, docerias, hamburguerias, açaíterias, marmitas fit, floriculturas e salgaderias, e três lojas-modelo de 24 a mais de 200 produtos. Pedido pronto no WhatsApp.">
 <meta property="og:title" content="Menu Digital BR · Cardápios e catálogos digitais interativos">
-<meta property="og:description" content="Veja as 8 demonstrações ao vivo de papelaria, doceria, hamburgueria, açaíteria, marmitas fit, floricultura e salgaderia.">
+<meta property="og:description" content="8 exemplos por tipo de negócio e 3 modelos por tamanho de catálogo, do pequeno ao de mais de 150 produtos.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://menudigitalbr.github.io/cardapio-premium/img/og-completo-v2.jpg">
 <meta property="og:url" content="https://menudigitalbr.github.io/">
@@ -52,12 +52,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .pers{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;border-radius:20px;
   background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 24px #2B1A120a}
 .pers label{font-weight:800;font-size:14px;white-space:nowrap}
-.pers input{flex:1 1 220px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:15px}
+.pers input{flex:1 1 220px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:16px}
 .pers input:focus{border-color:var(--acc);outline:none}
 .pers small{width:100%;font-size:12.5px;color:var(--muted)}
 .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .filters button{min-height:40px;padding:0 18px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:800;font-size:14px}
 .filters button[aria-pressed=true]{background:var(--choc);color:var(--cream);border-color:var(--choc)}
+.tosz{justify-self:center;display:inline-flex;align-items:center;justify-content:center;gap:4px 8px;flex-wrap:wrap;min-height:46px;padding:9px 20px;border-radius:99px;
+  background:var(--paper);border:1.5px solid var(--acc);color:var(--acc);font-weight:800;font-size:14.5px;line-height:1.25;text-align:center;text-decoration:none}
 
 /* Grid */
 .grid{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw) 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
@@ -86,15 +88,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .btn.sec.ok{border-color:var(--wa);color:var(--wa)}
 
 /* Dedicated section: Catálogos por tamanho de estoque */
-.sizes{background:#F1EDE7;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:52px max(16px,4vw)}
+.sizes{scroll-margin-top:62px;background:#F1EDE7;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:52px max(16px,4vw)}
 .sizes-in{max-width:1120px;margin:0 auto}
 .sizes-hd{text-align:center;margin:0 auto 28px;max-width:620px}
 .sizes-hd h2{margin:10px 0 8px;font:italic 600 clamp(30px,5vw,46px)/1.05 Fraunces,serif;color:var(--choc);text-wrap:balance}
-.sizes-hd p{margin:0;color:var(--muted);font-size:15.5px}
+.sgrid .thumb{background:#fff}
+.sizes-hd p{text-wrap:balance;margin:0;color:var(--muted);font-size:15.5px}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.badge.sz{background:#1E293B;color:#fff}
-.badge.sz.med{background:#123B3A;color:#F8E3C6}
-.badge.sz.grd{background:#1D5FD1;color:#fff}
 .sz-meta{font-size:12.5px;font-weight:700;color:var(--choc);opacity:.78;margin-top:2px}
 
 /* Compare */
@@ -125,6 +125,8 @@ footer{background:var(--choc);color:var(--cream);padding:10px max(16px,4vw) calc
 @media (max-width:460px){
   .topwa span{display:none}
   .topwa{padding:0 12px}
+  .filters{gap:6px}
+  .filters button{padding:0 13px}
 }
 </style>
 </head>
@@ -146,22 +148,23 @@ footer{background:var(--choc);color:var(--cream);padding:10px max(16px,4vw) calc
 
 <section class="tools" aria-label="Filtros e personalização">
   <div class="pers">
-    <label for="lojaIn">Personalizar prévia:</label>
-    <input id="lojaIn" type="text" maxlength="40" placeholder="Digite o nome de uma loja (ex.: Burguer do Zé)" autocomplete="off">
-    <small id="lojaHint">Dica: ao digitar um nome, todos os botões “Abrir demo” e “Copiar link” já saem personalizados com <code>?loja=...</code>.</small>
+    <label for="lojaIn">Ver com o nome da sua loja:</label>
+    <input id="lojaIn" type="text" maxlength="40" placeholder="Ex.: Burguer do Zé" autocomplete="off">
+    <small id="lojaHint">Digite o nome e os botões “Abrir demo” e “Copiar link” já saem com o nome da loja.</small>
   </div>
   <div class="filters" id="filters" role="group" aria-label="Filtrar por plano">
     <button type="button" data-f="todos" aria-pressed="true">Todos (8)</button>
     <button type="button" data-f="premium" aria-pressed="false">Premium (6)</button>
     <button type="button" data-f="simples" aria-pressed="false">Simples (2)</button>
   </div>
+  <a class="tosz" href="#tamanhos">Escolher pelo tamanho da loja ↓</a>
 </section>
 
 <main class="grid" id="grid">
   <article class="card" data-tier="premium" data-path="papelaria/">
     <div class="thumb">
       <img src="papelaria/img/og-papelaria-v2.jpg" alt="Papel Exemplo · Papelaria &amp; Escritório" loading="lazy">
-      <span class="badge prem">Premium · B2B</span>
+      <span class="badge prem">Premium</span>
     </div>
     <div class="body">
       <span class="niche">Papelaria e Escritório</span>
@@ -297,22 +300,21 @@ footer{background:var(--choc);color:var(--cream);padding:10px max(16px,4vw) calc
 <section class="sizes" id="tamanhos" aria-labelledby="szH">
   <div class="sizes-in">
     <div class="sizes-hd">
-      <span class="eyebrow">Por tamanho de estoque</span>
+      <span class="eyebrow">Por quantidade de produtos</span>
       <h2 id="szH">Qual o tamanho do seu catálogo?</h2>
-      <p>Três arquiteturas diferentes para manter a interatividade e a facilidade no celular — seja com 25, 100 ou mais de 500 produtos.</p>
+      <p>O jeito de navegar muda com o tamanho do estoque, para o cliente achar tudo rápido no celular.</p>
     </div>
     <div class="sgrid" id="sgrid">
-      <article class="card" data-tier="premium" data-path="catalogo-compacto/">
+      <article class="card" data-path="catalogo-compacto/">
         <div class="thumb">
-          <img src="catalogo-compacto/og.jpg" alt="Loja Compacta · Até ~40 itens" loading="lazy">
-          <span class="badge sz">Até ~40 itens</span>
+          <img src="catalogo-compacto/og-v2.jpg" alt="Loja Compacta, para até 40 produtos" width="1200" height="630" loading="lazy">
         </div>
         <div class="body">
-          <span class="niche">Pequeno estoque · Palco guiado</span>
+          <span class="niche">Até 40 produtos</span>
           <h2>Loja Compacta</h2>
-          <p>Vitrine interativa completa com passo a passo visual (1 → 2), miniaturas das linhas e lista rápida para o celular.</p>
-          <div class="sz-meta">24 produtos · 4 linhas · ideal para curadorias e lojas enxutas</div>
-          <div class="tags"><span>Palco completo</span><span>Passo 1 → 2</span><span>Variações</span><span>Pix e Boleto</span></div>
+          <p>Cada produto aparece grande. O cliente toca na categoria, escolhe a opção e adiciona ao pedido.</p>
+          <div class="sz-meta">Boa para lojas enxutas, coleções e marcas próprias</div>
+          <div class="tags"><span>Foto grande</span><span>Passo a passo</span><span>Cores e tamanhos</span><span>Pix e boleto</span></div>
           <div class="acts">
             <a class="btn pri" href="catalogo-compacto/">Abrir demo</a>
             <button type="button" class="btn sec" data-copy="1">Copiar link</button>
@@ -320,17 +322,16 @@ footer{background:var(--choc);color:var(--cream);padding:10px max(16px,4vw) calc
         </div>
       </article>
 
-      <article class="card" data-tier="premium" data-path="catalogo-medio/">
+      <article class="card" data-path="catalogo-medio/">
         <div class="thumb">
-          <img src="catalogo-medio/og.jpg" alt="Loja Média · 40 a 150 itens" loading="lazy">
-          <span class="badge sz med">40 a 150 itens</span>
+          <img src="catalogo-medio/og-v2.jpg" alt="Loja Média, para 40 a 150 produtos" width="1200" height="630" loading="lazy">
         </div>
         <div class="body">
-          <span class="niche">Médio estoque · Modelo híbrido</span>
+          <span class="niche">De 40 a 150 produtos</span>
           <h2>Loja Média</h2>
-          <p>Palco só com os mais vendidos para encantar + lista rápida por subcategoria, variações agrupadas e botão para mandar foto da lista.</p>
-          <div class="sz-meta">~100 SKUs agrupados · 6 linhas · ideal para papelarias e varejo</div>
-          <div class="tags"><span>Híbrido</span><span>Subcategorias</span><span>+ / − direto</span><span>Foto da lista</span></div>
+          <p>Os mais pedidos em destaque no topo e, logo abaixo, a lista rápida separada por tipo de produto.</p>
+          <div class="sz-meta">Boa para papelarias, utilidades e lojas de bairro</div>
+          <div class="tags"><span>Mais pedidos</span><span>Busca rápida</span><span>Agendamento</span><span>Foto da lista</span></div>
           <div class="acts">
             <a class="btn pri" href="catalogo-medio/">Abrir demo</a>
             <button type="button" class="btn sec" data-copy="1">Copiar link</button>
@@ -338,17 +339,16 @@ footer{background:var(--choc);color:var(--cream);padding:10px max(16px,4vw) calc
         </div>
       </article>
 
-      <article class="card" data-tier="premium" data-path="catalogo-grande/">
+      <article class="card" data-path="catalogo-grande/">
         <div class="thumb">
-          <img src="catalogo-grande/og.jpg" alt="Loja Grande · 150 a 500+ itens" loading="lazy">
-          <span class="badge sz grd">150 a 500+ itens</span>
+          <img src="catalogo-grande/og-v2.jpg" alt="Loja Grande, para mais de 150 produtos" width="1200" height="630" loading="lazy">
         </div>
         <div class="body">
-          <span class="niche">Grande estoque · Busca primeiro</span>
+          <span class="niche">Mais de 150 produtos</span>
           <h2>Loja Grande</h2>
-          <p>Feita para velocidade no 4G: busca por nome, código ou marca logo no topo, filtros, ordenação, paginação leve e lista pronta.</p>
-          <div class="sz-meta">240 itens · 8 linhas · ideal para distribuidoras e atacarejos</div>
-          <div class="tags"><span>Busca no topo</span><span>Marca e ordem</span><span>Carregar mais</span><span>Lista por código</span></div>
+          <p>A busca vem primeiro: acha por nome, marca ou código, mesmo com erro de digitação. O cliente também pode colar a lista pronta.</p>
+          <div class="sz-meta">Boa para distribuidoras, atacados e lojas com muito estoque</div>
+          <div class="tags"><span>Busca no topo</span><span>Filtro por marca</span><span>Lista pronta</span><span>Kits</span></div>
           <div class="acts">
             <a class="btn pri" href="catalogo-grande/">Abrir demo</a>
             <button type="button" class="btn sec" data-copy="1">Copiar link</button>
@@ -403,15 +403,28 @@ footer{background:var(--choc);color:var(--cream);padding:10px max(16px,4vw) calc
 <script>
 (function(){
   const input = document.getElementById('lojaIn');
-  const cards = [...document.querySelectorAll('.card')];
+  const cards = [...document.querySelectorAll('#grid .card')]; // o filtro Simples/Premium vale só para os exemplos por negócio
   const sgrid = document.getElementById('sgrid');
   const allCards = [...document.querySelectorAll('.card')];
   const filters = document.getElementById('filters');
   const base = location.origin + location.pathname.replace(/[^/]*$/, '');
 
+  // Link limpo: "Lu Lima Doces" vira ?loja=lu-lima-doces (sem %20).
+  // Só usa a forma limpa se a loja-modelo conseguir devolver o nome igual ao digitado.
+  const MIN = new Set(['de','da','do','das','dos','e','em','com','na','no']);
+  function lido(s){ // mesmo tratamento que as páginas dão ao ?loja=
+    const t = /\s/.test(s) ? s : s.replace(/[-_]+/g, ' ').trim();
+    return t !== t.toLocaleLowerCase('pt-BR') ? t : t.split(' ').map((w, i) => i && MIN.has(w) ? w : w.charAt(0).toLocaleUpperCase('pt-BR') + w.slice(1)).join(' ');
+  }
+  function slug(nome){
+    const n = nome.normalize('NFC').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+    const comHifen = n.replace(/ /g, '-'), minusculo = comHifen.toLocaleLowerCase('pt-BR');
+    if (n === n.toLocaleLowerCase('pt-BR') || lido(minusculo) === n) return minusculo;
+    return lido(comHifen) === n ? comHifen : n;
+  }
   function urlFor(path){
-    const nome = input.value.trim();
-    return path + (nome ? '?loja=' + encodeURIComponent(nome) : '');
+    const s = slug(input.value);
+    return path + (s ? '?loja=' + encodeURIComponent(s).replace(/'/g, '%27') : '');
   }
   function updateLinks(){
     allCards.forEach(c => {

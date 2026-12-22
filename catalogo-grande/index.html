@@ -3,404 +3,300 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Loja Grande · Catálogo B2B e Varejo (240 itens)</title>
-<meta name="description" content="Catálogo digital de grande estoque com busca rápida por nome, marca ou código, filtros por categoria e marca, kits prontos, pedido por código e fechamento no WhatsApp.">
-<meta property="og:title" content="Loja Grande · Catálogo Digital (240 itens)">
-<meta property="og:description" content="Modelo para estoques de 150 a 500+ itens: busca imediata, lista compacta ou grade visual, pedido por código, cupom, Pix e boleto a prazo.">
+<title>Loja Grande · Catálogo digital</title>
+<meta name="description" content="Busque pelo nome ou cole sua lista, monte o pedido e envie pelo WhatsApp. Papelaria, escritório, limpeza, proteção e piscina.">
+<meta property="og:title" content="Loja Grande · Catálogo digital">
+<meta property="og:description" content="Busque pelo nome ou cole sua lista, monte o pedido e envie pelo WhatsApp.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://menudigitalbr.github.io/catalogo-grande/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://menudigitalbr.github.io/catalogo-grande/">
+<meta property="og:image" content="https://menudigitalbr.github.io/catalogo-grande/og-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://menudigitalbr.github.io/catalogo-grande/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://menudigitalbr.github.io/catalogo-grande/og-v2.jpg">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1E293B">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="icon" href="../favicon-mdbr.svg" type="image/svg+xml">
+<link rel="preload" href="../catalogo-comum/fontes/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
-<div class="preview-bar" role="status">
-  <span>Prévia · Catálogo Grande (240 itens · modelo 150 a 500+) · preços ilustrativos.</span>
-</div>
+<!-- Ícones usados várias vezes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-carrinho" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
+  <symbol id="i-kit" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7zM3.3 7 12 12l8.7-5M12 22V12"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+  <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+</svg>
 
-<header class="site-header" id="siteHeader">
-  <div class="header-inner">
-    <a href="#topo" class="brand" id="brandLink" aria-label="Voltar ao início">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
-      </span>
-      <span class="brand-text" id="brandText">
-        <strong id="storeName">Loja Grande</strong>
-        <small id="storeTag">Atacado &amp; Varejo · 240 itens</small>
-      </span>
+<div class="faixa">Prévia · preços ilustrativos</div>
+
+<header class="topo" id="topo">
+  <div class="container topo-linha">
+    <a href="./" class="marca" id="marcaLink" aria-label="Voltar ao início">
+      <span class="marca-icone" aria-hidden="true"><svg class="ico" width="19" height="19"><use href="#i-kit"/></svg></span>
+      <strong class="marca-nome" id="nomeLoja">Loja Grande</strong>
     </a>
-
-    <div class="header-actions">
-      <button type="button" class="hdr-list-btn" id="openListBtnHdr" aria-label="Abrir lista pronta e pedido por código">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
-        <span class="hdr-list-label">Lista</span>
-      </button>
-      <button type="button" class="cart-btn" id="openCartBtn" aria-label="Abrir pedido">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        <span class="cart-btn-txt">Pedido</span>
-        <span class="cart-count" id="headerCartCount">0</span>
-      </button>
-    </div>
+    <button type="button" class="btn-topo" data-abrir-lista="colar">
+      <svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-lista"/></svg><span>Lista pronta</span>
+    </button>
+    <button type="button" class="btn-pedido" id="abrirPedido">
+      <svg class="ico" width="19" height="19" aria-hidden="true"><use href="#i-carrinho"/></svg><span>Pedido</span>
+      <span class="btn-pedido-n" id="pedidoN">0</span>
+    </button>
   </div>
 </header>
 
-<main id="topo">
-  <!-- Hero enxuto search-first (~30% da tela) -->
-  <section class="search-hero" aria-label="Busca e atalhos rápidos">
-    <div class="container">
-      <div class="hero-top">
-        <div class="hero-copy">
-          <h1>Encontre e peça em segundos.</h1>
-          <p class="hero-sub" id="heroSub">Estoque completo de papelaria, escritório, limpeza, EPIs e piscinas.</p>
-        </div>
-        <div class="hero-kpis" aria-hidden="true">
-          <span><b>240</b> SKUs</span>
-          <span><b>8</b> linhas</span>
-          <span>Frete grátis <b>≥ R$ 300</b></span>
-        </div>
-      </div>
-
-      <form class="search-box" id="searchForm" role="search" autocomplete="off">
-        <svg class="search-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="searchInput" type="search" placeholder="Buscar por nome, marca ou código..." aria-label="Buscar por nome, marca, código ou código de barras" enterkeyhint="search">
-        <button type="button" class="search-clear" id="searchClear" hidden aria-label="Limpar busca">Limpar</button>
-      </form>
-
-      <div class="shortcuts" role="tablist" aria-label="Atalhos rápidos">
-        <button type="button" class="pill-shortcut active" data-quick="tudo">Tudo (240)</button>
-        <button type="button" class="pill-shortcut" data-quick="promo">Promoções</button>
-        <button type="button" class="pill-shortcut" data-quick="vendidos">Mais vendidos</button>
-        <button type="button" class="pill-shortcut pill-accent" id="shortcutListBtn">Lista pronta</button>
-        <a class="pill-shortcut pill-wa" id="shortcutWaLink" href="https://wa.me/5562994024674" target="_blank" rel="noopener">Cotação WhatsApp</a>
-      </div>
-
-      <div class="highlights-wrap" aria-label="Destaques da semana">
-        <div class="highlights-head">
-          <span class="highlights-title">6 destaques em pronta entrega</span>
-          <span class="highlights-hint">Arraste →</span>
-        </div>
-        <div class="highlights-rail" id="highlightsRail"></div>
-      </div>
+<main>
+  <section class="abertura container" id="abertura">
+    <div>
+      <h1>Encontre e peça em segundos.</h1>
+      <p id="aberturaTexto"></p>
     </div>
   </section>
 
-  <!-- Navegação de categorias + filtros -->
-  <section class="catalog-section" id="catalogo">
-    <div class="container">
-      <div class="cat-strip" id="catStrip" role="tablist" aria-label="Categorias"></div>
-      <div class="subcat-strip" id="subcatStrip" aria-label="Subcategorias"></div>
+  <!-- A busca fica presa no alto ao rolar a página -->
+  <div class="busca-faixa">
+    <form class="busca container" id="buscaForm" role="search" autocomplete="off">
+      <div class="busca-caixa">
+        <svg class="ico" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="busca" type="search" placeholder="Buscar produto ou código" aria-label="Buscar produto, marca ou código" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80">
+        <button type="button" class="busca-limpar" id="buscaLimpar" hidden>Limpar</button>
+      </div>
+    </form>
+  </div>
 
-      <div class="toolbar">
-        <div class="toolbar-filters">
-          <label class="select-wrap" aria-label="Ordenar produtos">
-            <span class="sr-only">Ordenar por</span>
-            <select id="sortSelect">
-              <option value="relevancia">Ordenar: Relevância</option>
+  <section class="vitrine container" id="vitrine">
+    <div class="atalhos">
+      <button type="button" class="atalho atalho-lista" data-abrir-lista="colar"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-lista"/></svg><span>Tenho uma lista pronta</span></button>
+      <button type="button" class="atalho" data-abrir-lista="kits"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-kit"/></svg><span>Kits prontos</span></button>
+      <a class="atalho atalho-zap" data-zap="Olá! Quero pedir um orçamento." target="_blank" rel="noopener"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-zap"/></svg><span>Pedir orçamento no WhatsApp</span></a>
+    </div>
+    <div class="destaques-topo">
+      <h2>Mais pedidos da semana</h2>
+      <span>Arraste para o lado</span>
+    </div>
+    <div class="destaques" id="destaques"></div>
+  </section>
+
+  <section class="catalogo" id="catalogo" aria-label="Produtos">
+    <div class="cats-faixa"><div class="container"><div class="cats" id="cats" role="group" aria-label="Categorias"></div></div></div>
+    <div class="container">
+      <div class="subs" id="subs" role="group" aria-label="Tipos de produto" hidden></div>
+
+      <div class="barra" id="barra">
+        <p class="contagem" id="contagem" role="status"></p>
+        <button type="button" class="btn-filtrar" id="btnFiltrar" aria-expanded="false" aria-controls="filtros">
+          <svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-filtro"/></svg><span>Ordem e marca</span>
+        </button>
+        <div class="filtros" id="filtros">
+          <label><span>Ordem</span>
+            <select id="ordem">
+              <option value="padrao">Mais pedidos primeiro</option>
               <option value="menor">Menor preço</option>
               <option value="maior">Maior preço</option>
-              <option value="az">Nome: A–Z</option>
+              <option value="az">Nome de A a Z</option>
             </select>
           </label>
-          <label class="select-wrap" aria-label="Filtrar por marca">
-            <span class="sr-only">Marca</span>
-            <select id="brandSelect">
-              <option value="">Todas as marcas</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="toolbar-right">
-          <span class="result-meta" id="resultMeta">240 itens</span>
-          <div class="view-toggle" role="group" aria-label="Modo de visualização">
-            <button type="button" class="vt-btn active" id="viewGridBtn" data-view="grid" aria-pressed="true" title="Visualização em grade">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-              <span>Grade</span>
-            </button>
-            <button type="button" class="vt-btn" id="viewListBtn" data-view="list" aria-pressed="false" title="Visualização em lista compacta">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
-              <span>Lista</span>
-            </button>
+          <label><span>Marca</span><select id="marca"><option value="">Todas as marcas</option></select></label>
+          <div class="ver" role="group" aria-label="Ver produtos como">
+            <button type="button" data-ver="grade" aria-pressed="true">Com foto grande</button>
+            <button type="button" data-ver="compacto" aria-pressed="false">Compacto</button>
           </div>
         </div>
       </div>
+      <div class="filtros-ativos" id="filtrosAtivos" hidden></div>
+      <p class="aviso-busca" id="avisoBusca" hidden></p>
 
-      <div class="active-chips" id="activeChips" hidden></div>
+      <div class="produtos grade" id="produtos"></div>
 
-      <div class="products-wrap view-grid" id="productsWrap" aria-live="polite"></div>
-
-      <div class="empty-state" id="emptyState" hidden>
-        <h3>Nenhum item encontrado</h3>
-        <p>Tente buscar por outro termo, marca ou código (ex.: <b>1001</b>, <b>sulfite</b>, <b>cloro</b>, <b>luva</b>).</p>
-        <div class="empty-actions">
-          <button type="button" class="btn-secondary" id="resetFiltersBtn">Ver todos os 240 itens</button>
-          <a class="btn-wa" id="emptyWaBtn" href="https://wa.me/5562994024674" target="_blank" rel="noopener">Cotar no WhatsApp</a>
+      <div class="vazio" id="vazio" hidden>
+        <h3 id="vazioTitulo"></h3>
+        <p id="vazioTexto"></p>
+        <div class="vazio-acoes">
+          <button type="button" class="btn btn-claro" id="vazioVerTudo">Ver todos os produtos</button>
+          <a class="btn btn-zap" id="vazioZap" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
         </div>
       </div>
 
-      <div class="load-more-wrap" id="loadMoreWrap" hidden>
-        <p class="load-more-info" id="loadMoreInfo"></p>
-        <button type="button" class="btn-load-more" id="loadMoreBtn">Carregar mais 24 itens</button>
+      <div class="mais" id="mais" hidden>
+        <p id="maisInfo"></p>
+        <button type="button" class="btn btn-azul-claro" id="carregarMais"></button>
+      </div>
+
+      <div class="ajuda" id="ajuda">
+        <p><b>Não achou o que precisa?</b> Pergunte para a loja.</p>
+        <a class="btn btn-zap" data-zap="Olá! Procuro um produto que não achei no catálogo:" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <strong id="footerStoreName">Loja Grande</strong>
-      <p>Catálogo de grande estoque (240 SKUs) · Atendimento seg–sex 08h às 18h · WhatsApp <a href="https://wa.me/5562994024674" target="_blank" rel="noopener">(62) 99402-4674</a></p>
-    </div>
-    <div class="footer-badges">
-      <span>Cupom teste: <b>ATACADO10</b></span>
-      <span>Boleto 14 / 21 / 28 dias</span>
-      <span>Pix · Cartão · Dinheiro</span>
-    </div>
-    <p class="footer-note">Prévia comercial com preços, códigos EAN e estoques ilustrativos. Pedidos enviados para (62) 99402-4674 sem cobrança real.</p>
+<footer class="rodape">
+  <div class="container">
+    <strong id="nomeRodape">Loja Grande</strong>
+    <p>Atendimento de segunda a sexta, das 8h às 18h.<br>WhatsApp <a data-zap="Olá!" target="_blank" rel="noopener" id="foneRodape"></a></p>
+    <p id="rodapeRegras"></p>
+    <p class="rodape-nota">Prévia com preços ilustrativos. Nenhuma cobrança é feita nesta página.</p>
   </div>
 </footer>
 
-<!-- Barra flutuante do pedido -->
-<div class="floating-cart" id="floatingCart" hidden>
-  <button type="button" class="floating-cart-btn" id="floatingCartBtn">
-    <span class="fc-left">
-      <strong id="fcSummary">0 itens · R$ 0,00</strong>
-      <small id="fcShipHint">Faltam R$ 300,00 p/ frete grátis</small>
-    </span>
-    <span class="fc-cta">Ver pedido →</span>
+<!-- Barra fixa do pedido -->
+<div class="barra-pedido" id="barraPedido" hidden>
+  <button type="button" id="barraPedidoBtn">
+    <span><strong id="barraResumo"></strong><small id="barraDica"></small></span>
+    <span class="barra-pedido-cta">Ver pedido</span>
   </button>
 </div>
 
-<!-- Backdrop compartilhado -->
-<div class="backdrop" id="backdrop" hidden></div>
+<div class="fundo" id="fundo" hidden></div>
 
-<!-- Modal de variações do produto -->
-<section class="modal" id="varModal" role="dialog" aria-modal="true" aria-labelledby="varModalTitle" hidden>
-  <div class="modal-head">
-    <span class="modal-kicker" id="varModalKicker">Escolher opção</span>
-    <button type="button" class="icon-close" data-close="varModal" aria-label="Fechar janela">Fechar</button>
+<!-- Janela do produto -->
+<section class="janela" id="janelaProduto" role="dialog" aria-modal="true" aria-labelledby="jpNome" hidden>
+  <div class="janela-topo"><span id="jpCategoria"></span><button type="button" class="btn-fechar" data-fechar>Fechar</button></div>
+  <div class="janela-corpo">
+    <div class="jp-foto" id="jpFoto"></div>
+    <div class="jp-info">
+      <h2 id="jpNome"></h2>
+      <p class="jp-codigo" id="jpCodigo"></p>
+      <p class="jp-desc" id="jpDesc"></p>
+      <p class="jp-preco" id="jpPreco"></p>
+      <div id="jpOpcoes" hidden></div>
+      <p class="jp-no-pedido" id="jpNoPedido" hidden></p>
+    </div>
   </div>
-  <div class="modal-body" id="varModalBody"></div>
+  <div class="janela-pe" id="jpPe"></div>
 </section>
 
-<!-- Modal Lista pronta / Pedido rápido por código -->
-<section class="modal modal-wide" id="listModal" role="dialog" aria-modal="true" aria-labelledby="listModalTitle" hidden>
-  <div class="modal-head">
-    <div>
-      <span class="modal-kicker">Compra rápida B2B</span>
-      <h2 id="listModalTitle">Lista pronta &amp; pedido por código</h2>
-    </div>
-    <button type="button" class="icon-close" data-close="listModal" aria-label="Fechar lista pronta">Fechar</button>
+<!-- Janela da lista pronta e dos kits -->
+<section class="janela janela-larga" id="janelaLista" role="dialog" aria-modal="true" aria-labelledby="jlTitulo" hidden>
+  <div class="janela-topo"><h2 id="jlTitulo">Lista pronta</h2><button type="button" class="btn-fechar" data-fechar>Fechar</button></div>
+  <div class="abas" role="tablist">
+    <button type="button" role="tab" id="abaColar" aria-controls="painelColar" data-aba="colar">Colar minha lista</button>
+    <button type="button" role="tab" id="abaKits" aria-controls="painelKits" data-aba="kits">Kits prontos</button>
   </div>
-  <div class="modal-tabs" role="tablist">
-    <button type="button" class="mtab active" data-ltab="kits" role="tab" aria-selected="true">Kits prontos</button>
-    <button type="button" class="mtab" data-ltab="codigos" role="tab" aria-selected="false">Colar códigos</button>
-  </div>
-  <div class="modal-body">
-    <div id="ltabKits" class="ltab-panel"></div>
-    <div id="ltabCodigos" class="ltab-panel" hidden>
-      <p class="panel-desc">Cole um item por linha com código e quantidade (ex.: <code>1001 2</code>, <code>1025 x 5</code> ou <code>1150;3</code>).</p>
-      <textarea id="bulkCodeInput" rows="5" placeholder="1001 2&#10;1004 x 3&#10;1151 1&#10;1210 4"></textarea>
-      <div class="bulk-sample-row">
-        <button type="button" class="link-btn" id="fillSampleCodesBtn">Preencher exemplo</button>
-        <button type="button" class="btn-secondary btn-sm" id="parseCodesBtn">Conferir códigos</button>
+  <div class="janela-corpo">
+    <div id="painelColar" role="tabpanel" aria-labelledby="abaColar">
+      <div id="listaEscrever">
+        <label class="rotulo" for="listaTexto">Escreva ou cole sua lista, um produto por linha.</label>
+        <p class="dica">Pode ser do seu jeito: com nome ou código, com ou sem quantidade.</p>
+        <textarea id="listaTexto" rows="7" maxlength="6000" placeholder="2 resma sulfite&#10;5 caderno universitário&#10;1191 x 3&#10;caneta azul"></textarea>
+        <p class="erro" id="listaErro" role="alert" hidden></p>
+        <button type="button" class="btn-texto" id="listaExemplo">Usar um exemplo</button>
       </div>
-      <div id="bulkPreview" class="bulk-preview"></div>
-      <div class="bulk-actions">
-        <button type="button" class="btn-primary" id="addBulkBtn" disabled>Adicionar itens ao pedido</button>
-        <a class="btn-wa" id="bulkWaBtn" href="https://wa.me/5562994024674" target="_blank" rel="noopener">Enviar lista no WhatsApp</a>
-      </div>
+      <div id="listaResultado" hidden></div>
     </div>
+    <div id="painelKits" role="tabpanel" aria-labelledby="abaKits" hidden></div>
   </div>
+  <div class="janela-pe" id="listaPe"></div>
 </section>
 
-<!-- Drawer do carrinho / checkout -->
-<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
-  <div class="drawer-head">
-    <div>
-      <h2 id="cartDrawerTitle">Seu pedido</h2>
-      <small id="drawerSub">0 itens selecionados</small>
-    </div>
-    <button type="button" class="icon-close" data-close="cartDrawer" aria-label="Fechar pedido">Fechar</button>
-  </div>
+<!-- Pedido -->
+<aside class="gaveta" id="gaveta" role="dialog" aria-modal="true" aria-labelledby="gavetaTitulo" hidden>
+  <div class="janela-topo"><h2 id="gavetaTitulo">Seu pedido</h2><button type="button" class="btn-fechar" data-fechar>Fechar</button></div>
 
-  <div class="drawer-body" id="drawerBody">
-    <div id="drawerEmpty" class="drawer-empty" hidden>
-      <p>Seu pedido está vazio.</p>
-      <p class="muted">Adicione produtos da lista ou use um kit pronto para montar seu orçamento em segundos.</p>
-      <button type="button" class="btn-primary" data-close="cartDrawer">Explorar catálogo</button>
+  <div class="gaveta-corpo" id="gavetaCorpo">
+    <div class="caixa vazio-pedido" id="pedidoVazio" hidden>
+      <p><b>Seu pedido está vazio.</b></p>
+      <p>Escolha os produtos ou cole sua lista pronta.</p>
+      <button type="button" class="btn btn-azul" data-fechar>Ver produtos</button>
+      <button type="button" class="btn btn-claro" data-abrir-lista="colar">Tenho uma lista pronta</button>
     </div>
 
-    <div id="drawerContent">
-      <!-- Barra de frete grátis -->
-      <div class="ship-meter" id="shipMeter">
-        <div class="ship-meter-txt" id="shipMeterTxt"></div>
-        <div class="ship-meter-bar"><i id="shipMeterFill"></i></div>
+    <form id="pedidoForm" novalidate autocomplete="on">
+      <div class="itens" id="itens"></div>
+      <div class="itens-acoes">
+        <button type="button" class="btn-texto" data-abrir-lista="colar">Adicionar uma lista</button>
+        <button type="button" class="btn-texto btn-texto-vermelho" id="esvaziar">Esvaziar pedido</button>
       </div>
 
-      <!-- Itens -->
-      <div class="cart-list" id="cartList"></div>
+      <fieldset class="caixa">
+        <legend>Como quer receber?</legend>
+        <div class="escolhas duas">
+          <label><input type="radio" name="receber" value="retirada" checked><span><b>Retirar na loja</b><small>Grátis</small></span></label>
+          <label><input type="radio" name="receber" value="entrega"><span><b>Receber em casa</b><small id="entregaResumo"></small></span></label>
+        </div>
+        <div id="camposEntrega" class="campos" hidden>
+          <div class="frete" id="frete"><p id="freteTexto"></p><i><b id="freteBarra"></b></i></div>
+          <p class="erro" id="erroMinimo" role="alert" tabindex="-1" hidden></p>
+          <label class="campo"><span>Bairro</span><select id="bairro" aria-describedby="erroBairro"></select></label>
+          <p class="erro" id="erroBairro" role="alert" hidden></p>
+          <label class="campo"><span>Rua, número e complemento</span><input type="text" id="endereco" autocomplete="street-address" maxlength="160" placeholder="Ex.: Av. Brasil, 1200, sala 4" aria-describedby="erroEndereco"></label>
+          <p class="erro" id="erroEndereco" role="alert" hidden></p>
+        </div>
+        <div class="campos dois">
+          <label class="campo"><span id="rotuloDia">Dia para retirar</span><select id="dia"></select></label>
+          <label class="campo"><span>Horário</span><select id="periodo"></select></label>
+        </div>
+      </fieldset>
 
-      <div class="cart-list-actions">
-        <button type="button" class="link-danger" id="clearCartBtn">Limpar pedido</button>
-        <button type="button" class="link-btn" id="openListFromCartBtn">+ Colar códigos</button>
+      <fieldset class="caixa">
+        <legend>Forma de pagamento</legend>
+        <div class="escolhas quatro">
+          <label><input type="radio" name="pagar" value="pix" checked><span><b>Pix</b></span></label>
+          <label><input type="radio" name="pagar" value="cartao"><span><b>Cartão</b></span></label>
+          <label><input type="radio" name="pagar" value="dinheiro"><span><b>Dinheiro</b></span></label>
+          <label><input type="radio" name="pagar" value="boleto"><span><b>Boleto</b></span></label>
+        </div>
+        <div class="campos" data-pagar="pix">
+          <div class="pix"><input type="text" id="pix" readonly aria-label="Código Pix de exemplo"><button type="button" class="btn btn-claro" id="copiarPix">Copiar</button></div>
+          <p class="dica" id="pixAviso" role="status">Código de exemplo: nenhum banco aceita.</p>
+        </div>
+        <div class="campos" data-pagar="cartao" hidden><p class="dica" id="cartaoTexto"></p></div>
+        <div class="campos" data-pagar="dinheiro" hidden>
+          <label class="campo"><span>Troco para quanto? (se precisar)</span><input type="text" id="troco" inputmode="decimal" maxlength="12" placeholder="Ex.: 200" aria-describedby="erroTroco"></label>
+          <p class="erro" id="erroTroco" role="alert" hidden></p>
+        </div>
+        <div class="campos" data-pagar="boleto" hidden>
+          <p class="rotulo">Prazo para pagar</p>
+          <div class="prazos" id="prazos" role="group" aria-label="Prazo do boleto"></div>
+          <p class="erro" id="erroPrazo" role="alert" tabindex="-1" hidden></p>
+          <label class="campo"><span>CPF ou CNPJ</span><input type="text" id="documento" autocapitalize="characters" autocomplete="off" maxlength="20" placeholder="Ex.: 00.000.000/0001-00" aria-describedby="erroDocumento"></label>
+          <p class="erro" id="erroDocumento" role="alert" hidden></p>
+          <p class="dica">A loja confere o cadastro antes de liberar o boleto.</p>
+        </div>
+      </fieldset>
+
+      <div class="caixa">
+        <label class="campo"><span>Seu nome</span><input type="text" id="nome" autocomplete="name" maxlength="60" placeholder="Ex.: Marcos Silva" aria-describedby="erroNome"></label>
+        <p class="erro" id="erroNome" role="alert" hidden></p>
+        <label class="campo"><span>Observação (se quiser)</span><textarea id="obs" rows="2" maxlength="600" placeholder="Ex.: entregar na portaria"></textarea></label>
       </div>
 
-      <!-- Cupom -->
-      <div class="checkout-card">
-        <h3>Cupom de desconto</h3>
-        <div class="coupon-row">
-          <input type="text" id="couponInput" placeholder="Ex.: ATACADO10" autocomplete="off">
-          <button type="button" class="btn-secondary btn-sm" id="applyCouponBtn">Aplicar</button>
-        </div>
-        <p class="field-hint" id="couponFeedback">Dica da prévia: use <b>ATACADO10</b> (10% acima de R$ 150,00).</p>
+      <div class="caixa resumo">
+        <details id="cupomCaixa">
+          <summary>Tenho um cupom de desconto</summary>
+          <div class="cupom"><input type="text" id="cupom" aria-label="Código do cupom" autocapitalize="characters" autocomplete="off" maxlength="20" placeholder="Código do cupom"><button type="button" class="btn btn-claro" id="aplicarCupom">Aplicar</button></div>
+        </details>
+        <p class="dica" id="cupomAviso" role="status" hidden></p>
+        <dl id="totais"></dl>
       </div>
+    </form>
 
-      <!-- Recebimento -->
-      <div class="checkout-card">
-        <h3>Entrega ou retirada</h3>
-        <div class="seg-group" role="radiogroup" aria-label="Forma de recebimento">
-          <label class="seg-opt">
-            <input type="radio" name="entregaTipo" value="retirada" checked>
-            <span><strong>Retirada</strong><small>Balcão · Grátis</small></span>
-          </label>
-          <label class="seg-opt">
-            <input type="radio" name="entregaTipo" value="entrega">
-            <span><strong>Entrega</strong><small>Grátis ≥ R$ 300</small></span>
-          </label>
-        </div>
-
-        <div id="deliveryFields" class="sub-fields" hidden>
-          <label class="field">
-            <span>Bairro de entrega</span>
-            <select id="bairroSelect"></select>
-          </label>
-          <label class="field">
-            <span>Endereço completo (rua, nº, complemento)</span>
-            <input type="text" id="enderecoInput" placeholder="Ex.: Av. Brasil, 1200 · Sala 4">
-          </label>
-          <p class="field-warn" id="deliveryMinWarn" hidden></p>
-        </div>
-
-        <div class="grid-2">
-          <label class="field">
-            <span>Agendamento (dia útil)</span>
-            <select id="agendaDiaSelect"></select>
-          </label>
-          <label class="field">
-            <span>Período</span>
-            <select id="agendaPeriodoSelect">
-              <option value="Manhã (08h às 12h)">Manhã (08h–12h)</option>
-              <option value="Tarde (13h às 18h)">Tarde (13h–18h)</option>
-            </select>
-          </label>
-        </div>
-      </div>
-
-      <!-- Pagamento -->
-      <div class="checkout-card">
-        <h3>Forma de pagamento</h3>
-        <div class="pay-grid" role="radiogroup" aria-label="Forma de pagamento">
-          <label class="pay-opt"><input type="radio" name="pagamento" value="pix" checked><span>Pix</span></label>
-          <label class="pay-opt"><input type="radio" name="pagamento" value="boleto"><span>Boleto</span></label>
-          <label class="pay-opt"><input type="radio" name="pagamento" value="cartao"><span>Cartão</span></label>
-          <label class="pay-opt"><input type="radio" name="pagamento" value="dinheiro"><span>Dinheiro</span></label>
-        </div>
-
-        <div id="payPixBox" class="pay-box">
-          <p class="pay-note">Pix ilustrativo copia-e-cola gerado automaticamente para o valor do pedido (sem cobrança real).</p>
-          <div class="pix-row">
-            <input type="text" id="pixCodeInput" readonly aria-label="Código Pix ilustrativo">
-            <button type="button" class="btn-secondary btn-sm" id="copyPixBtn">Copiar Pix</button>
-          </div>
-          <small class="field-hint" id="pixCopyStatus"></small>
-        </div>
-
-        <div id="payBoletoBox" class="pay-box" hidden>
-          <p class="pay-note">Boleto a prazo sujeito à análise cadastral. Prazos conforme valor líquido do pedido:</p>
-          <div class="boleto-terms" id="boletoTerms"></div>
-          <label class="field">
-            <span>CPF ou CNPJ para faturamento</span>
-            <input type="text" id="boletoDocInput" placeholder="00.000.000/0001-00" inputmode="numeric">
-          </label>
-          <label class="check-line">
-            <input type="checkbox" id="boletoAuthCheck">
-            <span>Autorizo a análise cadastral para aprovação do boleto.</span>
-          </label>
-        </div>
-
-        <div id="payCartaoBox" class="pay-box" hidden>
-          <p class="pay-note">Maquininha levada na entrega ou disponível no balcão (crédito ou débito).</p>
-        </div>
-
-        <div id="payDinheiroBox" class="pay-box" hidden>
-          <label class="field">
-            <span>Troco para quanto? (opcional)</span>
-            <input type="text" id="trocoInput" placeholder="Ex.: R$ 200,00" inputmode="decimal">
-          </label>
-        </div>
-      </div>
-
-      <!-- Dados do cliente -->
-      <div class="checkout-card">
-        <h3>Seus dados</h3>
-        <div class="grid-2">
-          <label class="field">
-            <span>Seu nome *</span>
-            <input type="text" id="clienteNome" placeholder="Ex.: Marcos Silva">
-          </label>
-          <label class="field">
-            <span>WhatsApp / Telefone</span>
-            <input type="tel" id="clienteTel" placeholder="(62) 99999-9999">
-          </label>
-        </div>
-        <label class="field">
-          <span>Empresa / Razão social (opcional)</span>
-          <input type="text" id="clienteEmpresa" placeholder="Ex.: Escritório Central Ltda">
-        </label>
-        <label class="field">
-          <span>Observações (opcional)</span>
-          <textarea id="clienteObs" rows="2" placeholder="Ex.: Entregar na portaria, emitir NF..."></textarea>
-        </label>
-      </div>
-
-      <!-- Totais -->
-      <div class="totals-box" id="totalsBox"></div>
-    </div>
-
-    <!-- Estado após abrir WhatsApp -->
-    <div id="orderSentBox" class="order-sent" hidden>
-      <div class="sent-badge">Pedido preparado para envio</div>
-      <h3 id="sentOrderCode">Pedido #0000</h3>
-      <p>Abrimos o WhatsApp <b>(62) 99402-4674</b> com a lista completa (código + quantidade + valor unitário). Confira e toque em enviar.</p>
-      <textarea id="sentSummaryText" rows="7" readonly aria-label="Resumo do pedido"></textarea>
-      <div class="sent-actions">
-        <button type="button" class="btn-secondary" id="copySummaryBtn">Copiar resumo</button>
-        <a class="btn-wa" id="reopenWaBtn" href="https://wa.me/5562994024674" target="_blank" rel="noopener">Abrir WhatsApp novamente</a>
-        <button type="button" class="link-btn" id="newOrderBtn">Continuar editando pedido</button>
-      </div>
+    <!-- Depois de abrir o WhatsApp -->
+    <div class="caixa pronto" id="pronto" tabindex="-1" hidden>
+      <h3 id="prontoTitulo"></h3>
+      <p id="prontoTexto"></p>
+      <a class="btn btn-zap btn-largo" id="abrirZapDeNovo" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+      <button type="button" class="btn btn-claro btn-largo" id="voltarEditar">Voltar e editar</button>
+      <button type="button" class="btn btn-claro btn-largo" id="novoPedido">Começar novo pedido</button>
+      <details><summary>Ver a mensagem do pedido</summary><pre id="prontoMensagem"></pre><button type="button" class="btn btn-claro" id="copiarMensagem">Copiar mensagem</button></details>
     </div>
   </div>
 
-  <div class="drawer-foot" id="drawerFoot">
-    <p class="checkout-error" id="checkoutError" hidden></p>
-    <button type="button" class="btn-wa btn-block" id="submitOrderBtn">
-      <span>Enviar pedido no WhatsApp</span>
-      <strong id="submitTotalBtn">R$ 0,00</strong>
-    </button>
+  <div class="gaveta-pe" id="gavetaPe">
+    <button type="button" class="btn btn-zap btn-enviar" id="enviar"><span>Enviar pedido no WhatsApp</span><strong id="enviarTotal"></strong></button>
   </div>
 </aside>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="recado" id="recado" role="status" hidden><span id="recadoTexto"></span><button type="button" id="recadoDesfazer" hidden>Desfazer</button></div>
 
-<script src="data.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="../catalogo-comum/base.js?v=3"></script>
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

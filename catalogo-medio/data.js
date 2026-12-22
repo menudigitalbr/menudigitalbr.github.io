@@ -1,152 +1,335 @@
-/* Catálogo Médio / Híbrido — dados ilustrativos (preços de exemplo).
-   Imagens reutilizadas de ../papelaria/img e ../multclean/img (sem cópias binárias). */
-(function () {
-  var DIR = { p: '../papelaria/img/', m: '../multclean/img/' };
+/* DADOS DA LOJA: para reaproveitar em um cliente real, troque só este arquivo.
+   Preços e estoque ilustrativos. Fotos reaproveitadas de ../papelaria/img e ../multclean/img. */
 
-  var CATS = [
-    { id: 'escolar',   nome: 'Escolar',        subs: ['Kits & Mochilas', 'Lápis & Cores', 'Geometria & Estojos'] },
-    { id: 'escritorio', nome: 'Escritório',    subs: ['Papelaria de Mesa', 'Organização', 'Mesa & Eletrônicos'] },
-    { id: 'cadernos',  nome: 'Cadernos',       subs: ['Universitários', 'Agendas & Planners', 'Notas & Fichários'] },
-    { id: 'artes',     nome: 'Artes',          subs: ['Desenho & Pintura', 'Canetas & Lettering', 'Washi & Colagem'] },
-    { id: 'impressao', nome: 'Impressão',      subs: ['Papel & Etiquetas', 'Tintas & Cartuchos', 'Armazenamento'] },
-    { id: 'limpeza',   nome: 'Limpeza & Copa', subs: ['Papéis & Copa', 'Limpeza Geral', 'Utensílios & Dispensers'] }
-  ];
+/* ===== 1. Textos e regras da loja ===== */
+window.LOJA = {
+  nome: 'Loja Média',                          // aparece quando o link não tem ?loja=nome-da-loja
+  titulo: 'O que você precisa hoje?',
+  frase: 'Papelaria, limpeza, proteção e piscina.',
+  exemplosBusca: 'Buscar: caneta, papel, sabão…',
+  chaveCarrinho: 'cat-medio-cart',             // nome do carrinho salvo no aparelho do cliente
+  maximoPorItem: 99,
+  diasParaEscolher: 4,                         // quantos dias úteis aparecem em "Quando?"
+  freteGratisAcima: 250,                       // valor dos produtos, antes do cupom; vale para todos os bairros
+  bairros: [                                   // [bairro, frete]. Use null quando o frete for a combinar.
+    ['Centro', 8],
+    ['Setor Bueno', 10],
+    ['Setor Oeste', 10],
+    ['Jardim América', 12],
+    ['Setor Marista', 12],
+    ['Outro bairro', null]
+  ],
+  boletoPrazos: [7, 14, 21, 28, 30],           // dias
+  cupom: { codigo: 'BEMVINDO10', porcento: 10 }
+};
 
-  var ITEMS = [];
-  // P(cat, sub, cód, nome, marca, [pasta, slug], descrição, preço, rótuloOpção, [[opção, preço],...], sinônimos, destaque, precoDe)
-  function P(cat, sub, code, nome, marca, img, desc, price, optLabel, opts, syn, top, precoDe) {
-    ITEMS.push({
-      id: 'p' + code, cat: cat, sub: sub, code: code, nome: nome, marca: marca,
-      img: DIR[img[0]] + img[1] + '.webp', desc: desc, price: price,
-      optLabel: optLabel || '', opts: opts || null, syn: syn || '', top: !!top, precoDe: precoDe || 0
-    });
-  }
+/* ===== 2. Categorias (na ordem dos botões) =====
+   "grupos" são os títulos que separam os produtos dentro da categoria.
+   No celular são 3 botões por linha: use 3, 6 ou 9 categorias para não sobrar um sozinho.
+   No computador a lista tem 3 colunas: grupos de 3 ou 6 produtos fecham as linhas certinho. */
+window.CATEGORIAS = [
+  { id: 'escolar',     nome: 'Escolar',      grupos: ['Mochilas e kits', 'Para estudar'] },
+  { id: 'cadernos',    nome: 'Cadernos',     grupos: ['Cadernos', 'Agendas e blocos'] },
+  { id: 'escritorio',  nome: 'Escritório',   grupos: ['Mesa', 'Papel e organização'] },
+  { id: 'artes',       nome: 'Artes',        grupos: ['Canetas', 'Pintura e fitas'] },
+  { id: 'informatica', nome: 'Informática',  grupos: ['Impressão', 'Acessórios'] },
+  { id: 'limpeza',     nome: 'Limpeza',      grupos: ['Produtos', 'Mops e máquinas'] },
+  { id: 'banheiro',    nome: 'Banheiro',     grupos: ['Papel e sabonete', 'Suportes'] },
+  { id: 'protecao',    nome: 'Proteção',     grupos: ['Mãos e cabeça', 'Rosto'] },
+  { id: 'piscina',     nome: 'Piscina',      grupos: ['Cloro', 'Cuidar da água'] }
+];
 
-  /* ===== ESCOLAR (15 itens) ===== */
-  P('escolar', 'Kits & Mochilas', 101, 'Kit Escolar Completo', 'EscolarLine', ['p', 'kit-escolar-completo'],
-    'Kit pronto para a volta às aulas: cadernos, lápis, borracha, régua e estojo.', 89.90, 'Nível',
-    [['Fundamental', 89.90], ['Ensino Médio', 109.90]], 'lista material escolar volta as aulas', 1);
-  P('escolar', 'Kits & Mochilas', 102, 'Mochila Executiva Escolar', 'EscolarLine', ['p', 'mochila-executiva-escolar'],
-    'Mochila reforçada com compartimento para notebook e alças acolchoadas.', 149.90, 'Cor',
-    [['Preta', 149.90], ['Azul', 149.90], ['Grafite', 154.90]], 'bolsa mochila notebook', 1, 179.90);
-  P('escolar', 'Lápis & Cores', 103, 'Lápis de Cor Estojo', 'ColorKids', ['p', 'lapis-de-cor-24'],
-    'Lápis de cor sextavado, cores vivas e fáceis de apontar.', 24.90, 'Cartela',
-    [['12 cores', 14.90], ['24 cores', 24.90], ['36 cores', 34.90]], 'lapis colorido pintar desenhar', 1);
-  P('escolar', 'Geometria & Estojos', 104, 'Kit Geometria com Compasso', 'EscolarLine', ['p', 'kit-geometria-compasso'],
-    'Régua, esquadros, transferidor e compasso em estojo rígido.', 18.90, '', null, 'regua compasso transferidor esquadro');
-  P('escolar', 'Geometria & Estojos', 105, 'Estojo Box Organizador', 'EscolarLine', ['p', 'estojo-box-organizador'],
-    'Estojo box com divisórias, cabe canetas, lápis e acessórios.', 29.90, 'Cor',
-    [['Azul', 29.90], ['Rosa', 29.90], ['Preto', 29.90]], 'estojo necessaire', 1);
-  P('escolar', 'Lápis & Cores', 106, 'Kit Marca-Texto Pastel', 'ColorKids', ['p', 'kit-marca-texto-pastel'],
-    'Marca-texto em tons pastel com ponta chanfrada.', 24.90, 'Embalagem',
-    [['1 un', 6.90], ['Cx c/ 5', 24.90], ['Cx c/ 10', 44.90]], 'marcador textos grifar destaque');
+/* ===== 3. Produtos (60, um por foto) =====
+   cod      código que aparece para o cliente (não repetir)
+   top      1 = aparece em "Mais pedidos" (deixe 4 por categoria)
+   vitrine  1 a 4 = ordem na primeira tela, antes de escolher a categoria (no máximo 1 por categoria).
+            Na compra rápida só um por categoria leva a estrela: o que tem "vitrine" ou o primeiro "top"
+   preco    preço de agora; "de" = preço antigo (só quando estiver em promoção)
+   opcoes   { nome, itens: [[opção, preço, preço antigo se houver], ...] } no lugar de preco/de
+   naFoto   opção que aparece na foto. Se o cliente escolher outra, a janela avisa que a foto é diferente
+   busca    outras palavras que o cliente pode digitar (não aparecem na tela) */
+window.PRODUTOS = [
+  /* ---------- Escolar ---------- */
+  { cod: 101, cat: 'escolar', grupo: 'Mochilas e kits', top: 1, nome: 'Kit escolar completo',
+    foto: '../papelaria/img/kit-escolar-completo.webp',
+    desc: 'Cadernos, lápis de cor, canetas, tesoura, cola, borracha e apontador. Pronto para o ano letivo.',
+    opcoes: { nome: 'Ano escolar', itens: [['Fundamental 1', 189.90], ['Fundamental 2', 224.90], ['Ensino médio', 244.90]] },
+    busca: 'lista material volta às aulas tesoura cola borracha apontador' },
+  { cod: 102, cat: 'escolar', grupo: 'Mochilas e kits', top: 1, vitrine: 1, nome: 'Mochila para escola e notebook 28 L',
+    foto: '../papelaria/img/mochila-executiva-escolar.webp',
+    desc: 'Tecido resistente à água, espaço acolchoado para notebook de até 15,6 polegadas e bolsos laterais.',
+    opcoes: { nome: 'Cor', itens: [['Azul-marinho', 149.90, 179.90], ['Preta', 149.90, 179.90], ['Cinza', 149.90, 179.90]] },
+    naFoto: 'Azul-marinho',
+    busca: 'bolsa costas executiva grafite' },
+  { cod: 103, cat: 'escolar', grupo: 'Mochilas e kits', top: 1, nome: 'Estojo box com zíper',
+    foto: '../papelaria/img/estojo-box-organizador.webp',
+    desc: 'Cabe canetas, marca-textos, régua e borracha. Fecha com zíper e tem alça.',
+    opcoes: { nome: 'Cor', itens: [['Terracota', 54.90], ['Azul-petróleo', 54.90], ['Bege', 54.90]] },
+    naFoto: 'Terracota',
+    busca: 'necessaire organizador penal canetas' },
+  { cod: 104, cat: 'escolar', grupo: 'Para estudar', top: 1, nome: 'Lápis de cor',
+    foto: '../papelaria/img/lapis-de-cor-24.webp',
+    desc: 'Lápis de ponta macia e resistente, com cores vivas para a escola e para desenhar.',
+    opcoes: { nome: 'Caixa', itens: [['12 cores', 20.90], ['24 cores', 32.90], ['36 cores', 50.90]] },
+    naFoto: '24 cores',
+    busca: 'colorido pintar desenhar desenho' },
+  { cod: 105, cat: 'escolar', grupo: 'Para estudar', nome: 'Kit geometria com compasso',
+    foto: '../papelaria/img/kit-geometria-compasso.webp', preco: 28.90,
+    desc: 'Compasso de metal, transferidor, esquadros e régua de 30 cm.',
+    busca: 'regua transferidor esquadro matematica' },
+  { cod: 106, cat: 'escolar', grupo: 'Para estudar', nome: 'Fichário com zíper, 4 argolas',
+    foto: '../papelaria/img/fichario-universitario-argolado.webp', preco: 109.90,
+    desc: 'Capa com zíper e alça. Já vem com 96 folhas.',
+    busca: 'pasta universitario refil escola' },
 
-  /* ===== ESCRITÓRIO (15 itens) ===== */
-  P('escritorio', 'Papelaria de Mesa', 201, 'Grampeador de Mesa Metálico', 'OficioMax', ['p', 'grampeador-mesa-metalico'],
-    'Grampeador robusto para até 30 folhas. Acompanha grampos.', 34.90, 'Cor',
-    [['Preto', 34.90], ['Prata', 36.90]], 'grampo grampear', 1);
-  P('escritorio', 'Mesa & Eletrônicos', 202, 'Calculadora de Mesa 12 Dígitos', 'OficioMax', ['p', 'calculadora-mesa-12'],
-    'Visor grande, teclas macias e energia solar + bateria.', 39.90, '', null, 'calculadora contas');
-  P('escritorio', 'Organização', 203, 'Pasta Sanfonada 12 Divisões', 'OficioMax', ['p', 'pasta-sanfonada-12'],
-    'Pasta sanfonada A4 com 12 divisões e elástico de fechamento.', 27.90, 'Cor',
-    [['Azul', 27.90], ['Preta', 27.90], ['Transparente', 29.90]], 'pasta documentos classificadora', 1);
-  P('escritorio', 'Organização', 204, 'Caixa Organizadora com Tampa', 'OficioMax', ['p', 'caixa-organizadora-tampa'],
-    'Caixa plástica empilhável com tampa, ideal para arquivo e estoque.', 24.90, 'Tamanho',
-    [['P', 24.90], ['M', 34.90], ['G', 49.90]], 'caixa arquivo box');
-  P('escritorio', 'Papelaria de Mesa', 205, 'Kit Blocos Adesivos Post-it', 'OficioMax', ['p', 'kit-blocos-adesivos'],
-    'Blocos adesivos coloridos que removem sem deixar marca.', 12.90, 'Embalagem',
-    [['1 un', 12.90], ['Cx c/ 5', 54.90], ['Cx c/ 10', 99.90]], 'postit post-it post it recado lembrete', 1, 14.90);
-  P('escritorio', 'Mesa & Eletrônicos', 206, 'Suporte Articulado para Notebook', 'OficioMax', ['p', 'suporte-articulado-notebook'],
-    'Suporte ajustável em altura e ângulo para melhor postura.', 119.90, '', null, 'notebook apoio ergonomico');
-  P('escritorio', 'Mesa & Eletrônicos', 207, 'Mouse Sem Fio Ergonômico', 'PrintJet', ['p', 'mouse-sem-fio-ergonomico'],
-    'Mouse óptico 2.4 GHz com design ergonômico e receptor USB.', 54.90, 'Cor',
-    [['Preto', 54.90], ['Cinza', 54.90]], 'mouse computador wireless', 1);
+  /* ---------- Cadernos ---------- */
+  { cod: 201, cat: 'cadernos', grupo: 'Cadernos', top: 1, nome: 'Caderno universitário capa dura',
+    foto: '../papelaria/img/caderno-universitario-10m.webp',
+    desc: 'Espiral, capa dura com elástico, folhas pautadas e divisórias coloridas.',
+    opcoes: { nome: 'Matérias', itens: [['1 matéria (80 folhas)', 23.90], ['10 matérias (160 folhas)', 39.90], ['15 matérias (240 folhas)', 53.90]] },
+    busca: 'espiral escola faculdade pautado' },
+  { cod: 202, cat: 'cadernos', grupo: 'Cadernos', top: 1, nome: 'Caderno de discos A5',
+    foto: '../papelaria/img/caderno-inteligente-a5.webp',
+    desc: 'Tire, troque e reorganize as folhas quando quiser. Capa rígida.',
+    opcoes: { nome: 'Cor', itens: [['Azul-marinho', 94.90], ['Terracota', 94.90], ['Branco', 94.90]] },
+    naFoto: 'Azul-marinho',
+    busca: 'inteligente argola folhas removiveis' },
+  { cod: 203, cat: 'cadernos', grupo: 'Cadernos', nome: 'Caderno pontilhado 160 páginas',
+    foto: '../papelaria/img/caderno-pontilhado-bujo.webp', preco: 58.90,
+    desc: 'Papel encorpado que não passa a tinta para o outro lado. Capa dura com elástico.',
+    busca: 'bullet journal bujo lettering planejamento' },
+  { cod: 204, cat: 'cadernos', grupo: 'Agendas e blocos', top: 1, nome: 'Agenda diária capa dura',
+    foto: '../papelaria/img/agenda-executiva-anual.webp', preco: 64.90,
+    desc: 'Um dia por página, marcador de fita e capa que imita couro.',
+    busca: 'agenda executiva anual 2027 compromissos' },
+  { cod: 205, cat: 'cadernos', grupo: 'Agendas e blocos', top: 1, nome: 'Planner semanal de mesa, 52 folhas',
+    foto: '../papelaria/img/planner-semanal-mesa.webp', preco: 34.90,
+    desc: 'Uma folha destacável por semana, com espaço para prioridades e anotações.',
+    busca: 'planejador organizar rotina semana bloco' },
+  { cod: 206, cat: 'cadernos', grupo: 'Agendas e blocos', nome: 'Caderneta de bolso com elástico',
+    foto: '../papelaria/img/bloco-notas-bolso.webp', preco: 26.90,
+    desc: 'Tamanho 9 x 14 cm, folhas lisas e fechamento com elástico.',
+    busca: 'bloco notas bloquinho anotacao' },
 
-  /* ===== CADERNOS (19 itens) ===== */
-  P('cadernos', 'Universitários', 301, 'Caderno Universitário 10 Matérias', 'PapelPro', ['p', 'caderno-universitario-10m'],
-    'Capa dura, 200 folhas pautadas, divisórias por matéria.', 32.90, 'Capa',
-    [['Azul', 32.90], ['Verde', 32.90], ['Rosa', 32.90], ['Preta', 32.90]], 'caderno escola faculdade', 1, 39.90);
-  P('cadernos', 'Universitários', 302, 'Caderno Inteligente A5', 'PapelPro', ['p', 'caderno-inteligente-a5'],
-    'Folhas removíveis com sistema de discos, reutilizável.', 79.90, 'Cor',
-    [['Grafite', 79.90], ['Rosa', 79.90], ['Azul', 79.90]], 'caderno reposicionavel disco', 1);
-  P('cadernos', 'Universitários', 303, 'Caderno Pontilhado Bullet Journal', 'PapelPro', ['p', 'caderno-pontilhado-bujo'],
-    'Folhas pontilhadas 90g para bullet journal, lettering e planejamento.', 44.90, 'Capa',
-    [['Preta', 44.90], ['Kraft', 44.90]], 'bujo bullet journal pontilhado');
-  P('cadernos', 'Agendas & Planners', 304, 'Agenda Executiva Anual', 'PapelPro', ['p', 'agenda-executiva-anual'],
-    'Agenda diária com capa flexível, marcador e calendário anual.', 59.90, 'Cor',
-    [['Preta', 59.90], ['Marrom', 59.90], ['Vinho', 59.90]], 'agenda compromissos anual', 1);
-  P('cadernos', 'Agendas & Planners', 305, 'Planner Semanal de Mesa', 'PapelPro', ['p', 'planner-semanal-mesa'],
-    'Bloco planner semanal com 52 folhas destacáveis.', 29.90, '', null, 'planner semanal organizar rotina');
-  P('cadernos', 'Notas & Fichários', 306, 'Bloco de Notas de Bolso', 'PapelPro', ['p', 'bloco-notas-bolso'],
-    'Bloco de anotações compacto, 80 folhas, cabe em qualquer bolso.', 6.90, 'Embalagem',
-    [['1 un', 6.90], ['Cx c/ 5', 29.90], ['Cx c/ 10', 54.90]], 'bloquinho anotacao caderneta');
-  P('cadernos', 'Notas & Fichários', 307, 'Fichário Universitário Argolado', 'PapelPro', ['p', 'fichario-universitario-argolado'],
-    'Fichário com 4 argolas, capa rígida e elástico.', 49.90, 'Cor',
-    [['Azul', 49.90], ['Preto', 49.90], ['Rosa', 49.90]], 'fichario argola pasta', 1);
+  /* ---------- Escritório ---------- */
+  { cod: 301, cat: 'escritorio', grupo: 'Mesa', top: 1, nome: 'Grampeador de mesa para 25 folhas',
+    foto: '../papelaria/img/grampeador-mesa-metalico.webp', preco: 44.90,
+    desc: 'Corpo de metal e base que não escorrega. Usa grampo 26/6.',
+    busca: 'grampo grampear metalico' },
+  { cod: 302, cat: 'escritorio', grupo: 'Mesa', top: 1, nome: 'Kit de blocos adesivos coloridos',
+    foto: '../papelaria/img/kit-blocos-adesivos.webp', preco: 24.90, de: 29.90,
+    desc: 'Quatro blocos de recado mais marcadores de página. Cola e descola sem deixar marca.',
+    busca: 'postit post-it recado lembrete autoadesivo' },
+  { cod: 303, cat: 'escritorio', grupo: 'Mesa', nome: 'Calculadora de mesa 12 dígitos',
+    foto: '../papelaria/img/calculadora-mesa-12.webp', preco: 52.90,
+    desc: 'Visor grande, teclas macias. Funciona com luz e com pilha.',
+    busca: 'conta solar' },
+  { cod: 304, cat: 'escritorio', grupo: 'Papel e organização', top: 1, vitrine: 3, nome: 'Papel sulfite A4, 500 folhas',
+    foto: '../papelaria/img/resma-sulfite-a4-500.webp',
+    desc: 'Papel branco 75 g para impressora jato de tinta e laser.',
+    opcoes: { nome: 'Quantidade', itens: [['1 pacote', 29.90], ['Caixa com 5 pacotes', 139.90], ['Caixa com 10 pacotes', 269.90, 299.00]] },
+    busca: 'resma folha chamex impressora branco' },
+  { cod: 305, cat: 'escritorio', grupo: 'Papel e organização', top: 1, nome: 'Caixa organizadora com tampa',
+    foto: '../papelaria/img/caixa-organizadora-tampa.webp',
+    desc: 'Empilhável, com trava dos dois lados e espaço para etiqueta.',
+    opcoes: { nome: 'Tamanho', itens: [['12 litros', 48.90], ['22 litros', 66.90], ['36 litros', 84.90]] },
+    busca: 'plastica arquivo guardar box' },
+  { cod: 306, cat: 'escritorio', grupo: 'Papel e organização', nome: 'Pasta sanfonada A4, 12 divisões',
+    foto: '../papelaria/img/pasta-sanfonada-12.webp', preco: 36.90,
+    desc: 'Separa contas e documentos por mês. Fecha com elástico.',
+    busca: 'documento arquivo classificadora' },
 
-  /* ===== ARTES (13 itens) ===== */
-  P('artes', 'Desenho & Pintura', 401, 'Bloco de Papel Aquarela', 'ArtLine', ['p', 'bloco-papel-aquarela'],
-    'Papel aquarela 300g, textura fina, ótimo para aquarela e guache.', 36.90, 'Tamanho',
-    [['A5', 36.90], ['A4', 54.90], ['A3', 89.90]], 'aquarela tinta papel pintura', 1);
-  P('artes', 'Canetas & Lettering', 402, 'Caneta Fineliner', 'ArtLine', ['p', 'caneta-fineliner-12'],
-    'Fineliner ponta 0.4 mm, tinta à base d’água, não borra.', 39.90, 'Cartela',
-    [['6 cores', 22.90], ['12 cores', 39.90], ['24 cores', 69.90]], 'caneta canetinha desenho', 1);
-  P('artes', 'Desenho & Pintura', 403, 'Conjunto de Tinta Acrílica', 'ArtLine', ['p', 'conjunto-tinta-acrilica'],
-    'Tinta acrílica fosca de alta cobertura em potes de 20 ml.', 59.90, 'Kit',
-    [['6 cores', 34.90], ['12 cores', 59.90], ['24 cores', 109.90]], 'tinta acrilica pintar tela', 1);
-  P('artes', 'Canetas & Lettering', 404, 'Kit Brush Pen', 'ArtLine', ['p', 'kit-brush-pen-24'],
-    'Canetas pincel com ponta flexível para lettering e caligrafia.', 69.90, 'Cartela',
-    [['12 cores', 39.90], ['24 cores', 69.90]], 'caneta pincel lettering caligrafia', 1);
-  P('artes', 'Washi & Colagem', 405, 'Kit Washi Tape', 'ArtLine', ['p', 'kit-washi-tape'],
-    'Fitas decorativas washi para agendas, bullet journal e artesanato.', 19.90, 'Kit',
-    [['6 rolos', 19.90], ['12 rolos', 34.90]], 'fita decorativa adesiva');
+  /* ---------- Artes ---------- */
+  { cod: 401, cat: 'artes', grupo: 'Canetas', top: 1, nome: 'Canetas brush pen, estojo com 24 cores',
+    foto: '../papelaria/img/kit-brush-pen-24.webp', preco: 79.90, de: 94.90,
+    desc: 'Ponta de pincel flexível para letras decoradas e desenho. Vem em estojo com zíper.',
+    busca: 'pincel lettering caligrafia canetinha' },
+  { cod: 402, cat: 'artes', grupo: 'Canetas', top: 1, nome: 'Canetas de ponta fina, 12 cores',
+    foto: '../papelaria/img/caneta-fineliner-12.webp', preco: 46.90,
+    desc: 'Ponta de 0,4 mm para contornos, régua e anotações coloridas. Vem em lata.',
+    busca: 'fineliner canetinha hidrografica stabilo' },
+  { cod: 403, cat: 'artes', grupo: 'Canetas', nome: 'Marca-texto tons pastel, 6 cores',
+    foto: '../papelaria/img/kit-marca-texto-pastel.webp', preco: 29.90,
+    desc: 'Ponta chanfrada para traço fino ou largo. Não mancha o outro lado da folha.',
+    busca: 'marcador grifar destacar caneta kit' },
+  { cod: 404, cat: 'artes', grupo: 'Pintura e fitas', top: 1, nome: 'Tinta acrílica com 3 pincéis',
+    foto: '../papelaria/img/conjunto-tinta-acrilica.webp',
+    desc: 'Tubos de tinta que seca rápido e três pincéis. Para tela, madeira e papel.',
+    opcoes: { nome: 'Kit', itens: [['6 cores', 39.90], ['12 cores', 68.90]] },
+    naFoto: '6 cores',
+    busca: 'pintar pintura pincel artesanato' },
+  { cod: 405, cat: 'artes', grupo: 'Pintura e fitas', top: 1, nome: 'Bloco de papel para aquarela, 12 folhas',
+    foto: '../papelaria/img/bloco-papel-aquarela.webp',
+    desc: 'Papel grosso de 300 g com textura. Aguenta água sem enrugar.',
+    opcoes: { nome: 'Tamanho', itens: [['A5', 28.90], ['A4', 42.90], ['A3', 74.90]] },
+    busca: 'desenho tela guache canson' },
+  { cod: 406, cat: 'artes', grupo: 'Pintura e fitas', nome: 'Fitas decorativas, 10 rolos',
+    foto: '../papelaria/img/kit-washi-tape.webp', preco: 34.90,
+    desc: 'Fitas de papel estampadas para agenda, presente e artesanato. Fácil de tirar.',
+    busca: 'washi tape durex adesiva colorida' },
 
-  /* ===== IMPRESSÃO (14 itens) ===== */
-  P('impressao', 'Papel & Etiquetas', 501, 'Resma Papel Sulfite A4 500 Folhas', 'PrintJet', ['p', 'resma-sulfite-a4-500'],
-    'Papel branco 75g, ideal para impressoras jato de tinta e laser.', 26.90, 'Embalagem',
-    [['1 resma', 26.90], ['Cx c/ 5', 124.90], ['Cx c/ 10', 239.90]], 'sulfite papel a4 folha resma impressora', 1);
-  P('impressao', 'Papel & Etiquetas', 502, 'Papel Fotográfico Glossy', 'PrintJet', ['p', 'papel-fotografico-glossy'],
-    'Papel fotográfico brilhante 180g, secagem rápida.', 29.90, 'Pacote',
-    [['20 folhas', 29.90], ['50 folhas', 64.90], ['100 folhas', 119.90]], 'foto fotografia papel brilho', 1);
-  P('impressao', 'Tintas & Cartuchos', 503, 'Kit Cartucho de Tinta', 'PrintJet', ['p', 'kit-cartucho-tinta'],
-    'Cartuchos compatíveis para impressoras jato de tinta.', 69.90, 'Cor',
-    [['Preto', 69.90], ['Colorido', 79.90], ['Kit completo', 139.90]], 'tinta cartucho impressora refil', 1);
-  P('impressao', 'Papel & Etiquetas', 504, 'Bobina de Etiquetas Adesivas', 'PrintJet', ['p', 'bobina-etiquetas-adesivas'],
-    'Bobina de etiquetas adesivas para organização e identificação.', 24.90, 'Tamanho',
-    [['Pequena', 24.90], ['Média', 29.90]], 'etiqueta adesiva rotulo');
-  P('impressao', 'Armazenamento', 505, 'Pen Drive', 'PrintJet', ['p', 'pen-drive-64gb'],
-    'Pen drive USB 3.0 compacto, leitura rápida.', 49.90, 'Capacidade',
-    [['32 GB', 39.90], ['64 GB', 49.90], ['128 GB', 79.90]], 'pendrive usb armazenamento memoria', 1);
+  /* ---------- Informática ---------- */
+  { cod: 501, cat: 'informatica', grupo: 'Impressão', top: 1, nome: 'Tinta para impressora, 4 cores',
+    foto: '../papelaria/img/kit-cartucho-tinta.webp',
+    desc: 'Quatro frascos para impressora com tanque de tinta: preto, azul, rosa e amarelo.',
+    opcoes: { nome: 'Tipo', itens: [['Uso geral (corante)', 139.90], ['Mais nítida (pigmentada)', 174.90]] },
+    busca: 'cartucho refil toner epson garrafa recarga' },
+  { cod: 502, cat: 'informatica', grupo: 'Impressão', nome: 'Papel fotográfico brilhante A4',
+    foto: '../papelaria/img/papel-fotografico-glossy.webp',
+    desc: 'Papel 180 g de secagem rápida para fotos, convites e capas.',
+    opcoes: { nome: 'Pacote', itens: [['20 folhas', 18.90], ['50 folhas', 38.90], ['100 folhas', 69.90]] },
+    busca: 'foto glossy imprimir fotografia' },
+  { cod: 503, cat: 'informatica', grupo: 'Impressão', nome: 'Etiquetas adesivas A4, 100 folhas',
+    foto: '../papelaria/img/bobina-etiquetas-adesivas.webp', preco: 56.90,
+    desc: 'Etiquetas brancas para imprimir em casa. Servem em impressora laser e jato de tinta.',
+    busca: 'rotulo adesivo preco identificar' },
+  { cod: 504, cat: 'informatica', grupo: 'Acessórios', top: 1, nome: 'Mouse sem fio silencioso',
+    foto: '../papelaria/img/mouse-sem-fio-ergonomico.webp', preco: 59.90,
+    desc: 'Formato que apoia a mão, clique sem barulho e encaixe USB pequeno.',
+    busca: 'wireless computador ergonomico notebook' },
+  { cod: 505, cat: 'informatica', grupo: 'Acessórios', top: 1, nome: 'Pen drive de metal',
+    foto: '../papelaria/img/pen-drive-64gb.webp',
+    desc: 'Pequeno, resistente e com argola para chaveiro.',
+    opcoes: { nome: 'Espaço', itens: [['32 GB', 37.90], ['64 GB', 49.90], ['128 GB', 79.90]] },
+    busca: 'pendrive usb memoria' },
+  { cod: 506, cat: 'informatica', grupo: 'Acessórios', top: 1, nome: 'Suporte dobrável para notebook',
+    foto: '../papelaria/img/suporte-articulado-notebook.webp', preco: 74.90, de: 89.90,
+    desc: 'Alumínio leve, 6 alturas e apoio de silicone que não escorrega.',
+    busca: 'apoio base ergonomico laptop aluminio' },
 
-  /* ===== LIMPEZA & COPA (22 itens) ===== */
-  P('limpeza', 'Papéis & Copa', 601, 'Papel Higiênico Rolão Start', 'Start', ['m', 'papel-higienico-rolao-start'],
-    'Papel higiênico rolão folha simples, 300 m, para dispenser.', 89.90, 'Embalagem',
-    [['Cx c/ 8 rolos', 89.90], ['Cx c/ 16 rolos', 169.90]], 'papel higienico rolao banheiro', 1);
-  P('limpeza', 'Papéis & Copa', 602, 'Papel Toalha Interfolha Start', 'Start', ['m', 'papel-toalha-interfolha-start'],
-    'Papel toalha interfolhado, 2 dobras, macio e absorvente.', 79.90, 'Embalagem',
-    [['Cx c/ 5 pacotes', 79.90], ['Cx c/ 10 pacotes', 149.90]], 'papel toalha interfolhado copa', 1);
-  P('limpeza', 'Limpeza Geral', 603, 'Sabão em Pó Tuff', 'Tuff', ['m', 'sabao-po-tuff-cartucho'],
-    'Sabão em pó concentrado para roupas, ótimo rendimento.', 24.90, 'Peso',
-    [['Cartucho 1 kg', 12.90], ['Cartucho 2 kg', 24.90], ['Cartucho 5 kg', 54.90]], 'sabao em po lavar roupa', 1, 29.90);
-  P('limpeza', 'Limpeza Geral', 604, 'Tira-Manchas Tuff', 'Tuff', ['m', 'tira-manchas-tuff'],
-    'Tira-manchas líquido para roupas brancas e coloridas.', 9.90, 'Volume',
-    [['500 ml', 9.90], ['1 L', 16.90]], 'tira mancha mancha roupas');
-  P('limpeza', 'Limpeza Geral', 605, 'Esponja Mágica Azulim', 'Azulim', ['m', 'esponja-magica-azulim'],
-    'Esponja mágica que remove marcas sem produtos químicos.', 4.90, 'Embalagem',
-    [['1 un', 4.90], ['Cx c/ 5', 19.90], ['Cx c/ 10', 34.90]], 'esponja limpeza cozinha');
-  P('limpeza', 'Utensílios & Dispensers', 606, 'Balde Mop 360', 'BraLimpia', ['m', 'balde-mop-360'],
-    'Balde com mop giratório 360°, espremedor integrado.', 129.90, '', null, 'mop balde esfregao');
-  P('limpeza', 'Utensílios & Dispensers', 607, 'Pulverizador Tramontina', 'Tramontina', ['m', 'pulverizador-tramontina'],
-    'Pulverizador manual para produtos de limpeza, jato regulável.', 19.90, 'Volume',
-    [['500 ml', 19.90], ['1 L', 29.90]], 'borrifador spray');
-  P('limpeza', 'Utensílios & Dispensers', 608, 'Luva de Látex Top', 'Sanro', ['m', 'luva-latex-top-sanro'],
-    'Luva de látex forrada, resistente, para limpeza pesada.', 12.90, 'Tamanho',
-    [['P', 12.90], ['M', 12.90], ['G', 12.90]], 'luva limpeza borracha');
-  P('limpeza', 'Utensílios & Dispensers', 609, 'Dispenser Sabonete Espuma', 'BraLimpia', ['m', 'dispenser-sabonete-espuma'],
-    'Dispenser de parede para sabonete em espuma, 800 ml.', 79.90, '', null, 'dispenser saboneteira banheiro');
-  P('limpeza', 'Utensílios & Dispensers', 610, 'Lixeira com Pedal', 'BraLimpia', ['m', 'lixeira-pedal-bralimpia'],
-    'Lixeira com pedal e tampa, fácil de limpar.', 49.90, 'Capacidade',
-    [['5 L', 49.90], ['12 L', 79.90], ['30 L', 129.90]], 'lixeira lixo cesto pedal', 1);
+  /* ---------- Limpeza ---------- */
+  { cod: 601, cat: 'limpeza', grupo: 'Produtos', top: 1, nome: 'Sabão em pó Tuff',
+    foto: '../multclean/img/sabao-po-tuff-cartucho.webp',
+    desc: 'Para roupas brancas e coloridas.',
+    opcoes: { nome: 'Caixa', itens: [['800 g', 14.90], ['1,6 kg', 25.90, 29.80]] },
+    busca: 'detergente lavar roupa omo cartucho' },
+  { cod: 602, cat: 'limpeza', grupo: 'Produtos', top: 1, nome: 'Tira-manchas Tuff 450 g',
+    foto: '../multclean/img/tira-manchas-tuff.webp',
+    desc: 'Pó com oxigênio ativo que tira sujeira difícil sem estragar o tecido.',
+    opcoes: { nome: 'Tipo', itens: [['Multiuso (roupa colorida)', 18.90], ['Branqueador (roupa branca)', 18.90]] },
+    busca: 'mancha roupa vanish alvejante' },
+  { cod: 603, cat: 'limpeza', grupo: 'Produtos', top: 1, nome: 'Espuma limpadora Azulim 300 ml',
+    foto: '../multclean/img/espuma-limpadora-azulim.webp', preco: 21.90, de: 25.90,
+    desc: 'Spray de espuma para sofá, plástico, painel de carro e tecido.',
+    busca: 'aerossol estofado detergente spray' },
+  { cod: 604, cat: 'limpeza', grupo: 'Produtos', nome: 'Esponja mágica Azulim, 2 unidades',
+    foto: '../multclean/img/esponja-magica-azulim.webp', preco: 12.90,
+    desc: 'Limpa parede, rodapé e plástico só com água.',
+    busca: 'melamina risco parede' },
+  { cod: 605, cat: 'limpeza', grupo: 'Produtos', nome: 'Pulverizador Tramontina 1,5 L',
+    foto: '../multclean/img/pulverizador-tramontina.webp', preco: 54.90,
+    desc: 'Aperte a bomba e borrife sem esforço. Bico com regulagem.',
+    busca: 'borrifador spray planta jardim' },
+  { cod: 606, cat: 'limpeza', grupo: 'Produtos', nome: 'Lixeira branca com pedal',
+    foto: '../multclean/img/lixeira-pedal-bralimpia.webp',
+    desc: 'Abre com o pé e fecha bem. Plástico resistente e fácil de lavar.',
+    opcoes: { nome: 'Tamanho', itens: [['15 litros', 139.90], ['30 litros', 174.90], ['60 litros', 209.90]] },
+    busca: 'lixo cesto bralimpia cozinha' },
+  { cod: 607, cat: 'limpeza', grupo: 'Mops e máquinas', top: 1, vitrine: 2, nome: 'Balde com mop giratório 360°',
+    foto: '../multclean/img/balde-mop-360.webp', preco: 119.90,
+    desc: 'O cesto gira e torce o mop sem molhar as mãos. Cabo que aumenta de tamanho.',
+    busca: 'esfregao rodo pano chao bompack' },
+  { cod: 608, cat: 'limpeza', grupo: 'Mops e máquinas', nome: 'Balde com mop e cesto de inox',
+    foto: '../multclean/img/balde-mop-urban-inox.webp', preco: 169.90,
+    desc: 'Cesto de aço inox que dura mais. Para casa e escritório.',
+    busca: 'esfregao rodo pano chao urban giratorio' },
+  { cod: 609, cat: 'limpeza', grupo: 'Mops e máquinas', nome: 'Balde espremedor com rodas 30 L',
+    foto: '../multclean/img/balde-espremedor-doblo.webp', preco: 249.90,
+    desc: 'Separa a água limpa da suja. Rodas reforçadas para empresas e condomínios.',
+    busca: 'doblo bralimpia profissional carrinho' },
+  { cod: 610, cat: 'limpeza', grupo: 'Mops e máquinas', nome: 'Kit limpeza profissional com balde, mop e placa',
+    foto: '../multclean/img/kit-promocional-1-bralimpia.webp', preco: 389.00,
+    desc: 'Balde espremedor com rodas, mop com cabo e placa de piso molhado.',
+    busca: 'bralimpia condominio empresa sinalizacao' },
+  { cod: 611, cat: 'limpeza', grupo: 'Mops e máquinas', nome: 'Enceradeira industrial',
+    foto: '../multclean/img/enceradeira-industrial-cl-plus.webp',
+    desc: 'Lava, encera e dá brilho em pisos de áreas grandes.',
+    opcoes: { nome: 'Modelo e voltagem', itens: [['CL-350 · 110 V', 2890.00], ['CL-350 · 220 V', 2890.00], ['CL-400 · 220 V', 3180.00], ['CL-500 · 220 V', 3480.00]] },
+    busca: 'lavadora piso cera polir maquina' },
+  { cod: 612, cat: 'limpeza', grupo: 'Mops e máquinas', nome: 'Disco verde para enceradeira',
+    foto: '../multclean/img/disco-limpador-bettanin.webp',
+    desc: 'Disco de limpeza pesada. Escolha o tamanho que serve na sua enceradeira.',
+    opcoes: { nome: 'Tamanho', itens: [['350 mm (serve na CL-350)', 32.90], ['410 mm (serve na CL-400)', 38.90], ['510 mm (serve na CL-500)', 44.90]] },
+    busca: 'bettanin superpro limpador piso fibra' },
 
-  window.CAT_DATA = { cats: CATS, items: ITEMS };
-})();
+  /* ---------- Banheiro ---------- */
+  { cod: 701, cat: 'banheiro', grupo: 'Papel e sabonete', top: 1, nome: 'Papel higiênico rolão Start, 8 rolos de 300 m',
+    foto: '../multclean/img/papel-higienico-rolao-start.webp', preco: 89.90,
+    desc: 'Rolo grande para banheiro de empresa. Usa suporte próprio para rolão.',
+    busca: 'fardo branco folha' },
+  { cod: 702, cat: 'banheiro', grupo: 'Papel e sabonete', top: 1, nome: 'Papel toalha Start para as mãos, 2.000 folhas',
+    foto: '../multclean/img/papel-toalha-interfolha-start.webp', preco: 42.90,
+    desc: 'Folhas dobradas que saem uma a uma do suporte.',
+    busca: 'interfolha interfolhado copa cozinha' },
+  { cod: 703, cat: 'banheiro', grupo: 'Papel e sabonete', top: 1, nome: 'Saboneteira de parede para espuma, 1 litro',
+    foto: '../multclean/img/dispenser-sabonete-espuma.webp', preco: 58.90, de: 68.90,
+    desc: 'Aperte e o sabonete já sai em espuma. Fácil de encher de novo.',
+    busca: 'dispenser start sabonete liquido' },
+  { cod: 704, cat: 'banheiro', grupo: 'Suportes', top: 1, nome: 'Suporte para papel higiênico rolão',
+    foto: '../multclean/img/dispenser-papel-higienico-rolao.webp', preco: 49.90,
+    desc: 'De parede, com chave. Serve para rolos de 300 e 500 metros.',
+    busca: 'dispenser start porta papel' },
+  { cod: 705, cat: 'banheiro', grupo: 'Suportes', nome: 'Suporte para papel toalha em folhas',
+    foto: '../multclean/img/dispenser-papel-toalha-interfolhado.webp', preco: 46.90,
+    desc: 'De parede. Solta uma folha por vez e evita desperdício.',
+    busca: 'dispenser start interfolha interfolhado porta' },
+  { cod: 706, cat: 'banheiro', grupo: 'Suportes', nome: 'Suporte para papel toalha em rolo',
+    foto: '../multclean/img/dispenser-papel-toalha-bobina.webp', preco: 129.90,
+    desc: 'De parede, com corte automático. Para lugares de muito movimento.',
+    busca: 'dispenser start bobina automatico' },
+
+  /* ---------- Proteção ---------- */
+  { cod: 801, cat: 'protecao', grupo: 'Mãos e cabeça', top: 1, nome: 'Luva descartável Descarpack, 100 unidades',
+    foto: '../multclean/img/luva-procedimento-descarpack.webp',
+    desc: 'Luva fina de látex para cozinha, salão, clínica e limpeza.',
+    opcoes: { nome: 'Tamanho', itens: [['P', 38.90, 44.90], ['M', 38.90, 44.90], ['G', 38.90, 44.90]] },
+    busca: 'procedimento latex caixa cirurgica' },
+  { cod: 802, cat: 'protecao', grupo: 'Mãos e cabeça', top: 1, nome: 'Luva de limpeza Sanro Top',
+    foto: '../multclean/img/luva-latex-top-sanro.webp',
+    desc: 'Luva de látex forrada por dentro, para lavar louça e fazer faxina. Preço do par.',
+    opcoes: { nome: 'Tamanho e cor', itens: [['P · Amarela', 11.90], ['P · Verde', 11.90], ['M · Amarela', 11.90], ['M · Verde', 11.90], ['G · Amarela', 11.90], ['G · Verde', 11.90]] },
+    busca: 'latex borracha faxina louca' },
+  { cod: 803, cat: 'protecao', grupo: 'Mãos e cabeça', nome: 'Touca descartável branca, 100 unidades',
+    foto: '../multclean/img/touca-descartavel-descarpack.webp', preco: 17.90,
+    desc: 'Touca com elástico para cozinha, salão e clínica.',
+    busca: 'descarpack cabelo sanfonada' },
+  { cod: 804, cat: 'protecao', grupo: 'Rosto', top: 1, vitrine: 4, nome: 'Máscara tripla com elástico, 50 unidades',
+    foto: '../multclean/img/mascara-tripla-belamask.webp', preco: 19.90,
+    desc: 'Descartável, com três camadas e clipe no nariz.',
+    busca: 'belamask cirurgica rosto caixa' },
+  { cod: 805, cat: 'protecao', grupo: 'Rosto', top: 1, nome: 'Óculos de proteção 3M transparente',
+    foto: '../multclean/img/oculos-virtua-3m.webp', preco: 16.90,
+    desc: 'Leve, protege contra respingos e batidas.',
+    busca: 'virtua seguranca obra' },
+  { cod: 806, cat: 'protecao', grupo: 'Rosto', nome: 'Máscara dobrável 3M PFF2',
+    foto: '../multclean/img/respirador-dobravel-3m.webp', preco: 8.90,
+    desc: 'Protege contra poeira e partículas no ar. Preço de uma unidade.',
+    busca: 'respirador n95 po pintura obra' },
+
+  /* ---------- Piscina ---------- */
+  { cod: 901, cat: 'piscina', grupo: 'Cloro', top: 1, nome: 'Cloro granulado Aquapool 3 em 1',
+    foto: '../multclean/img/cloro-triaction-aquapool.webp',
+    desc: 'Limpa, previne algas e ajuda a deixar a água transparente.',
+    opcoes: { nome: 'Embalagem', itens: [['1 kg', 69.90], ['3,5 kg', 184.90], ['10 kg', 339.90, 359.90]] },
+    busca: 'triaction balde tratamento' },
+  { cod: 902, cat: 'piscina', grupo: 'Cloro', top: 1, nome: 'Cloro Genco Pool-Trat 10 kg',
+    foto: '../multclean/img/cloro-pool-trat-genco.webp', preco: 289.00,
+    desc: 'Balde de cloro granulado para manter a piscina limpa toda semana.',
+    busca: 'balde tratamento' },
+  { cod: 903, cat: 'piscina', grupo: 'Cloro', nome: 'Boia para cloro em pastilha Genco',
+    foto: '../multclean/img/clorador-flutuante-genco.webp', preco: 44.90,
+    desc: 'Flutua na piscina e solta o cloro aos poucos. Com regulagem.',
+    busca: 'clorador flutuante tablete dosador' },
+  { cod: 904, cat: 'piscina', grupo: 'Cuidar da água', top: 1, nome: 'Algicida Aquapool 1 litro',
+    foto: '../multclean/img/algicida-choque-aquapool.webp', preco: 34.90,
+    desc: 'Acaba com a água verde e evita que as algas voltem.',
+    busca: 'alga verde choque' },
+  { cod: 905, cat: 'piscina', grupo: 'Cuidar da água', top: 1, nome: 'Clarificante Aquapool 1 litro',
+    foto: '../multclean/img/clarificante-aquapool.webp', preco: 29.90,
+    desc: 'Junta a sujeira no fundo e deixa a água turva transparente de novo.',
+    busca: 'decantador floculante turva' },
+  { cod: 906, cat: 'piscina', grupo: 'Cuidar da água', nome: 'Kit para testar cloro e pH da água',
+    foto: '../multclean/img/estojo-testes-aquapool.webp', preco: 36.90,
+    desc: 'Pingue o reagente e compare a cor para saber se a água está boa.',
+    busca: 'estojo teste aquapool ph medir' }
+];

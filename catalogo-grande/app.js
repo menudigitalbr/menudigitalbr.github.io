@@ -1,1170 +1,808 @@
+/* Loja com muito produto: busca primeiro, lista pronta e pedido pelo WhatsApp.
+   Dados e regras ficam em data.js. Funções comuns (busca, janelas, agenda, Pix) ficam em ../catalogo-comum/base.js. */
 (function () {
   'use strict';
 
-  const DB = window.CATALOGO_GRANDE;
-  const PAGE_SIZE = 24;
-  const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const { loja: LOJA, categorias: CATEGORIAS, marcas: MARCAS, produtos: PRODUTOS, destaques: DESTAQUES, kits: KITS } = window.CATALOGO_GRANDE;
+  const NOME = MD.nomeLoja(LOJA.nome);
+  const POR_ID = new Map(PRODUTOS.map(p => [p.id, p]));
+  const POR_CODIGO = new Map(PRODUTOS.map(p => [p.codigo, p]));
 
-  const BY_CODE = new Map();
-  const BY_ID = new Map();
-  DB.products.forEach(p => {
-    BY_CODE.set(p.codigo, p);
-    BY_ID.set(p.id, p);
-  });
+  const $ = id => document.getElementById(id);
+  const $$ = (seletor, base) => [...(base || document).querySelectorAll(seletor)];
+  const brl = MD.brl;
+  const brlCurto = n => brl(n).replace(',00', '').replace(' ', '\u00a0'); // "R$ 300" sem quebrar a linha
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const contar = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+  const icone = (nome, t) => `<svg class="ico" width="${t}" height="${t}" aria-hidden="true"><use href="#i-${nome}"/></svg>`;
+  const marcado = nome => document.querySelector(`input[name="${nome}"]:checked`).value;
 
-  // Normalização tolerante (remove acentos, hífens e pontuação p/ busca rápida)
-  function norm(str) {
-    return String(str || '')
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]+/g, ' ')
-      .trim();
-  }
-  function normCompact(str) {
-    return norm(str).replace(/\s+/g, '');
-  }
-  function fmtBRL(n) {
-    return BRL.format(Number(n) || 0);
-  }
-  function escHtml(s) {
-    return String(s || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  const estado = { texto: '', cat: 'todos', sub: '', marca: '', ordem: 'padrao', ver: 'grade' };
+  let lista = []; // produtos do filtro atual, já na ordem
+  let mostrados = 0;
 
-  // Personalização segura via ?loja=nome-da-loja (máx 40 chars, apenas textContent)
-  function resolveStoreName() {
+  /* ==================== 1. Pedido (carrinho) ==================== */
+  const chaveDe = (id, op) => op ? `${id}__${op}` : id;
+  const opcaoDe = (p, id) => p.opcoes ? p.opcoes.find(o => o.id === id) || null : null;
+  const limitar = n => Math.max(0, Math.min(999, Math.floor(Number(n)) || 0));
+  let pedido = lerPedido(); // Map: chave -> { id, op, qtd }
+  let cupom = false;
+
+  function lerPedido() { // só entra o que ainda existe no cadastro; o preço sempre vem do cadastro
+    const m = new Map();
     try {
-      const params = new URLSearchParams(window.location.search);
-      const raw = (params.get('loja') || '').trim();
-      if (!raw) return DB.storeDefault;
-      const cleaned = raw
-        .replace(/[-_]+/g, ' ')
-        .replace(/[^\p{L}\p{N}\s.&]/gu, '')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .slice(0, 40);
-      if (!cleaned) return DB.storeDefault;
-      // Capitaliza apenas se veio todo minúsculo (ex.: slug)
-      if (cleaned === cleaned.toLowerCase()) {
-        return cleaned.replace(/\b\p{L}/gu, c => c.toUpperCase());
-      }
-      return cleaned;
-    } catch (_) {
-      return DB.storeDefault;
-    }
-  }
-
-  const STORE_NAME = resolveStoreName();
-
-  // Pré-indexa termos de busca
-  const SEARCH_INDEX = new Map();
-  DB.products.forEach(p => {
-    const raw = [p.codigo, 'cod ' + p.codigo, p.ean, p.nome, p.marca, p.categoriaNome, p.subcategoria, p.unidade, p.tags].join(' ');
-    SEARCH_INDEX.set(p.id, { flat: norm(raw), compact: normCompact(raw) });
-  });
-
-  // Estado da aplicação
-  const state = {
-    query: '',
-    quick: 'tudo', // tudo | promo | vendidos
-    cat: 'all',
-    sub: '',
-    brand: '',
-    sort: 'relevancia',
-    view: 'grid', // grid | list
-    limit: PAGE_SIZE,
-    cart: loadCart(), // { [cartKey]: { id, varId, varLabel, qty, unitPrice } }
-    couponApplied: null,
-    boletoDays: null,
-    modalProdId: null,
-    modalVarId: null,
-    modalQty: 1,
-    bulkParsed: []
-  };
-
-  function loadCart() {
-    try {
-      const raw = localStorage.getItem(DB.storageKey);
-      if (!raw) return {};
-      const parsed = JSON.parse(raw);
-      if (!parsed || typeof parsed !== 'object') return {};
-      const safe = {};
-      Object.entries(parsed).forEach(([k, v]) => {
-        if (v && BY_ID.has(v.id) && Number(v.qty) > 0) {
-          const p = BY_ID.get(v.id);
-          const opt = v.varId && p.opcoes ? p.opcoes.find(o => o.id === v.varId) : null;
-          safe[k] = {
-            id: p.id,
-            varId: opt ? opt.id : null,
-            varLabel: opt ? opt.label : '',
-            qty: Math.max(1, Math.min(999, Math.floor(Number(v.qty)))),
-            unitPrice: opt ? opt.price : p.preco
-          };
-        }
+      Object.values(JSON.parse(localStorage.getItem(LOJA.chaveCarrinho)) || {}).forEach(it => {
+        const p = it && POR_ID.get(it.id), qtd = limitar(it && it.qty);
+        if (!p || !qtd || p.consulta) return;
+        const op = opcaoDe(p, it.varId);
+        if (p.opcoes && !op) return;
+        m.set(chaveDe(p.id, op && op.id), { id: p.id, op: op ? op.id : null, qtd });
       });
-      return safe;
-    } catch (_) {
-      return {};
-    }
+    } catch (e) {}
+    return m;
+  }
+  function salvarPedido() {
+    const o = {};
+    pedido.forEach((it, k) => { o[k] = { id: it.id, varId: it.op, qty: it.qtd }; });
+    try { localStorage.setItem(LOJA.chaveCarrinho, JSON.stringify(o)); } catch (e) {}
+  }
+  const precoDe = it => { const p = POR_ID.get(it.id), o = opcaoDe(p, it.op); return o ? o.preco : p.preco; };
+  const noPedido = id => { let n = 0; pedido.forEach(it => { if (it.id === id) n += it.qtd; }); return n; };
+
+  function definirQtd(id, op, qtd) {
+    const k = chaveDe(id, op), n = limitar(qtd);
+    if (n) { if (pedido.has(k)) pedido.get(k).qtd = n; else pedido.set(k, { id, op: op || null, qtd: n }); }
+    else pedido.delete(k);
+    mudouPedido(id);
+  }
+  function somar(id, op, qtd) {
+    const it = pedido.get(chaveDe(id, op));
+    definirQtd(id, op, (it ? it.qtd : 0) + qtd);
+  }
+  function trocarPedido(novo) { // usado por Desfazer, Esvaziar e Começar novo pedido
+    const ids = new Set([...pedido.values(), ...novo.values()].map(it => it.id));
+    pedido = novo;
+    salvarPedido(); ids.forEach(atualizarCartao); atualizarBarra(); atualizarPedido();
+  }
+  function mudouPedido(id) { salvarPedido(); atualizarCartao(id); atualizarBarra(); if (!$('gaveta').hidden) atualizarPedido(); }
+
+  function contas() {
+    let itens = 0, subtotal = 0;
+    pedido.forEach(it => { itens += it.qtd; subtotal += it.qtd * precoDe(it); });
+    subtotal = MD.cent(subtotal);
+    const desconto = cupom && subtotal >= LOJA.cupom.minimo ? MD.cent(subtotal * LOJA.cupom.porcento / 100) : 0;
+    const produtos = MD.cent(subtotal - desconto);
+    const entrega = marcado('receber') === 'entrega';
+    const bairro = entrega && $('bairro').value !== '' ? LOJA.bairros[$('bairro').value] : null;
+    const gratis = subtotal >= LOJA.freteGratis;
+    const frete = !entrega || gratis || !bairro ? 0 : bairro.taxa;
+    return { itens, subtotal, desconto, produtos, entrega, bairro, gratis, frete, total: MD.cent(produtos + frete) };
   }
 
-  function saveCart() {
-    try {
-      localStorage.setItem(DB.storageKey, JSON.stringify(state.cart));
-    } catch (_) {}
+  /* ==================== 2. Pedaços de tela reaproveitados ==================== */
+  // "− 1 +": alvo diz a quem pertence (pedido:chave, janela: ou linha:número). O número também pode ser digitado.
+  function passoHtml(alvo, qtd, nome) {
+    return `<div class="qtd" data-qtd="${esc(alvo)}">
+      <button type="button" data-passo="-1" aria-label="Diminuir ${esc(nome)}">−</button>
+      <input type="text" inputmode="numeric" maxlength="3" value="${qtd}" aria-label="Quantidade de ${esc(nome)}" autocomplete="off">
+      <button type="button" data-passo="1" aria-label="Aumentar ${esc(nome)}">+</button></div>`;
+  }
+  function precoHtml(p) {
+    if (p.consulta) return '<span class="preco preco-consulta">Preço pelo WhatsApp</span>';
+    const varia = p.opcoes && p.opcoes.some(o => o.preco !== p.preco);
+    return (p.precoDe ? `<s class="preco-antigo">${brl(p.precoDe)}</s>` : '') + (varia ? '<small>a partir de</small> ' : '') + `<span class="preco">${brl(p.preco)}</span>`;
+  }
+  const zapPreco = p => MD.zap(`Olá, ${NOME}! Quero saber o preço de: ${p.nome} (Cód. ${p.codigo}).`);
+  const textoOpcao = p => noPedido(p.id) ? `${noPedido(p.id)} no pedido` : 'Escolher opção';
+  function acaoHtml(p) { // botão do produto: Adicionar, Escolher opção ou Consultar preço
+    if (p.consulta) return `<a class="btn btn-zap-claro" href="${esc(zapPreco(p))}" target="_blank" rel="noopener">Consultar preço</a>`;
+    const n = noPedido(p.id);
+    if (p.opcoes) return `<button type="button" class="btn btn-contorno" data-abrir="${p.id}" aria-label="${textoOpcao(p)}: ${esc(p.nome)}">${textoOpcao(p)}</button>`;
+    return n ? passoHtml('pedido:' + p.id, n, p.nome) : `<button type="button" class="btn btn-azul" data-adicionar="${p.id}" aria-label="Adicionar ${esc(p.nome)}">+ Adicionar</button>`;
+  }
+  const fotoHtml = (p, lado, logo) => `<img src="${MD.mini(p.img)}" alt="${esc(p.nome)}" width="${lado}" height="${lado}" decoding="async"${logo ? '' : ' loading="lazy"'}>`;
+
+  function cartaoHtml(p, i) {
+    // Um selo por foto, o mais importante primeiro
+    const selo = p.precoDe ? `<span class="selo selo-promo">-${Math.round((1 - p.preco / p.precoDe) * 100)}%</span>`
+      : p.ultimas ? '<span class="selo selo-fim">Últimas unidades</span>'
+      : p.maisPedido ? '<span class="selo selo-top">Mais pedido</span>' : '';
+    return `<article class="cartao${noPedido(p.id) ? ' no-pedido' : ''}" data-cartao="${p.id}">
+      <div class="cartao-foto" data-abrir="${p.id}">${fotoHtml(p, 400, i < 4)}${selo}</div>
+      <p class="cartao-cod">Cód. ${p.codigo} · ${esc(p.marca)}</p>
+      <h3 class="cartao-nome"><button type="button" data-abrir="${p.id}">${esc(p.nome)}</button></h3>
+      <p class="cartao-emb">${esc(p.embalagem)}</p>
+      <p class="cartao-preco">${precoHtml(p)}</p>
+      <div class="cartao-acao" data-acao="${p.id}">${acaoHtml(p)}</div>
+    </article>`;
   }
 
-  function cartKey(id, varId) {
-    return varId ? id + '__' + varId : id;
-  }
-
-  function getProdQtyInCart(prodId) {
-    let total = 0;
-    Object.values(state.cart).forEach(it => {
-      if (it.id === prodId) total += it.qty;
+  // Atualiza só o produto tocado, sem recriar a lista
+  function atualizarCartao(id) {
+    const p = POR_ID.get(id), n = noPedido(id);
+    $$(`[data-acao="${id}"]`).forEach(caixa => {
+      const campo = caixa.querySelector('.qtd input');
+      if (campo && n) { campo.value = n; return; }
+      if (p.opcoes) { const b = caixa.firstElementChild; b.textContent = textoOpcao(p); b.setAttribute('aria-label', `${b.textContent}: ${p.nome}`); return; }
+      const tinhaFoco = caixa.contains(document.activeElement);
+      caixa.innerHTML = acaoHtml(p);
+      if (tinhaFoco) (caixa.querySelector('[data-passo="1"]') || caixa.firstElementChild).focus({ preventScroll: true });
     });
-    return total;
+    $$(`[data-cartao="${id}"]`).forEach(c => c.classList.toggle('no-pedido', n > 0));
   }
 
-  function getCartTotals() {
-    let count = 0;
-    let subtotal = 0;
-    Object.values(state.cart).forEach(it => {
-      count += it.qty;
-      subtotal += it.qty * it.unitPrice;
-    });
-    subtotal = Math.round(subtotal * 100) / 100;
-
-    let discount = 0;
-    if (state.couponApplied === DB.coupon.code && subtotal >= DB.coupon.min) {
-      discount = Math.round(subtotal * (DB.coupon.pct / 100) * 100) / 100;
-    }
-    const netProducts = Math.max(0, Math.round((subtotal - discount) * 100) / 100);
-
-    const deliveryTypeEl = document.querySelector('input[name="entregaTipo"]:checked');
-    const isDelivery = deliveryTypeEl && deliveryTypeEl.value === 'entrega';
-    const bairroIdx = Number($('bairroSelect')?.value || 0);
-    const bairro = DB.bairros[bairroIdx] || DB.bairros[0];
-    const freeShip = subtotal >= DB.freeShipMin;
-    const shipFee = isDelivery ? (freeShip ? 0 : bairro.taxa) : 0;
-    const grand = Math.round((netProducts + shipFee) * 100) / 100;
-
-    return { count, subtotal, discount, netProducts, isDelivery, bairro, freeShip, shipFee, grand };
+  /* ==================== 3. Busca, categorias e lista de produtos ==================== */
+  // "Preta" também é achada por "preto" e vice-versa
+  const outroGenero = s => s.replace(/a\b/g, 'o') + ' ' + s.replace(/o\b/g, 'a');
+  const separar = s => s.replace(/(\d)(kg|g|ml|l|gb|mm|cm|m)\b/gi, '$1 $2'); // "10kg" = "10 kg"
+  const buscarBase = MD.criarBusca(PRODUTOS, p => ({
+    codigo: p.codigo + ' ' + p.barras,
+    nome: separar(p.nome),
+    extra: [p.busca, p.marca, p.categoriaNome, p.sub, p.embalagem].concat((p.opcoes || []).map(o => p.tipoOpcao === 'Cor' ? o.texto + ' ' + outroGenero(o.texto) : o.texto)).join(' ')
+  }));
+  function buscar(texto) {
+    const palavras = MD.norm(texto).split(' '), r = buscarBase(separar(texto)), apelido = POR_CODIGO.get(LOJA.apelidos[palavras.join(' ').replace(/s\b/g, '')]);
+    if (apelido) return { itens: [apelido].concat(r.itens.filter(p => p !== apelido)), parecido: false, certo: true };
+    if (r.certo) return r;
+    // Marca que a loja não tem: "bic azul" procura "caneta azul" e "caneta bic" procura "caneta". Sempre como parecido.
+    const i = palavras.findIndex(w => Object.hasOwn(LOJA.lembra, w));
+    if (i < 0) return r;
+    const outra = buscar(palavras.map((w, j) => j !== i ? w : i ? '' : LOJA.lembra[w]).join(' '));
+    return outra.itens.length && (!i || outra.certo) ? { itens: outra.itens, parecido: true, certo: false } : r;
   }
 
-  function $(id) {
-    return document.getElementById(id);
-  }
-
-  let toastTimer = null;
-  function showToast(msg) {
-    const el = $('toast');
-    el.textContent = msg;
-    el.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
-  }
-
-  // fitLogo(): garante que o nome da loja NUNCA estoure no mobile (360px+)
-  function fitLogo() {
-    const brand = $('brandLink');
-    const nameEl = $('storeName');
-    const tagEl = $('storeTag');
-    if (!brand || !nameEl) return;
-    const maxW = Math.max(110, brand.clientWidth - 46);
-    let size = window.innerWidth >= 640 ? 19 : 17;
-    nameEl.style.fontSize = size + 'px';
-    while (size > 11.5 && nameEl.scrollWidth > maxW) {
-      size -= 0.5;
-      nameEl.style.fontSize = size + 'px';
-    }
-    if (tagEl) {
-      tagEl.style.maxWidth = maxW + 'px';
-    }
-  }
-
-  // Próximos 5 dias úteis (pula sábado e domingo)
-  function populateBusinessDays() {
-    const sel = $('agendaDiaSelect');
-    const days = [];
-    const cur = new Date();
-    cur.setHours(12, 0, 0, 0);
-    while (days.length < 5) {
-      cur.setDate(cur.getDate() + 1);
-      const wd = cur.getDay();
-      if (wd === 0 || wd === 6) continue;
-      const label = cur.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' });
-      const formatted = label.charAt(0).toUpperCase() + label.slice(1).replace('.', '');
-      days.push(formatted + (days.length === 0 ? ' (Próx. dia útil)' : ''));
-    }
-    sel.innerHTML = days.map(d => `<option value="${escHtml(d)}">${escHtml(d)}</option>`).join('');
-  }
-
-  function buildWaLink(text) {
-    return `https://wa.me/${DB.whatsapp}?text=${encodeURIComponent(text)}`;
-  }
-
-  // Filtros e ordenação
-  function getFilteredProducts(ignoreCat) {
-    const qFlat = norm(state.query);
-    const qComp = normCompact(state.query);
-    const tokens = qFlat ? qFlat.split(' ') : [];
-
-    const list = DB.products.filter(p => {
-      if (state.quick === 'promo' && !p.promocao) return false;
-      if (state.quick === 'vendidos' && !p.maisVendido) return false;
-      if (!ignoreCat && state.cat !== 'all' && p.categoria !== state.cat) return false;
-      if (!ignoreCat && state.sub && p.subcategoria !== state.sub) return false;
-      if (state.brand && p.marca !== state.brand) return false;
-      if (tokens.length) {
-        const idx = SEARCH_INDEX.get(p.id);
-        const matchesAll = tokens.every(t => idx.flat.includes(t) || idx.compact.includes(t));
-        const matchesComp = qComp.length >= 3 && idx.compact.includes(qComp);
-        if (!matchesAll && !matchesComp) return false;
+  // Ordem padrão: mais pedidos, promoções e depois o resto, alternando as categorias
+  const PESO = new Map(PRODUTOS.map((p, i) => [p.id, (p.consulta ? 3 : p.maisPedido ? 0 : p.precoDe ? 1 : 2) * 1e4 + (i % 30) * 100 + Math.floor(i / 30)]));
+  // Espalha as fotos: a mesma foto não fica ao lado, nem logo abaixo, nem muito perto
+  const colunas = () => estado.ver === 'compacto' ? 1 : window.innerWidth >= 1000 ? 4 : window.innerWidth >= 680 ? 3 : 2; // igual ao styles.css
+  function intercalar(itens) {
+    const n = colunas(), fila = itens.slice(), saida = [], resta = {};
+    const custo = (foto, i, onde) => { // quanto incomoda ter esta foto na posição i
+      let c = 0;
+      for (let d = -8; d <= 8; d++) {
+        const v = d && onde[i + d]; if (!v || v.foto !== foto) continue;
+        const l = Math.abs(d);
+        c += l === n || (l === 1 && Math.floor(i / n) === Math.floor((i + d) / n)) ? 100 : l === 1 ? 20 : l === n - 1 || l === n + 1 ? 8 : 4 - l / 3;
       }
-      return true;
-    });
-
-    if (state.sort === 'menor') {
-      list.sort((a, b) => (a.estoque === 'consulta' ? 1e9 : a.preco) - (b.estoque === 'consulta' ? 1e9 : b.preco));
-    } else if (state.sort === 'maior') {
-      list.sort((a, b) => (b.estoque === 'consulta' ? -1 : b.preco) - (a.estoque === 'consulta' ? -1 : a.preco));
-    } else if (state.sort === 'az') {
-      list.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-    } else {
-      // Relevância: mais vendidos, promoções e disponíveis primeiro
-      list.sort((a, b) => {
-        const sa = (a.maisVendido ? 3 : 0) + (a.promocao ? 2 : 0) + (a.estoque === 'consulta' ? -2 : 0);
-        const sb = (b.maisVendido ? 3 : 0) + (b.promocao ? 2 : 0) + (b.estoque === 'consulta' ? -2 : 0);
-        return sb - sa || Number(a.codigo) - Number(b.codigo);
-      });
-    }
-    return list;
-  }
-
-  // Render destaques horizontais
-  function renderHighlights() {
-    const rail = $('highlightsRail');
-    const items = DB.highlightCodes.map(c => BY_CODE.get(c)).filter(Boolean);
-    rail.innerHTML = items.map(p => {
-      const qty = getProdQtyInCart(p.id);
-      const actLabel = p.opcoes ? (qty ? `Opções (${qty})` : 'Opções') : (qty ? `${qty} no ped.` : '+ Pedir');
-      const tag = p.promocao ? 'Promoção' : 'Mais vendido';
-      return `
-        <article class="hl-card" data-hl-open="${p.id}">
-          <div class="hl-img"><img src="${p.img}" alt="${escHtml(p.nome)}" loading="eager" decoding="async"></div>
-          <div class="hl-info">
-            <span class="hl-tag">${tag}</span>
-            <div class="hl-name">${escHtml(p.nome)}</div>
-            <div class="hl-foot">
-              <span class="hl-price">${fmtBRL(p.preco)}</span>
-              <button type="button" class="hl-add" data-hl-add="${p.id}">${actLabel}</button>
-            </div>
-          </div>
-        </article>`;
-    }).join('');
-  }
-
-  // Render categorias com contadores dinâmicos
-  function renderCategories() {
-    const strip = $('catStrip');
-    const base = getFilteredProducts(true);
-    const counts = { all: base.length };
-    DB.categories.forEach(c => { counts[c.id] = 0; });
-    base.forEach(p => { counts[p.categoria] = (counts[p.categoria] || 0) + 1; });
-
-    const pills = [{ id: 'all', label: 'Todas', count: counts.all }].concat(
-      DB.categories.map(c => ({ id: c.id, label: c.curto, count: counts[c.id] }))
-    );
-
-    strip.innerHTML = pills.map(it => `
-      <button type="button" class="cat-pill ${state.cat === it.id ? 'active' : ''}" data-cat="${it.id}" role="tab" aria-selected="${state.cat === it.id}">
-        <span>${escHtml(it.label)}</span>
-        <span class="cnt">${it.count}</span>
-      </button>`).join('');
-
-    const subStrip = $('subcatStrip');
-    if (state.cat === 'all') {
-      subStrip.hidden = true;
-      subStrip.innerHTML = '';
-    } else {
-      const catObj = DB.categories.find(c => c.id === state.cat);
-      if (!catObj) { subStrip.hidden = true; return; }
-      subStrip.hidden = false;
-      subStrip.innerHTML = `
-        <button type="button" class="subcat-pill ${!state.sub ? 'active' : ''}" data-sub="">Tudo em ${escHtml(catObj.curto)}</button>
-        ${catObj.subs.map(s => `
-          <button type="button" class="subcat-pill ${state.sub === s ? 'active' : ''}" data-sub="${escHtml(s)}">${escHtml(s)}</button>
-        `).join('')}`;
-    }
-  }
-
-  function renderActiveChips() {
-    const box = $('activeChips');
-    const chips = [];
-    if (state.query) chips.push({ key: 'query', label: `Busca: "${state.query}"` });
-    if (state.quick !== 'tudo') chips.push({ key: 'quick', label: state.quick === 'promo' ? 'Promoções' : 'Mais vendidos' });
-    if (state.cat !== 'all') {
-      const c = DB.categories.find(x => x.id === state.cat);
-      if (c) chips.push({ key: 'cat', label: c.nome });
-    }
-    if (state.sub) chips.push({ key: 'sub', label: state.sub });
-    if (state.brand) chips.push({ key: 'brand', label: `Marca: ${state.brand}` });
-
-    if (!chips.length) {
-      box.hidden = true;
-      box.innerHTML = '';
-      return;
-    }
-    box.hidden = false;
-    box.innerHTML = chips.map(ch => `
-      <span class="a-chip">${escHtml(ch.label)} <button type="button" data-clear-chip="${ch.key}" aria-label="Remover filtro">×</button></span>
-    `).join('') + `<button type="button" class="a-chip clear-all" data-clear-chip="all">Limpar filtros</button>`;
-  }
-
-  function cardBadgesHtml(p) {
-    const b = [];
-    if (p.promocao && p.precoDe) {
-      const pct = Math.round((1 - p.preco / p.precoDe) * 100);
-      b.push(`<span class="badge badge-promo">-${pct}%</span>`);
-    }
-    if (p.maisVendido) b.push('<span class="badge badge-best">Top</span>');
-    if (p.estoque === 'ultimas') b.push('<span class="badge badge-low">Últimas un.</span>');
-    if (p.estoque === 'consulta') b.push('<span class="badge badge-consult">Sob consulta</span>');
-    return b.join('');
-  }
-
-  function cardActionHtml(p) {
-    if (p.estoque === 'consulta') {
-      const url = buildWaLink(`Olá, ${STORE_NAME}! Gostaria de consultar disponibilidade e valor para: Cód. ${p.codigo} - ${p.nome} (${p.unidade}).`);
-      return `<a class="btn-add btn-consult" href="${url}" target="_blank" rel="noopener">Consultar</a>`;
-    }
-    if (p.opcoes) {
-      const qty = getProdQtyInCart(p.id);
-      return `<button type="button" class="btn-add btn-var" data-open-var="${p.id}">${qty ? `Opções (${qty} no ped.)` : 'Escolher opção'}</button>`;
-    }
-    const key = cartKey(p.id, null);
-    const qty = state.cart[key]?.qty || 0;
-    if (qty > 0) {
-      return `
-        <div class="qty-inline" aria-label="Quantidade de ${escHtml(p.nome)}">
-          <button type="button" data-dec="${key}" aria-label="Diminuir quantidade">−</button>
-          <span>${qty}</span>
-          <button type="button" data-inc="${key}" aria-label="Aumentar quantidade">+</button>
-        </div>`;
-    }
-    return `<button type="button" class="btn-add" data-add="${p.id}">+ Adicionar</button>`;
-  }
-
-  function renderProducts() {
-    const all = getFilteredProducts(false);
-    const shown = all.slice(0, state.limit);
-    const wrap = $('productsWrap');
-    const empty = $('emptyState');
-    const loadWrap = $('loadMoreWrap');
-
-    wrap.className = 'products-wrap ' + (state.view === 'list' ? 'view-list' : 'view-grid');
-    $('resultMeta').textContent = `${all.length} ${all.length === 1 ? 'item' : 'itens'}`;
-
-    if (!all.length) {
-      wrap.innerHTML = '';
-      empty.hidden = false;
-      loadWrap.hidden = true;
-      $('emptyWaBtn').href = buildWaLink(`Olá, ${STORE_NAME}! Procurei "${state.query}" no catálogo e não encontrei. Pode cotar para mim?`);
-      return;
-    }
-
-    empty.hidden = true;
-    wrap.innerHTML = shown.map(p => {
-      const inCart = getProdQtyInCart(p.id) > 0;
-      const badges = cardBadgesHtml(p);
-      return `
-        <article class="p-card ${inCart ? 'in-cart' : ''}" data-card="${p.id}">
-          <div class="p-media">
-            <div class="p-badges">${badges}</div>
-            <img src="${p.img}" alt="${escHtml(p.nome)}" loading="lazy" decoding="async">
-            <span class="badge-pack">${escHtml(p.unidade)}</span>
-          </div>
-          <div class="p-body">
-            <div class="p-meta-line">
-              <span class="p-code">Cód. ${p.codigo}</span>
-              <span class="p-brand">${escHtml(p.marca)}</span>
-            </div>
-            <h3 class="p-name">${escHtml(p.nome)}</h3>
-            <div class="p-sub">${escHtml(p.subcategoria)} · EAN ${p.ean.slice(-6)}</div>
-            <div class="list-tags-inline">${badges}</div>
-            <div class="p-price-row">
-              ${p.precoDe ? `<span class="p-price-old">${fmtBRL(p.precoDe)}</span>` : ''}
-              ${p.estoque === 'consulta'
-                ? '<span class="p-price consult">Sob consulta</span>'
-                : `<span class="p-price">${fmtBRL(p.preco)}</span><span class="p-unit">/ ${escHtml(p.unidade)}</span>`}
-            </div>
-            <div class="p-actions" data-action-slot="${p.id}">${cardActionHtml(p)}</div>
-          </div>
-        </article>`;
-    }).join('');
-
-    if (all.length > shown.length) {
-      const rem = all.length - shown.length;
-      const nextStep = Math.min(PAGE_SIZE, rem);
-      loadWrap.hidden = false;
-      $('loadMoreInfo').textContent = `Mostrando ${shown.length} de ${all.length} itens`;
-      $('loadMoreBtn').textContent = `Carregar mais ${nextStep} ${nextStep === 1 ? 'item' : 'itens'}`;
-    } else {
-      loadWrap.hidden = true;
-    }
-  }
-
-  function refreshAll() {
-    renderHighlights();
-    renderCategories();
-    renderActiveChips();
-    renderProducts();
-    updateCartIndicators();
-  }
-
-  function updateCardActionInPlace(prodId) {
-    const p = BY_ID.get(prodId);
-    if (!p) return;
-    document.querySelectorAll(`[data-action-slot="${prodId}"]`).forEach(slot => {
-      slot.innerHTML = cardActionHtml(p);
-    });
-    document.querySelectorAll(`[data-card="${prodId}"]`).forEach(card => {
-      card.classList.toggle('in-cart', getProdQtyInCart(prodId) > 0);
-    });
-    renderHighlights();
-    updateCartIndicators();
-  }
-
-  function updateCartIndicators() {
-    const t = getCartTotals();
-    $('headerCartCount').textContent = String(t.count);
-
-    const bar = $('floatingCart');
-    if (t.count > 0) {
-      bar.hidden = false;
-      $('fcSummary').textContent = `${t.count} ${t.count === 1 ? 'item' : 'itens'} · ${fmtBRL(t.netProducts)}`;
-      const rem = Math.max(0, DB.freeShipMin - t.subtotal);
-      $('fcShipHint').textContent = rem === 0
-        ? 'Frete grátis liberado na entrega!'
-        : `Faltam ${fmtBRL(rem)} p/ frete grátis`;
-    } else {
-      bar.hidden = true;
-    }
-  }
-
-  // Manipulação do carrinho
-  function addToCart(prodId, varId, qtyToAdd) {
-    const p = BY_ID.get(prodId);
-    if (!p || p.estoque === 'consulta') return;
-    const opt = varId && p.opcoes ? p.opcoes.find(o => o.id === varId) : null;
-    const key = cartKey(p.id, opt ? opt.id : null);
-    const addQty = Math.max(1, Math.floor(Number(qtyToAdd) || 1));
-
-    if (state.cart[key]) {
-      state.cart[key].qty = Math.min(999, state.cart[key].qty + addQty);
-    } else {
-      state.cart[key] = {
-        id: p.id,
-        varId: opt ? opt.id : null,
-        varLabel: opt ? opt.label : '',
-        qty: addQty,
-        unitPrice: opt ? opt.price : p.preco
-      };
-    }
-    saveCart();
-    updateCardActionInPlace(prodId);
-    if (!$('cartDrawer').hidden) renderDrawer();
-  }
-
-  function changeCartQty(key, delta) {
-    const it = state.cart[key];
-    if (!it) return;
-    const prodId = it.id;
-    it.qty += delta;
-    if (it.qty <= 0) {
-      delete state.cart[key];
-    }
-    saveCart();
-    updateCardActionInPlace(prodId);
-    if (!$('cartDrawer').hidden) renderDrawer();
-  }
-
-  function removeCartItem(key) {
-    const it = state.cart[key];
-    if (!it) return;
-    const prodId = it.id;
-    delete state.cart[key];
-    saveCart();
-    updateCardActionInPlace(prodId);
-    if (!$('cartDrawer').hidden) renderDrawer();
-  }
-
-  // Controle de modais e drawer
-  function openOverlay(id) {
-    ['varModal', 'listModal', 'cartDrawer'].forEach(other => {
-      if (other !== id) $(other).hidden = true;
-    });
-    $('backdrop').hidden = false;
-    $(id).hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-  function closeOverlays() {
-    $('varModal').hidden = true;
-    $('listModal').hidden = true;
-    $('cartDrawer').hidden = true;
-    $('backdrop').hidden = true;
-    document.body.style.overflow = '';
-  }
-
-  // Modal de variações
-  function openVarModal(prodId) {
-    const p = BY_ID.get(prodId);
-    if (!p || !p.opcoes) return;
-    state.modalProdId = p.id;
-    state.modalVarId = p.opcoes[0].id;
-    state.modalQty = 1;
-    renderVarModalBody();
-    openOverlay('varModal');
-  }
-
-  function renderVarModalBody() {
-    const p = BY_ID.get(state.modalProdId);
-    if (!p) return;
-    const selOpt = p.opcoes.find(o => o.id === state.modalVarId) || p.opcoes[0];
-    $('varModalKicker').textContent = `${p.categoriaNome} · Cód. ${p.codigo}`;
-    $('varModalBody').innerHTML = `
-      <div class="vm-top">
-        <div class="vm-img"><img src="${p.img}" alt="${escHtml(p.nome)}"></div>
-        <div class="vm-info">
-          <h3 id="varModalTitle">${escHtml(p.nome)}</h3>
-          <div class="vm-meta">Marca: <b>${escHtml(p.marca)}</b> · EAN ${p.ean}</div>
-          <p class="vm-desc">${escHtml(p.descricao)}</p>
-        </div>
-      </div>
-      <span class="vm-label">Selecione a opção desejada:</span>
-      <div class="vm-opts">
-        ${p.opcoes.map(o => `
-          <button type="button" class="vm-opt ${o.id === selOpt.id ? 'active' : ''}" data-pick-var="${o.id}">
-            <strong>${escHtml(o.label)}</strong>
-            <span>${fmtBRL(o.price)}</span>
-          </button>
-        `).join('')}
-      </div>
-      <div class="vm-foot">
-        <div class="qty-inline vm-qty">
-          <button type="button" id="vmDec" aria-label="Diminuir">−</button>
-          <span id="vmQtyVal">${state.modalQty}</span>
-          <button type="button" id="vmInc" aria-label="Aumentar">+</button>
-        </div>
-        <button type="button" class="btn-primary vm-add" id="vmAddBtn">Adicionar · ${fmtBRL(selOpt.price * state.modalQty)}</button>
-      </div>`;
-  }
-
-  // Modal Lista Pronta (Kits + Pedido por Código)
-  function renderKitsTab() {
-    const el = $('ltabKits');
-    el.innerHTML = DB.kits.map(k => {
-      const resolved = k.items.map(it => {
-        const p = BY_CODE.get(it.codigo);
-        return p ? { p, qty: it.qty } : null;
-      }).filter(Boolean);
-      const total = resolved.reduce((acc, r) => acc + r.p.preco * r.qty, 0);
-      return `
-        <article class="kit-card">
-          <h3>${escHtml(k.nome)}</h3>
-          <p>${escHtml(k.desc)}</p>
-          <ul class="kit-items">
-            ${resolved.map(r => `<li><b>${r.qty}x</b> Cód. ${r.p.codigo} — ${escHtml(r.p.nome)} (${fmtBRL(r.p.preco)})</li>`).join('')}
-          </ul>
-          <div class="kit-foot">
-            <span class="kit-total">${fmtBRL(total)}</span>
-            <button type="button" class="btn-primary btn-sm" data-add-kit="${k.id}">Adicionar kit ao pedido</button>
-          </div>
-        </article>`;
-    }).join('');
-  }
-
-  function parseBulkCodes() {
-    const raw = $('bulkCodeInput').value || '';
-    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-    const matched = [];
-    const errors = [];
-
-    lines.forEach(line => {
-      const m = line.match(/^(?:cod\.?\s*)?(\d{4})(?:[\s,;xX*]+(\d{1,3}))?$/i);
-      if (!m) {
-        errors.push(`"${line}" (use código de 4 dígitos + quantidade)`);
-        return;
-      }
-      const code = m[1];
-      const qty = Math.max(1, Math.min(999, Number(m[2] || 1)));
-      const p = BY_CODE.get(code);
-      if (!p) {
-        errors.push(`Cód. ${code} não encontrado no catálogo`);
-      } else if (p.estoque === 'consulta') {
-        errors.push(`Cód. ${code} (${p.nome}) está sob consulta`);
-      } else {
-        matched.push({ p, qty });
-      }
-    });
-
-    state.bulkParsed = matched;
-    const prev = $('bulkPreview');
-    let html = '';
-    if (matched.length) {
-      const tot = matched.reduce((a, r) => a + r.p.preco * r.qty, 0);
-      html += `<div class="bulk-ok-list"><b>${matched.length} ${matched.length === 1 ? 'item encontrado' : 'itens encontrados'} (${fmtBRL(tot)}):</b><br>` +
-        matched.map(r => `${r.qty}x Cód. ${r.p.codigo} — ${escHtml(r.p.nome)}`).join('<br>') +
-        '</div>';
-    }
-    if (errors.length) {
-      html += `<div class="bulk-err-list"><b>Atenção:</b><br>${errors.map(escHtml).join('<br>')}</div>`;
-    }
-    prev.innerHTML = html;
-    $('addBulkBtn').disabled = matched.length === 0;
-
-    const waLines = matched.length
-      ? matched.map(r => `• ${r.qty}x Cód. ${r.p.codigo} - ${r.p.nome} (${fmtBRL(r.p.preco)} un.)`)
-      : [raw || 'Preciso de ajuda para montar minha lista de compras.'];
-    $('bulkWaBtn').href = buildWaLink(`Olá, ${STORE_NAME}! Segue minha lista rápida para cotação:\n\n${waLines.join('\n')}`);
-  }
-
-  function openListModal(tab) {
-    renderKitsTab();
-    switchListTab(tab || 'kits');
-    openOverlay('listModal');
-  }
-  function switchListTab(tab) {
-    document.querySelectorAll('.mtab').forEach(b => {
-      const active = b.dataset.ltab === tab;
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-selected', String(active));
-    });
-    $('ltabKits').hidden = tab !== 'kits';
-    $('ltabCodigos').hidden = tab !== 'codigos';
-    if (tab === 'codigos') parseBulkCodes();
-  }
-
-  // Pix ilustrativo copia-e-cola
-  function buildMockPix(value) {
-    const valStr = Number(value || 0).toFixed(2);
-    return `00020126360014br.gov.bcb.pix0114+5562994024674520400005303986540${valStr.length}${valStr}5802BR5911LOJAGRANDE6007GOIANIA62070503PRE6304MOCK`;
-  }
-
-  // Render Drawer do Pedido / Checkout
-  function openCartDrawer() {
-    $('orderSentBox').hidden = true;
-    renderDrawer();
-    openOverlay('cartDrawer');
-  }
-
-  function renderDrawer() {
-    const t = getCartTotals();
-    const entries = Object.entries(state.cart);
-    $('drawerSub').textContent = `${t.count} ${t.count === 1 ? 'item selecionado' : 'itens selecionados'}`;
-
-    if (!entries.length) {
-      $('drawerEmpty').hidden = false;
-      $('drawerContent').hidden = true;
-      $('drawerFoot').hidden = true;
-      return;
-    }
-
-    $('drawerEmpty').hidden = true;
-    $('drawerContent').hidden = false;
-    $('drawerFoot').hidden = false;
-
-    // Medidor de frete grátis
-    const pct = Math.min(100, Math.round((t.subtotal / DB.freeShipMin) * 100));
-    const rem = Math.max(0, DB.freeShipMin - t.subtotal);
-    const meter = $('shipMeter');
-    meter.classList.toggle('free', t.freeShip);
-    $('shipMeterTxt').innerHTML = t.freeShip
-      ? '<b>Frete grátis liberado</b> para entrega!'
-      : `Adicione <b>${fmtBRL(rem)}</b> para ganhar <b>frete grátis</b> na entrega.`;
-    $('shipMeterFill').style.width = pct + '%';
-
-    // Lista de itens
-    $('cartList').innerHTML = entries.map(([key, it]) => {
-      const p = BY_ID.get(it.id);
-      if (!p) return '';
-      return `
-        <div class="cart-item">
-          <div class="ci-img"><img src="${p.img}" alt="${escHtml(p.nome)}"></div>
-          <div class="ci-main">
-            <div class="ci-code">Cód. ${p.codigo} · ${escHtml(p.marca)}</div>
-            <div class="ci-name">${escHtml(p.nome)}</div>
-            ${it.varLabel ? `<div class="ci-var">${escHtml(it.varLabel)}</div>` : ''}
-            <div class="ci-row">
-              <span class="ci-price">${fmtBRL(it.unitPrice * it.qty)}</span>
-              <div class="ci-controls">
-                <div class="ci-stepper">
-                  <button type="button" data-ci-dec="${key}" aria-label="Diminuir">−</button>
-                  <span>${it.qty}</span>
-                  <button type="button" data-ci-inc="${key}" aria-label="Aumentar">+</button>
-                </div>
-                <button type="button" class="ci-rm" data-ci-rm="${key}">Remover</button>
-              </div>
-            </div>
-          </div>
-        </div>`;
-    }).join('');
-
-    // Revalida cupom se o subtotal caiu
-    if (state.couponApplied === DB.coupon.code && t.subtotal < DB.coupon.min) {
-      $('couponFeedback').className = 'field-hint err';
-      $('couponFeedback').textContent = `Cupom ${DB.coupon.code} exige mínimo de ${fmtBRL(DB.coupon.min)} em produtos.`;
-    } else if (state.couponApplied === DB.coupon.code) {
-      $('couponFeedback').className = 'field-hint ok';
-      $('couponFeedback').textContent = `Cupom ${DB.coupon.code} aplicado: -${DB.coupon.pct}% (${fmtBRL(t.discount)}).`;
-    } else {
-      $('couponFeedback').className = 'field-hint';
-      $('couponFeedback').innerHTML = `Dica da prévia: use <b>${DB.coupon.code}</b> (${DB.coupon.pct}% acima de ${fmtBRL(DB.coupon.min)}).`;
-    }
-
-    // Entrega
-    $('deliveryFields').hidden = !t.isDelivery;
-    const minWarn = $('deliveryMinWarn');
-    if (t.isDelivery && t.subtotal < DB.deliveryMin) {
-      minWarn.hidden = false;
-      minWarn.textContent = `Pedido mínimo para entrega: ${fmtBRL(DB.deliveryMin)}. Para valores menores, escolha Retirada no balcão.`;
-    } else {
-      minWarn.hidden = true;
-    }
-
-    // Pagamento
-    const payVal = document.querySelector('input[name="pagamento"]:checked')?.value || 'pix';
-    $('payPixBox').hidden = payVal !== 'pix';
-    $('payBoletoBox').hidden = payVal !== 'boleto';
-    $('payCartaoBox').hidden = payVal !== 'cartao';
-    $('payDinheiroBox').hidden = payVal !== 'dinheiro';
-
-    $('pixCodeInput').value = buildMockPix(t.grand);
-
-    // Termos de boleto conforme mínimos
-    const eligible = DB.boletoTerms.filter(b => t.netProducts >= b.min);
-    if (state.boletoDays && !eligible.some(b => b.days === state.boletoDays)) {
-      state.boletoDays = eligible.length ? eligible[eligible.length - 1].days : null;
-    } else if (!state.boletoDays && eligible.length) {
-      state.boletoDays = eligible[0].days;
-    }
-    $('boletoTerms').innerHTML = DB.boletoTerms.map(b => {
-      const ok = t.netProducts >= b.min;
-      const active = ok && state.boletoDays === b.days;
-      return `<button type="button" class="bterm ${active ? 'active' : ''}" data-bterm="${b.days}" ${ok ? '' : 'disabled'}>
-        <strong>${b.label}</strong>
-        <small>Mín. ${fmtBRL(b.min)}</small>
-      </button>`;
-    }).join('');
-
-    // Totais
-    $('totalsBox').innerHTML = `
-      <div class="t-row"><span>Subtotal (${t.count} ${t.count === 1 ? 'item' : 'itens'})</span><span>${fmtBRL(t.subtotal)}</span></div>
-      ${t.discount > 0 ? `<div class="t-row disc"><span>Desconto (${DB.coupon.code})</span><span>− ${fmtBRL(t.discount)}</span></div>` : ''}
-      <div class="t-row"><span>${t.isDelivery ? `Entrega (${escHtml(t.bairro.nome)})` : 'Retirada no balcão'}</span><span>${t.shipFee === 0 ? 'GRÁTIS' : fmtBRL(t.shipFee)}</span></div>
-      <div class="t-row grand"><span>Total estimado</span><span>${fmtBRL(t.grand)}</span></div>`;
-
-    $('submitTotalBtn').textContent = fmtBRL(t.grand);
-    $('checkoutError').hidden = true;
-  }
-
-  function submitOrder() {
-    const t = getCartTotals();
-    const errEl = $('checkoutError');
-    const showErr = msg => {
-      errEl.textContent = msg;
-      errEl.hidden = false;
+      return c;
     };
-
-    if (!t.count) return;
-    if (t.isDelivery && t.subtotal < DB.deliveryMin) {
-      return showErr(`Pedido mínimo para entrega é ${fmtBRL(DB.deliveryMin)}. Escolha Retirada ou adicione mais itens.`);
+    fila.forEach(p => { resta[p.foto] = (resta[p.foto] || 0) + 1; });
+    while (fila.length) {
+      let escolhido = 0, menor = Infinity;
+      fila.forEach((p, i) => {
+        const c = custo(p.foto, saida.length, saida) - ((resta[p.foto] - 1) * 3 + 1 >= fila.length ? 50 : 0); // foto com muitos produtos não fica toda para o fim
+        if (c < menor) { menor = c; escolhido = i; }
+      });
+      const p = fila.splice(escolhido, 1)[0];
+      resta[p.foto]--; saida.push(p);
     }
-    if (t.isDelivery && !$('enderecoInput').value.trim()) {
-      $('enderecoInput').focus();
-      return showErr('Informe o endereço completo para entrega.');
-    }
-
-    const payVal = document.querySelector('input[name="pagamento"]:checked')?.value || 'pix';
-    if (payVal === 'boleto') {
-      if (!state.boletoDays) {
-        return showErr(`Boleto a prazo exige pedido líquido a partir de ${fmtBRL(DB.boletoTerms[0].min)}.`);
+    for (let volta = 0; volta < 3; volta++) saida.forEach((_, i) => { // o que ainda ficou junto troca de lugar com um vizinho
+      if (custo(saida[i].foto, i, saida) < 100) return;
+      const soma = (a, b) => custo(saida[a].foto, a, saida) + custo(saida[b].foto, b, saida), trocar = (a, b) => { const x = saida[a]; saida[a] = saida[b]; saida[b] = x; };
+      let melhor = -1, ganho = 0;
+      for (let j = Math.max(0, i - 12); j < Math.min(saida.length, i + 13); j++) {
+        if (saida[j].foto === saida[i].foto) continue;
+        const antes = soma(i, j); trocar(i, j);
+        const g = antes - soma(i, j); trocar(i, j);
+        if (g > ganho) { ganho = g; melhor = j; }
       }
-      const doc = $('boletoDocInput').value.replace(/\D/g, '');
-      if (doc.length < 11) {
-        $('boletoDocInput').focus();
-        return showErr('Informe um CPF (11 dígitos) ou CNPJ (14 dígitos) válido para o boleto.');
-      }
-      if (!$('boletoAuthCheck').checked) {
-        return showErr('Marque a autorização para análise cadastral do boleto.');
-      }
-    }
-
-    const nome = $('clienteNome').value.trim();
-    if (!nome) {
-      $('clienteNome').focus();
-      return showErr('Informe seu nome para finalizar o pedido.');
-    }
-
-    const orderNum = String(Math.floor(1000 + Math.random() * 9000));
-    const lines = [
-      `Olá, ${STORE_NAME}!`,
-      `*PEDIDO #${orderNum}* (Catálogo Grande)`,
-      '',
-      '*Itens:*'
-    ];
-    Object.values(state.cart).forEach(it => {
-      const p = BY_ID.get(it.id);
-      if (!p) return;
-      const optTxt = it.varLabel ? ` [${it.varLabel}]` : '';
-      lines.push(`• Cód. ${p.codigo} | ${it.qty}x ${p.nome}${optTxt} | ${fmtBRL(it.unitPrice)} un. = ${fmtBRL(it.unitPrice * it.qty)}`);
+      if (melhor > -1) trocar(i, melhor);
     });
-    lines.push('');
-    lines.push(`Subtotal: ${fmtBRL(t.subtotal)}`);
-    if (t.discount > 0) lines.push(`Cupom ${DB.coupon.code}: -${fmtBRL(t.discount)}`);
-    lines.push(t.isDelivery
-      ? `Entrega (${t.bairro.nome}): ${t.shipFee === 0 ? 'GRÁTIS' : fmtBRL(t.shipFee)}\nEndereço: ${$('enderecoInput').value.trim()}`
-      : 'Recebimento: Retirada no balcão (Grátis)');
-    lines.push(`Agendamento: ${$('agendaDiaSelect').value} · ${$('agendaPeriodoSelect').value}`);
-
-    if (payVal === 'pix') lines.push('Pagamento: Pix (copia e cola ilustrativo)');
-    if (payVal === 'boleto') lines.push(`Pagamento: Boleto a prazo (${state.boletoDays} dias) · Doc: ${$('boletoDocInput').value.trim()}`);
-    if (payVal === 'cartao') lines.push('Pagamento: Cartão na entrega/retirada');
-    if (payVal === 'dinheiro') {
-      const troco = $('trocoInput').value.trim();
-      lines.push('Pagamento: Dinheiro' + (troco ? ` (troco p/ ${troco})` : ''));
-    }
-
-    lines.push(`*TOTAL: ${fmtBRL(t.grand)}*`);
-    lines.push('');
-    lines.push(`Cliente: ${nome}`);
-    const tel = $('clienteTel').value.trim();
-    const emp = $('clienteEmpresa').value.trim();
-    const obs = $('clienteObs').value.trim();
-    if (tel) lines.push(`Telefone: ${tel}`);
-    if (emp) lines.push(`Empresa: ${emp}`);
-    if (obs) lines.push(`Obs.: ${obs}`);
-
-    const summary = lines.join('\n');
-    const waUrl = buildWaLink(summary);
-
-    $('drawerContent').hidden = true;
-    $('drawerFoot').hidden = true;
-    $('orderSentBox').hidden = false;
-    $('sentOrderCode').textContent = `Pedido #${orderNum}`;
-    $('sentSummaryText').value = summary;
-    $('reopenWaBtn').href = waUrl;
-    $('drawerBody').scrollTop = 0;
-
-    window.open(waUrl, '_blank', 'noopener');
+    return saida;
   }
 
-  // Inicialização
-  function init() {
-    // Aplica nome personalizado (sanitizado via textContent)
-    document.title = `${STORE_NAME} · Catálogo B2B e Varejo (240 itens)`;
-    $('storeName').textContent = STORE_NAME;
-    $('footerStoreName').textContent = STORE_NAME;
-    $('shortcutWaLink').href = buildWaLink(`Olá, ${STORE_NAME}! Quero solicitar uma cotação rápida.`);
+  const ESPECIAIS = [
+    { id: 'todos', curto: 'Todos', serve: () => true },
+    { id: 'promo', curto: 'Promoções', serve: p => !!p.precoDe },
+    { id: 'top', curto: 'Mais pedidos', serve: p => p.maisPedido }
+  ];
+  const ABAS = ESPECIAIS.concat(CATEGORIAS.map(c => ({ id: c.id, curto: c.curto, nome: c.nome, subs: c.subs, serve: p => p.categoria === c.id })));
+  const abaAtual = () => ABAS.find(a => a.id === estado.cat);
 
-    // Popula marcas e bairros
-    $('brandSelect').innerHTML = '<option value="">Todas as marcas</option>' +
-      DB.brands.map(b => `<option value="${escHtml(b)}">${escHtml(b)}</option>`).join('');
-    $('bairroSelect').innerHTML = DB.bairros.map((b, i) =>
-      `<option value="${i}">${escHtml(b.nome)} (${fmtBRL(b.taxa)})</option>`
-    ).join('');
-
-    populateBusinessDays();
-    refreshAll();
-    fitLogo();
-
-    window.addEventListener('resize', fitLogo);
-    if (window.ResizeObserver) {
-      new ResizeObserver(fitLogo).observe($('siteHeader'));
-    }
-
-    // Busca com debounce suave
-    let searchTimer = null;
-    $('searchForm').addEventListener('submit', e => {
-      e.preventDefault();
-      state.query = $('searchInput').value.trim();
-      state.limit = PAGE_SIZE;
-      $('searchClear').hidden = !state.query;
-      refreshAll();
-      $('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-    $('searchInput').addEventListener('input', () => {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => {
-        state.query = $('searchInput').value.trim();
-        state.limit = PAGE_SIZE;
-        $('searchClear').hidden = !state.query;
-        refreshAll();
-      }, 120);
-    });
-    $('searchClear').addEventListener('click', () => {
-      $('searchInput').value = '';
-      state.query = '';
-      state.limit = PAGE_SIZE;
-      $('searchClear').hidden = true;
-      refreshAll();
-      $('searchInput').focus();
-    });
-
-    // Atalhos rápidos
-    document.querySelectorAll('.pill-shortcut[data-quick]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.pill-shortcut[data-quick]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.quick = btn.dataset.quick;
-        state.limit = PAGE_SIZE;
-        refreshAll();
-      });
-    });
-
-    $('shortcutListBtn').addEventListener('click', () => openListModal('kits'));
-    $('openListBtnHdr').addEventListener('click', () => openListModal('codigos'));
-    $('openListFromCartBtn').addEventListener('click', () => openListModal('codigos'));
-
-    // Categorias e subcategorias
-    $('catStrip').addEventListener('click', e => {
-      const btn = e.target.closest('[data-cat]');
-      if (!btn) return;
-      state.cat = btn.dataset.cat;
-      state.sub = '';
-      state.limit = PAGE_SIZE;
-      refreshAll();
-    });
-    $('subcatStrip').addEventListener('click', e => {
-      const btn = e.target.closest('[data-sub]');
-      if (!btn) return;
-      state.sub = btn.dataset.sub;
-      state.limit = PAGE_SIZE;
-      refreshAll();
-    });
-
-    // Ordenação, marca e visualização
-    $('sortSelect').addEventListener('change', e => {
-      state.sort = e.target.value;
-      renderProducts();
-    });
-    $('brandSelect').addEventListener('change', e => {
-      state.brand = e.target.value;
-      state.limit = PAGE_SIZE;
-      refreshAll();
-    });
-    document.querySelectorAll('.vt-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.view = btn.dataset.view;
-        document.querySelectorAll('.vt-btn').forEach(b => {
-          const on = b.dataset.view === state.view;
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-pressed', String(on));
-        });
-        renderProducts();
-      });
-    });
-
-    // Chips ativos
-    $('activeChips').addEventListener('click', e => {
-      const btn = e.target.closest('[data-clear-chip]');
-      if (!btn) return;
-      const k = btn.dataset.clearChip;
-      if (k === 'all' || k === 'query') { state.query = ''; $('searchInput').value = ''; $('searchClear').hidden = true; }
-      if (k === 'all' || k === 'quick') {
-        state.quick = 'tudo';
-        document.querySelectorAll('.pill-shortcut[data-quick]').forEach(b => b.classList.toggle('active', b.dataset.quick === 'tudo'));
-      }
-      if (k === 'all' || k === 'cat') { state.cat = 'all'; state.sub = ''; }
-      if (k === 'sub') state.sub = '';
-      if (k === 'all' || k === 'brand') { state.brand = ''; $('brandSelect').value = ''; }
-      state.limit = PAGE_SIZE;
-      refreshAll();
-    });
-
-    $('resetFiltersBtn').addEventListener('click', () => {
-      state.query = '';
-      state.quick = 'tudo';
-      state.cat = 'all';
-      state.sub = '';
-      state.brand = '';
-      state.limit = PAGE_SIZE;
-      $('searchInput').value = '';
-      $('searchClear').hidden = true;
-      $('brandSelect').value = '';
-      document.querySelectorAll('.pill-shortcut[data-quick]').forEach(b => b.classList.toggle('active', b.dataset.quick === 'tudo'));
-      refreshAll();
-    });
-
-    // Paginação
-    $('loadMoreBtn').addEventListener('click', () => {
-      state.limit += PAGE_SIZE;
-      renderProducts();
-    });
-
-    // Ações nos destaques
-    $('highlightsRail').addEventListener('click', e => {
-      const addBtn = e.target.closest('[data-hl-add]');
-      const card = e.target.closest('[data-hl-open]');
-      const id = addBtn?.dataset.hlAdd || card?.dataset.hlOpen;
-      if (!id) return;
-      const p = BY_ID.get(id);
-      if (!p) return;
-      if (p.opcoes) {
-        openVarModal(id);
-      } else {
-        addToCart(id, null, 1);
-        showToast(`${p.nome} adicionado!`);
-      }
-    });
-
-    // Ações nos cards de produto
-    $('productsWrap').addEventListener('click', e => {
-      const add = e.target.closest('[data-add]');
-      if (add) {
-        addToCart(add.dataset.add, null, 1);
-        const p = BY_ID.get(add.dataset.add);
-        if (p) showToast(`Cód. ${p.codigo} adicionado ao pedido`);
-        return;
-      }
-      const inc = e.target.closest('[data-inc]');
-      if (inc) { changeCartQty(inc.dataset.inc, 1); return; }
-      const dec = e.target.closest('[data-dec]');
-      if (dec) { changeCartQty(dec.dataset.dec, -1); return; }
-      const openVar = e.target.closest('[data-open-var]');
-      if (openVar) { openVarModal(openVar.dataset.openVar); return; }
-    });
-
-    // Modal variação eventos
-    $('varModalBody').addEventListener('click', e => {
-      const pick = e.target.closest('[data-pick-var]');
-      if (pick) {
-        state.modalVarId = pick.dataset.pickVar;
-        renderVarModalBody();
-        return;
-      }
-      if (e.target.closest('#vmDec')) {
-        state.modalQty = Math.max(1, state.modalQty - 1);
-        renderVarModalBody();
-        return;
-      }
-      if (e.target.closest('#vmInc')) {
-        state.modalQty = Math.min(999, state.modalQty + 1);
-        renderVarModalBody();
-        return;
-      }
-      if (e.target.closest('#vmAddBtn')) {
-        addToCart(state.modalProdId, state.modalVarId, state.modalQty);
-        const p = BY_ID.get(state.modalProdId);
-        closeOverlays();
-        showToast(`${state.modalQty}x ${p ? p.nome : 'Item'} adicionado!`);
-      }
-    });
-
-    // Modal Lista Pronta eventos
-    document.querySelectorAll('.mtab').forEach(btn => {
-      btn.addEventListener('click', () => switchListTab(btn.dataset.ltab));
-    });
-    $('ltabKits').addEventListener('click', e => {
-      const btn = e.target.closest('[data-add-kit]');
-      if (!btn) return;
-      const kit = DB.kits.find(k => k.id === btn.dataset.addKit);
-      if (!kit) return;
-      kit.items.forEach(it => {
-        const p = BY_CODE.get(it.codigo);
-        if (p) addToCart(p.id, p.opcoes ? p.opcoes[0].id : null, it.qty);
-      });
-      closeOverlays();
-      showToast(`${kit.nome} adicionado ao pedido!`);
-      openCartDrawer();
-    });
-    $('fillSampleCodesBtn').addEventListener('click', () => {
-      $('bulkCodeInput').value = '1001 2\n1031 3\n1151 1\n1181 2\n1211 1';
-      parseBulkCodes();
-    });
-    $('parseCodesBtn').addEventListener('click', parseBulkCodes);
-    $('bulkCodeInput').addEventListener('input', parseBulkCodes);
-    $('addBulkBtn').addEventListener('click', () => {
-      if (!state.bulkParsed.length) return;
-      state.bulkParsed.forEach(r => {
-        addToCart(r.p.id, r.p.opcoes ? r.p.opcoes[0].id : null, r.qty);
-      });
-      const n = state.bulkParsed.length;
-      closeOverlays();
-      showToast(`${n} ${n === 1 ? 'item adicionado' : 'itens adicionados'} pela lista!`);
-      openCartDrawer();
-    });
-
-    // Fechar overlays
-    $('backdrop').addEventListener('click', closeOverlays);
-    document.querySelectorAll('[data-close]').forEach(btn => {
-      btn.addEventListener('click', closeOverlays);
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeOverlays();
-    });
-
-    // Abrir carrinho
-    $('openCartBtn').addEventListener('click', openCartDrawer);
-    $('floatingCartBtn').addEventListener('click', openCartDrawer);
-
-    // Eventos dentro do drawer
-    $('cartList').addEventListener('click', e => {
-      const inc = e.target.closest('[data-ci-inc]');
-      if (inc) { changeCartQty(inc.dataset.ciInc, 1); return; }
-      const dec = e.target.closest('[data-ci-dec]');
-      if (dec) { changeCartQty(dec.dataset.ciDec, -1); return; }
-      const rm = e.target.closest('[data-ci-rm]');
-      if (rm) { removeCartItem(rm.dataset.ciRm); return; }
-    });
-    $('clearCartBtn').addEventListener('click', () => {
-      state.cart = {};
-      state.couponApplied = null;
-      saveCart();
-      refreshAll();
-      renderDrawer();
-    });
-    $('applyCouponBtn').addEventListener('click', () => {
-      const code = $('couponInput').value.trim().toUpperCase();
-      if (!code) { state.couponApplied = null; renderDrawer(); return; }
-      if (code === DB.coupon.code) {
-        state.couponApplied = code;
-        showToast(`Cupom ${code} aplicado!`);
-      } else {
-        state.couponApplied = null;
-        showToast('Cupom inválido. Teste ATACADO10');
-      }
-      renderDrawer();
-    });
-    document.querySelectorAll('input[name="entregaTipo"]').forEach(r => r.addEventListener('change', renderDrawer));
-    $('bairroSelect').addEventListener('change', renderDrawer);
-    document.querySelectorAll('input[name="pagamento"]').forEach(r => r.addEventListener('change', renderDrawer));
-    $('boletoTerms').addEventListener('click', e => {
-      const btn = e.target.closest('[data-bterm]');
-      if (!btn || btn.disabled) return;
-      state.boletoDays = Number(btn.dataset.bterm);
-      renderDrawer();
-    });
-    $('copyPixBtn').addEventListener('click', () => {
-      navigator.clipboard?.writeText($('pixCodeInput').value).catch(() => {});
-      $('pixCopyStatus').className = 'field-hint ok';
-      $('pixCopyStatus').textContent = 'Código Pix ilustrativo copiado!';
-    });
-    $('copySummaryBtn').addEventListener('click', () => {
-      navigator.clipboard?.writeText($('sentSummaryText').value).catch(() => {});
-      showToast('Resumo copiado!');
-    });
-    $('newOrderBtn').addEventListener('click', () => {
-      $('orderSentBox').hidden = true;
-      renderDrawer();
-    });
-    $('submitOrderBtn').addEventListener('click', submitOrder);
+  function filtrar() {
+    const r = estado.texto ? buscar(estado.texto) : { itens: PRODUTOS, parecido: false };
+    const base = estado.marca ? r.itens.filter(p => p.marca === estado.marca) : r.itens; // tudo menos a categoria: usado nos contadores
+    const aba = abaAtual();
+    let itens = base.filter(aba.serve);
+    if (estado.sub) itens = itens.filter(p => (aba.subs ? p.sub : p.categoria) === estado.sub);
+    const preco = p => p.consulta ? null : p.preco; // sem preço vai para o fim
+    const porPreco = sinal => (a, b) => (preco(a) === null) - (preco(b) === null) || sinal * (preco(a) - preco(b));
+    if (estado.ordem === 'menor') itens = itens.slice().sort(porPreco(1));
+    else if (estado.ordem === 'maior') itens = itens.slice().sort(porPreco(-1));
+    else if (estado.ordem === 'az') itens = itens.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    else if (!estado.texto) itens = intercalar(itens.slice().sort((a, b) => PESO.get(a.id) - PESO.get(b.id)));
+    return { base, itens, parecido: r.parecido, total: r.itens.length }; // com busca, a ordem padrão é a da semelhança
   }
 
-  init();
+  function montarCategorias() {
+    $('cats').innerHTML = ABAS.map(a => `<button type="button" data-cat="${a.id}" class="cat"><span>${esc(a.curto)}</span> <small></small></button>`).join('');
+  }
+  function atualizarCategorias(base) {
+    $$('.cat').forEach((b, i) => {
+      const n = base.filter(ABAS[i].serve).length, ativo = ABAS[i].id === estado.cat;
+      b.querySelector('small').textContent = n;
+      b.setAttribute('aria-pressed', ativo);
+      b.hidden = !n && !ativo && i > 0; // na busca, só aparecem as categorias que têm resultado
+    });
+    const aba = abaAtual();
+    const subs = aba.id === 'todos' ? [] : aba.subs ? aba.subs.map(s => [s, s]) : CATEGORIAS.filter(c => base.some(p => aba.serve(p) && p.categoria === c.id)).map(c => [c.id, c.curto]);
+    $('subs').hidden = !subs.length;
+    MD.redesenhar($('subs'), () => {
+      $('subs').innerHTML = [['', 'Tudo']].concat(subs).map(s => `<button type="button" data-sub="${esc(s[0])}" class="sub" aria-pressed="${estado.sub === s[0]}">${esc(s[1])}</button>`).join('');
+    });
+  }
+
+  function desenhar() {
+    const r = filtrar();
+    lista = r.itens;
+    document.body.classList.toggle('buscando', !!estado.texto);
+    $('buscaLimpar').hidden = !estado.texto;
+    atualizarCategorias(r.base);
+    $('ordem').options[0].textContent = estado.texto ? 'Mais parecidos primeiro' : 'Mais pedidos primeiro';
+    $('contagem').textContent = contar(lista.length, 'produto', 'produtos');
+
+    const filtros = (estado.marca ? [['marca', 'Marca: ' + estado.marca]] : []).concat(estado.ordem !== 'padrao' ? [['ordem', $('ordem').selectedOptions[0].textContent]] : []);
+    $('filtrosAtivos').hidden = !filtros.length;
+    $('filtrosAtivos').innerHTML = filtros.map(f => `<button type="button" data-tirar-filtro="${f[0]}">${esc(f[1])} <b>Tirar</b></button>`).join('');
+
+    $('avisoBusca').hidden = !(r.parecido && lista.length);
+    $('avisoBusca').textContent = `Não achamos exatamente “${estado.texto}”. Veja os mais parecidos:`;
+
+    mostrados = Math.min(LOJA.porPagina, lista.length);
+    $('produtos').className = 'produtos ' + estado.ver;
+    $('produtos').innerHTML = lista.slice(0, mostrados).map(cartaoHtml).join('');
+    atualizarMais();
+    if (!lista.length) mostrarVazio(r.total);
+    $('vazio').hidden = lista.length > 0;
+    $('ajuda').hidden = !lista.length;
+    $('barra').hidden = !lista.length && !filtros.length;
+  }
+  function mostrarVazio(foraDoFiltro) {
+    const temFora = estado.texto && foraDoFiltro > 0;
+    $('vazioTitulo').textContent = temFora ? 'Nada aqui com esse nome' : estado.texto ? `Não achamos “${estado.texto}”` : 'Nenhum produto com essa marca aqui';
+    $('vazioTexto').textContent = temFora ? 'Mas encontramos em outras partes da loja.' : estado.texto ? 'A loja pode ter mesmo assim. Pergunte no WhatsApp.' : 'Tire o filtro para ver mais produtos.';
+    $('vazioVerTudo').textContent = temFora ? `Ver ${contar(foraDoFiltro, 'resultado', 'resultados')} na loja toda` : 'Ver todos os produtos';
+    $('vazioVerTudo').dataset.manter = temFora ? '1' : '';
+    $('vazioZap').hidden = !estado.texto || temFora;
+    $('vazioZap').href = MD.zap(`Olá, ${NOME}! Procurei “${estado.texto}” no catálogo e não achei. Vocês têm?`);
+  }
+  function atualizarMais() {
+    const falta = lista.length - mostrados;
+    $('mais').hidden = falta <= 0;
+    $('maisInfo').textContent = `Mostrando ${mostrados} de ${lista.length} produtos`;
+    $('carregarMais').textContent = `Carregar mais ${Math.min(LOJA.porPagina, falta)}`;
+  }
+  function carregarMais() { // só acrescenta: os produtos que já estão na tela não são recriados
+    const antes = mostrados;
+    mostrados = Math.min(lista.length, mostrados + LOJA.porPagina);
+    $('produtos').insertAdjacentHTML('beforeend', lista.slice(antes, mostrados).map((p, i) => cartaoHtml(p, antes + i)).join(''));
+    atualizarMais();
+    if ($('mais').hidden) $('produtos').children[antes].querySelector('h3 button').focus({ preventScroll: true });
+  }
+  // Se a pessoa já rolou a página, volta para o começo dos resultados
+  function irParaResultados(sempre) {
+    const fixo = $$('.topo, .busca-faixa').reduce((s, e) => s + e.offsetHeight, 0);
+    const y = Math.max(0, Math.round($('catalogo').getBoundingClientRect().top + window.scrollY - fixo));
+    if (sempre || window.scrollY > y) window.scrollTo(0, y);
+  }
+  function aplicarBusca(texto) {
+    texto = texto.replace(/\s+/g, ' ').trim();
+    if (texto === estado.texto) return;
+    if (texto && !estado.texto) { estado.cat = 'todos'; estado.sub = ''; } // busca nova procura na loja toda
+    estado.texto = texto;
+    desenhar(); irParaResultados();
+  }
+  function escolherCategoria(id) {
+    estado.cat = id; estado.sub = '';
+    desenhar(); irParaResultados();
+    centralizar($('cats'));
+  }
+  function centralizar(faixa) { // o botão escolhido fica inteiro na tela
+    const b = faixa.querySelector('[aria-pressed=true]');
+    if (b) faixa.scrollLeft = b.offsetLeft - (faixa.clientWidth - b.offsetWidth) / 2;
+  }
+  function verTudo(manterBusca) {
+    Object.assign(estado, { cat: 'todos', sub: '', marca: '', ordem: 'padrao', texto: manterBusca ? estado.texto : '' });
+    $('busca').value = estado.texto; $('marca').value = ''; $('ordem').value = 'padrao'; $('cats').scrollLeft = 0;
+    desenhar();
+  }
+
+  /* ==================== 4. Janelas ==================== */
+  function abrirJanela(el, aoFechar) {
+    el.hidden = false; $('fundo').hidden = false;
+    MD.janela.abrir(el, () => { el.hidden = true; $('fundo').hidden = true; if (aoFechar) aoFechar(); });
+    const corpo = el.querySelector('.janela-corpo, .gaveta-corpo');
+    if (corpo) corpo.scrollTop = 0;
+  }
+
+  /* ---------- Janela do produto ---------- */
+  let aberto = null; // { p, op, qtd }
+  function abrirProduto(id) {
+    const p = POR_ID.get(id);
+    aberto = { p, op: p.opcoes ? p.padrao || p.opcoes[0].id : null, qtd: 1 };
+    $('jpCategoria').textContent = p.categoriaNome;
+    $('jpFoto').innerHTML = `<img src="${p.img}" alt="${esc(p.nome)}" width="1000" height="1000" style="background-image:url('${MD.mini(p.img)}')" onload="this.style.backgroundImage=''">`;
+    $('jpNome').textContent = p.nome;
+    $('jpCodigo').textContent = `Cód. ${p.codigo} · ${p.marca} · ${p.embalagem}`;
+    $('jpDesc').textContent = p.descricao;
+    $('jpOpcoes').hidden = !p.opcoes;
+    $('janelaProduto').classList.toggle('com-opcao', !!p.opcoes);
+    const varia = p.opcoes && p.opcoes.some(o => o.preco !== p.preco); // mesmo preço em todas: não repete o valor
+    $('jpOpcoes').innerHTML = p.opcoes ? `<p class="rotulo" id="jpOpTitulo">${esc(tituloOpcao(p.tipoOpcao))}</p><div class="opcoes${varia ? '' : ' simples'}" role="group" aria-labelledby="jpOpTitulo">` + p.opcoes.map(o => {
+      const cada = o.unidades > 1 ? `<small>sai a ${brl(o.preco / o.unidades)} cada</small>` : '';
+      return `<button type="button" data-opcao="${o.id}"><b>${esc(o.texto)}</b>${varia ? `<span>${brl(o.preco)}</span>` : ''}${cada}</button>`;
+    }).join('') + '</div><p class="dica" id="jpCor" hidden></p>' : '';
+    $('jpPe').innerHTML = p.consulta
+      ? `<a class="btn btn-zap btn-largo" href="${esc(zapPreco(p))}" target="_blank" rel="noopener">Consultar preço no WhatsApp</a>`
+      : passoHtml('janela:', 1, p.nome) + '<button type="button" class="btn btn-azul" id="jpAdicionar"><span>Adicionar ao pedido</span><strong></strong></button>';
+    atualizarProduto();
+    abrirJanela($('janelaProduto'));
+  }
+  function tituloOpcao(tipo) {
+    if (/^Para/.test(tipo)) return tipo + '?';
+    return `Escolha ${/^(Cor|Embalagem|Capacidade)/.test(tipo) ? 'a' : 'o'} ${tipo.toLowerCase()}`;
+  }
+  function atualizarProduto() { // só textos e marcações: a foto não pisca
+    const { p, qtd } = aberto, o = opcaoDe(p, aberto.op), preco = o ? o.preco : p.preco;
+    const antigo = p.precoDe && preco === p.preco ? `<s class="preco-antigo">${brl(p.precoDe)}</s>` : '';
+    $('jpPreco').innerHTML = p.consulta ? precoHtml(p) : antigo + `<span class="preco">${brl(preco)}</span>`;
+    $$('[data-opcao]', $('jpOpcoes')).forEach(b => b.setAttribute('aria-pressed', b.dataset.opcao === aberto.op));
+    if (p.tipoOpcao === 'Cor') { $('jpCor').hidden = p.fotoDeTodasAsCores || p.opcoes[0] === o; $('jpCor').textContent = `A foto mostra a cor ${p.opcoes[0].texto.toLowerCase()}. Você escolheu ${o.texto.toLowerCase()}.`; }
+    const ja = [...pedido.values()].filter(it => it.id === p.id);
+    $('jpNoPedido').hidden = !ja.length;
+    $('jpNoPedido').textContent = 'Já no seu pedido: ' + ja.map(it => { const x = opcaoDe(p, it.op); return x ? `${it.qtd} × ${x.texto}` : it.qtd; }).join(', ');
+    if (p.consulta) return;
+    $('jpPe').querySelector('.qtd input').value = qtd;
+    $('jpAdicionar').querySelector('strong').textContent = brl(preco * qtd);
+  }
+
+  /* ==================== 5. Lista pronta ==================== */
+  let linhas = []; // { texto, termo, qtd, p, op, duvida, trocando }. Com duvida, só entra no pedido depois do "Sim, é este"
+  const NUMEROS = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, doze: 12, quinze: 15, vinte: 20, trinta: 30, cinquenta: 50, cem: 100 };
+  const MEDIDA = /^(kg|quilos?|kilos?|g|gr|gramas?|ml|l|lt|lts|litros?|mm|cm|m|metros?|gb|folhas?|fls?|cores|materias?|divisorias|digitos|argolas|pol|polegadas|dpi)$/;
+  const SIGLA = /^(x|un|und|unid|unids|unidades?|pct|pcts|pc|pcs|cx|cxs|fd|fds)$/; // some da frase: "2 cx luva" vira "luva"
+  const EMBALAGEM = /^(pacotes?|caixas?|fardos?|pares|par|potes?|frascos?|rolos?|kits?|baldes?|tubos?|pecas?)$/; // só some antes de "de": "2 caixas de luva"
+
+  /* Lê uma linha escrita de qualquer jeito: "2 resma sulfite", "1031 x 3", "luva M - 4 cx", "três cadernos" */
+  function lerLinha(texto) {
+    let s = texto.replace(/^[\s\-–—*•·.]+/, '').replace(/[×*]/g, 'x').replace(/\s+/g, ' ').trim();
+    let codigo = null;
+    s = s.replace(/(^|[^\d])(\d{4})(?!\d)(\s*[a-zA-Z]*)/g, (tudo, antes, c, depois) => {
+      if (codigo || !POR_CODIGO.has(c) || MEDIDA.test(MD.norm(depois))) return tudo;
+      codigo = c; return antes + ' ' + depois;
+    });
+    if (codigo) s = s.replace(/\bc[oó]d(igo)?\b\.?:?/i, ' ').replace(/^[\s\-–;:,.x]+(?=\d)/i, '').replace(/\s+/g, ' ').trim();
+
+    let qtd = 0, unidade = '', m;
+    const numero = s.match(/^([a-zA-ZêÊ]+)\s+(.+)$/); // três cadernos, meia dúzia de lápis
+    if (numero && NUMEROS[MD.norm(numero[1])]) s = NUMEROS[MD.norm(numero[1])] + ' ' + numero[2];
+    s = s.replace(/^meia d[uú]zia( de)?/i, '6').replace(/^(\d+)?\s*d[uú]zias?( de)?/i, (_, n) => String((Number(n) || 1) * 12));
+
+    if ((m = s.match(/^(\d{1,4})\s*([^\s\d.,]*)\.?\s*(.*)$/))) { // número no começo
+      const palavra = MD.norm(m[2]);
+      if (!MEDIDA.test(palavra) && !(palavra === 'x' && /^\d+\s*(mm|cm|m)?\b/i.test(m[3]) && !codigo)) {
+        qtd = Number(m[1]); s = `${m[2]} ${m[3]}`;
+        if (SIGLA.test(palavra) || (EMBALAGEM.test(palavra) && /^d[eao]s?\s/i.test(m[3]))) { unidade = palavra; s = m[3].replace(/^d[eao]s?\s+/i, ''); }
+      }
+    }
+    if (!qtd && (m = s.match(/^(.*?)([\s,;:=\-–(x]+)(\d{1,4})\s*([^\s\d]*)\)?\.?$/i))) { // número no fim
+      const palavra = MD.norm(m[4]), forte = /[,;:=\-–(x]/i.test(m[2].trim()), ehUnidade = SIGLA.test(palavra) || EMBALAGEM.test(palavra);
+      const medidas = /\d\s*$/.test(m[1]) && /x/i.test(m[2]); // 76 x 76
+      const doNome = !forte && !ehUnidade && (() => { const r = buscar(s); return !r.parecido && r.itens[0] && MD.norm(r.itens[0].nome).split(' ').includes(m[3]); })(); // "mop 360"
+      if ((!palavra || ehUnidade) && !medidas && !doNome) { qtd = Number(m[3]); unidade = palavra; s = m[1]; }
+    }
+    return { codigo, qtd: limitar(qtd) || 1, termo: s.trim(), unidade };
+  }
+  function opcaoDaLinha(p, frase) { // "luva G" já vem com o tamanho G marcado
+    if (!p.opcoes) return null;
+    const tem = new Set(MD.norm(frase.replace(/(\d)([a-z])/gi, '$1 $2')).split(' ').map(w => w.length > 3 ? w.replace(/s$/, '') : w));
+    if (tem.has('cx') || tem.has('cxs')) tem.add('caixa');
+    const partes = o => MD.norm(o.texto.replace(/(\d)([a-z])/gi, '$1 $2')).split(' ').filter(w => w !== 'com' && w !== 'de').map(w => w.length > 3 ? w.replace(/s$/, '') : w);
+    const achou = p.opcoes.find(o => {
+      const t = partes(o);
+      if (p.tipoOpcao === 'Cor') return tem.has(t[0]) || tem.has(t[0].replace(/a$/, 'o')) || tem.has(t[0].replace(/o$/, 'a'));
+      return t.every(w => tem.has(w));
+    }) || (p.tipoOpcao === 'Embalagem' && tem.has('caixa') && p.opcoes.find(o => /^Caixa/.test(o.texto)));
+    return achou ? achou.id : p.padrao || p.opcoes[0].id;
+  }
+  function separarLinhas(texto) {
+    let l = texto.split(/\r?\n/).map(x => x.trim()).filter(x => /[a-z0-9]/i.test(x) && !/^[^\d]*:$/.test(x)); // pula títulos como "Limpeza:"
+    if (l.length > 2 && l.every((x, i) => new RegExp(`^${i + 1}\\s*[.)\\-]\\s`).test(x))) l = l.map(x => x.replace(/^\d+\s*[.)\-]\s*/, '')); // "1. resma" é numeração, não quantidade
+    return l.flatMap(x => { // "2 resmas, 3 canetas e 1 grampeador" numa linha só
+      const partes = x.split(/[;,]\s+(?!\d+\s*$)|\s+e\s+(?=\d+\s|uma?\s|dois\s|duas\s|tr[eê]s\s)/i).map(y => y.trim()).filter(Boolean);
+      return partes.length > 1 && partes.some(y => /(^|\s)(\d+|uma?|dois|duas|tr[eê]s)\s/i.test(y)) ? partes : [x];
+    }).map(x => x.replace(/^(eu )?(preciso|quero|queria|gostaria|vou querer|me v[eê]|manda|separa)( de| do| da)?\s+/i, ''))
+      .filter(x => !/^(ol[aá]|oi+|bom dia|boa tarde|boa noite|tudo bem|por favor|obrigad[oa]|lista( de compras)?)\W*$/i.test(x)).slice(0, 80);
+  }
+  function conferirLista() {
+    const textos = separarLinhas($('listaTexto').value);
+    $('listaErro').hidden = textos.length > 0;
+    if (!textos.length) { $('listaErro').textContent = 'Escreva pelo menos um produto.'; $('listaTexto').focus(); return; }
+    linhas = textos.map(texto => {
+      const l = lerLinha(texto), r = l.codigo ? null : buscar(l.termo);
+      const semBusca = !l.codigo && !MD.norm(l.termo); // linha só com número que não é código
+      const p = l.codigo ? POR_CODIGO.get(l.codigo) : semBusca ? null : r.itens[0] || null;
+      return { texto, termo: l.codigo ? p.nome.split(' ').slice(0, 2).join(' ') : semBusca ? texto : l.termo, frase: `${l.termo} ${l.unidade}`, qtd: l.qtd, p, op: p && opcaoDaLinha(p, `${l.termo} ${l.unidade}`), duvida: !!(p && r && !r.certo), trocando: false };
+    });
+    mostrarResultado(true);
+  }
+  function parecidos(l) { // até 5 produtos parecidos com o que foi escrito
+    let itens = buscar(l.termo).itens.filter(p => p !== l.p);
+    if (l.p && itens.length < 5) itens = itens.concat(PRODUTOS.filter(p => p.sub === l.p.sub && p !== l.p && !itens.includes(p)));
+    return itens.slice(0, 5);
+  }
+  const precoLinha = l => { const o = opcaoDe(l.p, l.op); return o ? o.preco : l.p.preco; };
+  const pronta = l => l.p && !l.p.consulta && !l.duvida;
+  const prontas = () => linhas.filter(pronta);
+  const faltando = () => linhas.filter(l => !pronta(l));
+  const zapFalta = ls => MD.zap(`Olá, ${NOME}! Vocês têm?\n` + ls.map(l => `- ${l.texto}`).join('\n'));
+
+  function linhaHtml(l, i) {
+    const tirar = `<button type="button" class="btn-remover" data-linha-tirar="${i}" aria-label="Remover da lista: ${esc(l.texto)}">${icone('lixeira', 16)}Remover</button>`;
+    if (!l.p) return `<div class="linha linha-falta" data-linha="${i}"><p><b>Não achamos “${esc(l.texto)}”.</b> A loja pode ter mesmo assim.</p>
+      <div class="linha-acoes"><a class="btn btn-zap-claro" href="${esc(zapFalta([l]))}" target="_blank" rel="noopener">Perguntar no WhatsApp</a>${tirar}</div></div>`;
+    const p = l.p, consulta = p.consulta;
+    const acoes = l.duvida ? `<button type="button" class="btn btn-azul" data-linha-sim="${i}" aria-label="Sim, é este: ${esc(p.nome)}">Sim, é este</button>`
+      : consulta ? `<a class="btn btn-zap-claro" href="${esc(zapPreco(p))}" target="_blank" rel="noopener">Consultar preço</a>` : passoHtml('linha:' + i, l.qtd, p.nome);
+    return `<div class="linha${l.duvida ? ' linha-duvida' : ''}" data-linha="${i}">
+      <p class="linha-texto">Você escreveu: “${esc(l.texto)}”${l.duvida ? '<b>Não temos certeza. É este produto?</b>' : ''}</p>
+      <div class="linha-corpo">${fotoHtml(p, 72, true)}<div><h3>${esc(p.nome)}</h3><p>Cód. ${p.codigo} · ${esc(p.embalagem)}</p>
+        <div class="linha-preco">${consulta ? precoHtml(p) : `<span class="preco">${brl(precoLinha(l))}</span>`}<button type="button" class="btn-texto" data-linha-trocar="${i}" aria-expanded="${l.trocando}">${l.trocando ? 'Fechar parecidos' : l.duvida ? 'Ver outros' : 'Não é este? Trocar'}</button></div></div></div>
+      ${l.duvida ? '' : consulta ? '<p class="dica">Este produto não entra no pedido. Peça o preço para a loja.</p>' : p.opcoes ? `<select data-linha-op="${i}" aria-label="${esc(p.tipoOpcao)} de ${esc(p.nome)}">${p.opcoes.map(o => `<option value="${o.id}"${o.id === l.op ? ' selected' : ''}>${esc(p.tipoOpcao)}: ${esc(o.texto)}</option>`).join('')}</select>` : ''}
+      <div class="linha-acoes">${acoes}${tirar}</div>
+      ${l.trocando ? `<div class="parecidos">${parecidos(l).map(x => `<button type="button" data-linha-usar="${i}" data-produto="${x.id}">${fotoHtml(x, 48, true)}<span>${esc(x.nome)}</span><b>${x.consulta ? 'Consultar' : brl(x.preco)}</b></button>`).join('')}
+        <button type="button" data-linha-usar="${i}" data-produto="">Nenhum destes</button></div>` : ''}
+    </div>`;
+  }
+  function mostrarResultado(doTopo) {
+    if (!linhas.length) return editarLista();
+    $('listaEscrever').hidden = true; $('listaResultado').hidden = false;
+    const falta = linhas.filter(l => !l.p);
+    MD.redesenhar($('listaResultado'), () => {
+      $('listaResultado').innerHTML = `<p class="lista-titulo"><b>Confira sua lista.</b> ${linhas.some(l => l.duvida) ? 'Toque em “Sim, é este” nos que ficaram em dúvida.' : 'Mude a quantidade ou troque o que precisar.'}</p>` + linhas.map(linhaHtml).join('')
+        + (falta.length > 1 ? `<a class="btn btn-zap-claro btn-largo" href="${esc(zapFalta(falta))}" target="_blank" rel="noopener">Perguntar os ${falta.length} que faltam no WhatsApp</a>` : '');
+    });
+    if (doTopo) $('janelaLista').querySelector('.janela-corpo').scrollTop = 0;
+    peDaLista();
+  }
+  function redesenharLinha(i) { MD.redesenhar($('listaResultado'), () => { $('listaResultado').querySelector(`[data-linha="${i}"]`).outerHTML = linhaHtml(linhas[i], i); }); peDaLista(); }
+  function editarLista() {
+    linhas = [];
+    $('listaEscrever').hidden = false; $('listaResultado').hidden = true; $('listaResultado').innerHTML = '';
+    peDaLista();
+  }
+  function peDaLista() {
+    const pe = $('listaPe'), kits = !$('painelKits').hidden;
+    pe.hidden = kits;
+    if (kits) return;
+    if ($('listaResultado').hidden) { pe.innerHTML = '<button type="button" class="btn btn-azul btn-largo" id="listaConferir">Achar meus produtos</button>'; return; }
+    const ok = prontas(), total = ok.reduce((s, l) => s + precoLinha(l) * l.qtd, 0);
+    pe.innerHTML = `<button type="button" class="btn btn-claro" id="listaEditar">Editar lista</button>
+      <button type="button" class="btn btn-azul" id="listaAdicionar"${ok.length ? '' : ' disabled'}><span>Adicionar ${contar(ok.length, 'produto', 'produtos')}</span><strong>${brl(total)}</strong></button>`;
+  }
+  function adicionarLista() {
+    const ok = prontas(), falta = faltando();
+    ok.forEach(l => somar(l.p.id, l.op, l.qtd));
+    if (falta.length) { // o que não achamos ou não foi confirmado vai anotado na observação, para a loja ver
+      const obs = 'Também procuro: ' + falta.map(l => l.texto).join('; ');
+      if (!$('obs').value.includes(obs)) $('obs').value = ($('obs').value.trim() ? $('obs').value.trim() + '\n' : '') + obs;
+    }
+    $('listaTexto').value = ''; editarLista();
+    abrirPedido();
+    recado(contar(ok.length, 'produto adicionado', 'produtos adicionados') + (falta.length ? '. O que faltou foi para a observação.' : '.'));
+  }
+
+  const itensDoKit = k => k.itens.map(([codigo, qtd, texto]) => { const p = POR_CODIGO.get(codigo); return { p, qtd, o: p.opcoes ? p.opcoes.find(x => x.texto === texto) || p.opcoes[0] : null }; });
+  function montarKits() {
+    $('painelKits').innerHTML = '<p class="dica">Um toque coloca tudo no pedido. Depois você muda as quantidades como quiser.</p>' + KITS.map(k => {
+      const itens = itensDoKit(k);
+      return `<article class="kit"><h3>${esc(k.nome)}</h3><p>${esc(k.desc)}</p><ul>${itens.map(({ p, qtd, o }) => `<li>${fotoHtml(p, 44)}<span><b>${qtd} × ${esc(p.nome)}</b><small>${esc(o ? `${p.tipoOpcao}: ${o.texto}` : p.embalagem)}</small></span><em>${brl((o ? o.preco : p.preco) * qtd)}</em></li>`).join('')}</ul>
+        <button type="button" class="btn btn-azul btn-largo" data-kit="${k.id}"><span>Adicionar o kit</span><strong>${brl(itens.reduce((s, { p, qtd, o }) => s + (o ? o.preco : p.preco) * qtd, 0))}</strong></button></article>`;
+    }).join('');
+  }
+  function mostrarAba(aba) {
+    $$('[data-aba]').forEach(b => { b.setAttribute('aria-selected', b.dataset.aba === aba); b.tabIndex = b.dataset.aba === aba ? 0 : -1; });
+    $('painelColar').hidden = aba !== 'colar'; $('painelKits').hidden = aba !== 'kits';
+    peDaLista();
+  }
+  function abrirLista(aba) {
+    MD.janela.fecharTudo();
+    mostrarAba(aba); abrirJanela($('janelaLista'));
+  }
+
+  /* ==================== 6. Pedido: conferir e enviar ==================== */
+  function abrirPedido() {
+    MD.janela.fecharTudo();
+    mostrarPronto(false); montarAgenda(); atualizarPedido();
+    abrirJanela($('gaveta'));
+  }
+  function atualizarBarra() {
+    const c = contas();
+    $('pedidoN').textContent = c.itens;
+    $('barraPedido').hidden = !c.itens;
+    document.body.classList.toggle('tem-pedido', c.itens > 0);
+    $('barraResumo').textContent = `${contar(c.itens, 'item', 'itens')} · ${brl(c.produtos)}`;
+    // Entrega grátis só interessa a quem escolheu receber em casa
+    $('barraDica').textContent = !c.entrega ? 'Toque para conferir e enviar' : c.gratis ? 'Entrega grátis' : `Faltam ${brl(LOJA.freteGratis - c.subtotal)} para entrega grátis`;
+  }
+  function itemHtml(chave, it) {
+    const p = POR_ID.get(it.id), o = opcaoDe(p, it.op);
+    return `<div class="item" data-item="${esc(chave)}">${fotoHtml(p, 64, true)}
+      <div><p class="item-nome">${esc(p.nome)}</p>
+        <p class="item-det">Cód. ${p.codigo} · ${esc(o ? `${p.tipoOpcao}: ${o.texto}` : p.embalagem)}</p>
+        <p class="item-det">${brl(precoDe(it))} cada</p></div>
+      <div class="item-pe">${passoHtml('pedido:' + chave, it.qtd, p.nome + (o ? ' ' + o.texto : ''))}
+        <button type="button" class="btn-remover" data-remover="${esc(chave)}" aria-label="Remover ${esc(p.nome)}">${icone('lixeira', 16)}Remover</button>
+        <strong></strong></div></div>`;
+  }
+  function atualizarPedido() {
+    const vazio = !pedido.size;
+    $('pedidoVazio').hidden = !vazio || !$('pronto').hidden;
+    $('pedidoForm').hidden = vazio || !$('pronto').hidden;
+    $('gavetaPe').hidden = $('pedidoForm').hidden;
+
+    // Itens: cria, atualiza ou tira só o que mudou
+    $$('.item', $('itens')).forEach(el => { if (!pedido.has(el.dataset.item)) el.remove(); });
+    pedido.forEach((it, k) => {
+      let el = $$('.item', $('itens')).find(x => x.dataset.item === k);
+      if (!el) { $('itens').insertAdjacentHTML('beforeend', itemHtml(k, it)); el = $('itens').lastElementChild; }
+      el.querySelector('.qtd input').value = it.qtd;
+      el.querySelector('strong').textContent = brl(precoDe(it) * it.qtd);
+    });
+    if (vazio) return;
+
+    const c = contas();
+    $('camposEntrega').hidden = !c.entrega;
+    $('rotuloDia').textContent = c.entrega ? 'Dia da entrega' : 'Dia para retirar';
+    $('freteTexto').textContent = c.gratis ? 'Entrega grátis neste pedido!' : `Faltam ${brl(LOJA.freteGratis - c.subtotal)} para a entrega ficar grátis.`;
+    $('freteBarra').style.width = Math.min(100, c.subtotal / LOJA.freteGratis * 100) + '%';
+    $('frete').classList.toggle('gratis', c.gratis);
+    const pagar = marcado('pagar');
+    $$('[data-pagar]').forEach(el => { el.hidden = el.dataset.pagar !== pagar; });
+    $('pix').value = MD.pixExemplo(c.total);
+    $('cartaoTexto').textContent = c.entrega ? 'Levamos a maquininha. Crédito ou débito, na hora da entrega.' : 'Você paga na loja, no crédito ou no débito.';
+    atualizarPrazos(c.produtos);
+
+    const cupomVale = c.desconto > 0;
+    $('cupomAviso').hidden = !cupom && !$('cupomAviso').dataset.erro;
+    if (cupom) $('cupomAviso').textContent = cupomVale ? `Cupom ${LOJA.cupom.codigo} aplicado: ${LOJA.cupom.porcento}% de desconto.` : `O cupom ${LOJA.cupom.codigo} vale a partir de ${brl(LOJA.cupom.minimo)} em produtos.`;
+    const linhaTotal = (nome, valor, classe) => `<div${classe ? ` class="${classe}"` : ''}><dt>${esc(nome)}</dt><dd>${esc(valor)}</dd></div>`;
+    $('totais').innerHTML = linhaTotal(`Produtos (${contar(c.itens, 'item', 'itens')})`, brl(c.subtotal))
+      + (cupomVale ? linhaTotal('Desconto do cupom', '- ' + brl(c.desconto), 'desconto') : '')
+      + linhaTotal(c.entrega ? 'Entrega' : 'Retirada na loja', !c.entrega || c.gratis ? 'Grátis' : c.bairro ? brl(c.frete) : 'Escolha o bairro')
+      + linhaTotal('Total', brl(c.total), 'total');
+    $('enviarTotal').textContent = brl(c.total);
+  }
+
+  /* ---------- Dia, horário e boleto ---------- */
+  let dias = [];
+  function montarAgenda() {
+    const antes = $('dia').value;
+    dias = MD.agenda(5);
+    $('dia').innerHTML = dias.map(d => `<option>${esc(d.rotulo)}</option>`).join('');
+    if (dias.some(d => d.rotulo === antes)) $('dia').value = antes;
+    montarPeriodos();
+  }
+  function montarPeriodos() {
+    const d = dias[$('dia').selectedIndex] || dias[0], antes = $('periodo').value;
+    $('periodo').innerHTML = (d.manha ? `<option>${LOJA.periodos.manha}</option>` : '') + (d.tarde ? `<option>${LOJA.periodos.tarde}</option>` : '');
+    if ([...$('periodo').options].some(o => o.value === antes)) $('periodo').value = antes;
+  }
+  let prazo = 0;
+  function atualizarPrazos(valor) {
+    const pode = LOJA.boleto.filter(b => valor >= b.minimo);
+    if (!pode.some(b => b.dias === prazo)) prazo = pode.length ? pode[0].dias : 0;
+    MD.redesenhar($('prazos'), () => {
+      $('prazos').innerHTML = LOJA.boleto.map(b => `<button type="button" data-prazo="${b.dias}" aria-pressed="${b.dias === prazo}"${valor >= b.minimo ? '' : ' disabled'}><b>${b.dias} dias</b><small>a partir de ${brlCurto(b.minimo)}</small></button>`).join('');
+    });
+  }
+
+  /* ---------- Conferência dos campos ---------- */
+  function limparErros() { $$('.erro', $('pedidoForm')).forEach(e => { e.hidden = true; }); $$('[aria-invalid]', $('pedidoForm')).forEach(e => e.removeAttribute('aria-invalid')); }
+  function erro(idErro, texto, campo) {
+    const aviso = $(idErro);
+    aviso.textContent = texto; aviso.hidden = false;
+    if (campo) campo.setAttribute('aria-invalid', 'true');
+    const alvo = campo || aviso;
+    alvo.scrollIntoView({ block: 'center' }); alvo.focus({ preventScroll: true });
+    return false;
+  }
+  const lerDocumento = () => { const d = $('documento').value.toUpperCase().replace(/[^0-9A-Z]/g, ''); return /^\d{11}$/.test(d) || /^[0-9A-Z]{12}\d{2}$/.test(d) ? d : ''; };
+  const lerTroco = () => Number($('troco').value.replace(/[^\d,.]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')) || 0;
+  function conferir(c) {
+    limparErros();
+    if (c.entrega) {
+      if (c.subtotal < LOJA.minimoEntrega) return erro('erroMinimo', `Para entregar, o pedido precisa ter pelo menos ${brl(LOJA.minimoEntrega)} em produtos. Adicione mais ou escolha Retirar na loja.`);
+      if (!c.bairro) return erro('erroBairro', 'Escolha o seu bairro.', $('bairro'));
+      if ($('endereco').value.trim().length < 5) return erro('erroEndereco', 'Escreva a rua, o número e o complemento.', $('endereco'));
+    }
+    const pagar = marcado('pagar');
+    if (pagar === 'dinheiro' && $('troco').value.trim() && lerTroco() < c.total) return erro('erroTroco', `O valor precisa ser maior que o total de ${brl(c.total)}. Se não quer troco, deixe vazio.`, $('troco'));
+    if (pagar === 'boleto') {
+      if (!prazo) return erro('erroPrazo', `Boleto só para pedidos a partir de ${brl(LOJA.boleto[0].minimo)}. Escolha outra forma de pagamento.`);
+      if (!lerDocumento()) return erro('erroDocumento', 'Confira o número: CPF tem 11 números e CNPJ tem 14.', $('documento'));
+    }
+    if ($('nome').value.trim().length < 2) return erro('erroNome', 'Escreva o seu nome.', $('nome'));
+    return true;
+  }
+
+  /* ---------- Mensagem do WhatsApp ---------- */
+  function mensagem(c, numero) {
+    const pagar = marcado('pagar');
+    const t = [`*Pedido #${numero} · ${NOME}*`, ''];
+    pedido.forEach(it => {
+      const p = POR_ID.get(it.id), o = opcaoDe(p, it.op);
+      t.push(`*${it.qtd}x ${p.nome}*`, `Cód. ${p.codigo} · ${o ? `${p.tipoOpcao}: ${o.texto}` : p.embalagem}`, `${brl(precoDe(it))} cada = ${brl(precoDe(it) * it.qtd)}`, '');
+    });
+    t.push(`Produtos: ${brl(c.subtotal)}`);
+    if (c.desconto) t.push(`Cupom ${LOJA.cupom.codigo}: - ${brl(c.desconto)}`);
+    if (c.entrega) t.push(`Entrega: ${c.gratis ? 'Grátis' : brl(c.frete)}`);
+    t.push(`*Total: ${brl(c.total)}*`, '');
+    t.push(c.entrega ? `*Receber em casa*\n${$('endereco').value.trim()}\nBairro: ${c.bairro.nome}` : '*Retirar na loja*');
+    t.push(`Quando: ${$('dia').value} · ${$('periodo').value}`);
+    const troco = lerTroco();
+    t.push('Pagamento: ' + {
+      pix: 'Pix', cartao: 'Cartão (crédito ou débito)',
+      dinheiro: 'Dinheiro' + (troco ? ` (troco para ${brl(troco)})` : ''),
+      boleto: `Boleto em ${prazo} dias (${lerDocumento().length === 11 ? 'CPF' : 'CNPJ'} ${lerDocumento()})`
+    }[pagar]);
+    t.push(`Cliente: ${$('nome').value.trim()}`);
+    if ($('obs').value.trim()) t.push(`Observação: ${$('obs').value.trim()}`);
+    t.push('', '(Prévia · preços ilustrativos)');
+    return t.join('\n');
+  }
+  function enviar() {
+    const c = contas();
+    if (!c.itens || !conferir(c)) return;
+    const numero = 1000 + Math.floor(Math.random() * 9000), texto = mensagem(c, numero), url = MD.zap(texto);
+    $('prontoTitulo').textContent = `Pedido #${numero} · ${brl(c.total)}`;
+    $('prontoTexto').textContent = `Abrimos o WhatsApp da loja, ${MD.whatsFmt}, com o pedido escrito. Agora é só tocar em enviar por lá.`.replace(MD.whatsFmt, MD.whatsFmt.replace(' ', '\u00a0').replace('-', '\u2011'));
+    $('prontoMensagem').textContent = texto;
+    $('abrirZapDeNovo').href = url;
+    mostrarPronto(true); atualizarPedido();
+    $('gavetaCorpo').scrollTop = 0; $('pronto').focus({ preventScroll: true });
+    window.open(url, '_blank', 'noopener');
+  }
+  function mostrarPronto(sim) { $('pronto').hidden = !sim; $('gavetaTitulo').textContent = sim ? 'Pedido pronto' : 'Seu pedido'; }
+
+  /* ---------- Recado rápido no pé da tela ---------- */
+  let relogio = 0, desfazer = null;
+  function recado(texto, aoDesfazer) {
+    clearTimeout(relogio);
+    desfazer = aoDesfazer || null;
+    $('recadoTexto').textContent = texto; $('recadoDesfazer').hidden = !desfazer; $('recado').hidden = false;
+    relogio = setTimeout(() => { $('recado').hidden = true; }, desfazer ? 6000 : 3500);
+  }
+  function remover(chave) {
+    const antes = new Map([...pedido].map(([k, it]) => [k, { ...it }])), it = pedido.get(chave);
+    if (!it) return;
+    definirQtd(it.id, it.op, 0);
+    recado(`${POR_ID.get(it.id).nome} saiu do pedido.`, () => trocarPedido(antes));
+  }
+
+  /* ==================== 7. Toques e campos ==================== */
+  function mudarPasso(caixa, calcular) {
+    const [quem, ref] = caixa.dataset.qtd.split(/:(.*)/), campo = caixa.querySelector('input');
+    if (quem === 'pedido') {
+      const it = pedido.get(ref); if (!it) return;
+      const n = limitar(calcular(it.qtd));
+      if (!n && !$('gaveta').hidden) remover(ref); else definirQtd(it.id, it.op, n);
+    } else if (quem === 'janela') { aberto.qtd = Math.max(1, limitar(calcular(aberto.qtd))); atualizarProduto(); }
+    else { const l = linhas[ref]; l.qtd = Math.max(1, limitar(calcular(l.qtd))); campo.value = l.qtd; peDaLista(); }
+  }
+
+  document.addEventListener('click', e => {
+    const alvo = sel => e.target.closest(sel);
+    let b;
+    if ((b = alvo('[data-passo]'))) return mudarPasso(b.closest('[data-qtd]'), n => n + Number(b.dataset.passo));
+    if ((b = alvo('[data-adicionar]'))) return somar(b.dataset.adicionar, null, 1);
+    if ((b = alvo('[data-abrir]'))) return abrirProduto(b.dataset.abrir);
+    if ((b = alvo('[data-abrir-lista]'))) return abrirLista(b.dataset.abrirLista);
+    if ((b = alvo('[data-cat]'))) return escolherCategoria(b.dataset.cat);
+    if ((b = alvo('[data-sub]'))) { estado.sub = b.dataset.sub; desenhar(); centralizar($('subs')); return irParaResultados(); }
+    if ((b = alvo('[data-tirar-filtro]'))) { const f = b.dataset.tirarFiltro; estado[f] = f === 'marca' ? '' : 'padrao'; $(f).value = estado[f]; return desenhar(); }
+    if ((b = alvo('[data-ver]'))) { estado.ver = b.dataset.ver; $$('[data-ver]').forEach(x => x.setAttribute('aria-pressed', x === b)); nCol = colunas(); desenhar(); return irParaResultados(); }
+    if (alvo('[data-fechar]') || e.target === $('fundo')) return MD.janela.fechar();
+
+    if ((b = alvo('[data-opcao]'))) { aberto.op = b.dataset.opcao; return atualizarProduto(); }
+    if (alvo('#jpAdicionar')) { const { p, op, qtd } = aberto; somar(p.id, op, qtd); MD.janela.fechar(); return recado(`${qtd} × ${p.nome} no pedido.`); }
+
+    if ((b = alvo('[data-aba]'))) return mostrarAba(b.dataset.aba);
+    if (alvo('#listaConferir')) return conferirLista();
+    if (alvo('#listaEditar')) { editarLista(); return $('listaTexto').focus(); }
+    if (alvo('#listaAdicionar')) return adicionarLista();
+    if (alvo('#listaExemplo')) { $('listaTexto').value = '2 resma sulfite\n5 caderno universitário\n1191 x 3\ncaneta azul\n4 papel toalha'; $('listaErro').hidden = true; return; }
+    if ((b = alvo('[data-linha-trocar]'))) { const i = +b.dataset.linhaTrocar; linhas[i].trocando = !linhas[i].trocando; return redesenharLinha(i); }
+    if ((b = alvo('[data-linha-sim]'))) { const i = +b.dataset.linhaSim; Object.assign(linhas[i], { duvida: false, trocando: false }); mostrarResultado(); const mais = $('listaResultado').querySelector(`[data-linha="${i}"] [data-passo="1"]`); if (mais) mais.focus({ preventScroll: true }); return; }
+    if ((b = alvo('[data-linha-usar]'))) {
+      const l = linhas[+b.dataset.linhaUsar], p = POR_ID.get(b.dataset.produto) || null;
+      Object.assign(l, { p, op: p && opcaoDaLinha(p, l.frase), duvida: false, trocando: false });
+      return mostrarResultado();
+    }
+    if ((b = alvo('[data-linha-tirar]'))) { linhas.splice(+b.dataset.linhaTirar, 1); return mostrarResultado(); }
+    if ((b = alvo('[data-kit]'))) {
+      const k = KITS.find(x => x.id === b.dataset.kit);
+      itensDoKit(k).forEach(({ p, qtd, o }) => somar(p.id, o && o.id, qtd));
+      abrirPedido(); return recado(`Kit ${k.nome} no pedido.`);
+    }
+
+    if ((b = alvo('[data-remover]'))) return remover(b.dataset.remover);
+    if ((b = alvo('[data-prazo]'))) { prazo = +b.dataset.prazo; return atualizarPrazos(contas().produtos); }
+  });
+  document.addEventListener('change', e => {
+    const caixa = e.target.closest('[data-qtd]');
+    if (caixa) return mudarPasso(caixa, atual => { const n = e.target.value.replace(/\D/g, ''); return n === '' ? (e.target.value = atual) : Number(n); });
+    if (e.target.dataset.linhaOp) { const i = +e.target.dataset.linhaOp; linhas[i].op = e.target.value; return redesenharLinha(i); }
+    if (e.target.name === 'receber' || e.target.name === 'pagar' || e.target.id === 'bairro') { limparErros(); atualizarPedido(); atualizarBarra(); }
+    if (e.target.id === 'dia') montarPeriodos();
+  });
+  document.addEventListener('keydown', e => { // Enter no campo de quantidade confirma o número
+    if (e.key === 'Enter' && e.target.closest('[data-qtd] input')) { e.preventDefault(); e.target.blur(); }
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target.dataset.aba) { const outra = e.target.dataset.aba === 'colar' ? 'kits' : 'colar'; mostrarAba(outra); $$(`[data-aba="${outra}"]`)[0].focus(); }
+  });
+  document.addEventListener('focusin', e => { if (e.target.matches('[data-qtd] input')) e.target.select(); });
+
+  let espera = 0;
+  $('busca').addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(() => aplicarBusca($('busca').value), 90); });
+  $('buscaForm').addEventListener('submit', e => { // tecla Buscar do celular: esconde o teclado e mostra os resultados
+    e.preventDefault(); clearTimeout(espera); aplicarBusca($('busca').value); $('busca').blur(); irParaResultados(true);
+  });
+  $('buscaLimpar').addEventListener('click', () => { $('busca').value = ''; aplicarBusca(''); window.scrollTo(0, 0); $('busca').focus(); });
+  $('btnFiltrar').addEventListener('click', () => { const abriu = $('filtros').classList.toggle('aberto'); $('btnFiltrar').setAttribute('aria-expanded', abriu); });
+  $('ordem').addEventListener('change', e => { estado.ordem = e.target.value; desenhar(); });
+  $('marca').addEventListener('change', e => { estado.marca = e.target.value; desenhar(); });
+  $('carregarMais').addEventListener('click', carregarMais);
+  $('vazioVerTudo').addEventListener('click', e => { verTudo(!!e.currentTarget.dataset.manter); irParaResultados(true); });
+  $('marcaLink').addEventListener('click', e => { e.preventDefault(); verTudo(); window.scrollTo(0, 0); });
+
+  $('abrirPedido').addEventListener('click', abrirPedido);
+  $('barraPedidoBtn').addEventListener('click', abrirPedido);
+  $('pedidoForm').addEventListener('submit', e => e.preventDefault());
+  $('pedidoForm').addEventListener('input', e => { // some com o aviso assim que a pessoa corrige
+    if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); const a = $(e.target.getAttribute('aria-describedby')); if (a) a.hidden = true; }
+  });
+  $('esvaziar').addEventListener('click', () => { const antes = pedido; trocarPedido(new Map()); recado('Pedido esvaziado.', () => trocarPedido(antes)); });
+  $('enviar').addEventListener('click', enviar);
+  $('aplicarCupom').addEventListener('click', () => {
+    const v = $('cupom').value.trim().toUpperCase(), aviso = $('cupomAviso');
+    cupom = v === LOJA.cupom.codigo;
+    aviso.dataset.erro = cupom || !v ? '' : '1';
+    if (!cupom) aviso.textContent = `O cupom ${v} não existe. Confira o código.`;
+    atualizarPedido(); atualizarBarra();
+  });
+  $('cupom').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('aplicarCupom').click(); } });
+  $('copiarPix').addEventListener('click', () => MD.copiar($('pix').value).then(ok => { $('pixAviso').textContent = (ok ? 'Copiado. ' : 'Não deu para copiar. Toque no código e segure. ') + 'Código de exemplo: nenhum banco aceita.'; }));
+  $('copiarMensagem').addEventListener('click', () => MD.copiar($('prontoMensagem').textContent).then(ok => recado(ok ? 'Mensagem copiada.' : 'Não deu para copiar. Selecione o texto e copie.')));
+  $('voltarEditar').addEventListener('click', () => { mostrarPronto(false); atualizarPedido(); $('gavetaCorpo').scrollTop = 0; });
+  $('novoPedido').addEventListener('click', () => {
+    cupom = false; $('cupom').value = ''; $('cupomAviso').dataset.erro = ''; $('cupomCaixa').open = false; $('obs').value = ''; $('troco').value = '';
+    trocarPedido(new Map());
+    MD.janela.fecharTudo(); verTudo();
+    setTimeout(() => window.scrollTo(0, 0), 120); // depois que o navegador termina de voltar a janela
+  });
+  $('recadoDesfazer').addEventListener('click', () => { $('recado').hidden = true; if (desfazer) desfazer(); });
+
+  /* ==================== 8. Início ==================== */
+  document.title = `${NOME} · Catálogo digital`;
+  $('nomeLoja').textContent = NOME; $('nomeRodape').textContent = NOME;
+  $('marcaLink').href = location.pathname + location.search;
+  $('foneRodape').textContent = MD.whatsFmt;
+  $$('[data-zap]').forEach(a => { a.href = MD.zap(a.dataset.zap.replace('Olá!', `Olá, ${NOME}!`)); });
+  $('aberturaTexto').textContent = `${PRODUTOS.length} produtos. Entrega grátis a partir de ${brlCurto(LOJA.freteGratis)}.`;
+  $('rodapeRegras').textContent = `Entrega grátis a partir de ${brl(LOJA.freteGratis)}. Boleto em ${LOJA.boleto.map(b => b.dias).join(', ').replace(/, (\d+)$/, ' ou $1')} dias. Cupom ${LOJA.cupom.codigo}: ${LOJA.cupom.porcento}% de desconto a partir de ${brl(LOJA.cupom.minimo)}.`;
+  $('entregaResumo').textContent = `Grátis a partir de ${brlCurto(LOJA.freteGratis)}`;
+  $('marca').innerHTML += MARCAS.map(m => `<option>${esc(m)}</option>`).join('');
+  $('bairro').innerHTML = '<option value="">Escolha seu bairro</option>' + LOJA.bairros.map((b, i) => `<option value="${i}">${esc(b.nome)} · ${brl(b.taxa)}</option>`).join('');
+  $('destaques').innerHTML = DESTAQUES.map(c => POR_CODIGO.get(c)).map(p => `<article class="destaque" data-cartao="${p.id}">
+    <div class="destaque-foto" data-abrir="${p.id}">${fotoHtml(p, 400, true)}</div>
+    <div class="destaque-info"><h3><button type="button" data-abrir="${p.id}">${esc(p.nome)}</button></h3><p>${precoHtml(p)}</p></div>
+    <div class="destaque-acao" data-acao="${p.id}">${acaoHtml(p)}</div></article>`).join('');
+
+  const ajustarNome = () => MD.ajustarLogo($('nomeLoja'), window.innerWidth >= 720 ? 21 : 18);
+  montarCategorias(); montarKits(); desenhar();
+  ajustarNome(); atualizarBarra();
+  let nCol = colunas();
+  window.addEventListener('resize', () => { ajustarNome(); if (colunas() !== nCol) { nCol = colunas(); if (estado.ordem === 'padrao' && !estado.texto) desenhar(); } });
+  window.addEventListener('load', ajustarNome);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarNome);
 })();
