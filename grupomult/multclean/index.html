@@ -14,11 +14,11 @@
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../img/icone-multclean.svg">
 <link rel="preload" href="../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../comum/fontes.css?v=11">
-<link rel="stylesheet" href="../comum/loja.css?v=11">
+<link rel="stylesheet" href="../comum/fontes.css?v=12">
+<link rel="stylesheet" href="../comum/loja.css?v=12">
 <style>:root{  }</style>
-<script src="config.js?v=11"></script>
-<script src="../comum/estado.js?v=11"></script>
+<script src="config.js?v=12"></script>
+<script src="../comum/estado.js?v=12"></script>
 </head>
 <body>
 <nav class="gr" aria-label="Lojas do Grupo Mult"><div class="wrap">
@@ -124,12 +124,10 @@
       <p class="pgt">Escolha a forma de pagamento</p>
       <div class="pays" id="pays" role="group" aria-label="Forma de pagamento">
         <button type="button" class="opt pay" data-p="pix" aria-pressed="true"><b>Pix</b><small>Pagamento pelo app do seu banco</small></button>
-        <button type="button" class="opt pay" data-p="cartao_online" aria-pressed="false"><b>Cartão online</b><small>Crédito ou débito (indisponível nesta prévia)</small></button>
         <button type="button" class="opt pay" data-p="cartao_entrega" aria-pressed="false"><b id="ceT">Cartão na entrega</b><small>Na maquininha, crédito ou débito</small></button>
         <button type="button" class="opt pay" data-p="dinheiro" aria-pressed="false"><b>Dinheiro</b><small id="dnT">Pago na entrega</small></button>
-        <button type="button" class="opt pay" data-p="boleto" aria-pressed="false" id="pBol"><b>Boleto bancário</b><small>Pagamento a prazo, sujeito à aprovação da loja</small></button>
+        <button type="button" class="opt pay" data-p="boleto" aria-pressed="false" id="pBol"><b>Boleto bancário</b><small>Só para empresas (CNPJ), sujeito à aprovação da loja</small></button>
       </div>
-      <div class="box" id="coW" hidden>Nesta prévia não pedimos o cartão e nada é cobrado. Na versão final, você paga com segurança e o pedido já chega pago na loja.</div>
       <div id="bolW" hidden></div>
       <div id="trW" hidden><label for="tr">Troco para quanto?</label><input id="tr" inputmode="decimal" maxlength="10" placeholder="Ex.: 200 (deixe vazio se não precisar)"></div>
       <h3 class="rh">Resumo do pedido</h3>
@@ -144,6 +142,7 @@
 
     <section class="st" data-st="4" hidden>
       <div class="done"><span class="ok" aria-hidden="true">✓</span><p class="dn" id="dn"></p><p class="ds" id="ds"></p></div>
+      <p class="box warn" id="negW" hidden></p>
       <div class="pzz" id="envW"><p class="pzt"><i>1</i><span id="envT">Envie o pedido para a loja</span></p>
         <p class="pzs" id="envP" hidden>Você enviou a mensagem no WhatsApp?</p><button type="button" class="go fin" id="envS" hidden>Sim, já enviei</button>
         <a class="send" id="wa" target="_blank" rel="noopener" href="#">Enviar pedido pelo WhatsApp</a>
@@ -195,13 +194,14 @@
   </div>
 </div>
 
-<script src="../comum/motor.js?v=11"></script>
-<script src="../comum/busca.js?v=11"></script>
-<script src="../comum/icones.js?v=11"></script>
-<script src="../comum/descricoes.js?v=11"></script>
-<script src="../comum/dados.js?v=11"></script>
-<script src="../comum/qrcode.js?v=11"></script>
-<script src="../comum/checkout.js?v=11"></script>
-<script src="../comum/catalogo.js?v=11"></script>
+<script src="../comum/motor.js?v=12"></script>
+<script src="../comum/busca.js?v=12"></script>
+<script src="../comum/icones.js?v=12"></script>
+<script src="../comum/descricoes.js?v=12"></script>
+<script src="../comum/dados.js?v=12"></script>
+<script src="../comum/qrcode.js?v=12"></script>
+<script src="../comum/boleto.js?v=12"></script>
+<script src="../comum/checkout.js?v=12"></script>
+<script src="../comum/catalogo.js?v=12"></script>
 </body>
 </html>

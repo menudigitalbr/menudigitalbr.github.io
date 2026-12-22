@@ -56,3 +56,10 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - Simples não é infantil: usar os termos comuns de loja virtual (Mercado Livre, iFood, Shopee): Remover, Excluir, Editar, Adicionar, Aplicar, Agendar, Esgotado, Ocultar, Descrição, Categoria, Aguardando pagamento, Em separação, Pronto para retirada, Pausar loja, Backup.
 - Remover/excluir sempre com o ícone de lixeira. No pedido do cliente, a lixeira vem com a palavra "Remover".
 - "Pré-venda" é o termo da loja: usar no painel.
+
+## Pagamento (regras da loja, 22/12/2026)
+- Cartão só na entrega ou na retirada. Não há cartão online.
+- Boleto só para CNPJ e a partir de R$ 250,00: 250 a 299,99 = 15 dias; 300 a 499,99 = 21 dias; 500 ou mais = 28 dias. Conta o valor dos produtos menos o desconto.
+- Regras em `comum/boleto.js` + `config.js > loja.boleto`; a loja muda em Ajustes > Boleto. Na versão Cloudflare, repetir a mesma conta no servidor.
+- Todo boleto entra como pré-venda e depende da aprovação da loja. O cliente já escolhe a segunda opção de pagamento; "Não aprovar" troca para ela e abre o WhatsApp com o aviso, sem citar o motivo.
+- O painel avisa se o CNPJ já teve boleto aprovado pelo site. Não guardar consulta de crédito nem motivo de recusa.

@@ -8,13 +8,14 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multclean.svg">
-<script src="../config.js?v=11"></script>
-<script src="../../comum/motor.js?v=11"></script>
-<script src="../../comum/busca.js?v=11"></script>
-<script src="../../comum/icones.js?v=11"></script>
-<script src="../../comum/dados.js?v=11"></script>
+<script src="../config.js?v=12"></script>
+<script src="../../comum/motor.js?v=12"></script>
+<script src="../../comum/busca.js?v=12"></script>
+<script src="../../comum/icones.js?v=12"></script>
+<script src="../../comum/dados.js?v=12"></script>
+<script src="../../comum/boleto.js?v=12"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=11">
+<link rel="stylesheet" href="../../comum/fontes.css?v=12">
 <style>
 :root{
   color-scheme:light;
@@ -447,7 +448,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=11">
+<link rel="stylesheet" href="../../comum/painel.css?v=12">
 <style>:root{  }</style>
 </head>
 <body>
@@ -595,11 +596,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     <div class="box" data-aj="boleto" hidden>
       <div class="box-head"><div><h3>Boleto</h3><p>Todo pedido com boleto depende da aprovação da loja.</p></div></div>
       <div class="sw-row"><div><b id="bolAtivoT"></b><small>Desativado, a opção não aparece para o cliente.</small></div><button type="button" class="sw" id="swBol" aria-pressed="true" aria-label="Aceitar boleto"></button></div>
-      <div class="sw-row"><div><b>Exigir CNPJ ou CPF</b><small>Campo obrigatório na finalização do pedido.</small></div><button type="button" class="sw" id="swBolDoc" aria-pressed="false" aria-label="Pedir CNPJ ou CPF"></button></div>
-      <div class="grid-2">
-        <div class="fg"><label for="bolPrazos">Prazos disponíveis (dias)</label><input class="in" type="text" id="bolPrazos" placeholder="7, 14, 21, 28, 30"><small class=dica>Separe com vírgula</small></div>
-        <div class="fg"><label for="bolMin">Valor mínimo do boleto</label><div class="money"><span>R$</span><input id="bolMin" inputmode="decimal" placeholder="0,00"></div><small class=dica>0 = sem mínimo</small></div>
-      </div>
+      <div class="sw-row"><div><b>Somente empresas (CNPJ)</b><small>Desativado, o boleto também aceita CPF.</small></div><button type="button" class="sw" id="swBolDoc" aria-pressed="true" aria-label="Somente empresas"></button></div>
+      <div class="fg"><label>Prazo conforme o valor da compra</label><small class="dica">Abaixo do menor valor, o boleto não fica disponível.</small></div>
+      <div class="list-rows" id="fxBol"></div>
+      <button type="button" class="btn" id="btnAddFaixa">+ Adicionar faixa</button>
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveBol" data-salva>Salvar</button></div>
     </div>
     <div class="box" data-aj="dados" hidden>
@@ -653,7 +653,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=11"></script>
+<script src="../../comum/painel-catalogo.js?v=12"></script>
 <script>
 (function(){
   'use strict';
@@ -732,7 +732,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   const dBR = s => { if (!s) return ''; const p = String(s).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
   const bolTxt = b => b ? b.dias + ' dia' + (b.dias > 1 ? 's' : '') + ' (vence ' + dBR(b.vencimento) + ')' : '';
   const payText = o => {
-    if (o.pagamento === 'boleto') return 'Boleto bancário' + (o.boleto ? ' · ' + bolTxt(o.boleto) : '') + (o.boleto && o.boleto.cnpj ? ' · CNPJ/CPF ' + o.boleto.cnpj : '');
+    if (o.pagamento === 'boleto') return 'Boleto bancário' + (o.boleto ? ' · ' + bolTxt(o.boleto) : '') + (o.boleto && o.boleto.cnpj ? ' · CNPJ ' + o.boleto.cnpj : '');
     if (o.pagamento === 'pix') return 'Pix';
     if (o.pagamento === 'cartao_online') return 'Cartão online';
     if (o.pagamento === 'dinheiro') return 'Dinheiro' + (o.troco ? ' (troco para ' + brl(o.troco) + ')' : '');
@@ -835,7 +835,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         bairros: clone(EN.bairros || [['Centro', 10]])
       },
       frete_gratis: EN.gratisAcima != null ? Number(EN.gratisAcima) : 100,
-      boleto: Object.assign({ ativo: true, prazos: [7, 14, 21, 28, 30], minimo: 0, exigirCnpj: false }, clone(LJ.boleto || {})),
+      boleto: BOLETO.cfg(LJ.boleto),
       cupons: cupons.filter(c => c.ativo !== false),
       cuponsAdmin: cupons,
       horario: {
@@ -881,7 +881,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const rl = raw.loja || {};
     const loja = Object.assign({}, baseLoja, rl, {
       pix: Object.assign({}, baseLoja.pix, rl.pix || {}),
-      boleto: Object.assign({}, baseLoja.boleto, rl.boleto || {}),
+      boleto: BOLETO.cfg(CFG.loja && CFG.loja.boleto, rl.boleto),
       retirada: Object.assign({}, baseLoja.retirada, rl.retirada || {}),
       entrega: Object.assign({}, baseLoja.entrega, rl.entrega || {}, {
         bairros: (rl.entrega && Array.isArray(rl.entrega.bairros)) ? clone(rl.entrega.bairros) : baseLoja.entrega.bairros
@@ -1010,7 +1010,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       ['entrega', 'Entrega e retirada', 'Prazos, pedido mínimo e entrega grátis'],
       ['bairros', 'Taxa de entrega por bairro', 'Bairros atendidos e valores'],
       ['pix', 'Pix', 'Chave de recebimento'],
-      ['boleto', 'Boleto', 'Prazos e valor mínimo'],
+      ['boleto', 'Boleto', 'Valor mínimo, prazos e CNPJ'],
       ['cupons', 'Cupons de desconto', 'Criar, ativar ou excluir']]],
     ['Relatórios', [
       ['resumo', 'Resumo de vendas', 'Vendas, pagamentos e mais vendidos'],
@@ -1063,7 +1063,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   $('view-ajustes').addEventListener('input', e => { if (e.target.closest('.in,.sel,.money,.hrow') && e.target.id !== 'fxDia' && e.target.id !== 'ljAviso') sujar(e.target); });
   $('view-ajustes').addEventListener('click', e => {
     const m = e.target.closest('[data-ajs]'); if (m) return switchTab('ajustes', m.dataset.ajs);
-    if (e.target.closest('.sw,[data-ba],[data-ca],[data-fx],#btnAddBairro,#btnAddCupom,#fxAdd')) sujar(e.target);
+    if (e.target.closest('.sw,[data-ba],[data-ca],[data-fx],[data-bf],#btnAddBairro,#btnAddCupom,#btnAddFaixa,#fxAdd')) sujar(e.target);
   }, true);
   $('ajVolta').onclick = () => sair(() => switchTab('ajustes'));
   $('tabBar').addEventListener('click', e => { const b = e.target.closest('.tab-btn'); if (b) sair(() => switchTab(b.dataset.tab)); });
@@ -1209,16 +1209,14 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     }
     const taxa = isEntrega ? ((freteGratisCup || (gratis > 0 && subtotal - desconto >= gratis)) ? 0 : Number(bPair[1] || 0)) : 0;
     const total = Math.round((subtotal - desconto + taxa) * 100) / 100;
-    const pays = ['pix', 'cartao_entrega', 'dinheiro', 'cartao_online', 'boleto', 'boleto'];
+    const przBol = EST.loja.boleto.ativo ? BOLETO.dias(EST.loja.boleto, subtotal - desconto) : null;
+    const pays = ['pix', 'cartao_entrega', 'dinheiro'].concat(przBol ? ['boleto', 'boleto', 'boleto'] : []);
     const pagamento = pays[Math.floor(Math.random() * pays.length)];
     const troco = pagamento === 'dinheiro' ? Math.ceil((total + 10) / 50) * 50 : null;
     let boleto = null;
     if (pagamento === 'boleto') {
-      const prz = ((EST.loja.boleto && EST.loja.boleto.prazos) || [28]).filter(Boolean);
-      const dias = prz[Math.floor(Math.random() * prz.length)] || 28;
-      const v = new Date(); v.setHours(12, 0, 0, 0); v.setDate(v.getDate() + dias);
-      const cnpjs = ['11.222.333/0001-81', '', '45.723.174/0001-10'];
-      boleto = { modo: 'dias', dias, vencimento: v.getFullYear() + '-' + String(v.getMonth() + 1).padStart(2, '0') + '-' + String(v.getDate()).padStart(2, '0'), cnpj: cnpjs[Math.floor(Math.random() * cnpjs.length)] };
+      const cnpjs = ['11.222.333/0001-81', '45.723.174/0001-10'];
+      boleto = { modo: 'faixa', dias: przBol, vencimento: BOLETO.vence(przBol), cnpj: cnpjs[Math.floor(Math.random() * 2)], reserva: BOLETO.OUTRAS[Math.floor(Math.random() * 3)] };
     }
     const numero = nextOrderNumber();
     const order = {
@@ -1272,7 +1270,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       if (o.pago) return ['Pagamento confirmado.', 'Iniciar separação', `data-liberar="${id}"`];
       if (o.pagamento === 'pix') return ['Confira no app do banco se o Pix de ' + v + ' foi recebido.', 'Confirmar pagamento', `data-liberar="${id}"`];
       if (o.pagamento === 'cartao_online') return ['Confira se o pagamento de ' + v + ' no cartão foi aprovado.', 'Confirmar pagamento', `data-liberar="${id}"`];
-      if (o.pagamento === 'boleto') return ['Aprovar boleto de ' + v + (o.boleto ? ' com prazo de ' + o.boleto.dias + ' dia' + (o.boleto.dias > 1 ? 's' : '') : '') + '?', 'Aprovar boleto', `data-aprovarbol="${id}"`];
+      if (o.pagamento === 'boleto') return ['Aprovar boleto de ' + v + (o.boleto ? ' com prazo de ' + o.boleto.dias + ' dia' + (o.boleto.dias > 1 ? 's' : '') : '') + '?', 'Aprovar boleto', `data-aprovarbol="${id}"`, 'Não aprovar', `data-negarbol="${id}"`, bolHist(o)];
       return ['Pagamento de ' + v + ' na ' + (ent ? 'entrega' : 'retirada') + '. Confira a disponibilidade dos itens.', 'Aceitar pedido', `data-aprovarbol="${id}"`];
     }
     if (o.status === 'novo') return ['Confira a disponibilidade dos itens.', 'Iniciar separação', `data-status="preparo" data-id="${id}"`];
@@ -1282,10 +1280,21 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       : ['Receba ' + v + ' do cliente' + (o.pagamento === 'dinheiro' ? ' em dinheiro' + (o.troco ? ' (troco para ' + brl(o.troco) + ')' : '') : o.pagamento === 'cartao_entrega' ? ' na maquininha' : '') + '.', 'Confirmar pagamento e ' + (ent ? 'entrega' : 'retirada'), `data-status="concluido" data-pagar="1" data-id="${id}"`];
     return null;
   }
+  // o que o painel já sabe deste CNPJ, para a loja decidir se consulta o financeiro
+  const docDe = o => digits((o.boleto && o.boleto.cnpj) || o.cnpj);
+  function bolHist(o){
+    const d = docDe(o); if (!d) return ['ruim', 'CNPJ não informado. Peça ao cliente antes de aprovar.'];
+    const l = readOrders().filter(x => x.id !== o.id && docDe(x) === d), dia = x => new Date(x).toLocaleDateString('pt-BR'), ok = l.filter(x => x.faturamento_aprovado).map(x => x.aprovado_em || x.criado_em).sort(), nao = l.filter(x => x.boleto_negado).map(x => x.boleto_negado.em).sort();
+    const u = ok[ok.length - 1], n = nao[nao.length - 1];
+    if (n && (!u || n > u)) return ['ruim', 'Atenção: boleto não aprovado para este CNPJ em ' + dia(n) + '.'];
+    if (u) return ['bom', '✓ Este CNPJ já teve boleto aprovado pelo site. Último em ' + dia(u) + '.'];
+    return ['', 'Primeiro boleto deste CNPJ pelo site. Consulte o financeiro antes de aprovar.'];
+  }
   const waTelDe = o => { const t = digits(o.tel); return t.length >= 10 ? (t.startsWith('55') ? t : '55' + t) : digits(EST.loja.whatsapp || CFG.whatsapp); };
   // mensagem pronta para o cliente, de acordo com a situação do pedido
   function waMsgDe(o){
     const oi = 'Olá, ' + o.nome + '! Aqui é da ' + (EST.loja.nome || CFG.nome) + '. ', n = 'pedido nº ' + o.numero;
+    if (o.status === 'pre_venda' && o.boleto_negado && o.pagamento !== 'boleto') return oi + 'Sobre o seu ' + n + ': desta vez não foi possível liberar o boleto. O pedido continua reservado e o pagamento ficou como ' + BOLETO.frase(o.pagamento, o.tipo) + ', a segunda opção que você escolheu. O total é ' + brl(o.total) + '. Podemos seguir assim?';
     if (o.status === 'pre_venda') return oi + (o.pagamento === 'pix' && !o.pago && !o.valor_pendente ? 'Recebemos seu ' + n + '. Aguardamos o pagamento via Pix de ' + brl(o.total) + ' para iniciar a separação.' : 'Recebemos seu ' + n + '.');
     if (o.status === 'novo' || o.status === 'preparo') return oi + 'Seu ' + n + ' foi aprovado e está em separação.';
     if (o.status === 'saiu') return oi + 'Seu ' + n + ' saiu para entrega.';
@@ -1327,12 +1336,13 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         <div>
           <h4>Pagamento</h4>
           <p><b>${esc(payText(o))}</b></p>
+          ${o.pagamento === 'boleto' && o.status === 'pre_venda' && o.boleto && o.boleto.reserva ? `<p>Se não aprovar: ${esc(BOLETO.nome(o.boleto.reserva, o.tipo))}</p>` : ''}${o.boleto_negado && o.pagamento !== 'boleto' ? '<p>Boleto não aprovado</p>' : ''}
           ${Number(o.desconto || 0) > 0 ? `<p>Desconto${o.cupom ? ' (' + esc(o.cupom) + ')' : ''}: − ${esc(brl(o.desconto))}</p>` : ''}
           ${o.tipo === 'entrega' ? `<p>Entrega: ${Number(o.taxa || 0) === 0 ? 'grátis' : esc(brl(o.taxa))}</p>` : ''}
           <p class="o-tot">${o.valor_pendente ? 'Total parcial' : 'Total'}: ${esc(brl(o.total))}</p>
         </div>
       </div>
-      ${p ? `<div class="faz"><p>${esc(p[0])}</p>${p[1] ? `<button type="button" class="btn ok gr" ${p[2]}>${esc(p[1])}</button>` : ''}</div>` : ''}
+      ${p ? `<div class="faz"><p>${esc(p[0])}${p[5] ? `<small class="bh ${p[5][0]}">${esc(p[5][1])}</small>` : ''}</p>${p[1] ? `<div class="faz-b">${p[3] ? `<button type="button" class="btn" ${p[4]}>${esc(p[3])}</button>` : ''}<button type="button" class="btn ok gr" ${p[2]}>${esc(p[1])}</button></div>` : ''}</div>` : ''}
       <div class="oact">
         <a class="btn wa-b" target="_blank" rel="noopener" href="https://wa.me/${esc(waTelDe(o))}?text=${encodeURIComponent(waMsgDe(o))}">Falar com o cliente</a>
         ${op('Imprimir', `data-print="${id}"`)}
@@ -1340,7 +1350,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           ${o.ant && o.status !== 'cancelado' ? op('Voltar etapa', `data-volta="${id}"`) : ''}
           ${ativo ? op(o.pago ? 'Marcar como não pago' : 'Marcar como pago', `data-pago="${id}"`) : ''}
           ${ativo && (o.status === 'saiu' || o.status === 'pronto') && !pagoOuAprovado(o) ? op('Concluir sem pagamento', `data-status="concluido" data-id="${id}"`) : ''}
-          ${ativo ? `<label class="lin">Alterar forma de pagamento<select class="sel" data-pay="${id}">${Object.entries(PAY_LBL).map(([k, v]) => `<option value="${k}" ${o.pagamento === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>` : ''}
+          ${ativo ? `<label class="lin">Alterar forma de pagamento<select class="sel" data-pay="${id}">${Object.entries(PAY_LBL).filter(([k]) => k !== 'cartao_online' || o.pagamento === k).map(([k, v]) => `<option value="${k}" ${o.pagamento === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>` : ''}
           ${ativo && o.pagamento === 'boleto' ? `<label class="lin">Prazo do boleto (dias)<input class="in" type="number" inputmode="numeric" min="1" max="180" data-bold="${id}" value="${o.boleto ? esc(o.boleto.dias) : ''}"></label>` : ''}
           ${op('Copiar itens com código', `data-copy="${id}"`)}
           ${aprovado(o) || o.erp_enviado ? op(o.erp_enviado ? 'Marcar como não enviado ao Saurus' : 'Marcar como enviado ao Saurus', `data-erp="${id}"`) : ''}
@@ -1362,14 +1372,16 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (o.tipo === 'entrega' && g > 0 && o.subtotal - (o.desconto || 0) >= g) o.taxa = 0;
     o.valor_pendente = o.itens.some(i => i.preco == null);
     o.total = c2(o.subtotal - (o.desconto || 0) + Number(o.taxa || 0));
+    // o prazo do boleto acompanha o novo valor, menos quando a loja definiu o prazo à mão
+    if (o.pagamento === 'boleto' && o.boleto && !o.boleto.manual) { const n = BOLETO.dias(EST.loja.boleto, BOLETO.valor(o)); if (n && n !== o.boleto.dias) { o.boleto.dias = n; o.boleto.vencimento = BOLETO.vence(n); } }
   }
   // guarda como estava, para o "Desfazer" e o "Voltar um passo"
   const foto = o => ({ status: o.status, pago: !!o.pago, pago_em: o.pago_em || null, faturamento_aprovado: !!o.faturamento_aprovado, concluido_sem_pagamento: !!o.concluido_sem_pagamento });
   function bindOrderEvents(container, rerender){
     // muda o pedido, grava, redesenha e oferece "Desfazer"
-    const mudar = (id, fn, msg, tipo) => {
+    const mudar = (id, fn, msg, tipo, mais) => {
       const all = readOrders(), o = all.find(x => x.id === id); if (!o) return;
-      const ant = foto(o), antAnt = o.ant; fn(o); o.ant = ant; o.atualizado_em = new Date().toISOString();
+      const ant = Object.assign(foto(o), mais ? clone(mais(o)) : {}), antAnt = o.ant; fn(o); o.ant = ant; o.atualizado_em = new Date().toISOString();
       if (!writeOrders(all)) return; rerender(); updateHeaderBadges();
       toast(typeof msg === 'function' ? msg(o) : msg, tipo || 'ok', () => voltar(id, ant, antAnt));
     };
@@ -1388,6 +1400,15 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       if (bLb) return mudar(bLb.dataset.liberar, o => { if (!o.pago) { o.pago = true; o.pago_em = agora; } o.status = 'preparo'; o.liberado_em = agora; }, o => 'Pedido nº ' + o.numero + ' aprovado e enviado para “Em andamento”.');
       const bAb = q('data-aprovarbol');
       if (bAb) return mudar(bAb.dataset.aprovarbol, o => { o.faturamento_aprovado = o.pagamento === 'boleto'; o.aprovado_em = agora; o.status = 'preparo'; o.liberado_em = agora; }, o => 'Pedido nº ' + o.numero + ' aprovado e enviado para “Em andamento”.');
+      const bNg = q('data-negarbol');
+      if (bNg) {
+        const o0 = readOrders().find(x => x.id === bNg.dataset.negarbol); if (!o0) return;
+        const alt = (o0.boleto && o0.boleto.reserva) || 'pix';
+        if (!(await pergunta({ t: 'Não aprovar o boleto?', html: '<p>O pagamento do pedido nº ' + esc(o0.numero) + ' muda para <b>' + esc(BOLETO.frase(alt, o0.tipo)) + '</b>, a segunda opção escolhida pelo cliente.</p><p>O WhatsApp abre com um aviso pronto, sem dizer o motivo. Confira e envie.</p>', sim: 'Não aprovar e avisar', nao: 'Voltar', perigo: 1 }))) return;
+        mudar(o0.id, o => { o.cnpj = (o.boleto && o.boleto.cnpj) || o.cnpj || ''; o.boleto_negado = { em: agora }; o.pagamento = alt; o.troco = null; o.boleto = null; o.faturamento_aprovado = false; }, o => 'Boleto não aprovado. Pagamento do pedido nº ' + o.numero + ': ' + BOLETO.frase(alt, o.tipo) + '.', '', o => ({ pagamento: o.pagamento, boleto: o.boleto || null, boleto_negado: o.boleto_negado || null }));
+        const o1 = readOrders().find(x => x.id === o0.id); window.open('https://wa.me/' + waTelDe(o1) + '?text=' + encodeURIComponent(waMsgDe(o1)), '_blank', 'noopener');
+        return;
+      }
       const bVt = q('data-volta');
       if (bVt) return voltar(bVt.dataset.volta);
       const bRe = q('data-reabre');
@@ -1447,8 +1468,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         if (!Number.isInteger(n) || n < 1 || n > 180) { toast('Informe um prazo de 1 a 180 dias.', 'er'); rerender(); return; }
         const all = readOrders(), tgt = all.find(x => x.id === bd.dataset.bold);
         if (tgt) {
-          const v = new Date(); v.setHours(12, 0, 0, 0); v.setDate(v.getDate() + n);
-          tgt.boleto = { modo: 'dias', dias: n, vencimento: v.getFullYear() + '-' + String(v.getMonth() + 1).padStart(2, '0') + '-' + String(v.getDate()).padStart(2, '0'), cnpj: (tgt.boleto && tgt.boleto.cnpj) || '' };
+          tgt.boleto = { modo: 'dias', manual: true, dias: n, vencimento: BOLETO.vence(n), cnpj: (tgt.boleto && tgt.boleto.cnpj) || tgt.cnpj || '', reserva: (tgt.boleto && tgt.boleto.reserva) || 'pix' };
           writeOrders(all); toast('Boleto do pedido nº ' + tgt.numero + ' vence em ' + dBR(tgt.boleto.vencimento) + '.', 'ok'); rerender();
         }
         return;
@@ -1459,7 +1479,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       if (tgt) {
         tgt.pagamento = sel.value;
         if (sel.value !== 'dinheiro') tgt.troco = null;
-        if (sel.value !== 'boleto') { tgt.boleto = null; tgt.faturamento_aprovado = false; }
+        if (sel.value !== 'boleto') { if (tgt.boleto && tgt.boleto.cnpj) tgt.cnpj = tgt.boleto.cnpj; tgt.boleto = null; tgt.faturamento_aprovado = false; }
+        else if (!tgt.boleto) { const n = BOLETO.dias(EST.loja.boleto, BOLETO.valor(tgt)) || EST.loja.boleto.faixas[0][1]; tgt.boleto = { modo: 'faixa', dias: n, vencimento: BOLETO.vence(n), cnpj: tgt.cnpj || '', reserva: 'pix' }; delete tgt.boleto_negado; }
         writeOrders(all);
         toast('Pagamento do pedido nº ' + tgt.numero + ' trocado para ' + (PAY_LBL[sel.value] || '').toLowerCase() + '.', 'ok');
         rerender();
@@ -1501,7 +1522,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       status: STATUS_ERP[o.status] || o.status,
       cliente: o.nome || '',
       telefone: o.tel_fmt || o.tel || '',
-      documento: (o.boleto && o.boleto.cnpj) || '',
+      documento: (o.boleto && o.boleto.cnpj) || o.cnpj || '',
       pro_idProduto: i.pid || '',
       pro_codProduto: eanDe(i),
       pro_descProduto: i.nome || '',
@@ -1547,7 +1568,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   const fmtDH = iso => iso ? new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
   function jsonOrder(o, lote){
     return {
-      lote_envio: lote || '', numero: o.numero, criado_em: o.criado_em, status: o.status, cliente: { nome: o.nome, telefone: o.tel, documento: (o.boleto && o.boleto.cnpj) || '' },
+      lote_envio: lote || '', numero: o.numero, criado_em: o.criado_em, status: o.status, cliente: { nome: o.nome, telefone: o.tel, documento: (o.boleto && o.boleto.cnpj) || o.cnpj || '' },
       recebimento: { tipo: o.tipo, bairro: o.bairro || '', endereco: o.endereco || '', quando: o.quando_txt || '' },
       itens: (o.itens || []).map(i => ({ pro_idProduto: i.pid || '', pro_codProduto: eanDe(i), unidade: unDe(i), produto: i.nome, variacao: i.det || '', quantidade: Number(i.q || 0), preco_unit: i.preco })),
       pagamento: { forma: o.pagamento, boleto: o.pagamento === 'boleto' ? (o.boleto || null) : null, pago: !!o.pago, faturamento_aprovado: !!o.faturamento_aprovado },
@@ -1745,7 +1766,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     $('ljAviso').value = EST.loja.aviso || '';
   }
   // feriados: guardados como MM-DD, mostrados como DD/MM
-  let fechados = [];
+  let fechados = [], faixasBol = [];
   function drawFech(){
     $('fxL').innerHTML = fechados.sort().map(d => `<span class="fxc">${d.slice(3)}/${d.slice(0, 2)}<button type="button" data-fx="${esc(d)}" aria-label="Remover ${d.slice(3)}/${d.slice(0, 2)}"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span>`).join('') || '<span style="color:var(--muted)">Nenhuma data cadastrada.</span>';
   }
@@ -1770,9 +1791,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const BO = L.boleto || {};
     $('swBol').setAttribute('aria-pressed', String(BO.ativo !== false));
     $('bolAtivoT').textContent = BO.ativo !== false ? 'Boleto ativado' : 'Boleto desativado';
-    $('bolPrazos').value = (BO.prazos || []).join(', ');
-    $('bolMin').value = fmtNum(BO.minimo || 0);
-    $('swBolDoc').setAttribute('aria-pressed', String(!!BO.exigirCnpj));
+    $('swBolDoc').setAttribute('aria-pressed', String(BO.soCnpj !== false));
+    faixasBol = clone(BO.faixas || []); drawFaixas();
 
     const pd = H.porDia || {};
     $('hoursGrid').innerHTML = DIAS_SEMANA.map((name, dow) => {
@@ -1834,17 +1854,21 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   $('swBol').onclick = () => { const on = $('swBol').getAttribute('aria-pressed') !== 'true'; $('swBol').setAttribute('aria-pressed', String(on)); $('bolAtivoT').textContent = on ? 'Boleto ativado' : 'Boleto desativado'; };
   $('swBolDoc').onclick = () => { const on = $('swBolDoc').getAttribute('aria-pressed') !== 'true'; $('swBolDoc').setAttribute('aria-pressed', String(on)); };
   $('btnSaveBol').onclick = () => {
-    const prazos = [...new Set(String($('bolPrazos').value).split(/[^\d]+/).map(Number).filter(n => n >= 1 && n <= 180))].sort((a, b) => a - b).slice(0, 8);
-    if (!prazos.length) return toast('Informe pelo menos um prazo, de 1 a 180 dias.', 'er');
-    EST.loja.boleto = {
-      ativo: $('swBol').getAttribute('aria-pressed') === 'true',
-      prazos,
-      minimo: Math.max(0, parseNum($('bolMin').value) || 0),
-      exigirCnpj: $('swBolDoc').getAttribute('aria-pressed') === 'true'
-    };
-    $('bolPrazos').value = prazos.join(', ');
-    if (saveEst(EST, 'lojaSaveSt')) toast('Boleto salvo.', 'ok');
+    lerFaixas();
+    const ruim = faixasBol.find(f => !(f[0] >= 0) || f[0] == null || !(f[1] >= 1 && f[1] <= 180));
+    if (!faixasBol.length || ruim) return toast('Informe o valor e o prazo de cada faixa, de 1 a 180 dias.', 'er');
+    if (new Set(faixasBol.map(f => f[0])).size !== faixasBol.length) return toast('Há duas faixas com o mesmo valor.', 'er');
+    EST.loja.boleto = { ativo: $('swBol').getAttribute('aria-pressed') === 'true', soCnpj: $('swBolDoc').getAttribute('aria-pressed') === 'true', faixas: BOLETO.limpar(faixasBol) };
+    faixasBol = clone(EST.loja.boleto.faixas);
+    if (saveEst(EST, 'lojaSaveSt')) { drawFaixas(); toast('Boleto salvo.', 'ok'); }
   };
+  // faixas do boleto: compra a partir de R$ x, prazo de n dias
+  function drawFaixas(){
+    $('fxBol').innerHTML = faixasBol.map((f, i) => `<div class="nrow fxr" data-i="${i}"><label class="lin">Compras a partir de<span class="money"><span>R$</span><input class="fV" inputmode="decimal" value="${esc(fmtNum(f[0]))}"></span></label><label class="lin">Prazo em dias<input class="in fD" type="number" inputmode="numeric" min="1" max="180" value="${f[1] == null ? '' : esc(f[1])}"></label><button type="button" class="ic dl" data-bf title="Remover faixa" aria-label="Remover faixa"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join('');
+  }
+  function lerFaixas(){ faixasBol = [...$('fxBol').querySelectorAll('.fxr')].map(r => [parseNum(r.querySelector('.fV').value), r.querySelector('.fD').value === '' ? null : Math.round(Number(r.querySelector('.fD').value))]); }
+  $('btnAddFaixa').onclick = () => { lerFaixas(); faixasBol.push([null, null]); drawFaixas(); const v = $('fxBol').querySelectorAll('.fV'); v[v.length - 1].focus(); };
+  $('fxBol').addEventListener('click', e => { const b = e.target.closest('[data-bf]'); if (!b) return; lerFaixas(); faixasBol.splice(+b.closest('.fxr').dataset.i, 1); drawFaixas(); });
   $('hoursGrid').addEventListener('click', e => {
     const b = e.target.closest('[data-hopen]');
     if (!b) return;
@@ -2006,10 +2030,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const payGroups = [
       ['Pix', valid.filter(o => o.pagamento === 'pix').reduce((s, o) => s + Number(o.total || 0), 0), 'ok'],
       ['Cartão na entrega/retirada', valid.filter(o => o.pagamento === 'cartao_entrega').reduce((s, o) => s + Number(o.total || 0), 0), 'navy'],
-      ['Cartão online', valid.filter(o => o.pagamento === 'cartao_online').reduce((s, o) => s + Number(o.total || 0), 0), ''],
+      ['Cartão online', valid.filter(o => o.pagamento === 'cartao_online').reduce((s, o) => s + Number(o.total || 0), 0), ''], // só pedidos antigos
       ['Dinheiro', valid.filter(o => o.pagamento === 'dinheiro').reduce((s, o) => s + Number(o.total || 0), 0), 'amber'],
       ['Boleto bancário', valid.filter(o => o.pagamento === 'boleto').reduce((s, o) => s + Number(o.total || 0), 0), 'blue']
     ];
+    if (!payGroups[2][1]) payGroups.splice(2, 1);
     const maxPay = Math.max(1, ...payGroups.map(g => g[1]));
     $('chartPay').innerHTML = payGroups.map(([l, v, c]) =>
       `<div class="bar-row">

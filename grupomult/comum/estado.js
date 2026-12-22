@@ -90,13 +90,7 @@
         L.dicaCupom=buildCouponHint(L.cupons);
       }
       if(LJ.boleto&&typeof LJ.boleto==='object'){
-        var B0=L.boleto||{},B1=LJ.boleto;
-        L.boleto={
-          ativo:B1.ativo!==undefined?!!B1.ativo:B0.ativo!==false,
-          prazos:Array.isArray(B1.prazos)?B1.prazos.map(Number).filter(function(n){return n>=1&&n<=180}):(B0.prazos||[7,14,21,28,30]),
-          minimo:B1.minimo!=null&&!isNaN(+B1.minimo)?+B1.minimo:(+B0.minimo||0),
-          exigirCnpj:B1.exigirCnpj!==undefined?!!B1.exigirCnpj:!!B0.exigirCnpj
-        };
+        L.boleto=Object.assign({},L.boleto||{},LJ.boleto);
       }
       if(LJ.horario&&typeof LJ.horario==='object'){
         L.horario=Object.assign({},L.horario||{});

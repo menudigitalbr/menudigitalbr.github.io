@@ -58,11 +58,8 @@ function diasDisp(){
 const fdia=s=>{const d=new Date(s+'T12:00');return {w:d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''),n:pad(d.getDate()),m:d.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''),l:d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})}};
 const telD=()=>$('tel').value.replace(/\D/g,'');
 // ---------- Boleto bancário ----------
-const BOL=Object.assign({ativo:true,prazos:[7,14,21,28,30],minimo:0,exigirCnpj:false},LJ.boleto||{});
-BOL.prazos=(BOL.prazos||[]).map(Number).filter(n=>n>=1&&n<=180);
-const hoje12=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
-const addDias=n=>{const d=hoje12();d.setDate(d.getDate()+n);return ymd(d)};
-const diasAte=s=>Math.round((new Date(s+'T12:00')-hoje12())/864e5);
+// regras em comum/boleto.js: só CNPJ, prazo conforme o valor da compra
+const BT=window.BOLETO,BOL=BT.cfg(LJ.boleto);
 const dBR=s=>{if(!s)return '';const [y,m,d]=String(s).slice(0,10).split('-');return d+'/'+m+'/'+y};
 const docFmt=v=>{const d=String(v||'').replace(/\D/g,'').slice(0,14);
   if(d.length<=11)return d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
@@ -72,59 +69,44 @@ function docOk(v){const d=String(v||'').replace(/\D/g,'');if(/^(\d)\1+$/.test(d)
   if(d.length===14){const calc=n=>{let s=0,p=n-7;for(let i=0;i<n;i++){s+=+d[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};return calc(12)===+d[12]&&calc(13)===+d[13]}
   return false}
 const bolTxt=b=>b?b.dias+' dia'+(b.dias>1?'s':'')+' · vence '+dBR(b.vencimento):'';
-function mkBol(root,idp){
-  const st={modo:'dias',dias:null,data:'',cnpj:''};
-  const minD=addDias(1),maxD=addDias(180);
+// valor() = compra sem a entrega; tipo() = entrega ou retirada
+function mkBol(root,idp,valor,tipo){
+  const st={cnpj:'',reserva:'pix'};
   root.className='bolw';
-  root.innerHTML=`<p class="lbx">Prazo do boleto</p>
-    <div class="bmode" role="group" aria-label="Como informar o prazo"><button type="button" data-bm="dias" aria-pressed="true">Prazo em dias</button><button type="button" data-bm="data" aria-pressed="false">Data de vencimento</button></div>
-    <div data-bp="dias"><div class="bpz" role="group" aria-label="Prazos rápidos">${BOL.prazos.map(n=>`<button type="button" data-bd="${n}" aria-pressed="false"><b>${n}</b><small>dias</small></button>`).join('')}</div>
-      <label for="${idp}N">Ou informe outro prazo, em dias</label><input id="${idp}N" type="number" inputmode="numeric" min="1" max="180" step="1" placeholder="Ex.: 45"></div>
-    <div data-bp="data" hidden><label for="${idp}D">Data de vencimento</label><input id="${idp}D" type="date" min="${minD}" max="${maxD}"></div>
-    <p class="bres" id="${idp}R" aria-live="polite"></p>
-    <label for="${idp}C">CNPJ ou CPF <small>(${BOL.exigirCnpj?'obrigatório':'opcional'})</small></label><input id="${idp}C" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off">
-    <p class="box warn">Sujeito à aprovação da ${esc(LOJA)}. O boleto é enviado depois da aprovação.</p>`;
-  const q=s=>root.querySelector(s),N=q('#'+idp+'N'),D=q('#'+idp+'D'),R=q('#'+idp+'R'),Cn=q('#'+idp+'C');
-  function calcSt(){
-    if(st.modo==='dias'){const n=st.dias;if(!(n>=1&&n<=180&&Number.isInteger(n)))return null;return {modo:'dias',dias:n,vencimento:addDias(n)}}
-    if(!st.data||!/^\d{4}-\d{2}-\d{2}$/.test(st.data))return null;const n=diasAte(st.data);if(!(n>=1&&n<=180))return null;return {modo:'data',dias:n,vencimento:st.data};
-  }
+  root.innerHTML=`<p class="bpr" id="${idp}R" aria-live="polite"></p>
+    <details class="bfx"><summary>Prazos por valor da compra</summary><dl>${BT.linhas(BOL).map(l=>`<dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd>`).join('')}</dl></details>
+    <label for="${idp}C">${BOL.soCnpj?'CNPJ da empresa':'CNPJ ou CPF'}</label><input id="${idp}C" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off">
+    <p class="lbr" id="${idp}L">Se o boleto não for aprovado, como prefere pagar?</p>
+    <div class="brs" role="group" aria-labelledby="${idp}L">${BT.OUTRAS.map(p=>`<button type="button" data-rv="${p}"></button>`).join('')}</div>
+    <p class="box warn">O pedido só entra em separação depois que a ${esc(LOJA)} aprovar o boleto.</p>`;
+  const q=s=>root.querySelector(s),R=q('#'+idp+'R'),Cn=q('#'+idp+'C');
   function ui(){
-    root.querySelectorAll('[data-bm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bm===st.modo));
-    root.querySelectorAll('[data-bp]').forEach(b=>b.hidden=b.dataset.bp!==st.modo);
-    root.querySelectorAll('[data-bd]').forEach(b=>b.setAttribute('aria-pressed',st.modo==='dias'&&+b.dataset.bd===st.dias));
-    const c=calcSt();R.className='bres';
-    if(c)R.textContent=st.modo==='dias'?'Vence em '+dBR(c.vencimento)+' ('+new Date(c.vencimento+'T12:00').toLocaleDateString('pt-BR',{weekday:'long'})+')':'Prazo de '+c.dias+' dia'+(c.dias>1?'s':'');
-    else if(st.modo==='dias'&&N.value!==''){R.className='bres no';R.textContent='Informe um prazo de 1 a 180 dias.'}
-    else if(st.modo==='data'&&st.data){R.className='bres no';R.textContent='Escolha uma data entre amanhã e '+dBR(maxD)+'.'}
-    else R.textContent='';
+    const n=BT.dias(BOL,valor());
+    R.innerHTML=n?`<b>Prazo de ${n} dia${n>1?'s':''}</b><span>Vence em ${dBR(BT.vence(n))}</span>`:'';
+    root.querySelectorAll('[data-rv]').forEach(b=>{b.textContent=BT.nome(b.dataset.rv,tipo());b.setAttribute('aria-pressed',b.dataset.rv===st.reserva)});
   }
-  root.addEventListener('click',e=>{
-    const m=e.target.closest('[data-bm]');if(m){st.modo=m.dataset.bm;ui();return}
-    const d=e.target.closest('[data-bd]');if(d){st.dias=+d.dataset.bd;N.value=String(st.dias);ui()}
-  });
-  N.addEventListener('input',()=>{const v=N.value.trim();st.dias=v===''?null:Number(v);ui()});
-  D.addEventListener('input',()=>{st.data=D.value;ui()});
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(b){st.reserva=b.dataset.rv;ui()}});
   Cn.addEventListener('input',()=>{Cn.value=docFmt(Cn.value);st.cnpj=Cn.value});
   return {
-    set(b){st.modo=b&&b.modo==='data'?'data':'dias';st.dias=b&&b.modo!=='data'?b.dias:null;st.data=b&&b.modo==='data'?b.vencimento:'';st.cnpj=(b&&b.cnpj)||'';N.value=st.dias||'';D.value=st.data;Cn.value=st.cnpj;ui()},
+    ui,cnpj:()=>st.cnpj,
+    set(b){st.cnpj=(b&&b.cnpj)||st.cnpj||'';st.reserva=(b&&b.reserva)||'pix';Cn.value=st.cnpj;ui()},
     get(){
-      const c=calcSt();
-      if(!c)return {ok:false,msg:st.modo==='dias'?'Selecione o prazo do boleto.':'Selecione a data de vencimento, a partir de amanhã.',foco:st.modo==='dias'?N:D};
-      const dg=String(st.cnpj||'').replace(/\D/g,'');
-      if(BOL.exigirCnpj&&!dg)return {ok:false,msg:'Informe o CNPJ ou CPF.',foco:Cn};
-      if(dg&&!docOk(dg))return {ok:false,msg:'CNPJ ou CPF inválido. Confira os números.',foco:Cn};
-      return {ok:true,data:Object.assign(c,{cnpj:dg?docFmt(dg):''})};
+      const n=BT.dias(BOL,valor());
+      if(!n)return {ok:false,msg:'Boleto disponível em compras a partir de '+brl(BOL.minimo)+'.'};
+      const ok=BOL.soCnpj?BT.cnpjOk(st.cnpj):docOk(st.cnpj);
+      if(!ok)return {ok:false,foco:idp+'C',msg:!st.cnpj?(BOL.soCnpj?'Informe o CNPJ da empresa.':'Informe o CNPJ ou CPF.'):(BOL.soCnpj&&st.cnpj.replace(/\D/g,'').length===11?'O boleto é só para empresas. Informe um CNPJ.':'Documento inválido. Confira os números.')};
+      return {ok:true,data:{modo:'faixa',dias:n,vencimento:BT.vence(n),cnpj:docFmt(st.cnpj),reserva:st.reserva}};
     }
   };
 }
-const BOL3=mkBol($('bolW'),'bol'),BOL4=mkBol($('bolW2'),'bol2');
+const compraUlt=()=>{const o=ULT&&readOrders().find(x=>x.id===ULT.id);return o?BT.valor(o):0};
+const BOL3=mkBol($('bolW'),'bol',()=>{const k=calc();return k.sub-k.desc},()=>ck.rec==='ent'?'entrega':'retirada'),BOL4=mkBol($('bolW2'),'bol2',compraUlt,()=>ULT?ULT.tipo:'retirada');
 ['input','click'].forEach(ev=>{$('bolW').addEventListener(ev,()=>{$('er3').hidden=true});$('bolW2').addEventListener(ev,()=>{$('er4').hidden=true})});
-function bolMinOk(total){return !(BOL.minimo>0&&total<BOL.minimo)||sums().pend}
-function bolBtnUI(total){
+const bolOk=v=>BT.dias(BOL,v)!=null;
+function bolBtnUI(){
   const b=$('pBol');if(!b)return;b.hidden=!BOL.ativo;
-  const ok=bolMinOk(total);b.disabled=!ok;
-  b.querySelector('small').innerHTML=ok?'Pagamento a prazo, sujeito à aprovação da loja':`<span class="bmin">Só para pedidos a partir de ${esc(brl(BOL.minimo))}</span>`;
+  const k=calc(),ok=bolOk(k.sub-k.desc);b.disabled=!ok;BOL3.ui();
+  b.querySelector('small').innerHTML=ok?(BOL.soCnpj?'Só para empresas (CNPJ), sujeito à aprovação da loja':'Pagamento a prazo, sujeito à aprovação da loja'):`<span class="bmin">Disponível em compras a partir de ${esc(brl(BOL.minimo))}${BOL.soCnpj?', só para CNPJ':''}</span>`;
   if(!ok&&ck.pay==='boleto'){ck.pay='pix';press($('pays'),$('pays').querySelector('[data-p=pix]'));$('bolW').hidden=true}
 }
 function taxaBairro(){const i=$('bai').value;return i===''?null:(EN.bairros||[])[+i][1]}
@@ -255,7 +237,7 @@ function val2(){
 $('go2').onclick=()=>{if(val2())ckGo(3)};
 
 // Etapa 3: pagamento e resumo
-$('pays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;press($('pays'),b);ck.pay=b.dataset.p;$('coW').hidden=ck.pay!=='cartao_online';$('trW').hidden=ck.pay!=='dinheiro';$('bolW').hidden=ck.pay!=='boleto';$('er3').hidden=true});
+$('pays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;press($('pays'),b);ck.pay=b.dataset.p;$('trW').hidden=ck.pay!=='dinheiro';$('bolW').hidden=ck.pay!=='boleto';$('er3').hidden=true});
 function quandoTxt(){return ck.qd==='agendado'?fdia(ck.dia).l+' às '+$('hr').value:(ck.rec==='ent'?'O quanto antes ('+(EN.tempo||'')+')':'O quanto antes ('+(RT.tempo||'').toLowerCase()+')')}
 function payLabel(pay,tipo,troco,bol){
   const lugar=tipo==='entrega'?'na entrega':'na retirada';
@@ -269,7 +251,7 @@ function resumo(){
   const k=sumHTML('sum3',3);
   $('mini').innerHTML=cart.map(c=>`<p><span>${c.q}× ${esc(c.name)}</span><span>${c.price==null?'a confirmar':esc(brl(c.price*c.q))}</span></p>`).join('')
     +`<p class="mt"><span>${ck.rec==='ent'?'Entrega: '+esc(EN.bairros[+$('bai').value]?EN.bairros[+$('bai').value][0]:''):'Retirada na loja'}</span><span></span></p><p class="mt"><span>${esc(quandoTxt())}</span><span></span></p>`;
-  $('tot3').textContent=brl(k.total);$('fin').textContent='Finalizar pedido'+(k.pend?'':' · '+brl(k.total));bolBtnUI(k.total);
+  $('tot3').textContent=brl(k.total);$('fin').textContent='Finalizar pedido'+(k.pend?'':' · '+brl(k.total));bolBtnUI();
   $('pendW').hidden=!k.pend;
 }
 
@@ -310,7 +292,8 @@ function buildWaMsg(order,lk){
   lines.push('');
   lines.push('*Pagamento:* '+payLabel(order.pagamento,order.tipo,order.troco,order.boleto));
   if(order.pagamento==='boleto'&&order.boleto){
-    if(order.boleto.cnpj)lines.push('*CNPJ/CPF p/ boleto:* '+order.boleto.cnpj);
+    if(order.boleto.cnpj)lines.push('*'+(BOL.soCnpj?'CNPJ':'CNPJ/CPF')+':* '+order.boleto.cnpj);
+    if(order.boleto.reserva)lines.push('*Se o boleto não for aprovado:* '+BT.nome(order.boleto.reserva,order.tipo));
     lines.push('_Boleto sujeito à análise e aprovação da loja._');
   }
   lines.push('*Recebimento:* '+(order.tipo==='entrega'?'Entrega — '+order.endereco+' ('+order.bairro+')':'Retirada na loja'));
@@ -331,8 +314,8 @@ $('fin').onclick=()=>{
   }
   let bol=null;
   if(ck.pay==='boleto'){
-    if(!BOL.ativo||!bolMinOk(calc().total))return erro('er3','Boleto indisponível para este pedido. Escolha outra forma de pagamento.');
-    const r=BOL3.get();if(!r.ok){$('er3').textContent=r.msg;$('er3').hidden=false;r.foco&&r.foco.focus();return}
+    if(!BOL.ativo)return erro('er3','Boleto indisponível para este pedido. Escolha outra forma de pagamento.');
+    const r=BOL3.get();if(!r.ok)return erro('er3',r.msg,r.foco);
     bol=r.data;
   }
   const k=calc(),bai=ck.rec==='ent'?EN.bairros[+$('bai').value][0]:'';
@@ -445,6 +428,7 @@ function showDone(){
   $('dn').textContent=pre?(env?'Pedido nº '+ULT.numero+' enviado!':meio?'Você enviou o pedido?':'Falta só enviar para a loja'):'Pedido nº '+ULT.numero+' confirmado!';
   $('ds').textContent=pre&&!env?(meio?'A loja só recebe se você tocar em enviar dentro do WhatsApp.':'Seu pedido nº '+ULT.numero+' está pronto. Toque no botão verde.'):(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'. '+(pre?(ULT.pend?'A loja vai confirmar o preço dos itens sob consulta.':ULT.pay==='boleto'?'O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(ULT.pay)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(ULT.tipo==='entrega'?'na entrega.':'na retirada.'):'O pedido entra em separação assim que o pagamento for confirmado.'):'');
   $('envW').hidden=!pre;$('envW').classList.toggle('feito',env);$('envW').classList.toggle('meio',meio);$('envP').hidden=$('envS').hidden=!meio;$('envT').textContent=env?'Pedido enviado ✓':'Envie o pedido para a loja';$('wa').textContent=env?'Enviar de novo':meio?'Não, abrir o WhatsApp de novo':'Enviar pedido pelo WhatsApp';$('sendH').hidden=env||meio;
+  {const o=readOrders().find(x=>x.id===ULT.id),neg=pre&&o&&o.boleto_negado&&ULT.pay!=='boleto';$('negW').hidden=!neg;if(neg)$('negW').textContent='O boleto não foi aprovado para este pedido. A forma de pagamento agora é '+BT.frase(ULT.pay,ULT.tipo)+', a segunda opção que você escolheu. Você pode alterar abaixo.'}
   const lugar=ULT.tipo==='entrega'?'na entrega':'na retirada';
   const PI={
     pix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20.5 12 12 20.5 3.5 12Z"/><path d="M8.5 12h7"/></svg>',
@@ -483,7 +467,7 @@ $('trpB').onclick=()=>{
   if(c)c.textContent=e?'Cartão na entrega':'Cartão na retirada';
   if(d)d.textContent=e?'Pago na entrega':'Pago na retirada';
   pay2=ULT.pay;[...b2.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===pay2));
-  {const bb=b2.querySelector('[data-p=boleto]');if(bb){bb.hidden=!BOL.ativo;bb.disabled=!bolMinOk(ULT.total)}}
+  {const bb=b2.querySelector('[data-p=boleto]');const o=readOrders().find(x=>x.id===ULT.id);if(bb){bb.hidden=!BOL.ativo||!!(o&&o.boleto_negado);bb.disabled=!bolOk(compraUlt())}}
   BOL4.set(ULT.bol||null);
   $('trW2').hidden=pay2!=='dinheiro';$('bolW2').hidden=pay2!=='boleto';$('tr2').value='';$('er4').hidden=true;
   $('trpF').hidden=false;$('trpB').hidden=true;$('trpF').scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -494,7 +478,7 @@ $('trpS').onclick=()=>{
   if(!ULT)return;
   if(pay2===ULT.pay&&pay2!=='dinheiro'&&pay2!=='boleto'){$('trpF').hidden=true;$('trpB').hidden=false;return}
   let bol2=null;
-  if(pay2==='boleto'){const r=BOL4.get();if(!r.ok){$('er4').textContent=r.msg;$('er4').hidden=false;r.foco&&r.foco.focus();return}bol2=r.data}
+  if(pay2==='boleto'){const r=BOL4.get();if(!r.ok)return erro('er4',r.msg,r.foco);bol2=r.data}
   let troco=null;
   if(pay2==='dinheiro'&&$('tr2').value.trim()){
     troco=parseFloat($('tr2').value.replace(/[^\d,.]/g,'').replace(',','.'));
@@ -564,15 +548,15 @@ $('ultB').onclick=()=>ckGo(4);
 
 // Cliente recorrente
 const CK=PK+'-cliente';
-function lembrar(){try{localStorage.setItem(CK,JSON.stringify({nm:$('nm').value.trim(),tel:$('tel').value,rec:ck.rec,bai:ck.rec==='ent'?EN.bairros[+$('bai').value][0]:'',en:$('en').value.trim(),cpl:$('cpl').value.trim()}));
+function lembrar(){try{localStorage.setItem(CK,JSON.stringify({nm:$('nm').value.trim(),tel:$('tel').value,rec:ck.rec,bai:ck.rec==='ent'?EN.bairros[+$('bai').value][0]:'',en:$('en').value.trim(),cpl:$('cpl').value.trim(),doc:BOL3.cnpj()}));
   localStorage.setItem(RK,JSON.stringify(cart.map(c=>({pid:c.pid,q:c.q,name:c.name}))))}catch(e){}}
 let preenchido=false;
 function preencher(){if(preenchido)return;preenchido=true;let C=null;try{C=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
-  if(!C||$('nm').value.trim())return;$('nm').value=C.nm||'';$('tel').value=C.tel||'';$('en').value=C.en||'';$('cpl').value=C.cpl||'';
+  if(!C||$('nm').value.trim())return;$('nm').value=C.nm||'';$('tel').value=C.tel||'';$('en').value=C.en||'';$('cpl').value=C.cpl||'';if(C.doc)BOL3.set({cnpj:C.doc});
   const bi=(EN.bairros||[]).findIndex(b=>b[0]===C.bai);if(bi>=0)$('bai').value=String(bi);
   if(C.rec==='ent'){const b=$('rec').querySelector('[data-r=ent]');b&&b.click()}
   const w=$('hiW');w.hidden=false;$('hiT').textContent='Que bom te ver de novo, '+(C.nm||'').split(' ')[0]+'! Seus dados já estão preenchidos.'}
-$('hiX').onclick=()=>{try{localStorage.removeItem(CK);localStorage.removeItem(RK)}catch(e){}['nm','tel','en','cpl'].forEach(i=>$(i).value='');$('bai').value='';$('hiW').hidden=true;const b=$('rec').querySelector('[data-r=ret]');b&&b.click();$('nm').focus()};
+$('hiX').onclick=()=>{try{localStorage.removeItem(CK);localStorage.removeItem(RK)}catch(e){}['nm','tel','en','cpl','bolC'].forEach(i=>{$(i).value='';$(i).dispatchEvent(new Event('input'))});$('bai').value='';$('hiW').hidden=true;const b=$('rec').querySelector('[data-r=ret]');b&&b.click();$('nm').focus()};
 
 // Avaliação local após conclusão
 let nota=0;
