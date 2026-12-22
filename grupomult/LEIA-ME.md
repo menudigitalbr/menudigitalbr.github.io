@@ -51,3 +51,8 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - Ações que não dá para desfazer passam por `pergunta()` (cancelar, trocar a chave Pix, apagar pedidos).
 - Os textos da tela mudaram, os nomes internos não: status (`pre_venda`, `novo`, `preparo`...) e as colunas da planilha do Saurus (`STATUS_ERP`, `PAY_ERP`) continuam iguais por causa da integração.
 - No pedido do cliente, "enviado" só aparece depois que a pessoa confirma que tocou em enviar no WhatsApp.
+
+## Linguagem das telas
+- Simples não é infantil: usar os termos comuns de loja virtual (Mercado Livre, iFood, Shopee): Remover, Excluir, Editar, Adicionar, Aplicar, Agendar, Esgotado, Ocultar, Descrição, Categoria, Aguardando pagamento, Em separação, Pronto para retirada, Pausar loja, Backup.
+- Remover/excluir sempre com o ícone de lixeira. No pedido do cliente, a lixeira vem com a palavra "Remover".
+- "Pré-venda" é o termo da loja: usar no painel.

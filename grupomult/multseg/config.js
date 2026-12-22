@@ -36,14 +36,14 @@ window.CARDAPIO = {
   infos: [
     ['Atendimento', 'Segunda a sexta, das 08:00 às 18:00. Sábado, das 08:00 às 12:00. Domingo fechado.'],
     ['Entrega e retirada', 'Retirada na Av. São Francisco de Assis, 921, Jundiaí, Anápolis, em cerca de 2 horas, ou entrega em Anápolis e região. Entrega grátis acima de R$ 100,00.'],
-    ['Pagamento', 'Pix, cartão na entrega ou retirada, dinheiro ou boleto para pagar depois (a loja precisa aprovar).'],
+    ['Pagamento', 'Pix, cartão na entrega ou retirada, dinheiro ou boleto a prazo (sujeito à aprovação).'],
     ['Pedido no WhatsApp', 'Seu pedido chega pronto no WhatsApp da loja: (62) 99332-2415.']
   ],
   regras: [
     ['Preços em atualização', 'Os preços desta prévia vêm do cadastro atual da loja e ainda serão conferidos. O valor final é confirmado pela equipe.'],
     ['Itens sem preço', 'Produtos com “preço a confirmar” entram no pedido normalmente. A loja informa o valor antes de cobrar.'],
     ['Pedido mínimo para entrega', 'Entrega a partir de R$ 80,00. Retirada no balcão sem mínimo.'],
-    ['Boleto para pagar depois', 'Escolha em quantos dias quer pagar. A loja aprova e envia o boleto para você.'],
+    ['Boleto a prazo', 'Escolha o prazo ou a data de vencimento. O boleto é enviado depois da aprovação da loja.'],
     ['Uma empresa, um pedido', 'MultClean e MultSeg são do mesmo grupo, mas cada uma recebe o próprio pedido.'],
     ['Pedidos nesta prévia', 'Os pedidos de teste ficam salvos só neste aparelho.']
   ],

@@ -10,7 +10,7 @@ function bag(){
   const n=cart.reduce((a,c)=>a+c.q,0),{t,pend}=sums();
   $('bagN').textContent=n;$('barN').textContent=n+(n===1?' item · Ver pedido':' itens · Ver pedido');$('barT').textContent=(t||!pend?brl(t):'')+(pend?(t?' +':'a confirmar'):'');$('pend').hidden=!pend;
   $('bar').classList.toggle('on',cart.length>0);
-  $('lines').innerHTML=cart.map((c,k)=>`<div class="line"><span class="t">${esc(c.name)}</span><div class="qty"><button type="button" data-lq="${k}" data-d="-1"${c.q<2?' disabled':''} aria-label="Menos um: ${esc(c.name)}">−</button><input inputmode="numeric" maxlength="4" value="${c.q}" data-lqi="${k}" aria-label="Quantidade: ${esc(c.name)}"><button type="button" data-lq="${k}" data-d="1" aria-label="Mais um: ${esc(c.name)}">+</button></div><span class="s">${c.det?'<span>'+esc(c.det)+'</span>':''}<span class="price">${c.price==null?'preço a confirmar':brl(c.price*c.q)}</span><button type="button" class="tir" data-lx="${k}" aria-label="Tirar do pedido: ${esc(c.name)}">Tirar</button></span></div>`).join('')||'<div class="empty"><p><b>Seu pedido está vazio.</b></p><p>Volte para a loja e toque em “Adicionar” nos produtos.</p><button type="button" class="btn1" data-vz>Escolher produtos</button></div>';
+  $('lines').innerHTML=cart.map((c,k)=>`<div class="line"><span class="t">${esc(c.name)}</span><div class="qty"><button type="button" data-lq="${k}" data-d="-1"${c.q<2?' disabled':''} aria-label="Menos um: ${esc(c.name)}">−</button><input inputmode="numeric" maxlength="4" value="${c.q}" data-lqi="${k}" aria-label="Quantidade: ${esc(c.name)}"><button type="button" data-lq="${k}" data-d="1" aria-label="Mais um: ${esc(c.name)}">+</button></div><span class="s">${c.det?'<span>'+esc(c.det)+'</span>':''}<span class="price">${c.price==null?'preço sob consulta':brl(c.price*c.q)}</span><button type="button" class="tir" data-lx="${k}" aria-label="Remover do pedido: ${esc(c.name)}"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Remover</button></span></div>`).join('')||'<div class="empty"><p><b>Seu pedido está vazio.</b></p><p>Volte para a loja e toque em “Adicionar” nos produtos.</p><button type="button" class="btn1" data-vz>Escolher produtos</button></div>';
   link();ctx.mudou&&ctx.mudou();
 }
 $('lines').addEventListener('click',e=>{if(e.target.closest('[data-vz]')){close();return}const x=e.target.closest('[data-lx]');if(x){cart.splice(+x.dataset.lx,1);save();bag();return}const t=e.target.closest('[data-lq]');if(!t)return;const c=cart[+t.dataset.lq];c.q+=+t.dataset.d;if(c.q<1)cart.splice(+t.dataset.lq,1);save();bag()});
@@ -76,14 +76,14 @@ function mkBol(root,idp){
   const st={modo:'dias',dias:null,data:'',cnpj:''};
   const minD=addDias(1),maxD=addDias(180);
   root.className='bolw';
-  root.innerHTML=`<p class="lbx">Em quantos dias você quer pagar?</p>
-    <div class="bmode" role="group" aria-label="Como informar o prazo"><button type="button" data-bm="dias" aria-pressed="true">Escolher os dias</button><button type="button" data-bm="data" aria-pressed="false">Escolher a data</button></div>
+  root.innerHTML=`<p class="lbx">Prazo do boleto</p>
+    <div class="bmode" role="group" aria-label="Como informar o prazo"><button type="button" data-bm="dias" aria-pressed="true">Prazo em dias</button><button type="button" data-bm="data" aria-pressed="false">Data de vencimento</button></div>
     <div data-bp="dias"><div class="bpz" role="group" aria-label="Prazos rápidos">${BOL.prazos.map(n=>`<button type="button" data-bd="${n}" aria-pressed="false"><b>${n}</b><small>dias</small></button>`).join('')}</div>
-      <label for="${idp}N">Ou escreva outro número de dias</label><input id="${idp}N" type="number" inputmode="numeric" min="1" max="180" step="1" placeholder="Ex.: 45"></div>
-    <div data-bp="data" hidden><label for="${idp}D">Pagar até o dia</label><input id="${idp}D" type="date" min="${minD}" max="${maxD}"></div>
+      <label for="${idp}N">Ou informe outro prazo, em dias</label><input id="${idp}N" type="number" inputmode="numeric" min="1" max="180" step="1" placeholder="Ex.: 45"></div>
+    <div data-bp="data" hidden><label for="${idp}D">Data de vencimento</label><input id="${idp}D" type="date" min="${minD}" max="${maxD}"></div>
     <p class="bres" id="${idp}R" aria-live="polite"></p>
-    <label for="${idp}C">CNPJ ou CPF para o boleto <small>(${BOL.exigirCnpj?'precisa preencher':'se quiser'})</small></label><input id="${idp}C" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off">
-    <p class="box warn">A ${esc(LOJA)} precisa aprovar o boleto. Depois ela envia para você.</p>`;
+    <label for="${idp}C">CNPJ ou CPF <small>(${BOL.exigirCnpj?'obrigatório':'opcional'})</small></label><input id="${idp}C" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off">
+    <p class="box warn">Sujeito à aprovação da ${esc(LOJA)}. O boleto é enviado depois da aprovação.</p>`;
   const q=s=>root.querySelector(s),N=q('#'+idp+'N'),D=q('#'+idp+'D'),R=q('#'+idp+'R'),Cn=q('#'+idp+'C');
   function calcSt(){
     if(st.modo==='dias'){const n=st.dias;if(!(n>=1&&n<=180&&Number.isInteger(n)))return null;return {modo:'dias',dias:n,vencimento:addDias(n)}}
@@ -94,8 +94,8 @@ function mkBol(root,idp){
     root.querySelectorAll('[data-bp]').forEach(b=>b.hidden=b.dataset.bp!==st.modo);
     root.querySelectorAll('[data-bd]').forEach(b=>b.setAttribute('aria-pressed',st.modo==='dias'&&+b.dataset.bd===st.dias));
     const c=calcSt();R.className='bres';
-    if(c)R.textContent=st.modo==='dias'?'Vence em '+dBR(c.vencimento)+' ('+new Date(c.vencimento+'T12:00').toLocaleDateString('pt-BR',{weekday:'long'})+')':'Daqui a '+c.dias+' dia'+(c.dias>1?'s':'');
-    else if(st.modo==='dias'&&N.value!==''){R.className='bres no';R.textContent='Escreva um número de 1 a 180.'}
+    if(c)R.textContent=st.modo==='dias'?'Vence em '+dBR(c.vencimento)+' ('+new Date(c.vencimento+'T12:00').toLocaleDateString('pt-BR',{weekday:'long'})+')':'Prazo de '+c.dias+' dia'+(c.dias>1?'s':'');
+    else if(st.modo==='dias'&&N.value!==''){R.className='bres no';R.textContent='Informe um prazo de 1 a 180 dias.'}
     else if(st.modo==='data'&&st.data){R.className='bres no';R.textContent='Escolha uma data entre amanhã e '+dBR(maxD)+'.'}
     else R.textContent='';
   }
@@ -110,10 +110,10 @@ function mkBol(root,idp){
     set(b){st.modo=b&&b.modo==='data'?'data':'dias';st.dias=b&&b.modo!=='data'?b.dias:null;st.data=b&&b.modo==='data'?b.vencimento:'';st.cnpj=(b&&b.cnpj)||'';N.value=st.dias||'';D.value=st.data;Cn.value=st.cnpj;ui()},
     get(){
       const c=calcSt();
-      if(!c)return {ok:false,msg:st.modo==='dias'?'Escolha em quantos dias quer pagar o boleto.':'Escolha o dia para pagar o boleto, a partir de amanhã.',foco:st.modo==='dias'?N:D};
+      if(!c)return {ok:false,msg:st.modo==='dias'?'Selecione o prazo do boleto.':'Selecione a data de vencimento, a partir de amanhã.',foco:st.modo==='dias'?N:D};
       const dg=String(st.cnpj||'').replace(/\D/g,'');
-      if(BOL.exigirCnpj&&!dg)return {ok:false,msg:'Escreva o CNPJ ou CPF para o boleto.',foco:Cn};
-      if(dg&&!docOk(dg))return {ok:false,msg:'Este CNPJ ou CPF não está certo. Confira os números.',foco:Cn};
+      if(BOL.exigirCnpj&&!dg)return {ok:false,msg:'Informe o CNPJ ou CPF.',foco:Cn};
+      if(dg&&!docOk(dg))return {ok:false,msg:'CNPJ ou CPF inválido. Confira os números.',foco:Cn};
       return {ok:true,data:Object.assign(c,{cnpj:dg?docFmt(dg):''})};
     }
   };
@@ -124,7 +124,7 @@ function bolMinOk(total){return !(BOL.minimo>0&&total<BOL.minimo)||sums().pend}
 function bolBtnUI(total){
   const b=$('pBol');if(!b)return;b.hidden=!BOL.ativo;
   const ok=bolMinOk(total);b.disabled=!ok;
-  b.querySelector('small').innerHTML=ok?'Para pagar depois. A loja precisa aprovar':`<span class="bmin">Só para pedidos a partir de ${esc(brl(BOL.minimo))}</span>`;
+  b.querySelector('small').innerHTML=ok?'Pagamento a prazo, sujeito à aprovação da loja':`<span class="bmin">Só para pedidos a partir de ${esc(brl(BOL.minimo))}</span>`;
   if(!ok&&ck.pay==='boleto'){ck.pay='pix';press($('pays'),$('pays').querySelector('[data-p=pix]'));$('bolW').hidden=true}
 }
 function taxaBairro(){const i=$('bai').value;return i===''?null:(EN.bairros||[])[+i][1]}
@@ -144,10 +144,10 @@ function sumHTML(id,etapa){
   const k=calc(),rows=[['Subtotal',brl(k.sub)]];
   if(k.desc)rows.push(['Desconto ('+ck.cup.codigo+')','− '+brl(k.desc),'neg']);
   if(ck.cup&&ck.cup.tipo==='frete'&&k.sub>=(ck.cup.minimo||0))rows.push(['Cupom '+ck.cup.codigo,'entrega grátis','neg']);
-  if(etapa===1)rows.push(['Entrega',GA()>0&&k.sub-k.desc>=GA()?'grátis':'você escolhe na próxima tela']);
+  if(etapa===1)rows.push(['Entrega',GA()>0&&k.sub-k.desc>=GA()?'grátis':'calculada na próxima etapa']);
   else if(ck.rec==='ent')rows.push(['Entrega'+($('bai').value!==''?' ('+EN.bairros[+$('bai').value][0]+')':''),k.taxa==null?'escolha o bairro':k.taxa===0?'grátis':brl(k.taxa)]);
   else rows.push(['Retirada na loja','grátis']);
-  if(k.pend)rows.push(['Produtos sem preço','a loja avisa o valor']);
+  if(k.pend)rows.push(['Itens sob consulta','a confirmar']);
   if(etapa===2)rows.push([k.pend?'Total parcial':'Total',brl(k.total)]);
   $(id).innerHTML=rows.map(r=>`<dt>${esc(r[0])}</dt><dd class="${r[2]||''}">${esc(r[1])}</dd>`).join('');
   return k;
@@ -155,7 +155,7 @@ function sumHTML(id,etapa){
 function cupMsg(){
   const m=$('cpM'),c=ck.cup;if(!c){m.hidden=true;return}
   const {t}=sums();m.hidden=false;
-  if(t<(c.minimo||0)){m.className='cpm no';m.textContent='O cupom '+c.codigo+' vale em compras a partir de '+brl(c.minimo)+'. Faltam '+brl(c.minimo-t)+'.'}
+  if(t<(c.minimo||0)){m.className='cpm no';m.textContent='Cupom '+c.codigo+' válido em compras a partir de '+brl(c.minimo)+'. Faltam '+brl(c.minimo-t)+'.'}
   else{m.className='cpm ok';m.textContent='Cupom '+c.codigo+' aplicado: '+c.texto+'.'}
 }
 function link(){
@@ -163,7 +163,7 @@ function link(){
   extrasLink();
   if(ck.st>=2)sumHTML('sum2',2);
   if(ck.st===3)resumo();
-  if(!cart.length&&ULT){$('bar').classList.add('on');$('barN').textContent=ULT.env===2||(ULT.st&&ULT.st!=='pre_venda')?'Ver meu pedido nº '+ULT.numero:'Falta enviar o pedido nº '+ULT.numero;$('barT').textContent=brl(ULT.total)}
+  if(!cart.length&&ULT){$('bar').classList.add('on');$('barN').textContent=ULT.env===2||(ULT.st&&ULT.st!=='pre_venda')?'Acompanhar pedido nº '+ULT.numero:'Falta enviar o pedido nº '+ULT.numero;$('barT').textContent=brl(ULT.total)}
 }
 function ckGo(n){
   ck.st=n;document.querySelectorAll('.st').forEach(s=>s.hidden=+s.dataset.st!==n);
@@ -184,7 +184,7 @@ if(Array.isArray(LJ.cupons)&&LJ.cupons.length)$('cp').placeholder='Ex.: '+LJ.cup
 function aplicar(){
   const v=$('cp').value.trim().toUpperCase(),c=(LJ.cupons||[]).find(x=>x.codigo===v),m=$('cpM');
   if(!v){ck.cup=null;m.hidden=true;link();return}
-  if(!c){ck.cup=null;link();m.hidden=false;m.className='cpm no';m.textContent='Não achamos esse cupom. Confira se escreveu certo.';return}
+  if(!c){ck.cup=null;link();m.hidden=false;m.className='cpm no';m.textContent='Cupom inválido. Confira o código.';return}
   ck.cup=c;link();
 }
 $('cpA').onclick=aplicar;
@@ -194,7 +194,7 @@ $('go1').onclick=()=>{if(cart.length)ckGo(2)};
 // Etapa 2: entrega e agendamento B2B
 $('retT').textContent=RT.tempo||'';
 $('entT').textContent=(EN.tempo?EN.tempo:'')+(EN.minimo?'. Pedido a partir de '+brl(EN.minimo).replace(' ','\u00a0'):'');
-$('retW').textContent='Busque em: '+(RT.endereco||'balcão da loja')+'.';
+$('retW').textContent='Retirada em: '+(RT.endereco||'balcão da loja')+'.';
 $('bai').insertAdjacentHTML('beforeend',(EN.bairros||[]).map((b,i)=>`<option value="${i}">${esc(b[0])} · ${esc(brl(b[1]))}</option>`).join(''));
 const nomesDias=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 function horarioTxt(){
@@ -219,7 +219,7 @@ function prep2(){
   $('agoraT').textContent=ant>0?'Indisponível para encomendas':ab?(ck.rec==='ent'?(EN.tempo||'Em breve'):(RT.tempo||'')):'A loja está fechada agora';
   if(agoraB.disabled&&ck.qd==='agora'){ck.qd='agendado';press($('qd'),$('qd').querySelector('[data-q=agendado]'))}
   if(ant>0){I.hidden=false;I.textContent='Algum item exige '+ant+' dia(s) de antecedência. Escolha uma data abaixo.'}
-  else if(!ab){I.hidden=false;I.textContent='A loja está fechada agora. Abre '+horarioTxt()+'. Escolha o dia e a hora abaixo.'}
+  else if(!ab){I.hidden=false;I.textContent='A loja está fechada agora. Abre '+horarioTxt()+'. Escolha o dia e o horário abaixo.'}
   else I.hidden=true;
   $('agW').hidden=ck.qd!=='agendado';if(ck.qd==='agendado')diasUI();
 }
@@ -241,15 +241,15 @@ function erro(id,msg,foco){const e=$(id);e.textContent=msg;e.hidden=false;docume
   if(foco){const f=$(foco);f.classList.add('ruim');f.insertAdjacentHTML('afterend','<p class="ef">'+esc(msg)+'</p>');f.focus({preventScroll:true});f.scrollIntoView({block:'center',behavior:'smooth'});f.addEventListener('input',()=>{f.classList.remove('ruim');const n=f.nextElementSibling;if(n&&n.classList.contains('ef'))n.remove();e.hidden=true},{once:true})}return false}
 function val2(){
   const k=calc();$('er2').hidden=true;
-  if($('nm').value.trim().length<2)return erro('er2','Escreva seu nome aqui.','nm');
-  if(telD().length<10)return erro('er2','Escreva seu WhatsApp com DDD. Ex.: (62) 99999-9999','tel');
+  if($('nm').value.trim().length<2)return erro('er2','Informe seu nome.','nm');
+  if(telD().length<10)return erro('er2','Informe seu WhatsApp com DDD. Ex.: (62) 99999-9999','tel');
   if(ck.rec==='ent'){
-    if($('bai').value==='')return erro('er2','Escolha o bairro da entrega.','bai');
-    if($('en').value.trim().length<4)return erro('er2','Escreva a rua e o número.','en');
-    if(EN.minimo&&!k.pend&&k.sub<EN.minimo)return erro('er2','Para entregar, o pedido precisa ter pelo menos '+brl(EN.minimo)+'. Faltam '+brl(EN.minimo-k.sub)+'. Coloque mais produtos ou escolha retirar na loja.');
+    if($('bai').value==='')return erro('er2','Selecione o bairro da entrega.','bai');
+    if($('en').value.trim().length<4)return erro('er2','Informe a rua e o número.','en');
+    if(EN.minimo&&!k.pend&&k.sub<EN.minimo)return erro('er2','Pedido mínimo para entrega: '+brl(EN.minimo)+'. Faltam '+brl(EN.minimo-k.sub)+'. Adicione mais produtos ou escolha retirar na loja.');
   }
   if(ck.qd==='agendado'&&(!ck.dia||!$('hr').value))return erro('er2','Escolha o dia e o horário.');
-  if(ck.qd==='agora'&&(!abertoAgora()||antMax()>0))return erro('er2','A loja está fechada agora. Escolha o dia e a hora.');
+  if(ck.qd==='agora'&&(!abertoAgora()||antMax()>0))return erro('er2','A loja está fechada agora. Escolha o dia e o horário.');
   return true;
 }
 $('go2').onclick=()=>{if(val2())ckGo(3)};
@@ -261,7 +261,7 @@ function payLabel(pay,tipo,troco,bol){
   const lugar=tipo==='entrega'?'na entrega':'na retirada';
   if(pay==='boleto')return 'Boleto bancário'+(bol?' — '+bolTxt(bol):'');
   if(pay==='pix')return 'Pix';
-  if(pay==='cartao_online')return 'Cartão pela internet (teste)';
+  if(pay==='cartao_online')return 'Cartão online (teste)';
   if(pay==='dinheiro')return 'Dinheiro '+lugar+(troco?' (troco p/ '+brl(troco)+')':' (sem troco)');
   return 'Cartão '+lugar;
 }
@@ -295,7 +295,7 @@ function nextOrderNumber(){
 }
 function buildWaMsg(order,lk){
   const lines=[fill(CFG.saudacao),''];
-  lines.push('*Pedido nº '+order.numero+'*'+(order.pagamento==='boleto'?' (pré-venda: falta a loja aprovar o boleto)':NAENT(order.pagamento)?' (pré-venda: falta a loja confirmar)':' (pré-venda: falta confirmar o pagamento)'));
+  lines.push('*Pedido nº '+order.numero+'*'+(order.pagamento==='boleto'?' (pré-venda, aguardando aprovação do boleto)':NAENT(order.pagamento)?' (pré-venda, aguardando confirmação da loja)':' (pré-venda, aguardando pagamento)'));
   lines.push('────────────────');
   order.itens.forEach(c=>{
     const tot=c.preco==null?'a confirmar':brl(c.preco*c.q);
@@ -387,10 +387,10 @@ let trkT=0;
 const NAENT=p=>p==='dinheiro'||p==='cartao_entrega';
 const PODE_TROCAR=['pre_venda','novo'];
 const ETAPAS={
-  retirada:[['pre_venda','Pedido feito'],['novo','Pedido confirmado'],['preparo','Separando os produtos'],['pronto','Pronto para você buscar'],['concluido','Retirado']],
-  entrega:[['pre_venda','Pedido feito'],['novo','Pedido confirmado'],['preparo','Separando os produtos'],['saiu','Saiu para entrega'],['concluido','Entregue']]
+  retirada:[['pre_venda','Pedido realizado'],['novo','Pedido confirmado'],['preparo','Em separação'],['pronto','Pronto para retirada'],['concluido','Retirado']],
+  entrega:[['pre_venda','Pedido realizado'],['novo','Pedido confirmado'],['preparo','Em separação'],['saiu','Saiu para entrega'],['concluido','Entregue']]
 };
-function etapas(tipo,pay,st,fat,pend){return (ETAPAS[tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],st!=='pre_venda'?'Pedido feito':pend?'Esperando a loja avisar o preço que falta':pay==='boleto'?'Esperando a loja aprovar o boleto':NAENT(pay)?'Esperando a loja confirmar':'Esperando a loja confirmar o pagamento']:x[0]==='novo'&&pay==='boleto'&&fat?[x[0],'Boleto aprovado']:x)}
+function etapas(tipo,pay,st,fat,pend){return (ETAPAS[tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],st!=='pre_venda'?'Pedido realizado':pend?'Aguardando a loja confirmar o preço':pay==='boleto'?'Aguardando aprovação do boleto':NAENT(pay)?'Aguardando confirmação da loja':'Aguardando pagamento']:x[0]==='novo'&&pay==='boleto'&&fat?[x[0],'Boleto aprovado']:x)}
 function trk(st){
   const L=etapas(ULT.tipo,ULT.pay,st,ULT.fat,ULT.pend),i=L.findIndex(x=>x[0]===st);
   $('trk').innerHTML=st==='cancelado'?'<li class="x">Pedido cancelado pela loja</li>':L.map((x,k)=>`<li class="${k<=i?'ok':''} ${k===i?'now':''}">${esc(x[1])}</li>`).join('');
@@ -443,7 +443,7 @@ function showDone(){
   const pre=(ULT.st||'pre_venda')==='pre_venda';
   const env=ULT.env===2,meio=ULT.env===1;
   $('dn').textContent=pre?(env?'Pedido nº '+ULT.numero+' enviado!':meio?'Você enviou o pedido?':'Falta só enviar para a loja'):'Pedido nº '+ULT.numero+' confirmado!';
-  $('ds').textContent=pre&&!env?(meio?'A loja só recebe se você tocar em enviar dentro do WhatsApp.':'Seu pedido nº '+ULT.numero+' está pronto. Toque no botão verde.'):(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'. '+(pre?(ULT.pend?'A loja vai avisar o preço que falta.':ULT.pay==='boleto'?'A loja começa a separar assim que aprovar o boleto.':NAENT(ULT.pay)?'A loja vai confirmar e começar a separar. Você paga só '+(ULT.tipo==='entrega'?'na entrega.':'na retirada.'):'A loja começa a separar assim que o pagamento cair.'):'');
+  $('ds').textContent=pre&&!env?(meio?'A loja só recebe se você tocar em enviar dentro do WhatsApp.':'Seu pedido nº '+ULT.numero+' está pronto. Toque no botão verde.'):(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'. '+(pre?(ULT.pend?'A loja vai confirmar o preço dos itens sob consulta.':ULT.pay==='boleto'?'O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(ULT.pay)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(ULT.tipo==='entrega'?'na entrega.':'na retirada.'):'O pedido entra em separação assim que o pagamento for confirmado.'):'');
   $('envW').hidden=!pre;$('envW').classList.toggle('feito',env);$('envW').classList.toggle('meio',meio);$('envP').hidden=$('envS').hidden=!meio;$('envT').textContent=env?'Pedido enviado ✓':'Envie o pedido para a loja';$('wa').textContent=env?'Enviar de novo':meio?'Não, abrir o WhatsApp de novo':'Enviar pedido pelo WhatsApp';$('sendH').hidden=env||meio;
   const lugar=ULT.tipo==='entrega'?'na entrega':'na retirada';
   const PI={
@@ -454,8 +454,8 @@ function showDone(){
     boleto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5v14M6 5v14M9.5 5v14M12 5v14M15.5 5v14M18 5v14M21 5v14"/></svg>'
   };
   $('payI').innerHTML=PI[ULT.pay]||'';$('payI').className='payi p-'+ULT.pay;
-  $('payN').textContent=ULT.pay==='boleto'?'Boleto bancário':ULT.pay==='pix'?'Pix':ULT.pay==='cartao_online'?'Cartão pela internet':ULT.pay==='dinheiro'?'Dinheiro '+lugar:'Cartão '+lugar;
-  $('payS').textContent=ULT.pay==='boleto'?(ULT.bol?bolTxt(ULT.bol)+(ULT.bol.cnpj?' · '+ULT.bol.cnpj:'')+'. ':'')+'A loja precisa aprovar. Depois ela envia o boleto para você.':ULT.pay==='pix'?(ULT.pend?'A loja vai avisar o valor que falta. Depois o código Pix aparece aqui.':'Use o botão “Copiar código Pix” acima.'):ULT.pay==='cartao_online'?'Nesta prévia o cartão ainda não funciona.':ULT.pay==='dinheiro'?(ULT.troco?'Troco para '+brl(ULT.troco)+'.':'Sem troco.'):'Na maquininha, '+lugar+'.';
+  $('payN').textContent=ULT.pay==='boleto'?'Boleto bancário':ULT.pay==='pix'?'Pix':ULT.pay==='cartao_online'?'Cartão online':ULT.pay==='dinheiro'?'Dinheiro '+lugar:'Cartão '+lugar;
+  $('payS').textContent=ULT.pay==='boleto'?(ULT.bol?bolTxt(ULT.bol)+(ULT.bol.cnpj?' · '+ULT.bol.cnpj:'')+'. ':'')+'Sujeito à aprovação da loja. O boleto é enviado depois da aprovação.':ULT.pay==='pix'?(ULT.pend?'O código Pix aparece aqui depois que a loja confirmar o valor.':'Use o botão “Copiar código Pix” acima.'):ULT.pay==='cartao_online'?'Indisponível nesta prévia.':ULT.pay==='dinheiro'?(ULT.troco?'Troco para '+brl(ULT.troco)+'.':'Sem troco.'):'Na maquininha, '+lugar+'.';
   $('payOk').hidden=true;
   $('pixW').hidden=!ULT.pix||(!!ULT.st&&ULT.st!=='pre_venda')||!!ULT.pago;
   if(ULT.pix){
@@ -508,8 +508,8 @@ $('trpS').onclick=()=>{
   showDone();$('payOk').hidden=false;$('payB').scrollIntoView({block:'nearest',behavior:'smooth'});
 };
 function trkLink(id){return location.href.split(/[?#]/)[0].replace(/[^/]*$/,'')+'acompanhar/?p='+encodeURIComponent(id)}
-$('lkC').onclick=async()=>{try{await navigator.clipboard.writeText($('lkI').value)}catch(e){$('lkI').select();document.execCommand&&document.execCommand('copy')}$('lkC').textContent='Copiado ✓';setTimeout(()=>$('lkC').textContent='Copiar link do pedido',2600)};
-$('pxB').onclick=async()=>{try{await navigator.clipboard.writeText($('pxc').value)}catch(e){$('pxc').select();document.execCommand&&document.execCommand('copy')}$('pxB').textContent='Código copiado ✓ Agora abra o app do banco';setTimeout(()=>$('pxB').textContent='Copiar código Pix de novo',6000)};
+$('lkC').onclick=async()=>{try{await navigator.clipboard.writeText($('lkI').value)}catch(e){$('lkI').select();document.execCommand&&document.execCommand('copy')}$('lkC').textContent='Copiado ✓';setTimeout(()=>$('lkC').textContent='Copiar link',2600)};
+$('pxB').onclick=async()=>{try{await navigator.clipboard.writeText($('pxc').value)}catch(e){$('pxc').select();document.execCommand&&document.execCommand('copy')}$('pxB').textContent='Código copiado ✓ Agora abra o app do banco';setTimeout(()=>$('pxB').textContent='Copiar código Pix',6000)};
 // abrir o WhatsApp não garante que a pessoa enviou: a tela pergunta antes de dizer "enviado"
 function marcaEnv(n){if(!ULT)return;ULT.env=n;try{localStorage.setItem(PK+'-ultimo',JSON.stringify(ULT))}catch(e){}showDone();bag()}
 $('wa').addEventListener('click',()=>{if(ULT&&ULT.env!==2)setTimeout(()=>marcaEnv(1),900)});
@@ -534,7 +534,7 @@ function status(){
   if(GA())bs.push(`<span>Entrega grátis acima de ${esc(brl(GA()))}</span>`);
   if(A&&A.total)bs.push(`<a href="#avs" class="av">★ ${esc(String(A.media).replace('.',','))} <small>(${A.total} ${A.total>1?'avaliações':'avaliação'})</small></a>`);
   $('mst').innerHTML=bs.join('');
-  const pw=$('pzW');pw.hidden=!LJ.pausada;if(LJ.pausada)pw.textContent=(LJ.avisoPausa||'A loja parou de receber pedidos por enquanto.')+' Você já pode escolher os produtos e finalizar quando a loja voltar.';
+  const pw=$('pzW');pw.hidden=!LJ.pausada;if(LJ.pausada)pw.textContent=(LJ.avisoPausa||'A loja está pausada no momento.')+' Você pode montar o pedido e finalizar quando a loja reabrir.';
 }
 status();
 (function(){const A=LJ.aval,w=$('avs');if(!A||!A.total)return;w.hidden=false;
@@ -554,12 +554,12 @@ function againUI(){const w=$('again');let L=null;try{L=JSON.parse(localStorage.g
   if(cart.length||!L||!L.length){w.hidden=true;return}w.hidden=false;$('agL').textContent=L.map(i=>i.q+'× '+i.name).join(', ')}
 $('agB').onclick=()=>{let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
   const fora=L.filter(i=>!ctx.addSku(i.pid,i.q)).map(i=>i.name);
-  const m=$('agM');m.hidden=!fora.length;m.textContent=fora.length?'Acabou no momento: '+fora.join(', ')+'.':''};
-function conferir(){const fora=ctx.conferir();if(fora.length){const m=$('cxM');m.hidden=false;m.textContent='Estes produtos acabaram e saíram do pedido: '+fora.join(', ')+'.'}bag()}
+  const m=$('agM');m.hidden=!fora.length;m.textContent=fora.length?'Indisponível no momento: '+fora.join(', ')+'.':''};
+function conferir(){const fora=ctx.conferir();if(fora.length){const m=$('cxM');m.hidden=false;m.textContent='Itens indisponíveis removidos do pedido: '+fora.join(', ')+'.'}bag()}
 // Pedido aberto na outra loja do grupo
 function irma(){const w=$('irmaW'),o=ctx.irma;let L=[];try{L=JSON.parse(localStorage.getItem('gm-'+o.id+'-cart')||'[]')}catch(e){}
   const n=Array.isArray(L)?L.reduce((a,c)=>a+(c.q||0),0):0;w.hidden=!n;if(n)w.innerHTML=`<span><b>Atenção:</b> você também tem ${n} ${n>1?'produtos':'produto'} no pedido da <b>${esc(o.nome)}</b>. São dois pedidos: finalize este e depois o outro.</span><a href="${esc(o.url)}#/sacola">Ver o pedido da ${esc(o.nome)}</a>`}
-function extrasLink(){const u=$('ultB');u.hidden=!(ULT&&cart.length);if(ULT)u.textContent='Ver meu pedido nº '+ULT.numero;fgUI();upsell();againUI();irma();$('go1').disabled=!cart.length||!!LJ.pausada}
+function extrasLink(){const u=$('ultB');u.hidden=!(ULT&&cart.length);if(ULT)u.textContent='Acompanhar pedido nº '+ULT.numero;fgUI();upsell();againUI();irma();$('go1').disabled=!cart.length||!!LJ.pausada}
 $('ultB').onclick=()=>ckGo(4);
 
 // Cliente recorrente

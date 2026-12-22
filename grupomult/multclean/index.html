@@ -14,11 +14,11 @@
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../img/icone-multclean.svg">
 <link rel="preload" href="../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../comum/fontes.css?v=9">
-<link rel="stylesheet" href="../comum/loja.css?v=9">
+<link rel="stylesheet" href="../comum/fontes.css?v=10">
+<link rel="stylesheet" href="../comum/loja.css?v=10">
 <style>:root{  }</style>
-<script src="config.js?v=9"></script>
-<script src="../comum/estado.js?v=9"></script>
+<script src="config.js?v=10"></script>
+<script src="../comum/estado.js?v=10"></script>
 </head>
 <body>
 <nav class="gr" aria-label="Lojas do Grupo Mult"><div class="wrap">
@@ -75,15 +75,15 @@
       <div class="fg" id="fg" hidden></div>
       <div class="again" id="again" hidden><p><b>Quer repetir o último pedido?</b><span id="agL"></span></p><button type="button" id="agB">Pedir de novo</button><p class="hint" id="agM" hidden></p></div>
       <div id="lines"></div>
-      <div class="upw" id="upW" hidden><h3 class="rh">Quer levar também?</h3><div class="ups" id="ups"></div></div>
-      <details class="cup" id="cupD"><summary>Tenho um cupom de desconto</summary>
-        <div class="cprow"><input id="cp" aria-label="Código do cupom" autocomplete="off" autocapitalize="characters" placeholder="Ex.: BEMVINDO10"><button type="button" id="cpA">Usar cupom</button></div>
+      <div class="upw" id="upW" hidden><h3 class="rh">Peça também</h3><div class="ups" id="ups"></div></div>
+      <details class="cup" id="cupD"><summary>Cupom de desconto</summary>
+        <div class="cprow"><input id="cp" aria-label="Código do cupom" autocomplete="off" autocapitalize="characters" placeholder="Ex.: BEMVINDO10"><button type="button" id="cpA">Aplicar</button></div>
         <p class="hint" id="cpH"></p>
       </details>
       <p class="cpm" id="cpM" hidden></p>
       <dl class="sum" id="sum1"></dl>
       <div class="tot"><span>Total</span><span class="price" id="tot">R$ 0,00</span></div>
-      <p class="pend" id="pend" hidden>Um ou mais produtos estão sem preço. A loja avisa o valor antes de cobrar.</p>
+      <p class="pend" id="pend" hidden>Há itens com preço sob consulta. A loja confirma o valor antes de cobrar.</p>
       <p class="box irma" id="irmaW" hidden></p>
       <button type="button" class="go" id="go1">Continuar</button>
     </section>
@@ -99,44 +99,44 @@
       </div>
       <p class="box" id="retW"></p>
       <div id="entW" hidden>
-        <label for="bai">Bairro</label><select id="bai"><option value="">Escolha o bairro</option></select>
-        <p class="fine" id="baiH">Seu bairro não está na lista? Escolha “Outro bairro / a combinar”.</p>
+        <label for="bai">Bairro</label><select id="bai"><option value="">Selecione o bairro</option></select>
+        <p class="fine" id="baiH">Não encontrou seu bairro? Selecione “Outro bairro / a combinar”.</p>
         <label for="en">Rua e número</label><input id="en" autocomplete="street-address" maxlength="120" placeholder="Ex.: Av. Brasil, 420">
-        <label for="cpl">Complemento ou ponto de referência <small>(se quiser)</small></label><input id="cpl" maxlength="70" placeholder="Ex.: sala 4, perto da padaria">
+        <label for="cpl">Complemento ou ponto de referência <small>(opcional)</small></label><input id="cpl" maxlength="70" placeholder="Ex.: sala 4, perto da padaria">
       </div>
-      <label id="qdL">Para quando?</label>
+      <label id="qdL">Quando você quer receber?</label>
       <div class="opts2" id="qd" role="group" aria-labelledby="qdL">
         <button type="button" class="opt" data-q="agora" aria-pressed="true"><b>O quanto antes</b><small id="agoraT"></small></button>
-        <button type="button" class="opt" data-q="agendado" aria-pressed="false"><b>Marcar dia e hora</b><small>Você escolhe</small></button>
+        <button type="button" class="opt" data-q="agendado" aria-pressed="false"><b>Agendar</b><small>Escolha dia e horário</small></button>
       </div>
       <p class="box warn" id="qdI" hidden></p>
       <div id="agW" hidden>
         <div class="dias" id="dias" role="group" aria-label="Dia"></div>
         <label for="hr">Horário</label><select id="hr"></select>
       </div>
-      <label for="ob">Quer deixar um recado? <small>(se quiser)</small></label><textarea id="ob" rows="2" maxlength="300" placeholder="Ex.: preciso de nota fiscal no CNPJ 00.000…"></textarea>
+      <label for="ob">Observações <small>(opcional)</small></label><textarea id="ob" rows="2" maxlength="300" placeholder="Ex.: preciso de nota fiscal no CNPJ 00.000…"></textarea>
       <dl class="sum" id="sum2"></dl>
       <p class="err" id="er2" hidden></p>
       <button type="button" class="go" id="go2">Continuar para o pagamento</button>
     </section>
 
     <section class="st" data-st="3" hidden>
-      <p class="pgt">Como você quer pagar?</p>
+      <p class="pgt">Escolha a forma de pagamento</p>
       <div class="pays" id="pays" role="group" aria-label="Forma de pagamento">
-        <button type="button" class="opt pay" data-p="pix" aria-pressed="true"><b>Pix</b><small>Pague agora pelo app do seu banco</small></button>
-        <button type="button" class="opt pay" data-p="cartao_online" aria-pressed="false"><b>Cartão pela internet</b><small>Crédito ou débito (ainda não funciona nesta prévia)</small></button>
+        <button type="button" class="opt pay" data-p="pix" aria-pressed="true"><b>Pix</b><small>Pagamento pelo app do seu banco</small></button>
+        <button type="button" class="opt pay" data-p="cartao_online" aria-pressed="false"><b>Cartão online</b><small>Crédito ou débito (indisponível nesta prévia)</small></button>
         <button type="button" class="opt pay" data-p="cartao_entrega" aria-pressed="false"><b id="ceT">Cartão na entrega</b><small>Na maquininha, crédito ou débito</small></button>
         <button type="button" class="opt pay" data-p="dinheiro" aria-pressed="false"><b>Dinheiro</b><small id="dnT">Pago na entrega</small></button>
-        <button type="button" class="opt pay" data-p="boleto" aria-pressed="false" id="pBol"><b>Boleto bancário</b><small>Para pagar depois. A loja precisa aprovar</small></button>
+        <button type="button" class="opt pay" data-p="boleto" aria-pressed="false" id="pBol"><b>Boleto bancário</b><small>Pagamento a prazo, sujeito à aprovação da loja</small></button>
       </div>
       <div class="box" id="coW" hidden>Nesta prévia não pedimos o cartão e nada é cobrado. Na versão final, você paga com segurança e o pedido já chega pago na loja.</div>
       <div id="bolW" hidden></div>
       <div id="trW" hidden><label for="tr">Troco para quanto?</label><input id="tr" inputmode="decimal" maxlength="10" placeholder="Ex.: 200 (deixe vazio se não precisar)"></div>
-      <h3 class="rh">Confira seu pedido</h3>
+      <h3 class="rh">Resumo do pedido</h3>
       <div class="mini" id="mini"></div>
       <dl class="sum" id="sum3"></dl>
       <div class="tot"><span>Total</span><span class="price" id="tot3">R$ 0,00</span></div>
-      <p class="box warn" id="pendW" hidden>Há produtos sem preço. A loja avisa o valor antes de cobrar. Você não paga nada agora.</p>
+      <p class="box warn" id="pendW" hidden>Há itens com preço sob consulta. A loja confirma o valor antes de cobrar. Nada é pago agora.</p>
       <p class="err" id="er3" hidden></p>
       <button type="button" class="go fin" id="fin">Finalizar pedido</button>
       <p class="fine" id="coFine">Isto é uma prévia: o pedido é só um teste e nada é cobrado.</p>
@@ -145,18 +145,18 @@
     <section class="st" data-st="4" hidden>
       <div class="done"><span class="ok" aria-hidden="true">✓</span><p class="dn" id="dn"></p><p class="ds" id="ds"></p></div>
       <div class="pzz" id="envW"><p class="pzt"><i>1</i><span id="envT">Envie o pedido para a loja</span></p>
-        <p class="pzs" id="envP" hidden>Você tocou em enviar lá no WhatsApp?</p><button type="button" class="go fin" id="envS" hidden>Sim, já enviei</button>
+        <p class="pzs" id="envP" hidden>Você enviou a mensagem no WhatsApp?</p><button type="button" class="go fin" id="envS" hidden>Sim, já enviei</button>
         <a class="send" id="wa" target="_blank" rel="noopener" href="#">Enviar pedido pelo WhatsApp</a>
-        <p class="sendh" id="sendH">O WhatsApp abre com a mensagem pronta. É só tocar em enviar.</p></div>
+        <p class="sendh" id="sendH">O WhatsApp abre com o pedido pronto. É só tocar em enviar.</p></div>
       <div class="pzz pixbox" id="pixW" hidden><p class="pzt"><i>2</i><span>Pague com Pix</span></p>
         <p class="pv" id="pv"></p>
         <button type="button" class="go" id="pxB">Copiar código Pix</button>
         <ol class="pxp"><li>Toque em “Copiar código Pix”.</li><li>Abra o app do seu banco e escolha <b>Pix copia e cola</b>.</li><li>Cole o código, confira o valor e confirme.</li></ol>
-        <details class="pxq"><summary>Pagar usando outro celular</summary><p>Abra o app do banco no outro celular e aponte a câmera para o desenho.</p><div class="qr" id="qr"></div></details>
+        <details class="pxq"><summary>Pagar com QR Code</summary><p>Em outro celular, abra o app do banco e aponte a câmera para o QR Code.</p><div class="qr" id="qr"></div></details>
         <input id="pxc" readonly tabindex="-1" aria-label="Código Pix">
         <p class="pvnote">Prévia: não pague de verdade. A chave Pix oficial da MultClean ainda será colocada.</p>
       </div>
-      <h3 class="rh">Andamento do pedido</h3>
+      <h3 class="rh">Status do pedido</h3>
       <ol class="trk" id="trk"></ol>
       <p class="fine" id="trkU"></p>
       <div class="rate" id="rate" hidden>
@@ -167,41 +167,41 @@
         <p class="rok" id="rok" hidden>Obrigado pela avaliação! ★</p>
       </div>
       <div class="payb" id="payB">
-        <p class="payl">Você escolheu pagar com</p>
+        <p class="payl">Forma de pagamento</p>
         <div class="payc"><span class="payi" id="payI" aria-hidden="true"></span><span class="payt"><b id="payN"></b><small id="payS"></small></span></div>
-        <p class="payok" id="payOk" hidden>✓ Forma de pagamento trocada</p>
+        <p class="payok" id="payOk" hidden>✓ Forma de pagamento atualizada</p>
         <div class="trp" id="trpW" hidden>
-          <button type="button" class="trpb" id="trpB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15"/><path d="m15 3 4 4-4 4"/><path d="M20 17H5"/><path d="m9 13-4 4 4 4"/></svg>Trocar forma de pagamento</button>
+          <button type="button" class="trpb" id="trpB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15"/><path d="m15 3 4 4-4 4"/><path d="M20 17H5"/><path d="m9 13-4 4 4 4"/></svg>Alterar forma de pagamento</button>
           <div id="trpF" hidden>
             <p class="trpt">Escolha a nova forma de pagamento</p>
             <div class="pays" id="pays2" role="group" aria-label="Nova forma de pagamento"></div>
             <div id="trW2" hidden><label for="tr2">Troco para quanto?</label><input id="tr2" inputmode="decimal" maxlength="10" placeholder="Ex.: 200 (deixe vazio se não precisar)"></div>
             <div id="bolW2" hidden></div>
             <p class="err" id="er4" hidden></p>
-            <button type="button" class="go" id="trpS">Trocar para esta</button>
-            <button type="button" class="go sec" id="trpX">Deixar como estava</button>
+            <button type="button" class="go" id="trpS">Confirmar troca</button>
+            <button type="button" class="go sec" id="trpX">Cancelar</button>
           </div>
         </div>
-        <p class="payno" id="payNo" hidden>A loja já começou a separar o pedido. Para mudar o pagamento, fale no WhatsApp {fone}.</p>
+        <p class="payno" id="payNo" hidden>A loja já iniciou a separação do pedido. Para alterar o pagamento, fale no WhatsApp {fone}.</p>
       </div>
       <div class="lkb" id="lkW">
-        <p class="lkt">Quer ver o andamento depois?</p>
-        <p class="lks">Guarde o link do seu pedido. Nesta prévia ele só abre neste aparelho.</p>
-        <a class="lka" id="lkA" target="_blank" rel="noopener">Ver andamento do pedido</a>
-        <button type="button" class="lka" id="lkC">Copiar link do pedido</button><input id="lkI" readonly tabindex="-1" aria-label="Link do pedido">
+        <p class="lkt">Acompanhe seu pedido</p>
+        <p class="lks">Veja o status quando quiser. Nesta prévia, o link só abre neste aparelho.</p>
+        <a class="lka" id="lkA" target="_blank" rel="noopener">Acompanhar pedido</a>
+        <button type="button" class="lka" id="lkC">Copiar link</button><input id="lkI" readonly tabindex="-1" aria-label="Link do pedido">
       </div>
       <button type="button" class="go sec" id="nov">Fazer outro pedido</button>
     </section>
   </div>
 </div>
 
-<script src="../comum/motor.js?v=9"></script>
-<script src="../comum/busca.js?v=9"></script>
-<script src="../comum/icones.js?v=9"></script>
-<script src="../comum/descricoes.js?v=9"></script>
-<script src="../comum/dados.js?v=9"></script>
-<script src="../comum/qrcode.js?v=9"></script>
-<script src="../comum/checkout.js?v=9"></script>
-<script src="../comum/catalogo.js?v=9"></script>
+<script src="../comum/motor.js?v=10"></script>
+<script src="../comum/busca.js?v=10"></script>
+<script src="../comum/icones.js?v=10"></script>
+<script src="../comum/descricoes.js?v=10"></script>
+<script src="../comum/dados.js?v=10"></script>
+<script src="../comum/qrcode.js?v=10"></script>
+<script src="../comum/checkout.js?v=10"></script>
+<script src="../comum/catalogo.js?v=10"></script>
 </body>
 </html>

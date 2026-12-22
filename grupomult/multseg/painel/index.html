@@ -8,13 +8,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multseg.svg">
-<script src="../config.js?v=9"></script>
-<script src="../../comum/motor.js?v=9"></script>
-<script src="../../comum/busca.js?v=9"></script>
-<script src="../../comum/icones.js?v=9"></script>
-<script src="../../comum/dados.js?v=9"></script>
+<script src="../config.js?v=10"></script>
+<script src="../../comum/motor.js?v=10"></script>
+<script src="../../comum/busca.js?v=10"></script>
+<script src="../../comum/icones.js?v=10"></script>
+<script src="../../comum/dados.js?v=10"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=9">
+<link rel="stylesheet" href="../../comum/fontes.css?v=10">
 <style>
 :root{
   color-scheme:light;
@@ -447,7 +447,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=9">
+<link rel="stylesheet" href="../../comum/painel.css?v=10">
 <style>:root{ --bg:#F7F5EE;--cyan:#ECB122;--cyan-soft:#FCF1D3;--ib:#FAD985 }</style>
 </head>
 <body>
@@ -478,7 +478,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   </div>
 </header>
 
-<button type="button" class="parou" id="hdPauseBadge" hidden>A loja está PARADA e ninguém consegue pedir. Toque aqui para voltar.</button>
+<button type="button" class="parou" id="hdPauseBadge" hidden>Loja pausada: os clientes não conseguem finalizar pedidos. Reabrir loja</button>
 <div class="tabs-wrap">
   <nav class="tabs" id="tabBar" role="tablist" aria-label="Partes do painel">
     <button type="button" role="tab" class="tab-btn" data-tab="prevendas" aria-selected="true">
@@ -511,7 +511,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   <!-- PRÉ-VENDAS (pre_venda) -->
   <section class="view" id="view-prevendas" role="tabpanel">
     <div class="como" id="como" hidden></div>
-    <div class="sec-head"><div><h2>Pré-vendas</h2><p>São os pedidos que acabaram de chegar. Confira cada um e toque no botão verde. A loja só separa depois disso.</p></div></div>
+    <div class="sec-head"><div><h2>Pré-vendas</h2><p>Pedidos que ainda não foram aprovados. Confira e confirme cada um para iniciar a separação.</p></div></div>
     <p class="nota">Prévia: aqui só aparecem pedidos feitos <b>neste aparelho</b>. Os pedidos feitos no celular dos clientes chegam pelo WhatsApp.</p>
     <p class="avz" id="avAntigo" hidden></p>
     <div class="chips" id="filtrosPre" role="group" aria-label="Mostrar"></div>
@@ -520,7 +520,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 
   <!-- EM ANDAMENTO -->
   <section class="view" id="view-pedidos" role="tabpanel" hidden>
-    <div class="sec-head"><div><h2>Pedidos em andamento</h2><p>Toque no botão verde a cada passo, até o cliente receber.</p></div></div>
+    <div class="sec-head"><div><h2>Pedidos em andamento</h2><p>Atualize cada etapa até a entrega ou retirada.</p></div></div>
     <div class="erp-bar" id="erpBar"></div>
     <div class="chips" id="filtrosAtivos" role="group" aria-label="Mostrar"></div>
     <div class="orders" id="listaAtivos"></div>
@@ -531,115 +531,115 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 
   <!-- HISTÓRICO -->
   <section class="view" id="view-historico" role="tabpanel" hidden>
-    <div class="sec-head"><div><h2>Histórico</h2><p>Todos os pedidos. Toque em um para abrir.</p></div></div>
+    <div class="sec-head"><div><h2>Histórico</h2><p>Todos os pedidos da loja. Toque em um para ver os detalhes.</p></div></div>
     <input class="in" type="search" id="hisSearch" placeholder="Nome do cliente, telefone, número ou produto" aria-label="Procurar pedido">
     <div class="chips" id="hisPeriod" role="group" aria-label="Período"></div>
     <div class="chips" id="hisStatus" role="group" aria-label="Situação"></div>
-    <div class="hs-t"><p id="hisResumo">Carregando…</p><button type="button" class="btn sm" id="btnCsvHis">Baixar planilha destes pedidos</button></div>
+    <div class="hs-t"><p id="hisResumo">Carregando…</p><button type="button" class="btn sm" id="btnCsvHis">Baixar planilha</button></div>
     <div class="hs-l" id="hisOrders"></div>
   </section>
 
   <!-- AJUSTES: um assunto por tela -->
   <section class="view" id="view-ajustes" role="tabpanel" hidden>
     <div id="ajMenu"></div>
-    <button type="button" class="btn" id="ajVolta" hidden>‹ Voltar para Ajustes</button>
+    <button type="button" class="btn" id="ajVolta" hidden>‹ Ajustes</button>
     <div class="box" data-aj="pausa" hidden>
       <div class="pausa" id="pauseRow"><b id="pauseTitle"></b><p id="pauseDesc"></p><button type="button" class="btn gr" id="swPause"></button></div>
-      <div class="fg"><label for="ljAviso">Recado que o cliente vê enquanto estiver parado</label><input class="in" type="text" id="ljAviso" maxlength="200" placeholder="Ex.: Voltamos amanhã às 8h."></div>
+      <div class="fg"><label for="ljAviso">Mensagem exibida aos clientes enquanto a loja estiver pausada</label><input class="in" type="text" id="ljAviso" maxlength="200" placeholder="Ex.: Voltamos amanhã às 8h."></div>
     </div>
     <div class="box" data-aj="entrega" hidden>
-      <div class="box-head"><div><h3>Prazo e valor da entrega</h3><p>O cliente vê isto na hora de fechar o pedido.</p></div></div>
+      <div class="box-head"><div><h3>Entrega e retirada</h3><p>Exibido ao cliente na finalização do pedido.</p></div></div>
       <div class="grid-2">
-        <div class="fg"><label for="entMin">Pedido mínimo para entregar</label><div class="money"><span>R$</span><input id="entMin" inputmode="decimal" placeholder="80,00"></div><small class=dica>0 = entrega qualquer valor</small></div>
-        <div class="fg"><label for="entGratis">Entrega grátis a partir de</label><div class="money"><span>R$</span><input id="entGratis" inputmode="decimal" placeholder="100,00"></div><small class=dica>0 = nunca é grátis</small></div>
-        <div class="fg"><label for="entTempo">Quando a entrega chega</label><input class="in" type="text" id="entTempo" placeholder="Ex.: Chega até o próximo dia útil"></div>
-        <div class="fg"><label for="retTempo">Quando fica pronto para buscar</label><input class="in" type="text" id="retTempo" placeholder="Ex.: Pronto em cerca de 2 horas"></div>
+        <div class="fg"><label for="entMin">Pedido mínimo para entrega</label><div class="money"><span>R$</span><input id="entMin" inputmode="decimal" placeholder="80,00"></div><small class=dica>0 = sem mínimo</small></div>
+        <div class="fg"><label for="entGratis">Entrega grátis acima de</label><div class="money"><span>R$</span><input id="entGratis" inputmode="decimal" placeholder="100,00"></div><small class=dica>0 = sem entrega grátis</small></div>
+        <div class="fg"><label for="entTempo">Prazo de entrega</label><input class="in" type="text" id="entTempo" placeholder="Ex.: Chega até o próximo dia útil"></div>
+        <div class="fg"><label for="retTempo">Prazo de retirada</label><input class="in" type="text" id="retTempo" placeholder="Ex.: Pronto em cerca de 2 horas"></div>
       </div>
-        <div class="fg"><label for="retEnd">Endereço onde o cliente busca</label><input class="in" type="text" id="retEnd" placeholder="Ex.: Av. Exemplo, 100, Centro"></div>
+        <div class="fg"><label for="retEnd">Endereço de retirada</label><input class="in" type="text" id="retEnd" placeholder="Ex.: Av. Exemplo, 100, Centro"></div>
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveEnt" data-salva>Salvar</button></div>
     </div>
     <div class="box" data-aj="bairros" hidden>
-      <div class="box-head"><div><h3>Taxa de entrega por bairro</h3><p>Escreva o bairro e quanto custa entregar lá.</p></div></div>
+      <div class="box-head"><div><h3>Taxa de entrega por bairro</h3><p>Bairros atendidos e valor da entrega em cada um.</p></div></div>
       <div class="list-rows" id="bairrosList"></div>
-      <button type="button" class="btn" id="btnAddBairro">+ Colocar outro bairro</button>
+      <button type="button" class="btn" id="btnAddBairro">+ Adicionar bairro</button>
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveBairros" data-salva>Salvar</button></div>
     </div>
     <div class="box" data-aj="cupons" hidden>
-      <div class="box-head"><div><h3>Cupons de desconto</h3><p>O cliente escreve o código e ganha o desconto.</p></div></div>
+      <div class="box-head"><div><h3>Cupons de desconto</h3><p>O cliente informa o código na finalização do pedido.</p></div></div>
       <div class="list-rows" id="cuponsList"></div>
-      <button type="button" class="btn" id="btnAddCupom">+ Criar cupom</button>
+      <button type="button" class="btn" id="btnAddCupom">+ Novo cupom</button>
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveCupons" data-salva>Salvar</button></div>
     </div>
     <div class="box" data-aj="horario" hidden>
-      <div class="box-head"><div><h3>Dias e horários</h3><p>Fora do horário, o cliente só consegue marcar para outro dia.</p></div></div>
+      <div class="box-head"><div><h3>Horário de funcionamento</h3><p>Fora do horário, o cliente só consegue agendar.</p></div></div>
       <div class="hours-grid" id="hoursGrid"></div>
-      <div class="fg"><label for="fxDia">Feriados e dias em que a loja não abre</label>
-        <div class="fx"><input class="in" type="date" id="fxDia"><button type="button" class="btn" id="fxAdd">Colocar este dia</button></div>
-        <div class="chips" id="fxL"></div><small class="dica">Vale para todos os anos.</small></div>
-      <details class="mdet"><summary>Regras para marcar dia e hora</summary><div class="grid-3">
-        <div class="fg"><label for="hrPrep">Tempo para separar um pedido (minutos)</label><input class="in" type="number" min="0" max="720" step="10" id="hrPrep" placeholder=""></div>
-        <div class="fg"><label for="hrInt">Horários de quantos em quantos minutos</label><input class="in" type="number" min="10" max="120" step="5" id="hrInt" placeholder=""></div>
-        <div class="fg"><label for="hrDias">Marcar para até quantos dias à frente</label><input class="in" type="number" min="1" max="60" id="hrDias" placeholder=""></div>
+      <div class="fg"><label for="fxDia">Feriados e dias fechados</label>
+        <div class="fx"><input class="in" type="date" id="fxDia"><button type="button" class="btn" id="fxAdd">Adicionar</button></div>
+        <div class="chips" id="fxL"></div><small class="dica">A data se repete todos os anos.</small></div>
+      <details class="mdet"><summary>Regras de agendamento</summary><div class="grid-3">
+        <div class="fg"><label for="hrPrep">Tempo de separação (minutos)</label><input class="in" type="number" min="0" max="720" step="10" id="hrPrep" placeholder=""></div>
+        <div class="fg"><label for="hrInt">Intervalo entre horários (minutos)</label><input class="in" type="number" min="10" max="120" step="5" id="hrInt" placeholder=""></div>
+        <div class="fg"><label for="hrDias">Agendar com até quantos dias de antecedência</label><input class="in" type="number" min="1" max="60" id="hrDias" placeholder=""></div>
       </div></details>
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveHor" data-salva>Salvar</button></div>
     </div>
     <div class="box" data-aj="pix" hidden>
-      <div class="box-head"><div><h3>Pix da loja</h3><p>O dinheiro dos clientes cai nesta chave. Confira com calma.</p></div></div>
+      <div class="box-head"><div><h3>Pix</h3><p>Os pagamentos são recebidos nesta chave. Confira antes de salvar.</p></div></div>
         <div class="fg"><label for="pixChave">Chave Pix</label><input class="in" type="text" id="pixChave" placeholder="CPF, CNPJ, telefone, e-mail ou chave aleatória"></div>
       <div class="grid-2">
-        <div class="fg"><label for="pixNome">Nome de quem recebe <small id="pixNomeCnt">0/25</small></label><input class="in" type="text" id="pixNome" maxlength="25" placeholder="NOME DA EMPRESA"></div>
+        <div class="fg"><label for="pixNome">Nome do recebedor <small id="pixNomeCnt">0/25</small></label><input class="in" type="text" id="pixNome" maxlength="25" placeholder="NOME DA EMPRESA"></div>
         <div class="fg"><label for="pixCidade">Cidade <small id="pixCidCnt">0/15</small></label><input class="in" type="text" id="pixCidade" maxlength="15" placeholder="ANAPOLIS"></div>
       </div>
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSavePix" data-salva>Salvar</button></div>
     </div>
     <div class="box" data-aj="boleto" hidden>
-      <div class="box-head"><div><h3>Boleto</h3><p>Todo pedido com boleto espera a loja aprovar.</p></div></div>
-      <div class="sw-row"><div><b id="bolAtivoT"></b><small>Desligado, o cliente não vê esta opção.</small></div><button type="button" class="sw" id="swBol" aria-pressed="true" aria-label="Aceitar boleto"></button></div>
-      <div class="sw-row"><div><b>Pedir CNPJ ou CPF para fazer o boleto</b><small>Ligado, o cliente só termina se preencher.</small></div><button type="button" class="sw" id="swBolDoc" aria-pressed="false" aria-label="Pedir CNPJ ou CPF"></button></div>
+      <div class="box-head"><div><h3>Boleto</h3><p>Todo pedido com boleto depende da aprovação da loja.</p></div></div>
+      <div class="sw-row"><div><b id="bolAtivoT"></b><small>Desativado, a opção não aparece para o cliente.</small></div><button type="button" class="sw" id="swBol" aria-pressed="true" aria-label="Aceitar boleto"></button></div>
+      <div class="sw-row"><div><b>Exigir CNPJ ou CPF</b><small>Campo obrigatório na finalização do pedido.</small></div><button type="button" class="sw" id="swBolDoc" aria-pressed="false" aria-label="Pedir CNPJ ou CPF"></button></div>
       <div class="grid-2">
-        <div class="fg"><label for="bolPrazos">Dias que o cliente pode escolher</label><input class="in" type="text" id="bolPrazos" placeholder="7, 14, 21, 28, 30"><small class=dica>Separe com vírgula</small></div>
-        <div class="fg"><label for="bolMin">Só aceitar boleto a partir de</label><div class="money"><span>R$</span><input id="bolMin" inputmode="decimal" placeholder="0,00"></div><small class=dica>0 = qualquer valor</small></div>
+        <div class="fg"><label for="bolPrazos">Prazos disponíveis (dias)</label><input class="in" type="text" id="bolPrazos" placeholder="7, 14, 21, 28, 30"><small class=dica>Separe com vírgula</small></div>
+        <div class="fg"><label for="bolMin">Valor mínimo do boleto</label><div class="money"><span>R$</span><input id="bolMin" inputmode="decimal" placeholder="0,00"></div><small class=dica>0 = sem mínimo</small></div>
       </div>
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveBol" data-salva>Salvar</button></div>
     </div>
     <div class="box" data-aj="dados" hidden>
-      <div class="box-head"><div><h3>Nome, WhatsApp e endereço</h3><p>Aparecem no site. Os pedidos chegam neste WhatsApp.</p></div></div>
+      <div class="box-head"><div><h3>Dados da loja</h3><p>Exibidos no site.</p></div></div>
       <div class="grid-2">
         <div class="fg"><label for="ljNome">Nome da loja</label><input class="in" type="text" maxlength="50" id="ljNome" placeholder=""></div>
         <div class="fg"><label for="ljWa">WhatsApp que recebe os pedidos</label><input class="in" type="tel" id="ljWa" placeholder="(62) 99999-9999"></div>
-        <div class="fg"><label for="ljSub">Frase embaixo do nome</label><input class="in" type="text" maxlength="60" id="ljSub" placeholder=""></div>
-        <div class="fg"><label for="ljCnpj">CNPJ <small>(se quiser mostrar)</small></label><input class="in" type="text" id="ljCnpj" placeholder="00.000.000/0001-00"></div>
+        <div class="fg"><label for="ljSub">Subtítulo</label><input class="in" type="text" maxlength="60" id="ljSub" placeholder=""></div>
+        <div class="fg"><label for="ljCnpj">CNPJ <small>(opcional)</small></label><input class="in" type="text" id="ljCnpj" placeholder="00.000.000/0001-00"></div>
       </div>
         <div class="fg"><label for="ljEnd">Endereço da loja</label><input class="in" type="text" id="ljEnd" placeholder="Rua, número, bairro, cidade"></div>
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveId" data-salva>Salvar</button></div>
     </div>
     <div data-aj="resumo" class="view" hidden>
-      <div class="sec-head"><div><h2>Resumo das vendas</h2></div><div class="chips" id="resPeriod" role="group" aria-label="Período"></div></div>
+      <div class="sec-head"><div><h2>Resumo de vendas</h2></div><div class="chips" id="resPeriod" role="group" aria-label="Período"></div></div>
       <div class="kpis" id="resKpis"></div>
       <div class="two-col">
         <div class="box"><div class="box-head"><div><h3>Vendas por forma de pagamento</h3><p>Só pedidos aprovados.</p></div></div><div class="bars" id="chartPay"></div></div>
-        <div class="box"><div class="box-head"><div><h3>Produtos mais pedidos</h3><p>Só pedidos aprovados.</p></div></div><div class="top-list" id="topProducts"></div></div>
+        <div class="box"><div class="box-head"><div><h3>Produtos mais vendidos</h3><p>Só pedidos aprovados.</p></div></div><div class="top-list" id="topProducts"></div></div>
       </div>
-      <div class="box"><div class="box-head"><div><h3>Quantos pedidos em cada situação</h3></div></div><div class="bars" id="chartStatus"></div></div>
+      <div class="box"><div class="box-head"><div><h3>Pedidos por status</h3></div></div><div class="bars" id="chartStatus"></div></div>
     </div>
-    <div class="box" data-aj="avaliacoes" hidden><div class="box-head"><div><h3>O que os clientes acharam</h3><p>Depois de receber, o cliente pode dar uma nota.</p></div></div><div id="revSummary"></div><div class="rev-list" id="revList"></div></div>
+    <div class="box" data-aj="avaliacoes" hidden><div class="box-head"><div><h3>Avaliações</h3><p>Enviadas pelos clientes depois da entrega ou retirada.</p></div></div><div id="revSummary"></div><div class="rev-list" id="revList"></div></div>
     <div class="box" data-aj="copia" hidden>
-      <div class="box-head"><div><h3>Cópia de segurança</h3><p>Guarda os pedidos e os ajustes em um arquivo. Se algo der errado, você recupera por ele.</p></div></div>
-      <button type="button" class="btn ok gr" id="btnExportJson">Guardar cópia agora</button>
-      <label class="btn" for="inpImportJson" style="cursor:pointer">Recuperar uma cópia guardada</label>
+      <div class="box-head"><div><h3>Backup</h3><p>Cópia de segurança dos pedidos e ajustes em um arquivo.</p></div></div>
+      <button type="button" class="btn ok gr" id="btnExportJson">Fazer backup</button>
+      <label class="btn" for="inpImportJson" style="cursor:pointer">Restaurar backup</label>
       <input type="file" id="inpImportJson" accept="application/json,.json" hidden>
     </div>
     <div class="box" data-aj="treino" hidden>
-      <div class="box-head"><div><h3>Treinar com pedidos de mentira</h3><p>Crie um pedido de teste e vá tocando nos botões para aprender. Nada é cobrado nem enviado.</p></div></div>
+      <div class="box-head"><div><h3>Pedidos de teste</h3><p>Crie um pedido fictício para conhecer o painel. Nada é cobrado nem enviado.</p></div></div>
       <button type="button" class="btn ok gr" id="btnAddExPre">Criar pedido de teste</button>
       <hr>
-      <p class="dica" style="margin:0">Terminou de treinar? Apague os pedidos antes de começar a usar de verdade.</p>
-      <button type="button" class="btn bad" id="btnClearOrders">Apagar todos os pedidos</button>
+      <p class="dica" style="margin:0">Exclua os pedidos de teste antes de começar a usar com clientes.</p>
+      <button type="button" class="btn bad" id="btnClearOrders">Excluir todos os pedidos</button>
     </div>
     <div class="box" data-aj="tecnico" hidden>
-      <div class="box-head"><div><h3>Para o técnico</h3><p>Só mexa aqui se alguém do suporte pedir.</p></div></div>
-      <button type="button" class="btn" id="btnSaurusJson">Baixar pedidos em JSON para a integração do Saurus</button>
-      <button type="button" class="btn bad" id="btnResetEst">Voltar os ajustes da loja ao padrão</button>
+      <div class="box-head"><div><h3>Configurações avançadas</h3><p>Use com orientação do suporte.</p></div></div>
+      <button type="button" class="btn" id="btnSaurusJson">Baixar pedidos em JSON (integração Saurus)</button>
+      <button type="button" class="btn bad" id="btnResetEst">Restaurar ajustes padrão</button>
     </div>
   </section>
 </main>
@@ -653,7 +653,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=9"></script>
+<script src="../../comum/painel-catalogo.js?v=10"></script>
 <script>
 (function(){
   'use strict';
@@ -668,9 +668,9 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   const DIAS_SEMANA = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
   const STATUS_LBL = {
     pre_venda:'Pré-venda',
-    novo:'Aceito',
-    preparo:'Separando',
-    pronto:'Pronto para buscar',
+    novo:'Aprovado',
+    preparo:'Em separação',
+    pronto:'Pronto para retirada',
     saiu:'Saiu para entrega',
     concluido:'Concluído',
     cancelado:'Cancelado'
@@ -680,8 +680,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   const STATUS_ERP = { pre_venda:'Pré-venda', novo:'Confirmado', preparo:'Em preparo', pronto:'Pronto p/ retirada', saiu:'Saiu p/ entrega', concluido:'Concluído', cancelado:'Cancelado' };
   const PAY_LBL = {
     pix:'Pix',
-    cartao_online:'Cartão pela internet',
-    cartao_entrega:'Cartão na maquininha',
+    cartao_online:'Cartão online',
+    cartao_entrega:'Cartão na entrega/retirada',
     dinheiro:'Dinheiro',
     boleto:'Boleto bancário'
   };
@@ -734,8 +734,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   const payText = o => {
     if (o.pagamento === 'boleto') return 'Boleto bancário' + (o.boleto ? ' · ' + bolTxt(o.boleto) : '') + (o.boleto && o.boleto.cnpj ? ' · CNPJ/CPF ' + o.boleto.cnpj : '');
     if (o.pagamento === 'pix') return 'Pix';
-    if (o.pagamento === 'cartao_online') return 'Cartão pela internet';
-    if (o.pagamento === 'dinheiro') return 'Dinheiro' + (o.troco ? ' (levar troco para ' + brl(o.troco) + ')' : '');
+    if (o.pagamento === 'cartao_online') return 'Cartão online';
+    if (o.pagamento === 'dinheiro') return 'Dinheiro' + (o.troco ? ' (troco para ' + brl(o.troco) + ')' : '');
     return o.tipo === 'entrega' ? 'Cartão na entrega' : 'Cartão na retirada';
   };
   const inPeriod = (iso, per) => {
@@ -767,8 +767,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (pgFim) pgFim(null);
     const volta = document.activeElement;
     return new Promise(ok => {
-      $('pgT').textContent = o.t; $('pgP').innerHTML = (o.html || (o.p ? '<p>' + esc(o.p) + '</p>' : '')) + (o.escrever ? '<label for="pgE">Para confirmar, escreva ' + esc(o.escrever) + '</label><input class="in" id="pgE" autocomplete="off" autocapitalize="characters">' : '');
-      const S = $('pgS'), N = $('pgN'); S.textContent = o.sim || 'Sim'; S.className = 'btn gr ' + (o.perigo ? 'bad sure' : 'ok'); N.textContent = o.nao || 'Não, voltar'; N.hidden = o.nao === '';
+      $('pgT').textContent = o.t; $('pgP').innerHTML = (o.html || (o.p ? '<p>' + esc(o.p) + '</p>' : '')) + (o.escrever ? '<label for="pgE">Para confirmar, digite ' + esc(o.escrever) + '</label><input class="in" id="pgE" autocomplete="off" autocapitalize="characters">' : '');
+      const S = $('pgS'), N = $('pgN'); S.textContent = o.sim || 'Sim'; S.className = 'btn gr ' + (o.perigo ? 'bad sure' : 'ok'); N.textContent = o.nao || 'Voltar'; N.hidden = o.nao === '';
       if (o.escrever) { S.disabled = true; $('pgE').oninput = () => { S.disabled = $('pgE').value.trim().toUpperCase() !== o.escrever; }; } else S.disabled = false;
       pgFim = v => { pgFim = null; $('pg').hidden = true; if (volta && volta.focus) volta.focus(); ok(v); };
       S.onclick = () => pgFim(true); N.onclick = () => pgFim(false);
@@ -864,7 +864,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       return true;
     } catch (e) {
       if (e && (e.name === 'QuotaExceededError' || e.code === 22)) {
-        toast('A memória deste aparelho encheu. Guarde uma cópia de segurança e tire fotos grandes dos produtos.', 'er');
+        toast('A memória deste aparelho encheu. Faça um backup e remova fotos grandes dos produtos.', 'er');
       } else {
         toast('Não deu para salvar. Tente de novo.', 'er');
       }
@@ -926,7 +926,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     } catch (e) {
       const isQuota = e && (e.name === 'QuotaExceededError' || e.code === 22);
       const msg = isQuota
-        ? 'A memória deste aparelho encheu. Tire fotos grandes dos produtos e tente de novo.'
+        ? 'A memória deste aparelho encheu. Remova fotos grandes dos produtos e tente de novo.'
         : 'Não deu para salvar. Tente de novo.';
       toast(msg, 'er');
       return false;
@@ -996,29 +996,29 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     $('btnSound').setAttribute('aria-pressed', String(soundOn));
     $('sndLbl').textContent = soundOn ? 'Som ligado' : 'Som desligado';
     if (soundOn) beep();
-    toast(soundOn ? 'Som ligado. Toca quando chega pré-venda.' : 'Som desligado. Fique de olho na tela.', soundOn ? 'ok' : '');
+    toast(soundOn ? 'Som ligado. Toca quando chega uma pré-venda.' : 'Som desligado.', soundOn ? 'ok' : '');
   };
 
   // ---------- ABAS ----------
   const ABAS = ['prevendas', 'pedidos', 'catalogo', 'historico', 'ajustes'];
   const AJ = [
     ['Loja', [
-      ['pausa', 'Parar de receber pedidos', 'Balanço, falta de energia, folga'],
-      ['horario', 'Dias e horários', 'Quando abre, quando fecha e feriados'],
-      ['dados', 'Nome, WhatsApp e endereço', 'O que aparece no site']]],
+      ['pausa', 'Pausar loja', 'Interromper os pedidos temporariamente'],
+      ['horario', 'Horário de funcionamento', 'Dias, horários e feriados'],
+      ['dados', 'Dados da loja', 'Nome, WhatsApp, CNPJ e endereço']]],
     ['Entrega e pagamento', [
-      ['entrega', 'Prazo e valor da entrega', 'Pedido mínimo e entrega grátis'],
-      ['bairros', 'Taxa de entrega por bairro', 'Quanto custa entregar em cada um'],
-      ['pix', 'Pix da loja', 'A chave em que o dinheiro cai'],
+      ['entrega', 'Entrega e retirada', 'Prazos, pedido mínimo e entrega grátis'],
+      ['bairros', 'Taxa de entrega por bairro', 'Bairros atendidos e valores'],
+      ['pix', 'Pix', 'Chave de recebimento'],
       ['boleto', 'Boleto', 'Prazos e valor mínimo'],
-      ['cupons', 'Cupons de desconto', 'Criar, desligar ou tirar']]],
-    ['Ver', [
-      ['resumo', 'Resumo das vendas', 'Quanto vendeu e o que mais sai'],
-      ['avaliacoes', 'Notas dos clientes', 'O que acharam do atendimento']]],
-    ['Cuidados', [
-      ['copia', 'Cópia de segurança', 'Guardar ou recuperar os dados'],
-      ['treino', 'Treinar com pedidos de mentira', 'Para aprender sem medo'],
-      ['tecnico', 'Para o técnico', 'Integração e ajustes de fábrica']]]
+      ['cupons', 'Cupons de desconto', 'Criar, ativar ou excluir']]],
+    ['Relatórios', [
+      ['resumo', 'Resumo de vendas', 'Vendas, pagamentos e mais vendidos'],
+      ['avaliacoes', 'Avaliações', 'Notas e comentários dos clientes']]],
+    ['Sistema', [
+      ['copia', 'Backup', 'Salvar ou restaurar os dados'],
+      ['treino', 'Pedidos de teste', 'Conhecer o painel sem risco'],
+      ['tecnico', 'Configurações avançadas', 'Integração e restauração']]]
   ];
   const SUBS = AJ.reduce((a, g) => a.concat(g[1].map(x => x[0])), []);
   // endereços antigos do painel continuam funcionando
@@ -1042,20 +1042,20 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   }
   function renderAjustes(){
     const L = EST.loja, chave = L.pix && L.pix.chave;
-    const agora = { pausa: L.pausada ? 'PARADA: ninguém consegue pedir' : 'Recebendo pedidos agora', pix: chave ? 'Chave: ' + chave : 'Falta colocar a chave', boleto: L.boleto && L.boleto.ativo === false ? 'Desligado' : '' };
+    const agora = { pausa: L.pausada ? 'Loja pausada' : 'Loja aberta para pedidos', pix: chave ? 'Chave: ' + chave : 'Chave não cadastrada', boleto: L.boleto && L.boleto.ativo === false ? 'Desativado' : '' };
     $('ajMenu').hidden = !!curSub; $('ajVolta').hidden = !curSub;
-    if (!curSub) $('ajMenu').innerHTML = '<div class="sec-head"><div><h2>Ajustes</h2><p>Toque no que você quer ver ou mudar.</p></div></div><p class="nota">Prévia: o que você mudar aqui vale só <b>neste aparelho</b>.</p>' + AJ.map(g => `<h3 class="aj-h">${g[0]}</h3><div class="aj-g">${g[1].map(x => `<button type="button" class="aj-c${x[0] === 'pausa' && L.pausada ? ' ruim' : ''}" data-ajs="${x[0]}"><b>${x[1]}</b><small>${esc(agora[x[0]] || x[2])}</small></button>`).join('')}</div>`).join('');
+    if (!curSub) $('ajMenu').innerHTML = '<div class="sec-head"><div><h2>Ajustes</h2><p>Escolha o que deseja configurar.</p></div></div><p class="nota">Prévia: as alterações valem só <b>neste aparelho</b>.</p>' + AJ.map(g => `<h3 class="aj-h">${g[0]}</h3><div class="aj-g">${g[1].map(x => `<button type="button" class="aj-c${x[0] === 'pausa' && L.pausada ? ' ruim' : ''}" data-ajs="${x[0]}"><b>${x[1]}</b><small>${esc(agora[x[0]] || x[2])}</small></button>`).join('')}</div>`).join('');
     document.querySelectorAll('#view-ajustes [data-aj]').forEach(b => { b.hidden = b.dataset.aj !== curSub; });
     if (curSub === 'resumo') renderResumo();
     else if (curSub === 'avaliacoes') renderNotas();
     else if (curSub) { renderEntrega(); renderLoja(); limpo(true); }
   }
   // Mudou e não salvou: avisa junto do botão e pergunta antes de sair
-  function sujar(el){ const b = el.closest('[data-aj]'), t = b && b.querySelector('[data-st]'); if (!t) return; sujo = b; t.className = 'save-st falta'; t.textContent = 'Você mudou algo. Falta salvar.'; }
+  function sujar(el){ const b = el.closest('[data-aj]'), t = b && b.querySelector('[data-st]'); if (!t) return; sujo = b; t.className = 'save-st falta'; t.textContent = 'Alterações não salvas'; }
   function limpo(novo){ if (sujo || novo) { const b = sujo || document.querySelector('[data-aj="' + curSub + '"]'), t = b && b.querySelector('[data-st]'); if (t) { t.className = 'save-st'; t.textContent = novo ? '' : 'Salvo ✓'; } } sujo = null; }
   async function sair(fn, ficou){
     if (!sujo) return fn();
-    const v = await pergunta({ t: 'Você mudou algo e não salvou', p: 'Quer salvar antes de sair?', sim: 'Salvar', nao: 'Sair sem salvar' });
+    const v = await pergunta({ t: 'Salvar alterações?', p: 'Existem alterações que ainda não foram salvas.', sim: 'Salvar', nao: 'Sair sem salvar' });
     if (v === false) { sujo = null; return fn(); }
     if (v === true) { sujo.querySelector('[data-salva]').click(); if (!sujo) return fn(); }
     if (ficou) ficou();
@@ -1072,12 +1072,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   $('hdPauseBadge').onclick = e => { e.preventDefault(); e.stopPropagation(); sair(() => switchTab('ajustes', 'pausa')); };
 
   // Como usar: aparece sozinho na primeira vez e fica no botão do topo
-  const COMO = '<ol class="pas"><li><b>Chegou pedido?</b> Ele aparece em “Pré-vendas” e toca um som.</li><li><b>Confira e toque no botão verde.</b> O próprio pedido diz o que conferir.</li><li><b>Separe os produtos.</b> Em “Em andamento”, toque no botão verde a cada passo até o cliente receber.</li><li><b>No fim do dia,</b> baixe a planilha para o Saurus.</li></ol><p><b>Tocou errado?</b> Toque em “Desfazer” no aviso, ou em “Mais opções” dentro do pedido.</p>';
-  $('btnComo').onclick = () => pergunta({ t: 'Como usar o painel', html: COMO, sim: 'Entendi', nao: 'Treinar com um pedido de mentira' }).then(v => { if (v === false) sair(() => switchTab('ajustes', 'treino')); });
+  const COMO = '<ol class="pas"><li><b>Pedido recebido.</b> Aparece em “Pré-vendas” com aviso sonoro.</li><li><b>Confirme.</b> Confira o pagamento e toque no botão verde.</li><li><b>Atualize o status.</b> Em “Em andamento”, avance cada etapa até a entrega ou retirada.</li><li><b>Envie ao Saurus.</b> No fim do dia, baixe a planilha dos pedidos aprovados.</li></ol><p><b>Errou?</b> Toque em “Desfazer” no aviso ou em “Voltar etapa”, dentro de “Mais opções”.</p>';
+  $('btnComo').onclick = () => pergunta({ t: 'Como usar o painel', html: COMO, sim: 'Entendi', nao: 'Criar pedido de teste' }).then(v => { if (v === false) sair(() => switchTab('ajustes', 'treino')); });
   function comoUI(){
     let ja = ''; try { ja = localStorage.getItem('gm-como'); } catch (e) {}
     const c = $('como'); c.hidden = !!ja; if (ja) return;
-    c.innerHTML = '<h3>Primeira vez aqui? É assim:</h3>' + COMO + '<button type="button" class="btn pri" id="comoOk">Entendi</button>';
+    c.innerHTML = '<h3>Como funciona o painel</h3>' + COMO + '<button type="button" class="btn pri" id="comoOk">Entendi</button>';
     $('comoOk').onclick = () => { try { localStorage.setItem('gm-como', '1'); } catch (e) {} c.hidden = true; };
   }
 
@@ -1120,7 +1120,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     document.body.appendChild(a);
     a.click();
     a.remove();
-    toast('Planilha baixada. Procure na pasta Downloads.', 'ok');
+    toast('Planilha baixada na pasta Downloads.', 'ok');
   }
 
   // Print Single Comanda
@@ -1260,7 +1260,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (curTab !== 'prevendas') switchTab('prevendas');
     renderPreVendas(order.id);
     updateHeaderBadges();
-    toast('Pedido de teste nº ' + order.numero + ' criado. Agora é com você!', 'ok');
+    toast('Pedido de teste nº ' + order.numero + ' criado.', 'ok');
   }
 
   // ---------- CARTÃO DO PEDIDO: um próximo passo por vez ----------
@@ -1268,36 +1268,36 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   function passo(o){
     const v = brl(o.total), ent = o.tipo === 'entrega', id = esc(o.id);
     if (o.status === 'pre_venda') {
-      if (o.valor_pendente) return ['Escreva o preço do produto marcado em amarelo.', '', ''];
-      if (o.pago) return ['Este pedido já está pago. Pode separar.', 'Separar pedido', `data-liberar="${id}"`];
-      if (o.pagamento === 'pix') return ['Abra o app do banco e veja se o Pix de ' + v + ' caiu.', 'O Pix caiu, separar pedido', `data-liberar="${id}"`];
-      if (o.pagamento === 'cartao_online') return ['Veja se o pagamento de ' + v + ' no cartão foi aprovado.', 'Cartão aprovado, separar', `data-liberar="${id}"`];
-      if (o.pagamento === 'boleto') return ['A loja aceita receber ' + v + ' por boleto' + (o.boleto ? ' em ' + o.boleto.dias + ' dia' + (o.boleto.dias > 1 ? 's' : '') : '') + '?', 'Aceitar boleto e separar', `data-aprovarbol="${id}"`];
-      return ['O cliente paga ' + v + ' na ' + (ent ? 'entrega' : 'retirada') + '. Veja se tem tudo na loja.', 'Aceitar e separar', `data-aprovarbol="${id}"`];
+      if (o.valor_pendente) return ['Informe o preço do item em destaque.', '', ''];
+      if (o.pago) return ['Pagamento confirmado.', 'Iniciar separação', `data-liberar="${id}"`];
+      if (o.pagamento === 'pix') return ['Confira no app do banco se o Pix de ' + v + ' foi recebido.', 'Confirmar pagamento', `data-liberar="${id}"`];
+      if (o.pagamento === 'cartao_online') return ['Confira se o pagamento de ' + v + ' no cartão foi aprovado.', 'Confirmar pagamento', `data-liberar="${id}"`];
+      if (o.pagamento === 'boleto') return ['Aprovar boleto de ' + v + (o.boleto ? ' com prazo de ' + o.boleto.dias + ' dia' + (o.boleto.dias > 1 ? 's' : '') : '') + '?', 'Aprovar boleto', `data-aprovarbol="${id}"`];
+      return ['Pagamento de ' + v + ' na ' + (ent ? 'entrega' : 'retirada') + '. Confira a disponibilidade dos itens.', 'Aceitar pedido', `data-aprovarbol="${id}"`];
     }
-    if (o.status === 'novo') return ['Veja se tem tudo na loja.', 'Separar pedido', `data-status="preparo" data-id="${id}"`];
-    if (o.status === 'preparo') return ['Separe os produtos da lista. Quando ' + (ent ? 'sair para entregar' : 'estiver tudo pronto') + ', toque no botão.', ent ? 'Saiu para entrega' : 'Pronto para o cliente buscar', `data-status="${ent ? 'saiu' : 'pronto'}" data-id="${id}"`];
+    if (o.status === 'novo') return ['Confira a disponibilidade dos itens.', 'Iniciar separação', `data-status="preparo" data-id="${id}"`];
+    if (o.status === 'preparo') return ['Separe os itens e atualize quando o pedido ' + (ent ? 'sair para entrega.' : 'estiver pronto.'), ent ? 'Saiu para entrega' : 'Pronto para retirada', `data-status="${ent ? 'saiu' : 'pronto'}" data-id="${id}"`];
     if (o.status === 'saiu' || o.status === 'pronto') return pagoOuAprovado(o)
-      ? ['Quando o cliente ' + (ent ? 'receber' : 'buscar') + ', toque no botão.', ent ? 'O cliente recebeu' : 'O cliente buscou', `data-status="concluido" data-id="${id}"`]
-      : ['Receba ' + v + ' do cliente' + (o.pagamento === 'dinheiro' ? ' em dinheiro' + (o.troco ? ' (leve troco para ' + brl(o.troco) + ')' : '') : o.pagamento === 'cartao_entrega' ? ' na maquininha' : '') + ' e toque no botão.', 'Recebi ' + v + ' e entreguei', `data-status="concluido" data-pagar="1" data-id="${id}"`];
+      ? ['Confirme quando o cliente ' + (ent ? 'receber' : 'retirar') + ' o pedido.', ent ? 'Confirmar entrega' : 'Confirmar retirada', `data-status="concluido" data-id="${id}"`]
+      : ['Receba ' + v + ' do cliente' + (o.pagamento === 'dinheiro' ? ' em dinheiro' + (o.troco ? ' (troco para ' + brl(o.troco) + ')' : '') : o.pagamento === 'cartao_entrega' ? ' na maquininha' : '') + '.', 'Confirmar pagamento e ' + (ent ? 'entrega' : 'retirada'), `data-status="concluido" data-pagar="1" data-id="${id}"`];
     return null;
   }
   const waTelDe = o => { const t = digits(o.tel); return t.length >= 10 ? (t.startsWith('55') ? t : '55' + t) : digits(EST.loja.whatsapp || CFG.whatsapp); };
   // mensagem pronta para o cliente, de acordo com a situação do pedido
   function waMsgDe(o){
     const oi = 'Olá, ' + o.nome + '! Aqui é da ' + (EST.loja.nome || CFG.nome) + '. ', n = 'pedido nº ' + o.numero;
-    if (o.status === 'pre_venda') return oi + (o.pagamento === 'pix' && !o.pago && !o.valor_pendente ? 'Recebemos seu ' + n + '. Estamos esperando o Pix de ' + brl(o.total) + ' para começar a separar.' : 'Recebemos seu ' + n + '.');
-    if (o.status === 'novo' || o.status === 'preparo') return oi + 'Seu ' + n + ' foi aceito e está sendo separado.';
+    if (o.status === 'pre_venda') return oi + (o.pagamento === 'pix' && !o.pago && !o.valor_pendente ? 'Recebemos seu ' + n + '. Aguardamos o pagamento via Pix de ' + brl(o.total) + ' para iniciar a separação.' : 'Recebemos seu ' + n + '.');
+    if (o.status === 'novo' || o.status === 'preparo') return oi + 'Seu ' + n + ' foi aprovado e está em separação.';
     if (o.status === 'saiu') return oi + 'Seu ' + n + ' saiu para entrega.';
-    if (o.status === 'pronto') return oi + 'Seu ' + n + ' está pronto. Pode vir buscar!';
+    if (o.status === 'pronto') return oi + 'Seu ' + n + ' está pronto para retirada.';
     return oi + 'É sobre o seu ' + n + '.';
   }
   function pagoTag(o){
     const lug = o.tipo === 'entrega' ? 'entrega' : 'retirada';
     if (o.pago) return '<span class="tag paid">✓ Pago</span>';
     if (o.status === 'cancelado') return '';
-    if (o.pagamento === 'boleto') return o.faturamento_aprovado ? `<span class="tag fat">Boleto aceito${o.boleto ? ', vence ' + esc(dBR(o.boleto.vencimento).slice(0, 5)) : ''}</span>` : '<span class="tag unpaid">Boleto para aprovar</span>';
-    return `<span class="tag unpaid">${o.pagamento === 'dinheiro' || o.pagamento === 'cartao_entrega' ? 'Paga na ' + lug : 'Falta pagar'}</span>`;
+    if (o.pagamento === 'boleto') return o.faturamento_aprovado ? `<span class="tag fat">Boleto aprovado${o.boleto ? ', vence ' + esc(dBR(o.boleto.vencimento).slice(0, 5)) : ''}</span>` : '<span class="tag unpaid">Boleto aguardando aprovação</span>';
+    return `<span class="tag unpaid">${o.pagamento === 'dinheiro' || o.pagamento === 'cartao_entrega' ? 'Pagamento na ' + lug : 'Aguardando pagamento'}</span>`;
   }
   function orderCardHTML(o, mode){
     const ativo = !['concluido', 'cancelado'].includes(o.status), p = ativo ? passo(o) : null, id = esc(o.id);
@@ -1311,42 +1311,42 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       </div>
       <div class="ogrid">
         <div>
-          <h4>Produtos (${qt} ${qt === 1 ? 'unidade' : 'unidades'})</h4>
+          <h4>Itens (${qt})</h4>
           <ul class="oitems">
-            ${(o.itens || []).map(c => `<li${c.preco == null ? ' class="sp"' : ''}><span><b>${esc(c.q)}×</b> ${esc(c.nome)}${c.det ? `<small>${esc(c.det)}</small>` : ''}</span>${c.preco == null ? (ativo ? `<span class="pv-in"><label>Preço de 1 <input inputmode="decimal" placeholder="0,00" data-pvi="${id}" data-pid="${esc(c.pid)}" aria-label="Preço de uma unidade de ${esc(c.nome)}"></label></span>` : '<span>sem preço</span>') : `<span>${esc(brl(Number(c.preco) * Number(c.q)))}</span>`}</li>`).join('')}
+            ${(o.itens || []).map(c => `<li${c.preco == null ? ' class="sp"' : ''}><span><b>${esc(c.q)}×</b> ${esc(c.nome)}${c.det ? `<small>${esc(c.det)}</small>` : ''}</span>${c.preco == null ? (ativo ? `<span class="pv-in"><label>Preço unitário <input inputmode="decimal" placeholder="0,00" data-pvi="${id}" data-pid="${esc(c.pid)}" aria-label="Preço de uma unidade de ${esc(c.nome)}"></label></span>` : '<span>a confirmar</span>') : `<span>${esc(brl(Number(c.preco) * Number(c.q)))}</span>`}</li>`).join('')}
           </ul>
-          ${o.obs ? `<div class="obs-box"><b>Recado do cliente:</b> ${esc(o.obs)}</div>` : ''}
+          ${o.obs ? `<div class="obs-box"><b>Observações:</b> ${esc(o.obs)}</div>` : ''}
         </div>
         <div>
-          <h4>${o.tipo === 'entrega' ? 'Entregar em' : 'Cliente vem buscar'}</h4>
+          <h4>${o.tipo === 'entrega' ? 'Entrega' : 'Retirada na loja'}</h4>
           ${o.tipo === 'entrega' ? `<p><b>${esc(o.endereco || '')}</b></p><p>${esc(o.bairro || '')}</p>` : ''}
           <p>${esc(o.quando_txt || 'O quanto antes')}</p>
           <p class="o-tel">${esc(o.tel_fmt || o.tel || '')}</p>
-          ${o.avaliado ? `<p style="color:var(--ok);margin-top:6px"><b>Nota do cliente:</b> ${'★'.repeat(o.nota)} ${esc(o.comentario || '')}</p>` : ''}
+          ${o.avaliado ? `<p style="color:var(--ok);margin-top:6px"><b>Avaliação:</b> ${'★'.repeat(o.nota)} ${esc(o.comentario || '')}</p>` : ''}
         </div>
         <div>
           <h4>Pagamento</h4>
           <p><b>${esc(payText(o))}</b></p>
-          ${Number(o.desconto || 0) > 0 ? `<p>Desconto${o.cupom ? ' do cupom ' + esc(o.cupom) : ''}: − ${esc(brl(o.desconto))}</p>` : ''}
+          ${Number(o.desconto || 0) > 0 ? `<p>Desconto${o.cupom ? ' (' + esc(o.cupom) + ')' : ''}: − ${esc(brl(o.desconto))}</p>` : ''}
           ${o.tipo === 'entrega' ? `<p>Entrega: ${Number(o.taxa || 0) === 0 ? 'grátis' : esc(brl(o.taxa))}</p>` : ''}
-          <p class="o-tot">${o.valor_pendente ? 'Total até agora' : 'Total'}: ${esc(brl(o.total))}</p>
+          <p class="o-tot">${o.valor_pendente ? 'Total parcial' : 'Total'}: ${esc(brl(o.total))}</p>
         </div>
       </div>
-      ${p ? `<div class="faz"><p><span>Agora</span>${esc(p[0])}</p>${p[1] ? `<button type="button" class="btn ok gr" ${p[2]}>${esc(p[1])}</button>` : ''}</div>` : ''}
+      ${p ? `<div class="faz"><p>${esc(p[0])}</p>${p[1] ? `<button type="button" class="btn ok gr" ${p[2]}>${esc(p[1])}</button>` : ''}</div>` : ''}
       <div class="oact">
         <a class="btn wa-b" target="_blank" rel="noopener" href="https://wa.me/${esc(waTelDe(o))}?text=${encodeURIComponent(waMsgDe(o))}">Falar com o cliente</a>
         ${op('Imprimir', `data-print="${id}"`)}
         <details class="mdet mais" data-m="${id}"${abertos.has('m' + o.id) ? ' open' : ''}><summary>Mais opções</summary><div class="mais-l">
-          ${o.ant && o.status !== 'cancelado' ? op('Voltar um passo', `data-volta="${id}"`) : ''}
-          ${ativo ? op(o.pago ? 'Marcar que falta pagar' : 'Cliente já pagou', `data-pago="${id}"`) : ''}
-          ${ativo && (o.status === 'saiu' || o.status === 'pronto') && !pagoOuAprovado(o) ? op('Concluir sem receber o dinheiro', `data-status="concluido" data-id="${id}"`) : ''}
-          ${ativo ? `<label class="lin">Trocar forma de pagamento<select class="sel" data-pay="${id}">${Object.entries(PAY_LBL).map(([k, v]) => `<option value="${k}" ${o.pagamento === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>` : ''}
-          ${ativo && o.pagamento === 'boleto' ? `<label class="lin">Boleto vence em quantos dias?<input class="in" type="number" inputmode="numeric" min="1" max="180" data-bold="${id}" value="${o.boleto ? esc(o.boleto.dias) : ''}"></label>` : ''}
-          ${op('Copiar produtos com código, para digitar no Saurus', `data-copy="${id}"`)}
-          ${aprovado(o) || o.erp_enviado ? op(o.erp_enviado ? 'Marcar que falta lançar no Saurus' : 'Já lancei no Saurus', `data-erp="${id}"`) : ''}
-          ${o.erp_enviado ? `<p class="dica">✓ Já foi para o Saurus em ${esc(fmtDH(o.erp_enviado_em))}</p>` : ''}
-          <a class="btn" target="_blank" rel="noopener" href="../acompanhar/?p=${encodeURIComponent(o.id)}">Ver o que o cliente vê</a>
-          ${!ativo ? op('Abrir este pedido de novo', `data-reabre="${id}"`) : ''}
+          ${o.ant && o.status !== 'cancelado' ? op('Voltar etapa', `data-volta="${id}"`) : ''}
+          ${ativo ? op(o.pago ? 'Marcar como não pago' : 'Marcar como pago', `data-pago="${id}"`) : ''}
+          ${ativo && (o.status === 'saiu' || o.status === 'pronto') && !pagoOuAprovado(o) ? op('Concluir sem pagamento', `data-status="concluido" data-id="${id}"`) : ''}
+          ${ativo ? `<label class="lin">Alterar forma de pagamento<select class="sel" data-pay="${id}">${Object.entries(PAY_LBL).map(([k, v]) => `<option value="${k}" ${o.pagamento === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>` : ''}
+          ${ativo && o.pagamento === 'boleto' ? `<label class="lin">Prazo do boleto (dias)<input class="in" type="number" inputmode="numeric" min="1" max="180" data-bold="${id}" value="${o.boleto ? esc(o.boleto.dias) : ''}"></label>` : ''}
+          ${op('Copiar itens com código', `data-copy="${id}"`)}
+          ${aprovado(o) || o.erp_enviado ? op(o.erp_enviado ? 'Marcar como não enviado ao Saurus' : 'Marcar como enviado ao Saurus', `data-erp="${id}"`) : ''}
+          ${o.erp_enviado ? `<p class="dica">✓ Enviado ao Saurus em ${esc(fmtDH(o.erp_enviado_em))}</p>` : ''}
+          <a class="btn" target="_blank" rel="noopener" href="../acompanhar/?p=${encodeURIComponent(o.id)}">Ver página de acompanhamento</a>
+          ${!ativo ? op('Reabrir pedido', `data-reabre="${id}"`) : ''}
           ${ativo ? op('Cancelar pedido', `data-cancel="${id}"`, ' bad') : ''}
         </div></details>
       </div>
@@ -1379,19 +1379,19 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       if (o.status === 'pre_venda') { delete o.liberado_em; delete o.aprovado_em; }
       o.atualizado_em = new Date().toISOString(); if (!writeOrders(all)) return;
       switchTab(o.status === 'pre_venda' ? 'prevendas' : ['concluido', 'cancelado'].includes(o.status) ? 'historico' : 'pedidos');
-      toast('Pedido nº ' + o.numero + ' voltou para “' + STATUS_LBL[o.status] + '”.' + (o.erp_enviado && !aprovado(o) ? ' Ele já foi para o Saurus: tire de lá também.' : ''), o.erp_enviado && !aprovado(o) ? 'er' : 'ok');
+      toast('Pedido nº ' + o.numero + ' voltou para “' + STATUS_LBL[o.status] + '”.' + (o.erp_enviado && !aprovado(o) ? ' Este pedido já foi enviado ao Saurus: remova de lá também.' : ''), o.erp_enviado && !aprovado(o) ? 'er' : 'ok');
     };
     container.addEventListener('toggle', e => { const d = e.target; if (d.dataset.m) abertos[d.open ? 'add' : 'delete']('m' + d.dataset.m); if (d.dataset.h) abertos[d.open ? 'add' : 'delete']('h' + d.dataset.h); }, true);
     container.onclick = async e => {
       const agora = new Date().toISOString(), q = a => e.target.closest('[' + a + ']');
       const bLb = q('data-liberar');
-      if (bLb) return mudar(bLb.dataset.liberar, o => { if (!o.pago) { o.pago = true; o.pago_em = agora; } o.status = 'preparo'; o.liberado_em = agora; }, o => 'Pedido nº ' + o.numero + ' foi para “Em andamento”. Pode separar.');
+      if (bLb) return mudar(bLb.dataset.liberar, o => { if (!o.pago) { o.pago = true; o.pago_em = agora; } o.status = 'preparo'; o.liberado_em = agora; }, o => 'Pedido nº ' + o.numero + ' aprovado e enviado para “Em andamento”.');
       const bAb = q('data-aprovarbol');
-      if (bAb) return mudar(bAb.dataset.aprovarbol, o => { o.faturamento_aprovado = o.pagamento === 'boleto'; o.aprovado_em = agora; o.status = 'preparo'; o.liberado_em = agora; }, o => 'Pedido nº ' + o.numero + ' foi para “Em andamento”. Pode separar.');
+      if (bAb) return mudar(bAb.dataset.aprovarbol, o => { o.faturamento_aprovado = o.pagamento === 'boleto'; o.aprovado_em = agora; o.status = 'preparo'; o.liberado_em = agora; }, o => 'Pedido nº ' + o.numero + ' aprovado e enviado para “Em andamento”.');
       const bVt = q('data-volta');
       if (bVt) return voltar(bVt.dataset.volta);
       const bRe = q('data-reabre');
-      if (bRe) return mudar(bRe.dataset.reabre, o => { const a = o.ant; if (a && !['concluido', 'cancelado'].includes(a.status)) Object.assign(o, a); else o.status = o.pago || o.faturamento_aprovado ? 'preparo' : 'pre_venda'; }, o => 'Pedido nº ' + o.numero + ' aberto de novo, em “' + (o.status === 'pre_venda' ? 'Pré-vendas' : 'Em andamento') + '”.');
+      if (bRe) return mudar(bRe.dataset.reabre, o => { const a = o.ant; if (a && !['concluido', 'cancelado'].includes(a.status)) Object.assign(o, a); else o.status = o.pago || o.faturamento_aprovado ? 'preparo' : 'pre_venda'; }, o => 'Pedido nº ' + o.numero + ' reaberto em “' + (o.status === 'pre_venda' ? 'Pré-vendas' : 'Em andamento') + '”.');
       const bEr = q('data-erp');
       if (bEr) {
         const all = readOrders(), tgt = all.find(x => x.id === bEr.dataset.erp);
@@ -1400,7 +1400,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           tgt.erp_enviado_em = tgt.erp_enviado ? agora : null;
           tgt.erp_lote = tgt.erp_enviado ? 'manual' : '';
           writeOrders(all);
-          toast('Pedido nº ' + tgt.numero + (tgt.erp_enviado ? ' marcado como lançado no Saurus.' : ' vai entrar na próxima planilha do Saurus.'), 'ok');
+          toast('Pedido nº ' + tgt.numero + (tgt.erp_enviado ? ' marcado como enviado ao Saurus.' : ' será incluído na próxima planilha do Saurus.'), 'ok');
           rerender();
           renderErpBar();
         }
@@ -1409,24 +1409,24 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const bCp = q('data-copy');
       if (bCp) {
         const tgt = readOrders().find(x => x.id === bCp.dataset.copy);
-        if (tgt) copyText(itensComCodigo(tgt), 'Produtos do pedido nº ' + tgt.numero + ' copiados.');
+        if (tgt) copyText(itensComCodigo(tgt), 'Itens do pedido nº ' + tgt.numero + ' copiados.');
         return;
       }
       const bSt = q('data-status');
       if (bSt) {
         const o0 = readOrders().find(x => x.id === bSt.dataset.id), novo = bSt.dataset.status; if (!o0) return;
         const sem = novo === 'concluido' && !pagoOuAprovado(o0) && !bSt.dataset.pagar;
-        if (sem && !(await pergunta({ t: 'Concluir sem receber?', p: 'O pedido nº ' + o0.numero + ', de ' + brl(o0.total) + ', vai ficar como não pago.', sim: 'Concluir sem receber', perigo: 1 }))) return;
-        return mudar(o0.id, o => { if (novo === 'concluido' && bSt.dataset.pagar) { o.pago = true; o.pago_em = agora; } if (sem) o.concluido_sem_pagamento = true; o.status = novo; }, o => 'Pedido nº ' + o.numero + ': ' + (STATUS_LBL[o.status] || o.status).toLowerCase() + '.' + (novo === 'concluido' ? ' Foi para o Histórico.' : ''));
+        if (sem && !(await pergunta({ t: 'Concluir sem pagamento?', p: 'O pedido nº ' + o0.numero + ', de ' + brl(o0.total) + ', será concluído como não pago.', sim: 'Concluir sem pagamento', perigo: 1 }))) return;
+        return mudar(o0.id, o => { if (novo === 'concluido' && bSt.dataset.pagar) { o.pago = true; o.pago_em = agora; } if (sem) o.concluido_sem_pagamento = true; o.status = novo; }, o => 'Pedido nº ' + o.numero + ': ' + (STATUS_LBL[o.status] || o.status).toLowerCase() + '.' + (novo === 'concluido' ? ' Disponível no Histórico.' : ''));
       }
       const bCn = q('data-cancel');
       if (bCn) {
         const o0 = readOrders().find(x => x.id === bCn.dataset.cancel); if (!o0) return;
-        if (!(await pergunta({ t: 'Cancelar o pedido nº ' + o0.numero + '?', p: 'Cliente: ' + o0.nome + '. O site não avisa o cliente sozinho: fale com ele no WhatsApp.' + (o0.pago ? ' Este pedido está pago: combine a devolução.' : ''), sim: 'Cancelar pedido', perigo: 1 }))) return;
-        return mudar(o0.id, o => { o.status = 'cancelado'; }, o => 'Pedido nº ' + o.numero + ' cancelado.' + (o.erp_enviado ? ' Ele já foi para o Saurus: cancele lá também.' : ''), o0.erp_enviado ? 'er' : '');
+        if (!(await pergunta({ t: 'Cancelar o pedido nº ' + o0.numero + '?', p: 'Cliente: ' + o0.nome + '. O cliente não é avisado automaticamente: entre em contato pelo WhatsApp.' + (o0.pago ? ' O pedido está pago: combine o reembolso.' : ''), sim: 'Cancelar pedido', perigo: 1 }))) return;
+        return mudar(o0.id, o => { o.status = 'cancelado'; }, o => 'Pedido nº ' + o.numero + ' cancelado.' + (o.erp_enviado ? ' Este pedido já foi enviado ao Saurus: cancele lá também.' : ''), o0.erp_enviado ? 'er' : '');
       }
       const bPg = q('data-pago');
-      if (bPg) return mudar(bPg.dataset.pago, o => { o.pago = !o.pago; o.pago_em = o.pago ? agora : null; }, o => 'Pedido nº ' + o.numero + (o.pago ? ' marcado como pago.' : ': falta pagar.'));
+      if (bPg) return mudar(bPg.dataset.pago, o => { o.pago = !o.pago; o.pago_em = o.pago ? agora : null; }, o => 'Pedido nº ' + o.numero + (o.pago ? ' marcado como pago.' : ' marcado como não pago.'));
       const bPr = e.target.closest('[data-print]');
       if (bPr) {
         const tgt = readOrders().find(x => x.id === bPr.dataset.print);
@@ -1437,14 +1437,14 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const pv = e.target.closest('[data-pvi]');
       if (pv) {
         const v = parseNum(pv.value), all = readOrders(), tgt = all.find(x => x.id === pv.dataset.pvi);
-        if (!(v > 0)) { toast('Escreva o preço. Exemplo: 12,50', 'er'); return; }
-        if (tgt) { const it = tgt.itens.find(i => i.pid === pv.dataset.pid && i.preco == null); if (it) it.preco = v; refazTotal(tgt); tgt.atualizado_em = new Date().toISOString(); writeOrders(all); toast(tgt.valor_pendente ? 'Preço salvo. Ainda falta o preço de outro produto.' : 'Total do pedido: ' + brl(tgt.total) + '. Avise o cliente.', 'ok'); rerender(); }
+        if (!(v > 0)) { toast('Informe um preço válido. Ex.: 12,50', 'er'); return; }
+        if (tgt) { const it = tgt.itens.find(i => i.pid === pv.dataset.pid && i.preco == null); if (it) it.preco = v; refazTotal(tgt); tgt.atualizado_em = new Date().toISOString(); writeOrders(all); toast(tgt.valor_pendente ? 'Preço salvo. Ainda há item sem preço.' : 'Total do pedido: ' + brl(tgt.total) + '. Informe o cliente.', 'ok'); rerender(); }
         return;
       }
       const bd = e.target.closest('[data-bold]');
       if (bd) {
         const n = Number(bd.value);
-        if (!Number.isInteger(n) || n < 1 || n > 180) { toast('Escreva um número de 1 a 180 dias.', 'er'); rerender(); return; }
+        if (!Number.isInteger(n) || n < 1 || n > 180) { toast('Informe um prazo de 1 a 180 dias.', 'er'); rerender(); return; }
         const all = readOrders(), tgt = all.find(x => x.id === bd.dataset.bold);
         if (tgt) {
           const v = new Date(); v.setHours(12, 0, 0, 0); v.setDate(v.getDate() + n);
@@ -1525,11 +1525,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const antigas = all.filter(o => Date.now() - new Date(o.criado_em || Date.now()).getTime() > 864e5).length;
     if (!all.length || (preFilter === 'boleto' && !bol)) preFilter = 'todos';
     comoUI();
-    $('avAntigo').hidden = !antigas; $('avAntigo').innerHTML = antigas ? '<b>Atenção:</b> ' + (antigas > 1 ? antigas + ' pedidos esperam' : '1 pedido espera') + ' há mais de 1 dia. Fale com o cliente.' : '';
+    $('avAntigo').hidden = !antigas; $('avAntigo').innerHTML = antigas ? '<b>Atenção:</b> ' + (antigas > 1 ? antigas + ' pré-vendas aguardam' : '1 pré-venda aguarda') + ' aprovação há mais de 1 dia.' : '';
     chipsDe($('filtrosPre'), bol ? [['todos', 'Todos', all.length], ['boleto', 'Boleto', bol], ['outros', 'Pix, cartão e dinheiro', all.length - bol]] : [], preFilter, k => { preFilter = k; renderPreVendas(); });
     const list = preList().sort((a, b) => new Date(a.criado_em) - new Date(b.criado_em)), box = $('listaPre');
     if (!list.length) {
-      box.innerHTML = '<div class="empty"><h3>Nenhuma pré-venda esperando</h3><p>Deixe esta tela aberta. Quando chegar pedido, ele aparece aqui e toca um som.</p><button type="button" class="btn" id="emptyAddPre">Treinar com um pedido de mentira</button></div>';
+      box.innerHTML = '<div class="empty"><h3>Nenhuma pré-venda pendente</h3><p>Os novos pedidos aparecem aqui com aviso sonoro.</p><button type="button" class="btn" id="emptyAddPre">Criar pedido de teste</button></div>';
       $('emptyAddPre').onclick = createExampleOrder;
       return;
     }
@@ -1559,14 +1559,14 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const n = pendErp().length, bar = $('erpBar');
     if (!bar) return;
     bar.className = 'erp-bar' + (n ? '' : ' ok'); bar.hidden = !n && !readOrders().some(o => o.erp_enviado);
-    bar.innerHTML = `<div><b>${n ? (n === 1 ? '1 pedido ainda não foi' : n + ' pedidos ainda não foram') + ' para o Saurus' : '✓ Todos os pedidos já foram para o Saurus'}</b>${n ? '<small>Baixe a planilha no fim do dia e lance no Saurus.</small>' : ''}</div>${n ? '<button type="button" class="btn pri" id="btnSaurusCsv">Baixar planilha para o Saurus</button>' : ''}`;
+    bar.innerHTML = `<div><b>${n ? (n === 1 ? '1 pedido não enviado' : n + ' pedidos não enviados') + ' ao Saurus' : '✓ Todos os pedidos enviados ao Saurus'}</b>${n ? '<small>A planilha inclui só pedidos aprovados que ainda não foram enviados.</small>' : ''}</div>${n ? '<button type="button" class="btn pri" id="btnSaurusCsv">Baixar planilha do Saurus</button>' : ''}`;
     if ($('btnSaurusCsv')) $('btnSaurusCsv').onclick = () => exportSaurus('csv');
   }
   $('btnSaurusJson').onclick = () => exportSaurus('json');
   async function exportSaurus(kind){
     const list = pendErp();
-    if (!list.length) return toast('Todos os pedidos aprovados já foram para o Saurus.', '');
-    if (!(await pergunta({ t: list.length === 1 ? 'Baixar 1 pedido para o Saurus?' : 'Baixar ' + list.length + ' pedidos para o Saurus?', p: 'A planilha vai para a pasta Downloads e ' + (list.length === 1 ? 'o pedido fica marcado como lançado' : 'os pedidos ficam marcados como lançados') + '. Pré-vendas e pedidos cancelados não entram.', sim: 'Baixar', nao: 'Agora não' }))) return;
+    if (!list.length) return toast('Todos os pedidos aprovados já foram enviados ao Saurus.', '');
+    if (!(await pergunta({ t: list.length === 1 ? 'Baixar planilha com 1 pedido?' : 'Baixar planilha com ' + list.length + ' pedidos?', p: (list.length === 1 ? 'O pedido será marcado como enviado' : 'Os pedidos serão marcados como enviados') + ' ao Saurus. Pré-vendas e cancelados não entram.', sim: 'Baixar planilha', nao: 'Cancelar' }))) return;
     const d = new Date(), pz = v => String(v).padStart(2, '0');
     const lote = 'L' + d.getFullYear() + pz(d.getMonth() + 1) + pz(d.getDate()) + '-' + pz(d.getHours()) + pz(d.getMinutes()) + pz(d.getSeconds());
     if (kind === 'csv') {
@@ -1581,7 +1581,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (!writeOrders(all)) return;
     if (curTab === 'pedidos') renderPedidos(); else if (curTab === 'historico') renderHistorico();
     if (curTab === 'pedidos') renderErpBar();
-    toast('Planilha baixada. Procure na pasta Downloads o arquivo que começa com “' + CFG.id + '-saurus”.', 'ok');
+    toast('Planilha baixada. O arquivo “' + CFG.id + '-saurus” está na pasta Downloads.', 'ok');
   }
 
   // ---------- TAB 1: PEDIDOS (ATIVOS) ----------
@@ -1589,10 +1589,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const ativos = readOrders().filter(o => !['concluido', 'cancelado', 'pre_venda'].includes(o.status));
     const G = { separar: o => o.status === 'novo' || o.status === 'preparo', saiu: o => o.status === 'saiu', pronto: o => o.status === 'pronto' }, qt = k => ativos.filter(G[k]).length;
     if (activeFilter !== 'todos' && !(G[activeFilter] && qt(activeFilter))) activeFilter = 'todos';
-    chipsDe($('filtrosAtivos'), [['todos', 'Todos', ativos.length], ['separar', 'Para separar', qt('separar')], ['saiu', 'Saiu para entrega', qt('saiu')], ['pronto', 'Pronto para buscar', qt('pronto')]].filter(x => x[0] === 'todos' || x[2]), activeFilter, k => { activeFilter = k; renderPedidos(); });
+    chipsDe($('filtrosAtivos'), [['todos', 'Todos', ativos.length], ['separar', 'Em separação', qt('separar')], ['saiu', 'Saiu para entrega', qt('saiu')], ['pronto', 'Pronto para retirada', qt('pronto')]].filter(x => x[0] === 'todos' || x[2]), activeFilter, k => { activeFilter = k; renderPedidos(); });
     renderErpBar();
     const l = ativos.filter(o => activeFilter === 'todos' || G[activeFilter](o)), novos = readOrders().filter(o => o.status === 'pre_venda').length;
-    $('listaAtivos').innerHTML = l.length ? l.map(o => orderCardHTML(o, 'active')).join('') : `<div class="empty"><h3>Nenhum pedido em andamento</h3><p>${novos ? 'Há ' + novos + (novos > 1 ? ' pré-vendas esperando' : ' pré-venda esperando') + ' você conferir.' : 'Os pedidos aparecem aqui depois que você aceita em “Pré-vendas”.'}</p>${novos ? '<button type="button" class="btn ok" id="irNovos">Ver pré-vendas</button>' : ''}</div>`;
+    $('listaAtivos').innerHTML = l.length ? l.map(o => orderCardHTML(o, 'active')).join('') : `<div class="empty"><h3>Nenhum pedido em andamento</h3><p>${novos ? 'Há ' + novos + (novos > 1 ? ' pré-vendas aguardando' : ' pré-venda aguardando') + ' aprovação.' : 'Os pedidos aparecem aqui depois de aprovados em “Pré-vendas”.'}</p>${novos ? '<button type="button" class="btn ok" id="irNovos">Ver pré-vendas</button>' : ''}</div>`;
     if ($('irNovos')) $('irNovos').onclick = () => switchTab('prevendas');
   }
   bindOrderEvents($('listaAtivos'), () => renderPedidos());
@@ -1620,9 +1620,9 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       ? draftBairros.map((b, i) => `<div class="nrow" data-bi="${i}">
           <input class="in bNome" type="text" value="${esc(b[0])}" placeholder="Nome do bairro" aria-label="Nome do bairro">
           <label class="money"><span>R$</span><input class="bTaxa" inputmode="decimal" value="${esc(fmtNum(b[1]))}" aria-label="Taxa de entrega"></label>
-          <button type="button" class="btn sm bad" data-ba="del">Tirar</button>
+          <button type="button" class="ic dl" data-ba="del" title="Remover bairro" aria-label="Remover bairro"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
         </div>`).join('')
-      : '<p style="margin:0;color:var(--muted)">Nenhum bairro na lista.</p>';
+      : '<p style="margin:0;color:var(--muted)">Nenhum bairro cadastrado.</p>';
   }
   function syncDraftBairros(){
     draftBairros = [...$('bairrosList').querySelectorAll('.nrow')].map(r => [
@@ -1656,10 +1656,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   $('btnSaveBairros').onclick = () => {
     syncDraftBairros();
     const falta = draftBairros.find(b => b[0] && !(b[1] >= 0 && b[1] != null));
-    if (falta) return toast('Escreva a taxa do bairro ' + falta[0] + '. Se for grátis, escreva 0.', 'er');
+    if (falta) return toast('Informe a taxa do bairro ' + falta[0] + '. Para entrega grátis, use 0.', 'er');
     // ordem alfabética para o cliente achar o bairro; "Outro bairro" fica no fim
     const fim = b => /^outro/i.test(b[0]) ? 1 : 0, clean = draftBairros.filter(b => b[0]).sort((a, b) => fim(a) - fim(b) || a[0].localeCompare(b[0], 'pt-BR'));
-    if (!clean.length) return toast('Coloque pelo menos um bairro.', 'er');
+    if (!clean.length) return toast('Cadastre pelo menos um bairro.', 'er');
     EST.loja.entrega.bairros = clean;
     draftBairros = clone(clean);
     if (saveEst(EST, 'entSaveSt')) { drawBairros(); toast('Taxas salvas.', 'ok'); }
@@ -1669,25 +1669,25 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     $('cuponsList').innerHTML = draftCupons.length
       ? draftCupons.map((c, i) => `<div class="cup-card ${c.ativo === false ? 'paused' : ''}" data-ci="${i}">
           <div class="cup-top">
-            <span class="badge ${c.ativo === false ? 'st-cancelado' : 'st-concluido'}">${c.ativo === false ? 'Desligado' : 'Ligado'}</span>
+            <span class="badge ${c.ativo === false ? 'st-cancelado' : 'st-concluido'}">${c.ativo === false ? 'Inativo' : 'Ativo'}</span>
             <span class="chips">
-              <button type="button" class="btn sm" data-ca="tog">${c.ativo === false ? 'Ligar' : 'Desligar'}</button>
-              <button type="button" class="btn sm bad" data-ca="del">Tirar</button>
+              <button type="button" class="btn sm" data-ca="tog">${c.ativo === false ? 'Ativar' : 'Desativar'}</button>
+              <button type="button" class="ic dl" data-ca="del" title="Excluir cupom" aria-label="Excluir cupom"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
             </span>
           </div>
           <div class="cup-grid">
-            <div class="fg"><label>Código que o cliente escreve</label><input class="in cCod" type="text" maxlength="20" value="${esc(c.codigo)}" placeholder="EX: CLEAN10" style="text-transform:uppercase;font-weight:700"></div>
-            <div class="fg"><label>O que ganha</label><select class="sel cTipo">
-              <option value="pct" ${c.tipo === 'pct' ? 'selected' : ''}>Desconto em %</option>
-              <option value="valor" ${c.tipo === 'valor' ? 'selected' : ''}>Desconto em R$</option>
+            <div class="fg"><label>Código</label><input class="in cCod" type="text" maxlength="20" value="${esc(c.codigo)}" placeholder="EX: CLEAN10" style="text-transform:uppercase;font-weight:700"></div>
+            <div class="fg"><label>Tipo de desconto</label><select class="sel cTipo">
+              <option value="pct" ${c.tipo === 'pct' ? 'selected' : ''}>Porcentagem (%)</option>
+              <option value="valor" ${c.tipo === 'valor' ? 'selected' : ''}>Valor fixo (R$)</option>
               <option value="frete" ${c.tipo === 'frete' ? 'selected' : ''}>Entrega grátis</option>
             </select></div>
-            <div class="fg"><label>${c.tipo === 'pct' ? 'Quantos %' : c.tipo === 'valor' ? 'Quantos R$' : 'Desconto'}</label>${c.tipo === 'frete' ? '<input class="in cVal" inputmode="decimal" value="" placeholder="Grátis" disabled>' : `<div class="money"><span>${c.tipo === 'pct' ? '%' : 'R$'}</span><input class="cVal" inputmode="decimal" value="${esc(fmtNum(c.valor))}" placeholder="${c.tipo === 'pct' ? '10,00' : '25,00'}"></div>`}</div>
+            <div class="fg"><label>${c.tipo === 'pct' ? 'Desconto (%)' : c.tipo === 'valor' ? 'Desconto (R$)' : 'Desconto'}</label>${c.tipo === 'frete' ? '<input class="in cVal" inputmode="decimal" value="" placeholder="Grátis" disabled>' : `<div class="money"><span>${c.tipo === 'pct' ? '%' : 'R$'}</span><input class="cVal" inputmode="decimal" value="${esc(fmtNum(c.valor))}" placeholder="${c.tipo === 'pct' ? '10,00' : '25,00'}"></div>`}</div>
             <div class="fg"><label>Compra mínima (R$)</label><input class="in cMin" inputmode="decimal" value="${esc(fmtNum(c.minimo || 0))}" placeholder="0,00"></div>
           </div>
-          <div class="fg"><label>Texto para o cliente <small>(se quiser)</small></label><input class="in cTxt" type="text" maxlength="60" value="${esc(c.texto || '')}" placeholder="${esc(couponAutoText(c))}"></div>
+          <div class="fg"><label>Descrição <small>(opcional)</small></label><input class="in cTxt" type="text" maxlength="60" value="${esc(c.texto || '')}" placeholder="${esc(couponAutoText(c))}"></div>
         </div>`).join('')
-      : '<p style="margin:0;color:var(--muted);font-size:13px">Nenhum cupom.</p>';
+      : '<p style="margin:0;color:var(--muted);font-size:13px">Nenhum cupom cadastrado.</p>';
   }
   function syncDraftCupons(){
     draftCupons = [...$('cuponsList').querySelectorAll('.cup-card')].map((card, idx) => {
@@ -1738,19 +1738,19 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   function renderPauseUI(){
     const p = !!EST.loja.pausada;
     $('pauseRow').classList.toggle('parada', p);
-    $('pauseTitle').textContent = p ? 'A loja está PARADA' : '✓ A loja está recebendo pedidos';
-    $('pauseDesc').textContent = p ? 'Os clientes veem os produtos e o seu recado, mas não conseguem pedir.' : 'Se precisar parar por um tempo, toque no botão. Você volta quando quiser.';
-    $('swPause').textContent = p ? 'Voltar a receber pedidos' : 'Parar de receber pedidos';
+    $('pauseTitle').textContent = p ? 'Loja pausada' : '✓ Loja aberta para pedidos';
+    $('pauseDesc').textContent = p ? 'Os clientes veem os produtos e a sua mensagem, mas não finalizam pedidos.' : 'Ao pausar, os clientes veem os produtos, mas não finalizam pedidos.';
+    $('swPause').textContent = p ? 'Reabrir loja' : 'Pausar loja';
     $('swPause').className = 'btn gr ' + (p ? 'ok' : 'bad');
     $('ljAviso').value = EST.loja.aviso || '';
   }
   // feriados: guardados como MM-DD, mostrados como DD/MM
   let fechados = [];
   function drawFech(){
-    $('fxL').innerHTML = fechados.sort().map(d => `<span class="fxc">${d.slice(3)}/${d.slice(0, 2)}<button type="button" data-fx="${esc(d)}" aria-label="Tirar o dia ${d.slice(3)}/${d.slice(0, 2)}">Tirar</button></span>`).join('') || '<span style="color:var(--muted)">Nenhum dia marcado.</span>';
+    $('fxL').innerHTML = fechados.sort().map(d => `<span class="fxc">${d.slice(3)}/${d.slice(0, 2)}<button type="button" data-fx="${esc(d)}" aria-label="Remover ${d.slice(3)}/${d.slice(0, 2)}"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span>`).join('') || '<span style="color:var(--muted)">Nenhuma data cadastrada.</span>';
   }
   $('fxAdd').onclick = () => {
-    const v = $('fxDia').value; if (!v) return toast('Escolha o dia no calendário primeiro.', 'er');
+    const v = $('fxDia').value; if (!v) return toast('Selecione uma data.', 'er');
     const d = v.slice(5); if (!fechados.includes(d)) fechados.push(d); $('fxDia').value = ''; drawFech();
   };
   $('fxL').addEventListener('click', e => { const b = e.target.closest('[data-fx]'); if (b) { fechados = fechados.filter(x => x !== b.dataset.fx); drawFech(); } });
@@ -1769,7 +1769,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     $('pixCidCnt').textContent = $('pixCidade').value.length + '/15';
     const BO = L.boleto || {};
     $('swBol').setAttribute('aria-pressed', String(BO.ativo !== false));
-    $('bolAtivoT').textContent = BO.ativo !== false ? 'Aceitando boleto' : 'Boleto desligado';
+    $('bolAtivoT').textContent = BO.ativo !== false ? 'Boleto ativado' : 'Boleto desativado';
     $('bolPrazos').value = (BO.prazos || []).join(', ');
     $('bolMin').value = fmtNum(BO.minimo || 0);
     $('swBolDoc').setAttribute('aria-pressed', String(!!BO.exigirCnpj));
@@ -1780,7 +1780,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const open = Array.isArray(slot) && slot.length >= 2;
       return `<div class="hrow ${open ? '' : 'closed'}" data-dow="${dow}">
         <b>${name}</b>
-        <span class="hsw"><em>${open ? 'Abre' : 'Não abre'}</em><button type="button" class="sw" data-hopen aria-pressed="${open}" aria-label="Abre: ${name}"></button></span>
+        <span class="hsw"><em>${open ? 'Aberto' : 'Fechado'}</em><button type="button" class="sw" data-hopen aria-pressed="${open}" aria-label="Aberto: ${name}"></button></span>
         <div class="htimes">
           <span>das</span><input type="time" class="hAbre" value="${esc(open ? slot[0] : '08:00')}">
           <span>às</span><input type="time" class="hFecha" value="${esc(open ? slot[1] : '18:00')}">
@@ -1793,23 +1793,23 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     fechados = clone(H.fechado || []); $('fxDia').value = ''; drawFech();
   }
   $('swPause').onclick = async () => {
-    if (!EST.loja.pausada && !(await pergunta({ t: 'Parar de receber pedidos?', p: 'Os clientes não vão conseguir pedir até você voltar aqui e ligar de novo.', sim: 'Parar pedidos', perigo: 1 }))) return;
+    if (!EST.loja.pausada && !(await pergunta({ t: 'Pausar a loja?', p: 'Os clientes não conseguirão finalizar pedidos até você reabrir a loja.', sim: 'Pausar loja', perigo: 1 }))) return;
     EST.loja.pausada = !EST.loja.pausada;
     EST.loja.aviso = $('ljAviso').value.trim();
     saveEst(EST, 'lojaSaveSt');
     renderPauseUI();
-    toast(EST.loja.pausada ? 'Loja parada. Ninguém consegue pedir.' : 'Pronto! A loja voltou a receber pedidos.', EST.loja.pausada ? '' : 'ok');
+    toast(EST.loja.pausada ? 'Loja pausada.' : 'Loja reaberta para pedidos.', EST.loja.pausada ? '' : 'ok');
   };
   $('ljAviso').onchange = () => {
     EST.loja.aviso = $('ljAviso').value.trim();
-    if (saveEst(EST, 'lojaSaveSt')) toast('Recado salvo.', 'ok');
+    if (saveEst(EST, 'lojaSaveSt')) toast('Mensagem salva.', 'ok');
   };
   $('pixNome').oninput = () => { $('pixNomeCnt').textContent = $('pixNome').value.length + '/25'; };
   $('pixCidade').oninput = () => { $('pixCidCnt').textContent = $('pixCidade').value.length + '/15'; };
 
   $('btnSaveId').onclick = () => {
     let wa = digits($('ljWa').value);
-    if (wa.length < 10 || wa.length > 13) return toast('Escreva o WhatsApp com DDD. Exemplo: (62) 99999-9999', 'er');
+    if (wa.length < 10 || wa.length > 13) return toast('Informe um WhatsApp válido com DDD. Ex.: (62) 99999-9999', 'er');
     if (wa.length <= 11) wa = '55' + wa;
     EST.loja.nome = $('ljNome').value.trim() || CFG.nome;
     EST.loja.subtitulo = $('ljSub').value.trim();
@@ -1821,9 +1821,9 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   };
   $('btnSavePix').onclick = async () => {
     const ch = $('pixChave').value.trim(), nm = $('pixNome').value.trim();
-    if (!ch) return toast('Escreva a chave Pix.', 'er');
-    if (!nm) return toast('Escreva o nome de quem recebe.', 'er');
-    if (ch !== ((EST.loja.pix || {}).chave || '') && !(await pergunta({ t: 'A chave Pix está certa?', html: '<p class="pxk">' + esc(ch) + '</p><p>Em nome de <b>' + esc(nm) + '</b>. O dinheiro dos clientes vai cair nesta chave.</p>', sim: 'Está certa, salvar', nao: 'Corrigir' }))) return;
+    if (!ch) return toast('Informe a chave Pix.', 'er');
+    if (!nm) return toast('Informe o nome do recebedor.', 'er');
+    if (ch !== ((EST.loja.pix || {}).chave || '') && !(await pergunta({ t: 'Confirmar chave Pix', html: '<p class="pxk">' + esc(ch) + '</p><p>Em nome de <b>' + esc(nm) + '</b>. Os pagamentos dos clientes serão enviados para esta chave.</p>', sim: 'Confirmar e salvar', nao: 'Corrigir' }))) return;
     EST.loja.pix = {
       chave: $('pixChave').value.trim(),
       nome: $('pixNome').value.trim().slice(0, 25),
@@ -1831,11 +1831,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     };
     if (saveEst(EST, 'lojaSaveSt')) toast('Pix salvo.', 'ok');
   };
-  $('swBol').onclick = () => { const on = $('swBol').getAttribute('aria-pressed') !== 'true'; $('swBol').setAttribute('aria-pressed', String(on)); $('bolAtivoT').textContent = on ? 'Aceitando boleto' : 'Boleto desligado'; };
+  $('swBol').onclick = () => { const on = $('swBol').getAttribute('aria-pressed') !== 'true'; $('swBol').setAttribute('aria-pressed', String(on)); $('bolAtivoT').textContent = on ? 'Boleto ativado' : 'Boleto desativado'; };
   $('swBolDoc').onclick = () => { const on = $('swBolDoc').getAttribute('aria-pressed') !== 'true'; $('swBolDoc').setAttribute('aria-pressed', String(on)); };
   $('btnSaveBol').onclick = () => {
     const prazos = [...new Set(String($('bolPrazos').value).split(/[^\d]+/).map(Number).filter(n => n >= 1 && n <= 180))].sort((a, b) => a - b).slice(0, 8);
-    if (!prazos.length) return toast('Escreva pelo menos um prazo, de 1 a 180 dias.', 'er');
+    if (!prazos.length) return toast('Informe pelo menos um prazo, de 1 a 180 dias.', 'er');
     EST.loja.boleto = {
       ativo: $('swBol').getAttribute('aria-pressed') === 'true',
       prazos,
@@ -1850,7 +1850,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (!b) return;
     const on = b.getAttribute('aria-pressed') !== 'true';
     b.setAttribute('aria-pressed', String(on));
-    b.closest('.hrow').classList.toggle('closed', !on); b.parentNode.querySelector('em').textContent = on ? 'Abre' : 'Não abre';
+    b.closest('.hrow').classList.toggle('closed', !on); b.parentNode.querySelector('em').textContent = on ? 'Aberto' : 'Fechado';
   });
   $('btnSaveHor').onclick = () => {
     const porDia = {}, dias = [];
@@ -1864,7 +1864,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       }
     });
     const inv = [...$('hoursGrid').querySelectorAll('.hrow')].find(x => x.querySelector('[data-hopen]').getAttribute('aria-pressed') === 'true' && x.querySelector('.hAbre').value >= x.querySelector('.hFecha').value);
-    if (inv) return toast(inv.querySelector('b').textContent + ': a hora de fechar precisa ser depois da hora de abrir.', 'er');
+    if (inv) return toast(inv.querySelector('b').textContent + ': o fechamento precisa ser depois da abertura.', 'er');
     if ($('fxDia').value) $('fxAdd').click();
     const fechado = fechados.filter(s => /^\d{2}-\d{2}$/.test(s));
     const first = dias.length ? porDia[dias[0]] : ['08:00', '18:00'];
@@ -1882,11 +1882,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   };
 
   $('btnResetEst').onclick = async () => {
-    if (!(await pergunta({ t: 'Voltar os ajustes ao padrão?', p: 'Entrega, bairros, cupons, horários, Pix e dados da loja voltam ao que eram no começo. Pedidos e preços não mudam.', sim: 'Voltar ao padrão', perigo: 1 }))) return;
+    if (!(await pergunta({ t: 'Restaurar ajustes padrão?', p: 'Entrega, bairros, cupons, horários, Pix e dados da loja voltam aos valores iniciais. Pedidos e produtos não são alterados.', sim: 'Restaurar', perigo: 1 }))) return;
     try { localStorage.removeItem(K_EST); } catch (e) {}
     EST = readEst();
     updateHeaderBadges();
-    toast('Ajustes de volta ao padrão.', 'ok');
+    toast('Ajustes restaurados.', 'ok');
   };
 
   // ---------- TAB 5: HISTÓRICO & AVALIAÇÕES ----------
@@ -1907,7 +1907,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const all = readOrders();
     const avs = all.filter(o => o.avaliado && o.nota >= 1 && o.nota <= 5);
     if (!avs.length) {
-      $('revSummary').innerHTML = '<p style="margin:0;color:var(--muted);font-size:13.5px">Nenhuma nota ainda.</p>';
+      $('revSummary').innerHTML = '<p style="margin:0;color:var(--muted);font-size:13.5px">Nenhuma avaliação ainda.</p>';
       $('revList').innerHTML = '';
     } else {
       const avg = avs.reduce((s, o) => s + Number(o.nota), 0) / avs.length;
@@ -1916,7 +1916,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         <div class="rev-score">
           <b>${avg.toFixed(1).replace('.', ',')}</b>
           <div class="stars">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5 - Math.round(avg))}</div>
-          <small>${avs.length} ${avs.length === 1 ? 'nota' : 'notas'}</small>
+          <small>${avs.length} ${avs.length === 1 ? 'avaliação' : 'avaliações'}</small>
         </div>
         <div class="bars">
           ${dist.map(d => `<div class="bar-row"><div class="bar-top"><b>${d.n} ${d.n === 1 ? 'estrela' : 'estrelas'}</b><span>${d.c}</span></div><div class="bar-track"><div class="bar-fill amber" style="width:${(d.c / avs.length * 100).toFixed(1)}%"></div></div></div>`).join('')}
@@ -1924,7 +1924,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       </div>`;
       $('revList').innerHTML = avs.slice(0, 12).map(o => `<div class="rv-card">
         <div class="st">${'★'.repeat(o.nota)}<span>${'★'.repeat(5 - o.nota)}</span></div>
-        <p>${esc(o.comentario || 'Não escreveu nada.')}</p>
+        <p>${esc(o.comentario || 'Sem comentário.')}</p>
         <small>${esc(o.nome || 'Cliente')} · Pedido nº ${esc(o.numero)} · ${o.avaliado_em || o.criado_em ? esc(new Date(o.avaliado_em || o.criado_em).toLocaleDateString('pt-BR')) : ''}</small>
       </div>`).join('');
     }
@@ -1934,7 +1934,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   function renderHistorico(){
     const all = readOrders();
     $('hisPeriod').innerHTML = [
-      ['hoje', 'Hoje'], ['7d', 'Últimos 7 dias'], ['30d', 'Últimos 30 dias'], ['all', 'Desde o começo']
+      ['hoje', 'Hoje'], ['7d', 'Últimos 7 dias'], ['30d', 'Últimos 30 dias'], ['all', 'Todo o período']
     ].map(([k, l]) => `<button type="button" class="chip" data-hp="${k}" aria-pressed="${hisPeriod === k}">${l}</button>`).join('');
     $('hisPeriod').querySelectorAll('button').forEach(b => b.onclick = () => { hisPeriod = b.dataset.hp; hisN = 30; renderHistorico(); });
 
@@ -1950,17 +1950,17 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       ['todos', 'Todos', sc.todos],
       ['concluido', 'Concluídos', sc.concluido],
       ['cancelado', 'Cancelados', sc.cancelado],
-      ['ativo', 'Ainda abertos', sc.ativo]
+      ['ativo', 'Em aberto', sc.ativo]
     ].map(([k, l, n]) => `<button type="button" class="chip" data-hs="${k}" aria-pressed="${hisFilter === k}">${l} <span class="cnt">${n}</span></button>`).join('');
     $('hisStatus').querySelectorAll('button').forEach(b => b.onclick = () => { hisFilter = b.dataset.hs; hisN = 30; renderHistorico(); });
 
     const filtered = getFilteredHistory();
     const sumVal = filtered.filter(o => o.status !== 'cancelado').reduce((s, o) => s + Number(o.total || 0), 0);
-    $('hisResumo').textContent = `${filtered.length} ${filtered.length === 1 ? 'pedido' : 'pedidos'}. Soma, sem os cancelados: ${brl(sumVal)}`;
+    $('hisResumo').textContent = `${filtered.length} ${filtered.length === 1 ? 'pedido' : 'pedidos'} · Total sem cancelados: ${brl(sumVal)}`;
     $('btnCsvHis').hidden = !filtered.length;
     $('hisOrders').innerHTML = filtered.length
-      ? filtered.slice(0, hisN).map(hisLinha).join('') + (filtered.length > hisN ? '<button type="button" class="btn" id="hisMais">Mostrar mais pedidos</button>' : '')
-      : '<div class="empty"><h3>Nenhum pedido encontrado</h3><p>Toque em “Desde o começo” ou apague o que escreveu na busca.</p></div>';
+      ? filtered.slice(0, hisN).map(hisLinha).join('') + (filtered.length > hisN ? '<button type="button" class="btn" id="hisMais">Carregar mais</button>' : '')
+      : '<div class="empty"><h3>Nenhum pedido encontrado</h3><p>Altere o período ou a busca.</p></div>';
     if ($('hisMais')) $('hisMais').onclick = () => { hisN += 30; renderHistorico(); };
   }
   bindOrderEvents($('hisOrders'), () => renderHistorico());
@@ -1971,7 +1971,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   // ---------- TAB 6: RESUMO & BACKUP ----------
   function renderResumo(){
     $('resPeriod').innerHTML = [
-      ['hoje', 'Hoje'], ['7d', 'Últimos 7 dias'], ['30d', 'Últimos 30 dias'], ['all', 'Desde o começo']
+      ['hoje', 'Hoje'], ['7d', 'Últimos 7 dias'], ['30d', 'Últimos 30 dias'], ['all', 'Todo o período']
     ].map(([k, l]) => `<button type="button" class="chip" data-rp="${k}" aria-pressed="${resPeriod === k}">${l}</button>`).join('');
     $('resPeriod').querySelectorAll('button').forEach(b => b.onclick = () => { resPeriod = b.dataset.rp; renderResumo(); });
 
@@ -1980,17 +1980,17 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const valid = orders.filter(o => !['cancelado', 'pre_venda'].includes(o.status)), soma = l => l.reduce((s, o) => s + Number(o.total || 0), 0);
     const novos = orders.filter(o => o.status === 'pre_venda'), conc = orders.filter(o => o.status === 'concluido').length, pagos = valid.filter(o => o.pago), nP = n => n + (n === 1 ? ' pedido' : ' pedidos');
     $('resKpis').innerHTML = `
-      <div class="kpi ok"><small>Vendeu</small><b>${esc(brl(soma(valid)))}</b><span>${nP(valid.length)} aceitos</span></div>
-      <div class="kpi blue"><small>Já recebeu</small><b>${esc(brl(soma(pagos)))}</b><span>${nP(pagos.length)} marcados como pagos</span></div>
-      <div class="kpi amber"><small>Pré-vendas, esperando você</small><b>${esc(brl(soma(novos)))}</b><span>${nP(novos.length)}</span></div>
-      <div class="kpi cyan"><small>Cada pedido, em média</small><b>${esc(brl(valid.length ? soma(valid) / valid.length : 0))}</b><span>Vendas divididas pelos pedidos</span></div>`.replace(/1 pedido aceitos/, '1 pedido aceito').replace(/1 pedido marcados como pagos/, '1 pedido marcado como pago');
+      <div class="kpi ok"><small>Total vendido</small><b>${esc(brl(soma(valid)))}</b><span>${nP(valid.length)} aprovados</span></div>
+      <div class="kpi blue"><small>Total recebido</small><b>${esc(brl(soma(pagos)))}</b><span>${nP(pagos.length)} pagos</span></div>
+      <div class="kpi amber"><small>Pré-vendas pendentes</small><b>${esc(brl(soma(novos)))}</b><span>${nP(novos.length)}</span></div>
+      <div class="kpi cyan"><small>Valor médio por pedido</small><b>${esc(brl(valid.length ? soma(valid) / valid.length : 0))}</b><span>Pedidos aprovados</span></div>`.replace(/\b1 pedido aprovados/, '1 pedido aprovado').replace(/\b1 pedido pagos/, '1 pedido pago');
 
     // Chart: orders by status
     const statusGroups = [
-      ['Pré-vendas, esperando você', orders.filter(o => o.status === 'pre_venda').length, 'amber'],
-      ['Aceitos', orders.filter(o => o.status === 'novo').length, 'blue'],
-      ['Separando', orders.filter(o => o.status === 'preparo').length, 'amber'],
-      ['Prontos ou saindo para entrega', orders.filter(o => o.status === 'pronto' || o.status === 'saiu').length, ''],
+      ['Pré-vendas', orders.filter(o => o.status === 'pre_venda').length, 'amber'],
+      ['Aprovados', orders.filter(o => o.status === 'novo').length, 'blue'],
+      ['Em separação', orders.filter(o => o.status === 'preparo').length, 'amber'],
+      ['Prontos ou em entrega', orders.filter(o => o.status === 'pronto' || o.status === 'saiu').length, ''],
       ['Concluídos', conc, 'ok'],
       ['Cancelados', orders.filter(o => o.status === 'cancelado').length, 'warn']
     ];
@@ -2005,8 +2005,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     // Chart: revenue by payment method
     const payGroups = [
       ['Pix', valid.filter(o => o.pagamento === 'pix').reduce((s, o) => s + Number(o.total || 0), 0), 'ok'],
-      ['Cartão na maquininha', valid.filter(o => o.pagamento === 'cartao_entrega').reduce((s, o) => s + Number(o.total || 0), 0), 'navy'],
-      ['Cartão pela internet', valid.filter(o => o.pagamento === 'cartao_online').reduce((s, o) => s + Number(o.total || 0), 0), ''],
+      ['Cartão na entrega/retirada', valid.filter(o => o.pagamento === 'cartao_entrega').reduce((s, o) => s + Number(o.total || 0), 0), 'navy'],
+      ['Cartão online', valid.filter(o => o.pagamento === 'cartao_online').reduce((s, o) => s + Number(o.total || 0), 0), ''],
       ['Dinheiro', valid.filter(o => o.pagamento === 'dinheiro').reduce((s, o) => s + Number(o.total || 0), 0), 'amber'],
       ['Boleto bancário', valid.filter(o => o.pagamento === 'boleto').reduce((s, o) => s + Number(o.total || 0), 0), 'blue']
     ];
@@ -2051,11 +2051,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'copia-de-seguranca-' + CFG.id + '-' + todayStr() + '.json';
+    a.download = 'backup-' + CFG.id + '-' + todayStr() + '.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
-    toast('Cópia guardada na pasta Downloads. Mande para o seu e-mail ou Drive.', 'ok');
+    toast('Backup salvo na pasta Downloads.', 'ok');
   };
   $('inpImportJson').onchange = () => {
     const f = $('inpImportJson').files[0];
@@ -2069,35 +2069,35 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           throw new Error('Estrutura inválida');
         }
         const nP = Array.isArray(data.pedidos) ? data.pedidos.length : 0, dt = data.exportado_em ? ' de ' + new Date(data.exportado_em).toLocaleDateString('pt-BR') : '', outra = data.app && data.app !== PK + '-painel';
-        if (outra) return toast('Esta cópia é da ' + IR.nome + '. Abra o painel da ' + IR.nome + ' para usar.', 'er');
-        pergunta({ t: 'Recuperar a cópia' + dt + '?', p: 'Ela tem ' + nP + (nP === 1 ? ' pedido' : ' pedidos') + '. Tudo que está neste aparelho agora vai ser trocado pelo que está na cópia.', sim: 'Recuperar cópia', perigo: 1 }).then(v => {
+        if (outra) return toast('Este backup é da ' + IR.nome + '. Restaure pelo painel da ' + IR.nome + '.', 'er');
+        pergunta({ t: 'Restaurar backup' + dt + '?', p: 'O arquivo contém ' + nP + (nP === 1 ? ' pedido' : ' pedidos') + '. Os dados atuais deste aparelho serão substituídos.', sim: 'Restaurar backup', perigo: 1 }).then(v => {
           if (!v) return;
           if (data.estado && typeof data.estado === 'object') { if (!saveEst(data.estado)) return; EST = readEst(); }
           if (data.ajustes) { DADOS.salvarAjustes(data.ajustes); CAT.recarregar(); }
           if (Array.isArray(data.pedidos)) { if (!writeOrders(data.pedidos)) return; knownOrderIds = new Set(data.pedidos.map(o => o.id)); }
           if (data.seq) { try { localStorage.setItem(K_SEQ, String(data.seq)); } catch (e) {} }
           updateHeaderBadges();
-          toast('Pronto. A cópia foi recuperada.', 'ok');
+          toast('Backup restaurado.', 'ok');
         });
       } catch (err) {
-        toast('Este arquivo não é uma cópia de segurança do painel. Escolha o arquivo que começa com “copia-de-seguranca”.', 'er');
+        toast('Arquivo inválido. Selecione um backup gerado por este painel.', 'er');
       }
     };
     reader.readAsText(f);
   };
 
   $('btnClearOrders').onclick = async () => {
-    const n = readOrders().length; if (!n) return toast('Não há pedidos para apagar.', '');
-    if (!(await pergunta({ t: 'Apagar ' + (n === 1 ? '1 pedido' : 'todos os ' + n + ' pedidos') + '?', p: 'Apaga também os pedidos de verdade. Não dá para desfazer. Na dúvida, guarde uma cópia de segurança antes.', sim: 'Apagar tudo', perigo: 1, escrever: 'APAGAR' }))) return;
+    const n = readOrders().length; if (!n) return toast('Não há pedidos para excluir.', '');
+    if (!(await pergunta({ t: 'Excluir ' + (n === 1 ? '1 pedido' : 'todos os ' + n + ' pedidos') + '?', p: 'Inclui também os pedidos reais. Esta ação não pode ser desfeita. Recomendamos fazer um backup antes.', sim: 'Excluir tudo', perigo: 1, escrever: 'EXCLUIR' }))) return;
     writeOrders([]);
     knownOrderIds.clear();
     updateHeaderBadges();
-    toast('Pedidos apagados.', '');
+    toast('Pedidos excluídos.', '');
   };
 
   // Cross-tab storage sync (plays beep on new incoming order!)
   addEventListener('storage', e => {
-    if (e.key === 'gm-' + IR.id + '-pedidos') { const n = contaPre(IR.id); if (n > preIrma) { beep(); toast('Chegou pré-venda na ' + IR.nome + '!', 'ok'); } preIrma = n; trocaUI(); }
+    if (e.key === 'gm-' + IR.id + '-pedidos') { const n = contaPre(IR.id); if (n > preIrma) { beep(); toast('Nova pré-venda na ' + IR.nome, 'ok'); } preIrma = n; trocaUI(); }
     if (e.key === DADOS.K_AJ || e.key === DADOS.K_V) CAT.recarregar();
     if (e.key === K_PED) {
       const nowOrders = readOrders();
@@ -2105,7 +2105,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       knownOrderIds = new Set(nowOrders.map(o => o.id));
       if (hasNew) {
         beep();
-        toast('Chegou pré-venda!', 'ok');
+        toast('Nova pré-venda recebida', 'ok');
       }
       updateHeaderBadges();
       if (curTab === 'prevendas') renderPreVendas();
