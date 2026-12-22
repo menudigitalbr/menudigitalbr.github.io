@@ -35,7 +35,7 @@ window.CARDAPIO = {
   irma: { id: 'multclean', nome: 'MultClean', url: '../multclean/', titulo: 'E os produtos de limpeza?', texto: 'Químicos, papéis, utensílios e máquinas estão na MultClean, do mesmo grupo.' },
   infos: [
     ['Atendimento', 'Segunda a sexta, das 08:00 às 18:00. Fechado aos sábados e domingos.'],
-    ['Entrega e retirada', 'Retirada na Av. São Francisco de Assis, 921, Jundiaí, Anápolis, em cerca de 2 horas, ou entrega em Anápolis e região. Entrega grátis acima de R$ 100,00.'],
+    ['Entrega e retirada', 'Retirada na Av. São Francisco de Assis, 921, Jundiaí, Anápolis, em cerca de 2 horas, ou entrega em Anápolis e região. Entrega grátis acima de R$ 100,00. Você também pode agendar a partir do dia seguinte, de manhã ou à tarde.'],
     ['Pagamento', 'Pix, cartão na entrega ou retirada, dinheiro ou boleto para empresas (sujeito à análise do CNPJ).'],
     ['Pedido no WhatsApp', 'Seu pedido chega pronto no WhatsApp da loja: (62) 99332-2415.']
   ],
@@ -56,7 +56,8 @@ window.CARDAPIO = {
     horario: {
       dias: [1, 2, 3, 4, 5], abre: '08:00', fecha: '18:00',
       porDia: { 1: ['08:00', '18:00'], 2: ['08:00', '18:00'], 3: ['08:00', '18:00'], 4: ['08:00', '18:00'], 5: ['08:00', '18:00'] },
-      intervalo: 30, preparoMin: 60, diasParaFrente: 10, fechado: ['12-25', '01-01']
+      diasParaFrente: 10,      // agendamento a partir do dia seguinte, por período (manhã ou tarde)
+      fechado: ['12-25', '01-01']
     },
     retirada: { tempo: 'Pronto em cerca de 2 horas', endereco: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO, 75110-815' },
     entrega: {

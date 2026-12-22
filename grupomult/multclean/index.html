@@ -14,11 +14,11 @@
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../img/icone-multclean.svg">
 <link rel="preload" href="../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../comum/fontes.css?v=15">
-<link rel="stylesheet" href="../comum/loja.css?v=15">
+<link rel="stylesheet" href="../comum/fontes.css?v=16">
+<link rel="stylesheet" href="../comum/loja.css?v=16">
 <style>:root{  }</style>
-<script src="config.js?v=15"></script>
-<script src="../comum/estado.js?v=15"></script>
+<script src="config.js?v=16"></script>
+<script src="../comum/estado.js?v=16"></script>
 </head>
 <body>
 <nav class="gr" aria-label="Lojas do Grupo Mult"><div class="wrap">
@@ -107,12 +107,14 @@
       <label id="qdL">Quando você quer receber?</label>
       <div class="opts2" id="qd" role="group" aria-labelledby="qdL">
         <button type="button" class="opt" data-q="agora" aria-pressed="true"><b>O quanto antes</b><small id="agoraT"></small></button>
-        <button type="button" class="opt" data-q="agendado" aria-pressed="false"><b>Agendar</b><small>Escolha dia e horário</small></button>
+        <button type="button" class="opt" data-q="agendado" aria-pressed="false"><b>Agendar</b><small id="agT">Escolha o dia e o período</small></button>
       </div>
       <p class="box warn" id="qdI" hidden></p>
       <div id="agW" hidden>
         <div class="dias" id="dias" role="group" aria-label="Dia"></div>
-        <label for="hr">Horário</label><select id="hr"></select>
+        <label id="perL">Período</label>
+        <div class="opts2" id="per" role="group" aria-labelledby="perL" tabindex="-1"></div>
+        <p class="fine" id="perI"></p>
       </div>
       <label for="ob">Observações <small>(opcional)</small></label><textarea id="ob" rows="2" maxlength="300" placeholder="Ex.: preciso de nota fiscal no CNPJ 00.000…"></textarea>
       <dl class="sum" id="sum2"></dl>
@@ -194,15 +196,15 @@
   </div>
 </div>
 
-<script src="../comum/motor.js?v=15"></script>
-<script src="../comum/busca.js?v=15"></script>
-<script src="../comum/icones.js?v=15"></script>
-<script src="../comum/descricoes.js?v=15"></script>
-<script src="../comum/dados.js?v=15"></script>
-<script src="../comum/qrcode.js?v=15"></script>
-<script src="../comum/boleto.js?v=15"></script>
-<script src="../comum/cancelamento.js?v=15"></script>
-<script src="../comum/checkout.js?v=15"></script>
-<script src="../comum/catalogo.js?v=15"></script>
+<script src="../comum/motor.js?v=16"></script>
+<script src="../comum/busca.js?v=16"></script>
+<script src="../comum/icones.js?v=16"></script>
+<script src="../comum/descricoes.js?v=16"></script>
+<script src="../comum/dados.js?v=16"></script>
+<script src="../comum/qrcode.js?v=16"></script>
+<script src="../comum/boleto.js?v=16"></script>
+<script src="../comum/cancelamento.js?v=16"></script>
+<script src="../comum/checkout.js?v=16"></script>
+<script src="../comum/catalogo.js?v=16"></script>
 </body>
 </html>

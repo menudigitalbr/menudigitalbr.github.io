@@ -29,6 +29,7 @@ Sem computador: painel de qualquer loja > Catálogo > Escolher planilha. Mostra 
 - Descartáveis e embalagens são da MultSeg.
 - Ferragens e manutenção (elétrica, hidráulica, fitas, pintura, ferramentas, cadeados e utilidades) são da MultSeg.
 - Doces, balas e chocolates não são mais vendidos: ficam no cadastro, fora do site (`FORA_DO_SITE` em `comum/motor.js`). No painel aparecem em Produtos > Ocultos.
+- Agendamento só a partir do dia seguinte e por período (manhã ou tarde), sem hora exata: há um entregador só, e as indústrias demoram para receber. "O quanto antes" continua: entrega até o próximo dia útil. O pedido guarda `periodo` (`manha`/`tarde`) e `agendado_para` (começo do período).
 
 ## Identidade visual
 

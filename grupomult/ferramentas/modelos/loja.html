@@ -107,12 +107,14 @@
       <label id="qdL">Quando você quer receber?</label>
       <div class="opts2" id="qd" role="group" aria-labelledby="qdL">
         <button type="button" class="opt" data-q="agora" aria-pressed="true"><b>O quanto antes</b><small id="agoraT"></small></button>
-        <button type="button" class="opt" data-q="agendado" aria-pressed="false"><b>Agendar</b><small>Escolha dia e horário</small></button>
+        <button type="button" class="opt" data-q="agendado" aria-pressed="false"><b>Agendar</b><small id="agT">Escolha o dia e o período</small></button>
       </div>
       <p class="box warn" id="qdI" hidden></p>
       <div id="agW" hidden>
         <div class="dias" id="dias" role="group" aria-label="Dia"></div>
-        <label for="hr">Horário</label><select id="hr"></select>
+        <label id="perL">Período</label>
+        <div class="opts2" id="per" role="group" aria-labelledby="perL" tabindex="-1"></div>
+        <p class="fine" id="perI"></p>
       </div>
       <label for="ob">Observações <small>(opcional)</small></label><textarea id="ob" rows="2" maxlength="300" placeholder="Ex.: preciso de nota fiscal no CNPJ 00.000…"></textarea>
       <dl class="sum" id="sum2"></dl>

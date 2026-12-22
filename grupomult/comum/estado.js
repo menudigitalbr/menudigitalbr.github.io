@@ -100,8 +100,6 @@
         if(LJ.horario.porDia&&typeof LJ.horario.porDia==='object'){
           try{L.horario.porDia=JSON.parse(JSON.stringify(LJ.horario.porDia))}catch(e){}
         }
-        if(LJ.horario.intervalo!=null&&+LJ.horario.intervalo>0)L.horario.intervalo=+LJ.horario.intervalo;
-        if(LJ.horario.preparoMin!=null&&+LJ.horario.preparoMin>=0)L.horario.preparoMin=+LJ.horario.preparoMin;
         if(LJ.horario.diasParaFrente!=null&&+LJ.horario.diasParaFrente>0)L.horario.diasParaFrente=+LJ.horario.diasParaFrente;
         if(Array.isArray(LJ.horario.fechado))L.horario.fechado=LJ.horario.fechado.map(String);
       }

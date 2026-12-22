@@ -8,15 +8,15 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multclean.svg">
-<script src="../config.js?v=15"></script>
-<script src="../../comum/motor.js?v=15"></script>
-<script src="../../comum/busca.js?v=15"></script>
-<script src="../../comum/icones.js?v=15"></script>
-<script src="../../comum/dados.js?v=15"></script>
-<script src="../../comum/boleto.js?v=15"></script>
-<script src="../../comum/cancelamento.js?v=15"></script>
+<script src="../config.js?v=16"></script>
+<script src="../../comum/motor.js?v=16"></script>
+<script src="../../comum/busca.js?v=16"></script>
+<script src="../../comum/icones.js?v=16"></script>
+<script src="../../comum/dados.js?v=16"></script>
+<script src="../../comum/boleto.js?v=16"></script>
+<script src="../../comum/cancelamento.js?v=16"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=15">
+<link rel="stylesheet" href="../../comum/fontes.css?v=16">
 <style>
 :root{
   color-scheme:light;
@@ -449,7 +449,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=15">
+<link rel="stylesheet" href="../../comum/painel.css?v=16">
 <style>:root{  }</style>
 </head>
 <body>
@@ -578,11 +578,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       <div class="fg"><label for="fxDia">Feriados e dias fechados</label>
         <div class="fx"><input class="in" type="date" id="fxDia"><button type="button" class="btn" id="fxAdd">Adicionar</button></div>
         <div class="chips" id="fxL"></div><small class="dica">A data se repete todos os anos.</small></div>
-      <details class="mdet"><summary>Regras de agendamento</summary><div class="grid-3">
-        <div class="fg"><label for="hrPrep">Tempo de separação (minutos)</label><input class="in" type="number" min="0" max="720" step="10" id="hrPrep" placeholder=""></div>
-        <div class="fg"><label for="hrInt">Intervalo entre horários (minutos)</label><input class="in" type="number" min="10" max="120" step="5" id="hrInt" placeholder=""></div>
-        <div class="fg"><label for="hrDias">Agendar com até quantos dias de antecedência</label><input class="in" type="number" min="1" max="60" id="hrDias" placeholder=""></div>
-      </div></details>
+      <div class="fg"><label for="hrDias">Quantos dias aparecem para agendar</label><input class="in" type="number" min="1" max="60" id="hrDias" placeholder="" style="max-width:160px"><small class="dica">O cliente agenda a partir do dia seguinte e escolhe manhã ou tarde. Dias fechados não aparecem.</small></div>
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveHor" data-salva>Salvar</button></div>
     </div>
     <div class="box" data-aj="pix" hidden>
@@ -654,7 +650,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=15"></script>
+<script src="../../comum/painel-catalogo.js?v=16"></script>
 <script>
 (function(){
   'use strict';
@@ -1219,6 +1215,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const cnpjs = ['11.222.333/0001-81', '45.723.174/0001-10'];
       boleto = { modo: 'faixa', dias: przBol, vencimento: BOLETO.vence(przBol), cnpj: cnpjs[Math.floor(Math.random() * 2)], reserva: BOLETO.OUTRAS[Math.floor(Math.random() * 3)] };
     }
+    const tardeT = Math.random() > 0.5, agenda = Math.random() > 0.65 ? new Date() : null;
+    if (agenda) { agenda.setHours(tardeT ? 12 : 8, 0, 0, 0); do agenda.setDate(agenda.getDate() + 1); while (!((EST.loja.horario || {}).dias || [1, 2, 3, 4, 5]).includes(agenda.getDay())); }
     const numero = nextOrderNumber();
     const order = {
       id: (CFG.sigla || 'gm') + '-' + numero + '-' + Math.random().toString(36).slice(2, 6),
@@ -1231,9 +1229,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       tipo: isEntrega ? 'entrega' : 'retirada',
       bairro: isEntrega ? bPair[0] : '',
       endereco: isEntrega ? cl[3] : '',
-      quando: Math.random() > 0.65 ? 'agendado' : 'agora',
-      quando_txt: Math.random() > 0.65 ? 'Hoje às 15:30' : (isEntrega ? 'O quanto antes (' + (EST.loja.entrega.tempo || 'até o próximo dia útil') + ')' : 'O quanto antes (' + (EST.loja.retirada.tempo || 'cerca de 2 horas') + ')'),
-      agendado_para: null,
+      quando: agenda ? 'agendado' : 'agora',
+      quando_txt: agenda ? agenda.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' }) + (tardeT ? ', à tarde' : ', de manhã') : (isEntrega ? 'O quanto antes (' + (EST.loja.entrega.tempo || 'até o próximo dia útil') + ')' : 'O quanto antes (' + (EST.loja.retirada.tempo || 'cerca de 2 horas') + ')'),
+      agendado_para: agenda ? agenda.toISOString() : null,
+      periodo: agenda ? (tardeT ? 'tarde' : 'manha') : '',
       itens: chosen,
       subtotal,
       desconto,
@@ -1824,8 +1823,6 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         </div>
       </div>`;
     }).join('');
-    $('hrInt').value = H.intervalo || 30;
-    $('hrPrep').value = H.preparoMin != null ? H.preparoMin : 60;
     $('hrDias').value = H.diasParaFrente || 10;
     fechados = clone(H.fechado || []); $('fxDia').value = ''; drawFech();
   }
@@ -1914,8 +1911,6 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       abre: first[0],
       fecha: first[1],
       porDia,
-      intervalo: Math.max(10, Math.min(120, parseInt($('hrInt').value || '30', 10) || 30)),
-      preparoMin: Math.max(0, parseInt($('hrPrep').value || '60', 10) || 0),
       diasParaFrente: Math.max(1, Math.min(60, parseInt($('hrDias').value || '10', 10) || 10)),
       fechado
     };

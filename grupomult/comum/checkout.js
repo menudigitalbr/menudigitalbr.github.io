@@ -18,7 +18,7 @@ $('lines').addEventListener('change',e=>{const t=e.target.closest('[data-lqi]');
 
 // ---------- Checkout em etapas, cupom, entrega/retirada, horário B2B por dia, Pix local e acompanhamento ----------
 const LJ=CFG.loja||{},HO=LJ.horario||{},EN=LJ.entrega||{},RT=LJ.retirada||{};
-const ck={st:1,cup:null,rec:'ret',qd:'agora',dia:'',pay:'pix',busy:false};
+const ck={st:1,cup:null,rec:'ret',qd:'agora',dia:'',per:'',pay:'pix',busy:false};
 let ULT=null;try{ULT=JSON.parse(localStorage.getItem(PK+'-ultimo')||'null')}catch(e){}
 if(ULT&&(!ULT.id||Date.now()-(ULT.em||0)>7*864e5))ULT=null;
 
@@ -27,7 +27,7 @@ const hm=t=>{const [h,m]=String(t||'08:00').split(':').map(Number);return h*60+(
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const hhmm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
-const DIAS=HO.dias||[1,2,3,4,5,6],INT=HO.intervalo||30,PREP=HO.preparoMin||60,FECH=HO.fechado||[];
+const DIAS=HO.dias||[1,2,3,4,5,6],FECH=HO.fechado||[];
 function janelaDia(dow){
   if(HO.porDia&&HO.porDia[dow])return [hm(HO.porDia[dow][0]),hm(HO.porDia[dow][1])];
   if(!DIAS.includes(dow))return null;
@@ -40,18 +40,21 @@ function abertoAgora(){
   return nowMin()>=j[0]&&nowMin()<j[1]-15;
 }
 const antMax=()=>cart.reduce((m,c)=>Math.max(m,c.ant||0),0);
-function slots(dstr){
-  const d=new Date(dstr+'T12:00'),j=janelaDia(d.getDay());
+// Agendamento por período, a partir do dia seguinte: a loja não consegue prometer hora exata (pedido da dona, 22/12/2026)
+const PER={manha:['Manhã','de manhã'],tarde:['Tarde','à tarde']},MEIO=720;
+const hora=m=>Math.floor(m/60)+'h'+(m%60?pad(m%60):'');
+function periodos(dstr){
+  const j=janelaDia(new Date(dstr+'T12:00').getDay());
   if(!j||FECH.includes(dstr.slice(5)))return [];
-  const out=[];let ini=j[0]+INT;
-  if(dstr===ymd(new Date()))ini=Math.max(ini,Math.ceil((nowMin()+PREP)/INT)*INT);
-  for(let m=ini;m<=j[1]-INT;m+=INT)out.push(hhmm(m));
+  const out=[];
+  if(j[0]<MEIO)out.push(['manha',j[0],Math.min(MEIO,j[1])]);
+  if(j[1]>MEIO)out.push(['tarde',Math.max(MEIO,j[0]),j[1]]);
   return out;
 }
 function diasDisp(){
-  const out=[],d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+antMax());
+  const out=[],d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+Math.max(1,antMax()));
   for(let i=0;i<(HO.diasParaFrente||10)+7&&out.length<(HO.diasParaFrente||10);i++){
-    const s=ymd(d);if(slots(s).length)out.push(s);d.setDate(d.getDate()+1);
+    const s=ymd(d);if(periodos(s).length)out.push(s);d.setDate(d.getDate()+1);
   }
   return out;
 }
@@ -204,17 +207,20 @@ function prep2(){
   $('agoraT').textContent=ant>0?'Indisponível para encomendas':ab?(ck.rec==='ent'?(EN.tempo||'Em breve'):(RT.tempo||'')):'A loja está fechada agora';
   if(agoraB.disabled&&ck.qd==='agora'){ck.qd='agendado';press($('qd'),$('qd').querySelector('[data-q=agendado]'))}
   if(ant>0){I.hidden=false;I.textContent='Algum item exige '+ant+' dia(s) de antecedência. Escolha uma data abaixo.'}
-  else if(!ab){I.hidden=false;I.textContent='A loja está fechada agora. Abre '+horarioTxt()+'. Escolha o dia e o horário abaixo.'}
+  else if(!ab){I.hidden=false;I.textContent='A loja está fechada agora. Abre '+horarioTxt()+'. Escolha o dia e o período abaixo.'}
   else I.hidden=true;
+  {const p1=diasDisp()[0];$('agT').textContent=p1?'A partir de '+fdia(p1).l.replace('-feira',''):'Escolha o dia e o período'}
   $('agW').hidden=ck.qd!=='agendado';if(ck.qd==='agendado')diasUI();
 }
 function diasUI(){
   const ds=diasDisp();if(!ds.includes(ck.dia))ck.dia=ds[0]||'';
   $('dias').innerHTML=ds.map(s=>{const f=fdia(s);return `<button type="button" data-dia="${s}" aria-pressed="${s===ck.dia}" aria-label="${esc(f.l)}"><small>${esc(f.w)}</small><b>${esc(f.n)}</b><small>${esc(f.m)}</small></button>`}).join('');
-  const prev=$('hr').value,hs=ck.dia?slots(ck.dia):[];
-  $('hr').innerHTML=hs.map(h=>`<option${h===prev?' selected':''}>${h}</option>`).join('');
+  const ps=ck.dia?periodos(ck.dia):[],ent=ck.rec==='ent';if(!ps.some(x=>x[0]===ck.per))ck.per=ps.length===1?ps[0][0]:'';
+  $('per').innerHTML=ps.map(x=>`<button type="button" class="opt" data-per="${x[0]}" aria-pressed="${x[0]===ck.per}"><b>${PER[x[0]][0]}</b>${ent?'':`<small>das ${hora(x[1])} às ${hora(x[2])}</small>`}</button>`).join('');
+  $('perI').textContent=ent?'A entrega chega em algum momento do período escolhido. Não é possível marcar uma hora exata.':'Retire a qualquer momento do período escolhido.';
 }
 $('dias').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ck.dia=b.dataset.dia;diasUI()});
+$('per').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ck.per=b.dataset.per;press($('per'),b);$('per').classList.remove('ruim');document.querySelectorAll('.ef').forEach(x=>x.remove());$('er2').hidden=true});
 function recLbl(){const e=ck.rec==='ent';$('ceT').textContent=e?'Cartão na entrega':'Cartão na retirada';$('dnT').textContent=e?'Pago na entrega':'Pago na retirada'}
 recLbl();
 $('rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('rec'),b);ck.rec=b.dataset.r;$('entW').hidden=ck.rec!=='ent';$('retW').hidden=ck.rec==='ent';recLbl();prep2();sumHTML('sum2',2);$('er2').hidden=true});
@@ -233,15 +239,16 @@ function val2(){
     if($('en').value.trim().length<4)return erro('er2','Informe a rua e o número.','en');
     if(EN.minimo&&!k.pend&&k.sub<EN.minimo)return erro('er2','Pedido mínimo para entrega: '+brl(EN.minimo)+'. Faltam '+brl(EN.minimo-k.sub)+'. Adicione mais produtos ou escolha retirar na loja.');
   }
-  if(ck.qd==='agendado'&&(!ck.dia||!$('hr').value))return erro('er2','Escolha o dia e o horário.');
-  if(ck.qd==='agora'&&(!abertoAgora()||antMax()>0))return erro('er2','A loja está fechada agora. Escolha o dia e o horário.');
+  if(ck.qd==='agendado'&&!ck.dia)return erro('er2','Escolha o dia.');
+  if(ck.qd==='agendado'&&!ck.per)return erro('er2','Escolha manhã ou tarde.','per');
+  if(ck.qd==='agora'&&(!abertoAgora()||antMax()>0))return erro('er2','A loja está fechada agora. Escolha o dia e o período.');
   return true;
 }
 $('go2').onclick=()=>{if(val2())ckGo(3)};
 
 // Etapa 3: pagamento e resumo
 $('pays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;press($('pays'),b);ck.pay=b.dataset.p;$('trW').hidden=ck.pay!=='dinheiro';$('bolW').hidden=ck.pay!=='boleto';$('er3').hidden=true});
-function quandoTxt(){return ck.qd==='agendado'?fdia(ck.dia).l+' às '+$('hr').value:(ck.rec==='ent'?'O quanto antes ('+(EN.tempo||'')+')':'O quanto antes ('+(RT.tempo||'').toLowerCase()+')')}
+function quandoTxt(){return ck.qd==='agendado'?fdia(ck.dia).l+', '+PER[ck.per][1]:(ck.rec==='ent'?'O quanto antes ('+(EN.tempo||'')+')':'O quanto antes ('+(RT.tempo||'').toLowerCase()+')')}
 function payLabel(pay,tipo,troco,bol){
   const lugar=tipo==='entrega'?'na entrega':'na retirada';
   if(pay==='boleto')return 'Boleto bancário'+(bol?' — '+bolTxt(bol):'');
@@ -322,7 +329,7 @@ $('fin').onclick=()=>{
     bol=r.data;
   }
   const k=calc(),bai=ck.rec==='ent'?EN.bairros[+$('bai').value][0]:'';
-  const ag=ck.qd==='agendado'?new Date(ck.dia+'T'+$('hr').value+':00').toISOString():null;
+  const ag=ck.qd==='agendado'?new Date(ck.dia+'T'+(ck.per==='tarde'?'12':'08')+':00:00').toISOString():null; // começo do período
   const numero=nextOrderNumber();
   const id=(CFG.sigla||'gm')+'-'+numero+'-'+Math.random().toString(36).slice(2,7);
   const qtxt=quandoTxt();
@@ -337,6 +344,7 @@ $('fin').onclick=()=>{
     quando:ck.qd,
     quando_txt:qtxt,
     agendado_para:ag,
+    periodo:ck.qd==='agendado'?ck.per:'',
     itens:cart.map(c=>({pid:c.pid||'',nome:c.name,det:c.det,q:c.q,preco:c.price==null?null:c.price,ean:c.ean||'',un:c.un||''})),
     valor_pendente:k.pend,
     subtotal:k.sub,

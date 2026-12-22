@@ -704,3 +704,6 @@ body:has(.sheet.on) .ajd,body:has(#pd.on) .ajd{display:none}
 .pays .opt:disabled{opacity:1;background:#EEF1F6;border-style:dashed}.pays .opt:disabled b,.pays .opt:disabled small,.pays .opt:disabled .bmin{color:#4A5674}
 .anl{margin:0 0 10px;padding:13px 15px;border-radius:12px;background:#FEF3C7;border:1.5px solid #F59E0B;color:#5F3A06}.anl b{display:block;font:700 16.5px/1.3 var(--font-display)}.anl p{margin:4px 0 0;font-size:14.5px;line-height:1.45}
 .pane .cie{display:grid;grid-template-columns:28px minmax(0,1fr);gap:11px;align-items:start;margin-top:16px;padding:12px;border-radius:12px;border:1.5px solid var(--line);font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink);cursor:pointer}.pane .cie input{width:26px;height:26px;min-height:0;margin:0;padding:0;accent-color:var(--navy)}
+
+/* período do agendamento */
+#per{border-radius:14px;outline:none}#per.ruim{padding:6px;border:1.5px solid}#per .opt{min-height:58px}#per .opt b{font-size:16px}#perI{margin:8px 0 0;text-align:left}
