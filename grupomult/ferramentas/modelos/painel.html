@@ -14,6 +14,7 @@
 <script src="../../comum/icones.js?v={{V}}"></script>
 <script src="../../comum/dados.js?v={{V}}"></script>
 <script src="../../comum/boleto.js?v={{V}}"></script>
+<script src="../../comum/cancelamento.js?v={{V}}"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../comum/fontes.css?v={{V}}">
 <style>
@@ -1294,6 +1295,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   // mensagem pronta para o cliente, de acordo com a situação do pedido
   function waMsgDe(o){
     const oi = 'Olá, ' + o.nome + '! Aqui é da ' + (EST.loja.nome || CFG.nome) + '. ', n = 'pedido nº ' + o.numero;
+    if (o.status === 'cancelado') return CANCELAR.whats(o, EST.loja.nome || CFG.nome);
     if (o.status === 'pre_venda' && o.boleto_negado && o.pagamento !== 'boleto') return oi + 'Sobre o seu ' + n + ': desta vez não foi possível liberar o boleto. O pedido continua reservado e o pagamento ficou como ' + BOLETO.frase(o.pagamento, o.tipo) + ', a segunda opção que você escolheu. O total é ' + brl(o.total) + '. Podemos seguir assim?';
     if (o.status === 'pre_venda') return oi + (o.pagamento === 'pix' && !o.pago && !o.valor_pendente ? 'Recebemos seu ' + n + '. Aguardamos o pagamento via Pix de ' + brl(o.total) + ' para iniciar a separação.' : 'Recebemos seu ' + n + '.');
     if (o.status === 'novo' || o.status === 'preparo') return oi + 'Seu ' + n + ' foi aprovado e está em separação.';
@@ -1342,9 +1344,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           <p class="o-tot">${o.valor_pendente ? 'Total parcial' : 'Total'}: ${esc(brl(o.total))}</p>
         </div>
       </div>
+      ${o.status === 'cancelado' ? `<p class="cnl"><b>Cancelado${o.cancelamento ? ' em ' + esc(fmtDH(o.cancelamento.em)) : ''}.</b>${o.cancelamento && CANCELAR.nome(o) ? ' Motivo: ' + esc(CANCELAR.nome(o)) + '.' : ''}${o.cancelamento && !o.cancelamento.avisou ? ' <b>O cliente ainda não foi avisado.</b>' : ''}</p>` : ''}
       ${p ? `<div class="faz"><p>${esc(p[0])}${p[5] ? `<small class="bh ${p[5][0]}">${esc(p[5][1])}</small>` : ''}</p>${p[1] ? `<div class="faz-b">${p[3] ? `<button type="button" class="btn" ${p[4]}>${esc(p[3])}</button>` : ''}<button type="button" class="btn ok gr" ${p[2]}>${esc(p[1])}</button></div>` : ''}</div>` : ''}
       <div class="oact">
-        <a class="btn wa-b" target="_blank" rel="noopener" href="https://wa.me/${esc(waTelDe(o))}?text=${encodeURIComponent(waMsgDe(o))}">Falar com o cliente</a>
+        <a class="btn wa-b" target="_blank" rel="noopener"${o.status === 'cancelado' ? ` data-avisa="${id}"` : ''} href="https://wa.me/${esc(waTelDe(o))}?text=${encodeURIComponent(waMsgDe(o))}">${o.status === 'cancelado' && !(o.cancelamento && o.cancelamento.avisou) ? 'Avisar o cliente' : 'Falar com o cliente'}</a>
         ${op('Imprimir', `data-print="${id}"`)}
         <details class="mdet mais" data-m="${id}"${abertos.has('m' + o.id) ? ' open' : ''}><summary>Mais opções</summary><div class="mais-l">
           ${o.ant && o.status !== 'cancelado' ? op('Voltar etapa', `data-volta="${id}"`) : ''}
@@ -1387,11 +1390,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     };
     const voltar = (id, ant, antAnt) => {
       const all = readOrders(), o = all.find(x => x.id === id); if (!o) return;
-      const a = ant || o.ant; if (!a) return; Object.assign(o, a); if (antAnt) o.ant = antAnt; else delete o.ant;
+      const a = ant || o.ant, avisou = o.status === 'cancelado' && o.cancelamento && o.cancelamento.avisou; if (!a) return; Object.assign(o, a); if (antAnt) o.ant = antAnt; else delete o.ant;
       if (o.status === 'pre_venda') { delete o.liberado_em; delete o.aprovado_em; }
       o.atualizado_em = new Date().toISOString(); if (!writeOrders(all)) return;
       switchTab(o.status === 'pre_venda' ? 'prevendas' : ['concluido', 'cancelado'].includes(o.status) ? 'historico' : 'pedidos');
-      toast('Pedido nº ' + o.numero + ' voltou para “' + STATUS_LBL[o.status] + '”.' + (o.erp_enviado && !aprovado(o) ? ' Este pedido já foi enviado ao Saurus: remova de lá também.' : ''), o.erp_enviado && !aprovado(o) ? 'er' : 'ok');
+      toast('Pedido nº ' + o.numero + ' voltou para “' + STATUS_LBL[o.status] + '”.' + (avisou && o.status !== 'cancelado' ? ' Se o aviso de cancelamento já foi enviado, fale com o cliente.' : '') + (o.erp_enviado && !aprovado(o) ? ' Este pedido já foi enviado ao Saurus: remova de lá também.' : ''), o.erp_enviado && !aprovado(o) ? 'er' : 'ok');
     };
     container.addEventListener('toggle', e => { const d = e.target; if (d.dataset.m) abertos[d.open ? 'add' : 'delete']('m' + d.dataset.m); if (d.dataset.h) abertos[d.open ? 'add' : 'delete']('h' + d.dataset.h); }, true);
     container.onclick = async e => {
@@ -1412,7 +1415,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const bVt = q('data-volta');
       if (bVt) return voltar(bVt.dataset.volta);
       const bRe = q('data-reabre');
-      if (bRe) return mudar(bRe.dataset.reabre, o => { const a = o.ant; if (a && !['concluido', 'cancelado'].includes(a.status)) Object.assign(o, a); else o.status = o.pago || o.faturamento_aprovado ? 'preparo' : 'pre_venda'; }, o => 'Pedido nº ' + o.numero + ' reaberto em “' + (o.status === 'pre_venda' ? 'Pré-vendas' : 'Em andamento') + '”.');
+      if (bRe) return mudar(bRe.dataset.reabre, o => { const a = o.ant; if (a && !['concluido', 'cancelado'].includes(a.status)) Object.assign(o, a); else o.status = o.pago || o.faturamento_aprovado ? 'preparo' : 'pre_venda'; o.cancelamento = null; }, o => 'Pedido nº ' + o.numero + ' reaberto em “' + (o.status === 'pre_venda' ? 'Pré-vendas' : 'Em andamento') + '”.' + (o.ant.cancelamento && o.ant.cancelamento.avisou ? ' Se o aviso de cancelamento já foi enviado, fale com o cliente.' : ''), '', o => ({ cancelamento: o.cancelamento || null }));
       const bEr = q('data-erp');
       if (bEr) {
         const all = readOrders(), tgt = all.find(x => x.id === bEr.dataset.erp);
@@ -1443,9 +1446,23 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const bCn = q('data-cancel');
       if (bCn) {
         const o0 = readOrders().find(x => x.id === bCn.dataset.cancel); if (!o0) return;
-        if (!(await pergunta({ t: 'Cancelar o pedido nº ' + o0.numero + '?', p: 'Cliente: ' + o0.nome + '. O cliente não é avisado automaticamente: entre em contato pelo WhatsApp.' + (o0.pago ? ' O pedido está pago: combine o reembolso.' : ''), sim: 'Cancelar pedido', perigo: 1 }))) return;
-        return mudar(o0.id, o => { o.status = 'cancelado'; }, o => 'Pedido nº ' + o.numero + ' cancelado.' + (o.erp_enviado ? ' Este pedido já foi enviado ao Saurus: cancele lá também.' : ''), o0.erp_enviado ? 'er' : '');
+        const LN = EST.loja.nome || CFG.nome, bol = o0.pagamento === 'boleto';
+        const nota = o0.pago ? 'Este pedido está pago: combine a devolução de ' + brl(o0.total) + '.' : bol && o0.faturamento_aprovado ? 'Se o boleto já foi emitido, cancele também no banco.' : bol ? 'Só o boleto não foi aprovado? Volte e toque em “Não aprovar”: o pedido continua com a segunda forma de pagamento.' : '';
+        const resp = pergunta({ t: 'Cancelar o pedido nº ' + o0.numero + '?', sim: 'Cancelar e avisar o cliente', perigo: 1, html:
+          '<p>Cliente: <b>' + esc(o0.nome) + '</b></p>' + (nota ? '<p class="obs-box">' + esc(nota) + '</p>' : '') +
+          '<label for="cnM">Motivo (o cliente vê)</label><select class="sel" id="cnM"><option value="">Não informar</option>' + CANCELAR.lista(o0).map(m => '<option value="' + m[0] + '">' + esc(m[1]) + '</option>').join('') + '</select>' +
+          '<label class="cn-a"><input type="checkbox" id="cnA" checked> Avisar o cliente pelo WhatsApp</label>' +
+          '<div id="cnV"><p class="dica">O WhatsApp abre com esta mensagem pronta. Confira e toque em enviar.</p><p class="cn-m" id="cnT"></p></div>' });
+        const cM = $('cnM'), cA = $('cnA'), ver = () => { $('cnT').textContent = CANCELAR.whats(o0, LN, cM.value); $('cnV').hidden = !cA.checked; $('pgS').textContent = cA.checked ? 'Cancelar e avisar o cliente' : 'Cancelar sem avisar'; };
+        cM.onchange = cA.onchange = ver; ver();
+        if (!(await resp)) return;
+        const motivo = cM.value, avisou = cA.checked;
+        mudar(o0.id, o => { o.status = 'cancelado'; o.cancelamento = { em: agora, motivo, avisou }; }, o => 'Pedido nº ' + o.numero + ' cancelado.' + (o.erp_enviado ? ' Este pedido já foi enviado ao Saurus: cancele lá também.' : ''), o0.erp_enviado ? 'er' : '', o => ({ cancelamento: o.cancelamento || null }));
+        if (avisou) { const o1 = readOrders().find(x => x.id === o0.id); if (o1 && o1.status === 'cancelado') window.open('https://wa.me/' + waTelDe(o1) + '?text=' + encodeURIComponent(waMsgDe(o1)), '_blank', 'noopener'); }
+        return;
       }
+      const bAv = q('data-avisa');
+      if (bAv) { setTimeout(() => { const all = readOrders(), o = all.find(x => x.id === bAv.dataset.avisa); if (!o || o.status !== 'cancelado' || (o.cancelamento && o.cancelamento.avisou)) return; o.cancelamento = Object.assign({ em: o.atualizado_em || agora, motivo: '' }, o.cancelamento, { avisou: true }); if (writeOrders(all)) rerender(); }, 300); return; }
       const bPg = q('data-pago');
       if (bPg) return mudar(bPg.dataset.pago, o => { o.pago = !o.pago; o.pago_em = o.pago ? agora : null; }, o => 'Pedido nº ' + o.numero + (o.pago ? ' marcado como pago.' : ' marcado como não pago.'));
       const bPr = e.target.closest('[data-print]');

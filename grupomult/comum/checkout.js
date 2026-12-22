@@ -148,7 +148,7 @@ function link(){
   extrasLink();
   if(ck.st>=2)sumHTML('sum2',2);
   if(ck.st===3)resumo();
-  if(!cart.length&&ULT){$('bar').classList.add('on');$('barN').textContent=ULT.env===2||(ULT.st&&ULT.st!=='pre_venda')?'Acompanhar pedido nº '+ULT.numero:'Falta enviar o pedido nº '+ULT.numero;$('barT').textContent=brl(ULT.total)}
+  if(!cart.length&&ULT){const u=readOrders().find(x=>x.id===ULT.id);$('bar').classList.add('on');$('barN').textContent=u&&u.status==='cancelado'?'Pedido nº '+ULT.numero+' cancelado':ULT.env===2||(ULT.st&&ULT.st!=='pre_venda')?'Acompanhar pedido nº '+ULT.numero:'Falta enviar o pedido nº '+ULT.numero;$('barT').textContent=brl(ULT.total)}
 }
 function ckGo(n){
   ck.st=n;document.querySelectorAll('.st').forEach(s=>s.hidden=+s.dataset.st!==n);
@@ -379,18 +379,17 @@ const ETAPAS={
 function etapas(tipo,pay,st,fat,pend){return (ETAPAS[tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],st!=='pre_venda'?'Pedido realizado':pend?'Aguardando a loja confirmar o preço':pay==='boleto'?'Boleto em análise':NAENT(pay)?'Aguardando confirmação da loja':'Aguardando pagamento']:x[0]==='novo'&&pay==='boleto'&&fat?[x[0],'Boleto aprovado']:x)}
 function trk(st){
   const L=etapas(ULT.tipo,ULT.pay,st,ULT.fat,ULT.pend),i=L.findIndex(x=>x[0]===st);
-  $('trk').innerHTML=st==='cancelado'?'<li class="x">Pedido cancelado pela loja</li>':L.map((x,k)=>`<li class="${k<=i?'ok':''} ${k===i?'now':''}">${esc(x[1])}</li>`).join('');
+  $('trk').innerHTML=st==='cancelado'?'<li class="can">Pedido cancelado</li>':L.map((x,k)=>`<li class="${k<=i?'ok':''} ${k===i?'now':''}">${esc(x[1])}</li>`).join('');
 }
 function syncLocalStatus(){
   if(!ULT)return;
   const o=readOrders().find(x=>x.id===ULT.id);
   if(!o)return;
-  const eraPre=(ULT.st||'pre_venda')==='pre_venda';
+  const stAnt=ULT.st||'pre_venda',eraPre=stAnt==='pre_venda';
   ULT.pago=!!o.pago;ULT.fat=!!o.faturamento_aprovado;
   trk(o.status);rateUI(o);trpUI(o.status);
   $('pixW').hidden=!ULT.pix||o.status!=='pre_venda'||!!o.pago;
-  if(!eraPre&&o.status==='pre_venda'){showDone();return}
-  if(eraPre&&o.status!=='pre_venda'){$('dn').textContent=o.status==='cancelado'?'Pedido nº '+ULT.numero+' cancelado':'Pedido nº '+ULT.numero+' confirmado!';$('ds').textContent=(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'.'}
+  if(eraPre!==(o.status==='pre_venda')||(stAnt==='cancelado')!==(o.status==='cancelado')){try{localStorage.setItem(PK+'-ultimo',JSON.stringify(ULT))}catch(e){}showDone();return}
   if(o.total!==ULT.total||!!o.valor_pendente!==!!ULT.pend||o.pagamento!==ULT.pay||o.troco!==ULT.troco||JSON.stringify(o.boleto||null)!==JSON.stringify(ULT.bol||null)){
     ULT.pay=o.pagamento;ULT.troco=o.troco;ULT.bol=o.boleto||null;ULT.total=o.total;ULT.pend=!!o.valor_pendente;
     ULT.pix=o.pagamento==='pix'&&!o.valor_pendente?pixPayload(ULT.total,'MC'+ULT.numero):'';
@@ -427,11 +426,12 @@ addEventListener('storage',e=>{
 function showDone(){
   if(!ULT)return ckGo(1);
   const pre=(ULT.st||'pre_venda')==='pre_venda';
-  const env=ULT.env===2,meio=ULT.env===1;
-  $('dn').textContent=pre?(env?'Pedido nº '+ULT.numero+' enviado!':meio?'Você enviou o pedido?':'Falta só enviar para a loja'):'Pedido nº '+ULT.numero+' confirmado!';
-  $('ds').textContent=pre&&!env?(meio?'A loja só recebe se você tocar em enviar dentro do WhatsApp.':'Seu pedido nº '+ULT.numero+' está pronto. Toque no botão verde.'):(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'. '+(pre?(ULT.pend?'A loja vai confirmar o preço dos itens sob consulta.':ULT.pay==='boleto'?'O CNPJ está em análise. O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(ULT.pay)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(ULT.tipo==='entrega'?'na entrega.':'na retirada.'):'O pedido entra em separação assim que o pagamento for confirmado.'):'');
+  const env=ULT.env===2,meio=ULT.env===1,can=ULT.st==='cancelado';
+  $('dOk').textContent=can?'×':'✓';$('dOk').classList.toggle('can',can);$('payB').hidden=can;$('nov').classList.toggle('sec',!can);
+  $('dn').textContent=pre?(env?'Pedido nº '+ULT.numero+' enviado!':meio?'Você enviou o pedido?':'Falta só enviar para a loja'):'Pedido nº '+ULT.numero+(can?' cancelado':' confirmado!');
+  $('ds').textContent=can?'':pre&&!env?(meio?'A loja só recebe se você tocar em enviar dentro do WhatsApp.':'Seu pedido nº '+ULT.numero+' está pronto. Toque no botão verde.'):(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'. '+(pre?(ULT.pend?'A loja vai confirmar o preço dos itens sob consulta.':ULT.pay==='boleto'?'O CNPJ está em análise. O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(ULT.pay)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(ULT.tipo==='entrega'?'na entrega.':'na retirada.'):'O pedido entra em separação assim que o pagamento for confirmado.'):'');
   $('envW').hidden=!pre;$('envW').classList.toggle('feito',env);$('envW').classList.toggle('meio',meio);$('envP').hidden=$('envS').hidden=!meio;$('envT').textContent=env?'Pedido enviado ✓':'Envie o pedido para a loja';$('wa').textContent=env?'Enviar de novo':meio?'Não, abrir o WhatsApp de novo':'Enviar pedido pelo WhatsApp';$('sendH').hidden=env||meio;
-  {const o=readOrders().find(x=>x.id===ULT.id),neg=pre&&o&&o.boleto_negado&&ULT.pay!=='boleto';$('negW').hidden=!neg;if(neg)$('negW').textContent='O boleto não foi aprovado para este pedido. A forma de pagamento agora é '+BT.frase(ULT.pay,ULT.tipo)+', a segunda opção que você escolheu. Você pode alterar abaixo.'}
+  {const o=readOrders().find(x=>x.id===ULT.id),neg=pre&&o&&o.boleto_negado&&ULT.pay!=='boleto';$('negW').hidden=!neg&&!(can&&o);if(can&&o)$('negW').textContent=CANCELAR.cliente(o);else if(neg)$('negW').textContent='O boleto não foi aprovado para este pedido. A forma de pagamento agora é '+BT.frase(ULT.pay,ULT.tipo)+', a segunda opção que você escolheu. Você pode alterar abaixo.'}
   const lugar=ULT.tipo==='entrega'?'na entrega':'na retirada';
   const PI={
     pix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20.5 12 12 20.5 3.5 12Z"/><path d="M8.5 12h7"/></svg>',

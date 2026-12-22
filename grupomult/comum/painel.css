@@ -173,3 +173,9 @@
 .lix{width:18px;height:18px;flex:none}.ic.dl{width:46px;height:46px}.fxc button{display:grid;place-items:center;width:36px;min-height:36px;padding:0}.fxc button .lix{width:16px;height:16px}
 .nrow.fxr{grid-template-columns:minmax(0,1fr) minmax(0,150px) auto!important;align-items:end}.fxr .lin{display:grid;gap:5px;font-weight:700;font-size:14px;color:var(--deep)}.fxr .lin .money{width:100%}
 @media (max-width:520px){.nrow.fxr{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto!important}}
+
+/* cancelar pedido: motivo, aviso e mensagem que o cliente recebe */
+.pg-c .sel{width:100%;min-height:50px;font-size:16px}.pg-c #pgP .obs-box{margin:0;font-size:14.5px;line-height:1.45}
+.pg-c .cn-a{display:flex;align-items:center;gap:11px;min-height:44px;font-size:16px;cursor:pointer}.cn-a input{width:24px;height:24px;flex:none;accent-color:var(--deep)}
+#cnV{display:grid;gap:8px}#cnV[hidden]{display:none}.pg-c .cn-m{white-space:pre-line;font-size:14.5px;background:#E9F7EC;border:1px solid #BFE3C8;border-radius:14px;padding:12px 14px;color:#17331F}
+.cnl{margin:12px 0 0;padding:11px 14px;border-radius:12px;background:#FEF3C7;border:1px solid #FDE68A;color:#78350F;font-size:14.5px;line-height:1.45}

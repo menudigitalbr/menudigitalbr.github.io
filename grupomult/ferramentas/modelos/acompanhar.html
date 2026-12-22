@@ -11,6 +11,7 @@
 <script src="../config.js?v={{V}}"></script>
 <script src="../../comum/qrcode.js?v={{V}}"></script>
 <script src="../../comum/boleto.js?v={{V}}"></script>
+<script src="../../comum/cancelamento.js?v={{V}}"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../comum/fontes.css?v={{V}}">
 <style>
@@ -239,9 +240,10 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
           <span class="badge st-${esc(o.status)}">${esc(STATUS_LBL[o.status]||o.status)}</span>
         </div>
         <h2 style="margin-top:18px">Andamento</h2>
-        <ol class="trk">${o.status==='cancelado'?'<li class="x">Pedido cancelado pela loja</li>':steps.map((s,k)=>`<li class="${k<=idx?'ok':''} ${k===idx?'now':''}">${esc(s[1])}</li>`).join('')}</ol>
+        <ol class="trk">${o.status==='cancelado'?'<li class="x">Pedido cancelado</li>':steps.map((s,k)=>`<li class="${k<=idx?'ok':''} ${k===idx?'now':''}">${esc(s[1])}</li>`).join('')}</ol>
         ${o.status==='pre_venda'?`<p class="sub" style="margin:10px 0 0">${o.valor_pendente?'A loja vai confirmar o preço dos itens sob consulta. O pagamento é feito depois.':o.pagamento==='boleto'?'O CNPJ está em análise. O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(o)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(o.tipo==='entrega'?'na entrega.':'na retirada.'):'O pedido entra em separação assim que o pagamento for confirmado.'}</p>`:''}
         ${o.status==='pre_venda'&&o.boleto_negado&&o.pagamento!=='boleto'?`<p class="neg">O boleto não foi aprovado para este pedido. A forma de pagamento agora é ${esc(BOLETO.frase(o.pagamento,o.tipo))}, a segunda opção que você escolheu.</p>`:''}
+        ${o.status==='cancelado'?`<p class="neg">${esc(CANCELAR.cliente(o))}</p>`:''}
         <p class="meta-u">Atualizado às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</p>
       </section>
 
