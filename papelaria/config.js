@@ -1,10 +1,9 @@
 // Configuração do Menu Digital Papel Exemplo — Modelo Premium Sóbrio (Papelaria & Escritório)
-// Quando as imagens finais geradas no Gemini (Nano Banana) forem recortadas em WebP,
-// salve os arquivos em img/<slug>.webp e mude imgExt para 'webp' (e aumente v).
+// Imagens reais recortadas em WebP (validadas sobre fundo verde) a partir dos lotes Nano Banana.
 window.CARDAPIO = {
   id: 'papelaria',
-  v: 1,
-  imgExt: 'svg',
+  v: 2,
+  imgExt: 'webp',
   nome: 'Papel Exemplo',
   subtitulo: 'Papelaria & Escritório',
   subtituloLoja: 'Papelaria & Escritório',
