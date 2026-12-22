@@ -52,7 +52,7 @@ window.CARDAPIO = {
     avisoPausa: '',
     dicaCupom: 'Cupons de teste: BEMVINDO10 (10% acima de R$ 200) ou CLEAN25 (R$ 25 acima de R$ 350).',
     empresa: { nome: 'MultSeg Equipamentos', cnpj: '', endereco: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO · WhatsApp (62) 99332-2415' },
-    pix: { chave: '62993322415', nome: 'MULTSEG', cidade: 'ANAPOLIS' },      // ilustrativo até a loja passar a chave oficial
+    pix: { chave: '+5562993322415', nome: 'MULTSEG', cidade: 'ANAPOLIS' },      // ilustrativo até a loja passar a chave oficial
     horario: {
       dias: [1, 2, 3, 4, 5], abre: '08:00', fecha: '18:00',
       porDia: { 1: ['08:00', '18:00'], 2: ['08:00', '18:00'], 3: ['08:00', '18:00'], 4: ['08:00', '18:00'], 5: ['08:00', '18:00'] },

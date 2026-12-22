@@ -270,7 +270,7 @@ function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8
 const asc=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
 function pixPayload(valor,txid){
   const f=(id,v)=>id+pad(v.length)+v,P=LJ.pix||{};
-  const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',P.chave||''))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||CFG.nome).slice(0,25))+f('60',asc(P.cidade||'ANAPOLIS').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
+  const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',PIX.paraCodigo(P.chave)))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||CFG.nome).slice(0,25))+f('60',asc(P.cidade||'ANAPOLIS').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
   return s+crc16(s);
 }
 

@@ -53,7 +53,9 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - Cada pedido mostra um "Agora" com o que fazer e **um** botão verde. O resto fica em "Mais opções". Todo passo tem "Desfazer".
 - Ações que não dá para desfazer passam por `pergunta()` (cancelar, trocar a chave Pix, apagar pedidos).
 - Os textos da tela mudaram, os nomes internos não: status (`pre_venda`, `novo`, `preparo`...) e as colunas da planilha do Saurus (`STATUS_ERP`, `PAY_ERP`) continuam iguais por causa da integração.
-- Cancelar pedido: pede o motivo e abre o WhatsApp com o aviso pronto para o cliente (a pessoa confere e envia). Motivos e textos em `comum/cancelamento.js`; o acompanhamento mostra o mesmo motivo. Dá para desmarcar o aviso; aí o pedido fica com "O cliente ainda não foi avisado".
+- Cancelar pedido: pede o motivo e abre o WhatsApp com o aviso pronto para o cliente (a pessoa confere e envia). Motivos em `comum/cancelamento.js`; o acompanhamento mostra o mesmo motivo. Dá para desmarcar o aviso; aí o pedido fica com "O cliente ainda não foi avisado".
+- Mensagens automáticas: textos padrão em `comum/mensagens.js`; a loja edita em Ajustes > Mensagens automáticas (por loja, só guarda o que mudou, em `loja.mensagens`). Os dados entre chaves, como `{cliente}`, são trocados pelos do pedido.
+- Pix: o copia e cola é o BR Code estático do Banco Central, montado no próprio site (sem empresa no meio). Só cai na conta certa com a chave real; a baixa é conferida pela loja no app do banco. Formato da chave em `comum/pix.js`.
 - No pedido do cliente, "enviado" só aparece depois que a pessoa confirma que tocou em enviar no WhatsApp.
 
 ## Linguagem das telas

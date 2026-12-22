@@ -8,15 +8,17 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multseg.svg">
-<script src="../config.js?v=16"></script>
-<script src="../../comum/motor.js?v=16"></script>
-<script src="../../comum/busca.js?v=16"></script>
-<script src="../../comum/icones.js?v=16"></script>
-<script src="../../comum/dados.js?v=16"></script>
-<script src="../../comum/boleto.js?v=16"></script>
-<script src="../../comum/cancelamento.js?v=16"></script>
+<script src="../config.js?v=17"></script>
+<script src="../../comum/motor.js?v=17"></script>
+<script src="../../comum/busca.js?v=17"></script>
+<script src="../../comum/icones.js?v=17"></script>
+<script src="../../comum/dados.js?v=17"></script>
+<script src="../../comum/boleto.js?v=17"></script>
+<script src="../../comum/pix.js?v=17"></script>
+<script src="../../comum/cancelamento.js?v=17"></script>
+<script src="../../comum/mensagens.js?v=17"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=16">
+<link rel="stylesheet" href="../../comum/fontes.css?v=17">
 <style>
 :root{
   color-scheme:light;
@@ -449,7 +451,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=16">
+<link rel="stylesheet" href="../../comum/painel.css?v=17">
 <style>:root{ --bg:#F7F5EE;--cyan:#ECB122;--cyan-soft:#FCF1D3;--ib:#FAD985 }</style>
 </head>
 <body>
@@ -581,6 +583,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       <div class="fg"><label for="hrDias">Quantos dias aparecem para agendar</label><input class="in" type="number" min="1" max="60" id="hrDias" placeholder="" style="max-width:160px"><small class="dica">O cliente agenda a partir do dia seguinte e escolhe manhã ou tarde. Dias fechados não aparecem.</small></div>
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveHor" data-salva>Salvar</button></div>
     </div>
+    <div class="box" data-aj="mensagens" hidden>
+      <div class="box-head"><div><h3>Mensagens automáticas</h3><p>O painel abre a mensagem pronta no WhatsApp do cliente. Você confere e envia.</p></div></div>
+      <p class="nota">Toque em uma mensagem para editar. As palavras entre chaves, como <b>{cliente}</b>, são preenchidas com os dados de cada pedido.</p>
+      <div id="msgL"></div>
+      <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveMsg" data-salva>Salvar</button></div>
+    </div>
     <div class="box" data-aj="pix" hidden>
       <div class="box-head"><div><h3>Pix</h3><p>Os pagamentos são recebidos nesta chave. Confira antes de salvar.</p></div></div>
         <div class="fg"><label for="pixChave">Chave Pix</label><input class="in" type="text" id="pixChave" placeholder="CPF, CNPJ, telefone, e-mail ou chave aleatória"></div>
@@ -650,7 +658,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=16"></script>
+<script src="../../comum/painel-catalogo.js?v=17"></script>
 <script>
 (function(){
   'use strict';
@@ -1002,6 +1010,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     ['Loja', [
       ['pausa', 'Pausar loja', 'Interromper os pedidos temporariamente'],
       ['horario', 'Horário de funcionamento', 'Dias, horários e feriados'],
+      ['mensagens', 'Mensagens automáticas', 'Textos enviados aos clientes pelo WhatsApp'],
       ['dados', 'Dados da loja', 'Nome, WhatsApp, CNPJ e endereço']]],
     ['Entrega e pagamento', [
       ['entrega', 'Entrega e retirada', 'Prazos, pedido mínimo e entrega grátis'],
@@ -1045,6 +1054,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     document.querySelectorAll('#view-ajustes [data-aj]').forEach(b => { b.hidden = b.dataset.aj !== curSub; });
     if (curSub === 'resumo') renderResumo();
     else if (curSub === 'avaliacoes') renderNotas();
+    else if (curSub === 'mensagens') { renderMsgs(); limpo(true); }
     else if (curSub) { renderEntrega(); renderLoja(); limpo(true); }
   }
   // Mudou e não salvou: avisa junto do botão e pergunta antes de sair
@@ -1291,17 +1301,9 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     return ['', 'Primeiro boleto deste CNPJ pelo site. Consulte o financeiro antes de aprovar.'];
   }
   const waTelDe = o => { const t = digits(o.tel); return t.length >= 10 ? (t.startsWith('55') ? t : '55' + t) : digits(EST.loja.whatsapp || CFG.whatsapp); };
-  // mensagem pronta para o cliente, de acordo com a situação do pedido
-  function waMsgDe(o){
-    const oi = 'Olá, ' + o.nome + '! Aqui é da ' + (EST.loja.nome || CFG.nome) + '. ', n = 'pedido nº ' + o.numero;
-    if (o.status === 'cancelado') return CANCELAR.whats(o, EST.loja.nome || CFG.nome);
-    if (o.status === 'pre_venda' && o.boleto_negado && o.pagamento !== 'boleto') return oi + 'Sobre o seu ' + n + ': desta vez não foi possível liberar o boleto. O pedido continua reservado e o pagamento ficou como ' + BOLETO.frase(o.pagamento, o.tipo) + ', a segunda opção que você escolheu. O total é ' + brl(o.total) + '. Podemos seguir assim?';
-    if (o.status === 'pre_venda') return oi + (o.pagamento === 'pix' && !o.pago && !o.valor_pendente ? 'Recebemos seu ' + n + '. Aguardamos o pagamento via Pix de ' + brl(o.total) + ' para iniciar a separação.' : 'Recebemos seu ' + n + '.');
-    if (o.status === 'novo' || o.status === 'preparo') return oi + 'Seu ' + n + ' foi aprovado e está em separação.';
-    if (o.status === 'saiu') return oi + 'Seu ' + n + ' saiu para entrega.';
-    if (o.status === 'pronto') return oi + 'Seu ' + n + ' está pronto para retirada.';
-    return oi + 'É sobre o seu ' + n + '.';
-  }
+  // mensagem pronta para o cliente, de acordo com a situação do pedido (textos em Ajustes > Mensagens automáticas)
+  const msgCtx = () => ({ loja: EST.loja.nome || CFG.nome, endereco: (EST.loja.retirada && EST.loja.retirada.endereco) || '', textos: EST.loja.mensagens });
+  const waMsgDe = o => MENSAGENS.doPedido(o, msgCtx());
   function pagoTag(o){
     const lug = o.tipo === 'entrega' ? 'entrega' : 'retirada';
     if (o.pago) return '<span class="tag paid">✓ Pago</span>';
@@ -1445,14 +1447,14 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const bCn = q('data-cancel');
       if (bCn) {
         const o0 = readOrders().find(x => x.id === bCn.dataset.cancel); if (!o0) return;
-        const LN = EST.loja.nome || CFG.nome, bol = o0.pagamento === 'boleto';
+        const bol = o0.pagamento === 'boleto';
         const nota = o0.pago ? 'Este pedido está pago: combine a devolução de ' + brl(o0.total) + '.' : bol && o0.faturamento_aprovado ? 'Se o boleto já foi emitido, cancele também no banco.' : bol ? 'Só o boleto não foi aprovado? Volte e toque em “Não aprovar”: o pedido continua com a segunda forma de pagamento.' : '';
         const resp = pergunta({ t: 'Cancelar o pedido nº ' + o0.numero + '?', sim: 'Cancelar e avisar o cliente', perigo: 1, html:
           '<p>Cliente: <b>' + esc(o0.nome) + '</b></p>' + (nota ? '<p class="obs-box">' + esc(nota) + '</p>' : '') +
           '<label for="cnM">Motivo (o cliente vê)</label><select class="sel" id="cnM"><option value="">Não informar</option>' + CANCELAR.lista(o0).map(m => '<option value="' + m[0] + '">' + esc(m[1]) + '</option>').join('') + '</select>' +
           '<label class="cn-a"><input type="checkbox" id="cnA" checked> Avisar o cliente pelo WhatsApp</label>' +
           '<div id="cnV"><p class="dica">O WhatsApp abre com esta mensagem pronta. Confira e toque em enviar.</p><p class="cn-m" id="cnT"></p></div>' });
-        const cM = $('cnM'), cA = $('cnA'), ver = () => { $('cnT').textContent = CANCELAR.whats(o0, LN, cM.value); $('cnV').hidden = !cA.checked; $('pgS').textContent = cA.checked ? 'Cancelar e avisar o cliente' : 'Cancelar sem avisar'; };
+        const cM = $('cnM'), cA = $('cnA'), ver = () => { $('cnT').textContent = waMsgDe(Object.assign({}, o0, { status: 'cancelado', cancelamento: { motivo: cM.value } })); $('cnV').hidden = !cA.checked; $('pgS').textContent = cA.checked ? 'Cancelar e avisar o cliente' : 'Cancelar sem avisar'; };
         cM.onchange = cA.onchange = ver; ver();
         if (!(await resp)) return;
         const motivo = cM.value, avisou = cA.checked;
@@ -1771,6 +1773,52 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if (saveEst(EST, 'entSaveSt')) { drawCupons(); toast('Cupons salvos.', 'ok'); }
   };
 
+  // ---------- MENSAGENS AUTOMÁTICAS ----------
+  function renderMsgs(){
+    const ed = EST.loja.mensagens;
+    $('msgL').innerHTML = MENSAGENS.GRUPOS.map(g => `<h4 class="aj-h">${esc(g[0])}</h4><div class="msg-g">${g[1].map(m => `<details class="msg" data-msg="${m.id}"${abertos.has('msg' + m.id) ? ' open' : ''}>
+      <summary><span><b>${esc(m.nome)}</b><small>${esc(m.quando)}</small></span><em class="tag" data-ed>Editada</em></summary>
+      <div class="msg-c">
+        <div class="fg"><label for="msg-${m.id}">Texto da mensagem</label><textarea class="in" id="msg-${m.id}" rows="${m.id.startsWith('av_') ? 3 : m.id.startsWith('cancelado') ? 11 : 6}" maxlength="1000">${esc(MENSAGENS.texto(m.id, ed))}</textarea></div>
+        <p class="msg-er" data-erro hidden></p><p class="obs-box" data-falta hidden></p>${m.dica ? `<p class="obs-box">${esc(m.dica)}</p>` : ''}
+        <div><span class="msg-t">Inserir no texto</span><div class="chips">${m.dados.map(d => `<button type="button" class="btn sm" data-ins="${d}">+ ${esc(MENSAGENS.NOMES[d])}</button>`).join('')}</div></div>
+        <div><span class="msg-t">Exemplo de como o cliente recebe</span><p class="wz" data-pv></p></div>
+        <button type="button" class="btn" data-pad>Restaurar texto padrão</button>
+      </div></details>`).join('')}</div>`).join('');
+    document.querySelectorAll('#msgL .msg').forEach(msgUI);
+  }
+  function msgUI(d){
+    const id = d.dataset.msg, t = d.querySelector('textarea').value, er = MENSAGENS.erros(id, t), fa = MENSAGENS.faltas(id, t), igual = t.trim() === MENSAGENS.acha(id).txt;
+    const lidos = {}; document.querySelectorAll('#msgL .msg').forEach(x => { lidos[x.dataset.msg] = x.querySelector('textarea').value; });
+    d.querySelector('[data-pv]').innerHTML = esc(MENSAGENS.previa(id, t, Object.assign(msgCtx(), { textos: lidos }))).replace(/\*([^*\n]+)\*/g, '<b>$1</b>');
+    d.querySelector('[data-ed]').hidden = igual; d.querySelector('[data-pad]').hidden = igual;
+    const F = d.querySelector('[data-falta]'), E = d.querySelector('[data-erro]');
+    F.hidden = !fa.length; F.textContent = fa.join(' ');
+    E.hidden = !er.length && !!t.trim(); E.textContent = !t.trim() ? 'Escreva a mensagem ou restaure o texto padrão.' : er.length ? er.join(', ') + (er.length > 1 ? ' não funcionam' : ' não funciona') + ' nesta mensagem. Apague e use os botões de “Inserir no texto”.' : '';
+    return !E.hidden;
+  }
+  $('msgL').addEventListener('toggle', e => { const d = e.target; if (d.dataset.msg) abertos[d.open ? 'add' : 'delete']('msg' + d.dataset.msg); }, true);
+  // mudar um aviso do pagamento muda também o exemplo das mensagens de cancelamento
+  $('msgL').addEventListener('input', () => document.querySelectorAll('#msgL .msg').forEach(msgUI));
+  $('msgL').addEventListener('click', e => {
+    const d = e.target.closest('.msg'), i = e.target.closest('[data-ins]'), p = e.target.closest('[data-pad]'); if (!i && !p) return;
+    const ta = d.querySelector('textarea');
+    if (p) ta.value = MENSAGENS.acha(d.dataset.msg).txt;
+    else {
+      const a = ta.selectionStart, z = ta.selectionEnd, v = ta.value, k = MENSAGENS.chave(i.dataset.ins), novo = (a && !/\s$/.test(v.slice(0, a)) ? ' ' : '') + k + (/^[\s.,!?:;)]/.test(v.slice(z)) || z === v.length ? '' : ' ');
+      if (v.length - (z - a) + novo.length > 1000) return toast('A mensagem chegou ao limite de 1.000 caracteres.', 'er');
+      ta.value = v.slice(0, a) + novo + v.slice(z); ta.focus({ preventScroll: true }); ta.selectionStart = ta.selectionEnd = a + novo.length;
+    }
+    sujar(ta); document.querySelectorAll('#msgL .msg').forEach(msgUI);
+  });
+  $('btnSaveMsg').onclick = () => {
+    const l = [...document.querySelectorAll('#msgL .msg')], ruim = l.find(msgUI);
+    if (ruim) { ruim.open = true; ruim.querySelector('textarea').focus({ preventScroll: true }); ruim.scrollIntoView({ block: 'start', behavior: 'smooth' }); return toast('Corrija a mensagem “' + MENSAGENS.acha(ruim.dataset.msg).nome + '” antes de salvar.', 'er'); }
+    const m = {}; l.forEach(d => { const t = d.querySelector('textarea').value.replace(/\r/g, '').trim(); if (t !== MENSAGENS.acha(d.dataset.msg).txt) m[d.dataset.msg] = t; });
+    EST.loja.mensagens = m;
+    if (saveEst(EST, 'lojaSaveSt')) toast('Mensagens salvas.', 'ok');
+  };
+
   // ---------- TAB 4: LOJA & HORÁRIOS ----------
   function renderPauseUI(){
     const p = !!EST.loja.pausada;
@@ -1857,13 +1905,16 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const ch = $('pixChave').value.trim(), nm = $('pixNome').value.trim();
     if (!ch) return toast('Informe a chave Pix.', 'er');
     if (!nm) return toast('Informe o nome do recebedor.', 'er');
-    if (ch !== ((EST.loja.pix || {}).chave || '') && !(await pergunta({ t: 'Confirmar chave Pix', html: '<p class="pxk">' + esc(ch) + '</p><p>Em nome de <b>' + esc(nm) + '</b>. Os pagamentos dos clientes serão enviados para esta chave.</p>', sim: 'Confirmar e salvar', nao: 'Corrigir' }))) return;
+    let k = PIX.chave(ch);
+    if (!k.ok) return toast('Chave Pix inválida. Confira os números ou letras.', 'er');
+    if (k.duvida && k.valor !== (EST.loja.pix || {}).chave) { const v = await pergunta({ t: 'Esta chave é um telefone ou um CPF?', p: ch, sim: 'Telefone ' + k.ver, nao: 'CPF ' + k.cpf.ver }); if (v == null) return; if (!v) k = k.cpf; }
+    if (k.valor !== ((EST.loja.pix || {}).chave || '') && !(await pergunta({ t: 'Confirmar chave Pix', html: '<p class="pxk">' + esc(k.ver) + '</p><p>Tipo da chave: <b>' + esc(k.tipo) + '</b>.</p><p>Em nome de <b>' + esc(nm) + '</b>. Os pagamentos dos clientes serão enviados para esta chave.</p>', sim: 'Confirmar e salvar', nao: 'Corrigir' }))) return;
     EST.loja.pix = {
-      chave: $('pixChave').value.trim(),
+      chave: k.valor,
       nome: $('pixNome').value.trim().slice(0, 25),
       cidade: $('pixCidade').value.trim().slice(0, 15)
     };
-    if (saveEst(EST, 'lojaSaveSt')) toast('Pix salvo.', 'ok');
+    if (saveEst(EST, 'lojaSaveSt')) { $('pixChave').value = k.valor; toast('Pix salvo.', 'ok'); }
   };
   $('swBol').onclick = () => { const on = $('swBol').getAttribute('aria-pressed') !== 'true'; $('swBol').setAttribute('aria-pressed', String(on)); $('bolAtivoT').textContent = on ? 'Boleto ativado' : 'Boleto desativado'; };
   $('swBolDoc').onclick = () => { const on = $('swBolDoc').getAttribute('aria-pressed') !== 'true'; $('swBolDoc').setAttribute('aria-pressed', String(on)); };
@@ -1918,7 +1969,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   };
 
   $('btnResetEst').onclick = async () => {
-    if (!(await pergunta({ t: 'Restaurar ajustes padrão?', p: 'Entrega, bairros, cupons, horários, Pix e dados da loja voltam aos valores iniciais. Pedidos e produtos não são alterados.', sim: 'Restaurar', perigo: 1 }))) return;
+    if (!(await pergunta({ t: 'Restaurar ajustes padrão?', p: 'Entrega, bairros, cupons, horários, Pix, mensagens e dados da loja voltam aos valores iniciais. Pedidos e produtos não são alterados.', sim: 'Restaurar', perigo: 1 }))) return;
     try { localStorage.removeItem(K_EST); } catch (e) {}
     EST = readEst();
     updateHeaderBadges();

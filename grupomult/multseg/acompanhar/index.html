@@ -8,12 +8,13 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multseg.svg">
-<script src="../config.js?v=16"></script>
-<script src="../../comum/qrcode.js?v=16"></script>
-<script src="../../comum/boleto.js?v=16"></script>
-<script src="../../comum/cancelamento.js?v=16"></script>
+<script src="../config.js?v=17"></script>
+<script src="../../comum/qrcode.js?v=17"></script>
+<script src="../../comum/boleto.js?v=17"></script>
+<script src="../../comum/pix.js?v=17"></script>
+<script src="../../comum/cancelamento.js?v=17"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=16">
+<link rel="stylesheet" href="../../comum/fontes.css?v=17">
 <style>
 :root{
   --bg:#F1F7FB;--card:#FFFFFF;--navy:#243670;--deep:#28378C;--cyan:#1DA8E1;--cyan-soft:#E2F4FC;
@@ -169,7 +170,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
   const asc=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
   function pixPayload(valor,txid){
     const f=(id,v)=>id+pad(v.length)+v,P=LJ.pix||{};
-    const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',P.chave||''))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||CFG.nome).slice(0,25))+f('60',asc(P.cidade||'ANAPOLIS').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
+    const s=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',PIX.paraCodigo(P.chave)))+f('52','0000')+f('53','986')+f('54',Number(valor).toFixed(2))+f('58','BR')+f('59',asc(P.nome||CFG.nome).slice(0,25))+f('60',asc(P.cidade||'ANAPOLIS').slice(0,15))+f('62',f('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
     return s+crc16(s);
   }
   const STATUS_LBL={pre_venda:'Aguardando a loja',novo:'Pedido confirmado',preparo:'Em separação',saiu:'Saiu para entrega',pronto:'Pronto para retirada',concluido:'Concluído',cancelado:'Cancelado'};
