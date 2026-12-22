@@ -55,7 +55,7 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - Os textos da tela mudaram, os nomes internos não: status (`pre_venda`, `novo`, `preparo`...) e as colunas da planilha do Saurus (`STATUS_ERP`, `PAY_ERP`) continuam iguais por causa da integração.
 - Cancelar pedido: pede o motivo e abre o WhatsApp com o aviso pronto para o cliente (a pessoa confere e envia). Motivos em `comum/cancelamento.js`; o acompanhamento mostra o mesmo motivo. Dá para desmarcar o aviso; aí o pedido fica com "O cliente ainda não foi avisado".
 - Mensagens automáticas: textos padrão em `comum/mensagens.js`; a loja edita em Ajustes > Mensagens automáticas (por loja, só guarda o que mudou, em `loja.mensagens`). Os dados entre chaves, como `{cliente}`, são trocados pelos do pedido.
-- Pix: o copia e cola é o BR Code estático do Banco Central, montado no próprio site (sem empresa no meio). Chave da MultClean: CNPJ, informada pela dona em 22/12/2026. A da MultSeg ainda é de exemplo (`oficial: false` no `config.js`). A baixa é conferida pela loja no app do banco. Formato da chave em `comum/pix.js`.
+- Pix: o copia e cola é o BR Code estático do Banco Central, montado no próprio site (sem empresa no meio). A chave de cada loja é o CNPJ dela, informado pela dona em 22/12/2026 (`loja.pix` no `config.js`). A baixa é conferida pela loja no app do banco. Formato da chave em `comum/pix.js`.
 - No pedido do cliente, "enviado" só aparece depois que a pessoa confirma que tocou em enviar no WhatsApp.
 
 ## Linguagem das telas
