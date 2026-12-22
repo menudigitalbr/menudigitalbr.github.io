@@ -85,6 +85,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .btn.sec{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--choc);padding:0 14px}
 .btn.sec.ok{border-color:var(--wa);color:var(--wa)}
 
+/* Dedicated section: Catálogos por tamanho de estoque */
+.sizes{background:#F1EDE7;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:52px max(16px,4vw)}
+.sizes-in{max-width:1120px;margin:0 auto}
+.sizes-hd{text-align:center;margin:0 auto 28px;max-width:620px}
+.sizes-hd h2{margin:10px 0 8px;font:italic 600 clamp(30px,5vw,46px)/1.05 Fraunces,serif;color:var(--choc);text-wrap:balance}
+.sizes-hd p{margin:0;color:var(--muted);font-size:15.5px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.badge.sz{background:#1E293B;color:#fff}
+.badge.sz.med{background:#123B3A;color:#F8E3C6}
+.badge.sz.grd{background:#1D5FD1;color:#fff}
+.sz-meta{font-size:12.5px;font-weight:700;color:var(--choc);opacity:.78;margin-top:2px}
+
 /* Compare */
 .cmp{background:var(--choc);color:var(--cream);padding:52px max(16px,4vw)}
 .cmp-in{max-width:980px;margin:0 auto}
@@ -282,6 +294,71 @@ footer{background:var(--choc);color:var(--cream);padding:10px max(16px,4vw) calc
   </article>
 </main>
 
+<section class="sizes" id="tamanhos" aria-labelledby="szH">
+  <div class="sizes-in">
+    <div class="sizes-hd">
+      <span class="eyebrow">Por tamanho de estoque</span>
+      <h2 id="szH">Qual o tamanho do seu catálogo?</h2>
+      <p>Três arquiteturas diferentes para manter a interatividade e a facilidade no celular — seja com 25, 100 ou mais de 500 produtos.</p>
+    </div>
+    <div class="sgrid" id="sgrid">
+      <article class="card" data-tier="premium" data-path="catalogo-compacto/">
+        <div class="thumb">
+          <img src="catalogo-compacto/og.jpg" alt="Loja Compacta · Até ~40 itens" loading="lazy">
+          <span class="badge sz">Até ~40 itens</span>
+        </div>
+        <div class="body">
+          <span class="niche">Pequeno estoque · Palco guiado</span>
+          <h2>Loja Compacta</h2>
+          <p>Vitrine interativa completa com passo a passo visual (1 → 2), miniaturas das linhas e lista rápida para o celular.</p>
+          <div class="sz-meta">24 produtos · 4 linhas · ideal para curadorias e lojas enxutas</div>
+          <div class="tags"><span>Palco completo</span><span>Passo 1 → 2</span><span>Variações</span><span>Pix e Boleto</span></div>
+          <div class="acts">
+            <a class="btn pri" href="catalogo-compacto/">Abrir demo</a>
+            <button type="button" class="btn sec" data-copy="1">Copiar link</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tier="premium" data-path="catalogo-medio/">
+        <div class="thumb">
+          <img src="catalogo-medio/og.jpg" alt="Loja Média · 40 a 150 itens" loading="lazy">
+          <span class="badge sz med">40 a 150 itens</span>
+        </div>
+        <div class="body">
+          <span class="niche">Médio estoque · Modelo híbrido</span>
+          <h2>Loja Média</h2>
+          <p>Palco só com os mais vendidos para encantar + lista rápida por subcategoria, variações agrupadas e botão para mandar foto da lista.</p>
+          <div class="sz-meta">~100 SKUs agrupados · 6 linhas · ideal para papelarias e varejo</div>
+          <div class="tags"><span>Híbrido</span><span>Subcategorias</span><span>+ / − direto</span><span>Foto da lista</span></div>
+          <div class="acts">
+            <a class="btn pri" href="catalogo-medio/">Abrir demo</a>
+            <button type="button" class="btn sec" data-copy="1">Copiar link</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tier="premium" data-path="catalogo-grande/">
+        <div class="thumb">
+          <img src="catalogo-grande/og.jpg" alt="Loja Grande · 150 a 500+ itens" loading="lazy">
+          <span class="badge sz grd">150 a 500+ itens</span>
+        </div>
+        <div class="body">
+          <span class="niche">Grande estoque · Busca primeiro</span>
+          <h2>Loja Grande</h2>
+          <p>Feita para velocidade no 4G: busca por nome, código ou marca logo no topo, filtros, ordenação, paginação leve e lista pronta.</p>
+          <div class="sz-meta">240 itens · 8 linhas · ideal para distribuidoras e atacarejos</div>
+          <div class="tags"><span>Busca no topo</span><span>Marca e ordem</span><span>Carregar mais</span><span>Lista por código</span></div>
+          <div class="acts">
+            <a class="btn pri" href="catalogo-grande/">Abrir demo</a>
+            <button type="button" class="btn sec" data-copy="1">Copiar link</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="cmp" aria-labelledby="cmpH">
   <div class="cmp-in">
     <h2 id="cmpH">Simples ou Premium?</h2>
@@ -327,6 +404,8 @@ footer{background:var(--choc);color:var(--cream);padding:10px max(16px,4vw) calc
 (function(){
   const input = document.getElementById('lojaIn');
   const cards = [...document.querySelectorAll('.card')];
+  const sgrid = document.getElementById('sgrid');
+  const allCards = [...document.querySelectorAll('.card')];
   const filters = document.getElementById('filters');
   const base = location.origin + location.pathname.replace(/[^/]*$/, '');
 
@@ -335,9 +414,9 @@ footer{background:var(--choc);color:var(--cream);padding:10px max(16px,4vw) calc
     return path + (nome ? '?loja=' + encodeURIComponent(nome) : '');
   }
   function updateLinks(){
-    cards.forEach(c => {
+    allCards.forEach(c => {
       const a = c.querySelector('a.btn');
-      a.href = urlFor(c.dataset.path);
+      if (a) a.href = urlFor(c.dataset.path);
     });
   }
   input.addEventListener('input', updateLinks);
@@ -350,7 +429,7 @@ footer{background:var(--choc);color:var(--cream);padding:10px max(16px,4vw) calc
     cards.forEach(c => { c.hidden = f !== 'todos' && c.dataset.tier !== f; });
   });
 
-  document.getElementById('grid').addEventListener('click', async e => {
+  async function onCopyClick(e){
     const b = e.target.closest('button[data-copy]');
     if (!b) return;
     const c = b.closest('.card');
@@ -366,7 +445,9 @@ footer{background:var(--choc);color:var(--cream);padding:10px max(16px,4vw) calc
     b.classList.add('ok');
     b.textContent = 'Copiado ✓';
     setTimeout(() => { b.classList.remove('ok'); b.textContent = 'Copiar link'; }, 1600);
-  });
+  }
+  document.getElementById('grid').addEventListener('click', onCopyClick);
+  if (sgrid) sgrid.addEventListener('click', onCopyClick);
 })();
 </script>
 </body>
