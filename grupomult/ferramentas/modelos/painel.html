@@ -556,8 +556,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       <div class="grid-2">
         <div class="fg"><label for="entMin">Pedido mínimo para entrega</label><div class="money"><span>R$</span><input id="entMin" inputmode="decimal" placeholder="100,00"></div><small class=dica>0 = sem mínimo</small></div>
         <div class="fg"><label for="entGratis">Entrega grátis acima de</label><div class="money"><span>R$</span><input id="entGratis" inputmode="decimal" placeholder="100,00"></div><small class=dica>0 = sem entrega grátis</small></div>
-        <div class="fg"><label for="entTempo">Prazo de entrega</label><input class="in" type="text" id="entTempo" placeholder="Ex.: Chega até o próximo dia útil"></div>
-        <div class="fg"><label for="retTempo">Prazo de retirada</label><input class="in" type="text" id="retTempo" placeholder="Ex.: Pronto em cerca de 2 horas"></div>
+        <div class="fg"><label for="entTempo">Prazo de entrega</label><input class="in" type="text" id="entTempo" placeholder="Ex.: Chega até o próximo dia útil"><small class="dica">“Próximo dia útil” aparece para o cliente com a data certa.</small></div>
+        <div class="fg"><label for="retTempo">Prazo de retirada</label><input class="in" type="text" id="retTempo" placeholder="Ex.: Pronto em cerca de 2 horas"><small class="dica">Se não der tempo antes de fechar, o cliente vê o próximo dia útil, pela manhã.</small></div>
       </div>
         <div class="fg"><label for="retEnd">Endereço de retirada</label><input class="in" type="text" id="retEnd" placeholder="Ex.: Av. Exemplo, 100, Centro"></div>
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveEnt" data-salva>Salvar</button></div>
@@ -576,7 +576,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       <div class="salva"><span class="save-st" data-st></span><button type="button" class="btn ok gr" id="btnSaveCupons" data-salva>Salvar</button></div>
     </div>
     <div class="box" data-aj="horario" hidden>
-      <div class="box-head"><div><h3>Horário de funcionamento</h3><p>Fora do horário, o cliente só consegue agendar.</p></div></div>
+      <div class="box-head"><div><h3>Horário de funcionamento</h3><p>Fora do horário, o cliente também pode pedir: o site avisa em que dia o pedido será atendido.</p></div></div>
       <div class="hours-grid" id="hoursGrid"></div>
       <div class="fg"><label for="fxDia">Feriados e dias fechados</label>
         <div class="fx"><input class="in" type="date" id="fxDia"><button type="button" class="btn" id="fxAdd">Adicionar</button></div>

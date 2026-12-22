@@ -59,6 +59,18 @@ function diasDisp(){
   return out;
 }
 const fdia=s=>{const d=new Date(s+'T12:00');return {w:d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''),n:pad(d.getDate()),m:d.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''),l:d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})}};
+// "O quanto antes" vale também com a loja fechada: o texto mostra a data certa (pedido da dona, 22/12/2026)
+const hojeS=()=>ymd(new Date());
+function proxUtil(){const d=new Date();d.setHours(12,0,0,0);for(let i=0;i<40;i++){d.setDate(d.getDate()+1);const s=ymd(d);if(periodos(s).length)return s}return ''}
+// próxima abertura: hoje, se ainda não abriu, ou o próximo dia útil
+const proxAtende=()=>{const h=hojeS();return periodos(h).length&&nowMin()<janelaDia(new Date().getDay())[0]?h:proxUtil()};
+const naDia=s=>s===hojeS()?'hoje':([0,6].includes(new Date(s+'T12:00').getDay())?'no ':'na ')+fdia(s).l;
+const abreMin=s=>janelaDia(new Date(s+'T12:00').getDay())[0];
+const minutos=t=>{const h=/(\d+)\s*h/i.exec(t),m=/(\d+)\s*min/i.exec(t);return (h?+h[1]*60:0)+(m?+m[1]:0)};
+// retirada: o prazo normal só vale se couber antes de a loja fechar
+function retTxt(){const t=RT.tempo||'';if(abertoAgora()&&nowMin()+minutos(t)<=janelaDia(new Date().getDay())[1])return t;const s=proxAtende();return s?'Pronto '+naDia(s)+(abreMin(s)<MEIO?', pela manhã':', a partir das '+hora(abreMin(s))):t}
+// entrega: "o próximo dia útil" vira a data
+function entTxt(){const t=EN.tempo||'',s=proxUtil();return s?t.replace(/(^|\s)(n?)o próximo dia útil/i,(z,a,n)=>a+(n?naDia(s):fdia(s).l)):t}
 const telD=()=>$('tel').value.replace(/\D/g,'');
 // ---------- Boleto bancário ----------
 // regras em comum/boleto.js: só CNPJ, prazo conforme o valor da compra
@@ -181,34 +193,19 @@ $('cp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ap
 $('go1').onclick=()=>{if(cart.length)ckGo(2)};
 
 // Etapa 2: entrega e agendamento B2B
-$('retT').textContent=RT.tempo||'';
-$('entT').textContent=(EN.tempo?EN.tempo:'')+(EN.minimo?'. Pedido a partir de '+brl(EN.minimo).replace(' ','\u00a0'):'');
+function tempos(){$('retT').textContent=retTxt();$('entT').textContent=[entTxt(),EN.minimo?'Pedido a partir de '+brl(EN.minimo).replace(' ','\u00a0'):''].filter(Boolean).join('. ')}
+tempos();
 $('retW').textContent='Retirada em: '+(RT.endereco||'balcão da loja')+'.';
 $('bai').insertAdjacentHTML('beforeend',(EN.bairros||[]).map((b,i)=>`<option value="${i}">${esc(b[0])} · ${esc(brl(b[1]))}</option>`).join(''));
 const nomesDias=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
-function horarioTxt(){
-  const groups=[];
-  [1,2,3,4,5,6,0].forEach(d=>{
-    const j=janelaDia(d);if(!j)return;
-    const k=hhmm(j[0])+'-'+hhmm(j[1]);
-    const last=groups[groups.length-1];
-    if(last&&last.k===k&&last.days[last.days.length-1]!==0&&d===last.days[last.days.length-1]+1)last.days.push(d);
-    else groups.push({k,j,days:[d]});
-  });
-  if(!groups.length)return 'conforme agendamento';
-  return groups.map(g=>{
-    const ds=g.days.length>1?nomesDias[g.days[0]]+' a '+nomesDias[g.days[g.days.length-1]]:nomesDias[g.days[0]];
-    return ds+' das '+hhmm(g.j[0])+' às '+hhmm(g.j[1]);
-  }).join(' e ');
-}
 function press(box,b){[...box.children].forEach(x=>x.setAttribute('aria-pressed',x===b))}
 function prep2(){
   const ant=antMax(),ab=abertoAgora(),agoraB=$('qd').querySelector('[data-q=agora]'),I=$('qdI');
-  agoraB.disabled=!ab||ant>0;
-  $('agoraT').textContent=ant>0?'Indisponível para encomendas':ab?(ck.rec==='ent'?(EN.tempo||'Em breve'):(RT.tempo||'')):'A loja está fechada agora';
+  tempos();agoraB.disabled=ant>0;
+  $('agoraT').textContent=ant>0?'Indisponível para encomendas':(ck.rec==='ent'?entTxt():retTxt())||'Em breve';
   if(agoraB.disabled&&ck.qd==='agora'){ck.qd='agendado';press($('qd'),$('qd').querySelector('[data-q=agendado]'))}
   if(ant>0){I.hidden=false;I.textContent='Algum item exige '+ant+' dia(s) de antecedência. Escolha uma data abaixo.'}
-  else if(!ab){I.hidden=false;I.textContent='A loja está fechada agora. Abre '+horarioTxt()+'. Escolha o dia e o período abaixo.'}
+  else if(!ab){I.hidden=false;const s=proxAtende();I.textContent='A loja está fechada agora, mas você já pode fazer o pedido.'+(s?' Ele será atendido '+naDia(s)+', a partir das '+hora(abreMin(s))+'.':'')}
   else I.hidden=true;
   {const p1=diasDisp()[0];$('agT').textContent=p1?'A partir de '+fdia(p1).l.replace('-feira',''):'Escolha o dia e o período'}
   $('agW').hidden=ck.qd!=='agendado';if(ck.qd==='agendado')diasUI();
@@ -242,14 +239,14 @@ function val2(){
   }
   if(ck.qd==='agendado'&&!ck.dia)return erro('er2','Escolha o dia.');
   if(ck.qd==='agendado'&&!ck.per)return erro('er2','Escolha manhã ou tarde.','per');
-  if(ck.qd==='agora'&&(!abertoAgora()||antMax()>0))return erro('er2','A loja está fechada agora. Escolha o dia e o período.');
+  if(ck.qd==='agora'&&antMax()>0)return erro('er2','Este pedido precisa de agendamento. Escolha o dia e o período.');
   return true;
 }
 $('go2').onclick=()=>{if(val2())ckGo(3)};
 
 // Etapa 3: pagamento e resumo
 $('pays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;press($('pays'),b);ck.pay=b.dataset.p;$('trW').hidden=ck.pay!=='dinheiro';$('bolW').hidden=ck.pay!=='boleto';$('er3').hidden=true});
-function quandoTxt(){return ck.qd==='agendado'?fdia(ck.dia).l+', '+PER[ck.per][1]:(ck.rec==='ent'?'O quanto antes ('+(EN.tempo||'')+')':'O quanto antes ('+(RT.tempo||'').toLowerCase()+')')}
+function quandoTxt(){return ck.qd==='agendado'?fdia(ck.dia).l+', '+PER[ck.per][1]:'O quanto antes'+(t=>t?' ('+t.charAt(0).toLowerCase()+t.slice(1)+')':'')(ck.rec==='ent'?entTxt():retTxt())}
 function payLabel(pay,tipo,troco,bol){
   const lugar=tipo==='entrega'?'na entrega':'na retirada';
   if(pay==='boleto')return 'Boleto bancário'+(bol?' — '+bolTxt(bol):'');

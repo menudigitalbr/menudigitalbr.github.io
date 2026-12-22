@@ -27,9 +27,10 @@ Sem computador: painel de qualquer loja > Catálogo > Escolher planilha. Mostra 
 
 - As duas lojas ficam em Anápolis. Entrega só a partir de R$ 100,00 em qualquer bairro, e grátis a partir desse valor: na prática, nenhuma taxa de bairro é cobrada.
 - Descartáveis e embalagens são da MultSeg.
+- Hospitalar e procedimentos são da MultSeg.
 - Ferragens e manutenção (elétrica, hidráulica, fitas, pintura, ferramentas, cadeados e utilidades) são da MultSeg.
 - Doces, balas e chocolates não são mais vendidos: ficam no cadastro, fora do site (`FORA_DO_SITE` em `comum/motor.js`). No painel aparecem em Produtos > Ocultos.
-- Agendamento só a partir do dia seguinte e por período (manhã ou tarde), sem hora exata: há um entregador só, e as indústrias demoram para receber. "O quanto antes" continua: entrega até o próximo dia útil. O pedido guarda `periodo` (`manha`/`tarde`) e `agendado_para` (começo do período).
+- Agendamento só a partir do dia seguinte e por período (manhã ou tarde), sem hora exata: há um entregador só, e as indústrias demoram para receber. "O quanto antes" vale também com a loja fechada e mostra a data: entrega até o próximo dia útil; retirada em cerca de 2 horas ou, se não der tempo antes de fechar, no próximo dia útil pela manhã. O pedido guarda `periodo` (`manha`/`tarde`) e `agendado_para` (começo do período).
 
 ## Identidade visual
 
@@ -65,7 +66,7 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 
 ## Pagamento (regras da loja, 22/12/2026)
 - Cartão só na entrega ou na retirada. Não há cartão online.
-- Boleto só para CNPJ e a partir de R$ 250,00: 250 a 299,99 = 15 dias; 300 a 499,99 = 21 dias; 500 ou mais = 28 dias. Conta o valor dos produtos menos o desconto.
+- Boleto só para CNPJ e a partir de R$ 250,00: 250 a 299,99 = 14 dias; 300 a 449,99 = 21 dias; 450 ou mais = 28 dias. Conta o valor dos produtos menos o desconto.
 - Regras em `comum/boleto.js` + `config.js > loja.boleto`; a loja muda em Ajustes > Boleto. Na versão Cloudflare, repetir a mesma conta no servidor.
 - Todo boleto entra como pré-venda e depende da aprovação da loja. O cliente já escolhe a segunda opção de pagamento; "Não aprovar" troca para ela e abre o WhatsApp com o aviso, sem citar o motivo.
 - Para escolher boleto, o cliente marca que autoriza a análise do CNPJ e que o boleto pode não ser aprovado (`boleto.autorizou_em`).

@@ -68,7 +68,7 @@ window.CARDAPIO = {
       { codigo: 'CLEAN25', tipo: 'valor', valor: 25, minimo: 350, texto: 'R$ 25,00 de desconto' }
     ],
     // critérios da loja (22/12/2026): só CNPJ; faixas = [compra a partir de R$, prazo em dias]
-    boleto: { ativo: true, soCnpj: true, faixas: [[250, 15], [300, 21], [500, 28]] },
+    boleto: { ativo: true, soCnpj: true, faixas: [[250, 14], [300, 21], [450, 28]] },
     aval: null
   }
 };
