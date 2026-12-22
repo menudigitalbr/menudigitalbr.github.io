@@ -8,11 +8,11 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multseg.svg">
-<script src="../config.js?v=12"></script>
-<script src="../../comum/qrcode.js?v=12"></script>
-<script src="../../comum/boleto.js?v=12"></script>
+<script src="../config.js?v=13"></script>
+<script src="../../comum/qrcode.js?v=13"></script>
+<script src="../../comum/boleto.js?v=13"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=12">
+<link rel="stylesheet" href="../../comum/fontes.css?v=13">
 <style>
 :root{
   --bg:#F1F7FB;--card:#FFFFFF;--navy:#243670;--deep:#28378C;--cyan:#1DA8E1;--cyan-soft:#E2F4FC;
@@ -108,6 +108,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
 .pxp{margin:14px 0 0;padding:0 0 0 24px;text-align:left;font-size:15px;line-height:1.45}.pxp li{padding:3px 0 3px 4px}.pxp li::marker{font-weight:800;color:var(--deep)}
 .pxq{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}.pxq summary{cursor:pointer;min-height:44px;display:grid;place-items:center;font-weight:700;color:var(--deep);text-decoration:underline;text-underline-offset:3px;list-style:none}.pxq summary::-webkit-details-marker{display:none}.pxq p{margin:0;color:var(--muted);font-size:14px}
 .fora{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;padding:0;border:0}
+.bolx .cie{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;margin-top:14px;font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink);cursor:pointer}.cie input{width:24px;height:24px;margin:0;accent-color:var(--navy)}
 .neg{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#FEF3C7;color:#78350F;font-size:14.5px}
 .empty{text-align:center;color:var(--muted);padding:18px 0}
 [hidden]{display:none!important}
@@ -176,7 +177,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
     entrega:[['pre_venda','Pedido realizado'],['novo','Pedido confirmado'],['preparo','Em separação'],['saiu','Saiu para entrega'],['concluido','Entregue']]
   };
   const NAENT=o=>o.pagamento==='dinheiro'||o.pagamento==='cartao_entrega';
-  const etapas=o=>(ETAPAS[o.tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],o.status!=='pre_venda'?'Pedido realizado':o.valor_pendente?'Aguardando a loja confirmar o preço':o.pagamento==='boleto'?'Aguardando aprovação do boleto':NAENT(o)?'Aguardando confirmação da loja':'Aguardando pagamento']:x[0]==='novo'&&o.pagamento==='boleto'&&o.faturamento_aprovado?[x[0],'Boleto aprovado']:x);
+  const etapas=o=>(ETAPAS[o.tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],o.status!=='pre_venda'?'Pedido realizado':o.valor_pendente?'Aguardando a loja confirmar o preço':o.pagamento==='boleto'?'Boleto em análise':NAENT(o)?'Aguardando confirmação da loja':'Aguardando pagamento']:x[0]==='novo'&&o.pagamento==='boleto'&&o.faturamento_aprovado?[x[0],'Boleto aprovado']:x);
   const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   const dBR=s=>{if(!s)return '';const p=String(s).slice(0,10).split('-');return p[2]+'/'+p[1]+'/'+p[0]};
   const docFmt=v=>{const d=String(v||'').replace(/\D/g,'').slice(0,14);
@@ -202,13 +203,13 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
   const PODE=['pre_venda','novo'];
   const pid=new URLSearchParams(location.search).get('p')||'';
   const app=document.getElementById('app');
-  let showPayEdit=false,editPay='',nota=0,eb={cnpj:'',reserva:'pix'};
+  let showPayEdit=false,editPay='',nota=0,eb={cnpj:'',reserva:'pix',ciente:false};
   function bolEditHTML(o){
     const B=bolCfg(),n=BOLETO.dias(B,BOLETO.valor(o));
-    return `<div class="bolx"><p class="br">Prazo de ${n} dia${n>1?'s':''} · vence em ${dBR(BOLETO.vence(n))}</p>
+    return `<div class="bolx"><p class="neg" style="margin-top:0"><b>Boleto sujeito à análise do CNPJ.</b> O boleto pode não ser aprovado, e o pedido só entra em separação depois da aprovação.</p><p class="br">Prazo de ${n} dia${n>1?'s':''} · vence em ${dBR(BOLETO.vence(n))}</p>
       <label for="bxC">${B.soCnpj?'CNPJ da empresa':'CNPJ ou CPF'}</label><input class="in" id="bxC" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" value="${esc(eb.cnpj)}">
       <label>Se o boleto não for aprovado, como prefere pagar?</label><div class="bz">${BOLETO.OUTRAS.map(p=>`<button type="button" data-rv="${p}" aria-pressed="${eb.reserva===p}">${BOLETO.nome(p,o.tipo)}</button>`).join('')}</div>
-      <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">Sujeito à aprovação da loja.</p></div>`;
+      <label class="cie"><input type="checkbox" id="bxK"${eb.ciente?' checked':''}><span>Autorizo a análise do CNPJ e estou ciente de que o boleto pode não ser aprovado.</span></label></div>`;
   }
 
   function render(){
@@ -239,7 +240,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
         </div>
         <h2 style="margin-top:18px">Andamento</h2>
         <ol class="trk">${o.status==='cancelado'?'<li class="x">Pedido cancelado pela loja</li>':steps.map((s,k)=>`<li class="${k<=idx?'ok':''} ${k===idx?'now':''}">${esc(s[1])}</li>`).join('')}</ol>
-        ${o.status==='pre_venda'?`<p class="sub" style="margin:10px 0 0">${o.valor_pendente?'A loja vai confirmar o preço dos itens sob consulta. O pagamento é feito depois.':o.pagamento==='boleto'?'O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(o)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(o.tipo==='entrega'?'na entrega.':'na retirada.'):'O pedido entra em separação assim que o pagamento for confirmado.'}</p>`:''}
+        ${o.status==='pre_venda'?`<p class="sub" style="margin:10px 0 0">${o.valor_pendente?'A loja vai confirmar o preço dos itens sob consulta. O pagamento é feito depois.':o.pagamento==='boleto'?'O CNPJ está em análise. O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(o)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(o.tipo==='entrega'?'na entrega.':'na retirada.'):'O pedido entra em separação assim que o pagamento for confirmado.'}</p>`:''}
         ${o.status==='pre_venda'&&o.boleto_negado&&o.pagamento!=='boleto'?`<p class="neg">O boleto não foi aprovado para este pedido. A forma de pagamento agora é ${esc(BOLETO.frase(o.pagamento,o.tipo))}, a segunda opção que você escolheu.</p>`:''}
         <p class="meta-u">Atualizado às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</p>
       </section>
@@ -266,7 +267,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
           ${o.obs?`<div><small>Observações</small>${esc(o.obs)}</div>`:''}
         </div>
         ${podeTrocar&&!showPayEdit?`<button type="button" class="btn cyan" id="btnTrp">Alterar forma de pagamento</button>`:''}
-        ${podeTrocar&&showPayEdit?`<div id="trpBox"><div class="pays">${[['pix','Pix','Pagamento pelo app do seu banco'],['cartao_entrega',o.tipo==='entrega'?'Cartão na entrega':'Cartão na retirada','Na maquininha, crédito ou débito'],['dinheiro','Dinheiro',o.tipo==='entrega'?'Pago na entrega':'Pago na retirada']].concat(bolCfg().ativo&&!o.boleto_negado&&BOLETO.dias(bolCfg(),BOLETO.valor(o))?[['boleto','Boleto bancário',(bolCfg().soCnpj?'Só para empresas (CNPJ), s':'S')+'ujeito à aprovação da loja']]:[]).map(([k,t,s])=>`<button type="button" class="opt" data-p="${k}" aria-pressed="${editPay===k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>${editPay==='dinheiro'?`<input class="in" id="trIn" inputmode="decimal" placeholder="Troco para quanto? (opcional)">`:''}${editPay==='boleto'?bolEditHTML(o):''}<p class="err" id="trErr" hidden></p><button type="button" class="btn wa" style="margin-top:10px" id="btnTrpSave">Confirmar troca</button><button type="button" class="btn sec" id="btnTrpCancel">Cancelar</button></div>`:''}
+        ${podeTrocar&&showPayEdit?`<div id="trpBox"><div class="pays">${[['pix','Pix','Pagamento pelo app do seu banco'],['cartao_entrega',o.tipo==='entrega'?'Cartão na entrega':'Cartão na retirada','Na maquininha, crédito ou débito'],['dinheiro','Dinheiro',o.tipo==='entrega'?'Pago na entrega':'Pago na retirada']].concat(bolCfg().ativo&&!o.boleto_negado&&BOLETO.dias(bolCfg(),BOLETO.valor(o))?[['boleto','Boleto bancário',bolCfg().soCnpj?'Só para empresas, sujeito à análise do CNPJ':'Sujeito à análise da loja']]:[]).map(([k,t,s])=>`<button type="button" class="opt" data-p="${k}" aria-pressed="${editPay===k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>${editPay==='dinheiro'?`<input class="in" id="trIn" inputmode="decimal" placeholder="Troco para quanto? (opcional)">`:''}${editPay==='boleto'?bolEditHTML(o):''}<p class="err" id="trErr" hidden></p><button type="button" class="btn wa" style="margin-top:10px" id="btnTrpSave">Confirmar troca</button><button type="button" class="btn sec" id="btnTrpCancel">Cancelar</button></div>`:''}
       </section>
 
 
@@ -280,8 +281,9 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
     const pxCopy=document.getElementById('pxCopy');
     if(pxCopy)pxCopy.onclick=async()=>{const inp=document.getElementById('pxc');try{await navigator.clipboard.writeText(inp.value)}catch(e){inp.select();document.execCommand&&document.execCommand('copy')}pxCopy.textContent='Código copiado ✓ Agora abra o app do banco';setTimeout(()=>pxCopy.textContent='Copiar código Pix',6000)};
     const bt=document.getElementById('btnTrp');
-    if(bt)bt.onclick=()=>{showPayEdit=true;editPay=o.pagamento;if(editPay==='boleto'&&!bolCfg().ativo)editPay='';const b=o.boleto;eb={cnpj:(b&&b.cnpj)||'',reserva:(b&&b.reserva)||'pix'};render()};
+    if(bt)bt.onclick=()=>{showPayEdit=true;editPay=o.pagamento;if(editPay==='boleto'&&!bolCfg().ativo)editPay='';const b=o.boleto;eb={cnpj:(b&&b.cnpj)||'',reserva:(b&&b.reserva)||'pix',ciente:!!(b&&b.autorizou_em)};render()};
     document.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{eb.reserva=b.dataset.rv;render()});
+    {const k=document.getElementById('bxK');if(k)k.onchange=()=>{eb.ciente=k.checked}}
     {const c=document.getElementById('bxC');if(c)c.oninput=()=>{c.value=docFmt(c.value);eb.cnpj=c.value}}
     const bc=document.getElementById('btnTrpCancel');
     if(bc)bc.onclick=()=>{showPayEdit=false;render()};
@@ -301,7 +303,8 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
         if(!B.ativo||!n||o.boleto_negado)return fail('Boleto indisponível para este pedido. Escolha outra forma.');
         if(!eb.cnpj)return fail(B.soCnpj?'Informe o CNPJ da empresa.':'Informe o CNPJ ou CPF.');
         if(!(B.soCnpj?BOLETO.cnpjOk(eb.cnpj):docOk(eb.cnpj)))return fail(B.soCnpj&&eb.cnpj.replace(/\D/g,'').length===11?'O boleto é só para empresas. Informe um CNPJ.':'Documento inválido. Confira os números.');
-        bol={modo:'faixa',dias:n,vencimento:BOLETO.vence(n),cnpj:docFmt(eb.cnpj),reserva:eb.reserva};
+        if(!eb.ciente)return fail('Marque a autorização para continuar com boleto.');
+        bol={modo:'faixa',dias:n,vencimento:BOLETO.vence(n),cnpj:docFmt(eb.cnpj),reserva:eb.reserva,autorizou_em:new Date().toISOString()};
       }
       const all=readOrders(),tgt=all.find(x=>x.id===o.id);
       if(tgt&&PODE.includes(tgt.status)){tgt.pagamento=editPay;tgt.troco=editPay==='dinheiro'?troco:null;tgt.boleto=bol;writeOrders(all)}

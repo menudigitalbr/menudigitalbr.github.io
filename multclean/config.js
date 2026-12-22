@@ -66,7 +66,7 @@ window.CARDAPIO = {
     dica: ''
   },
   infos: [
-    ['Atendimento B2B e varejo', 'Segunda a sexta, das 08:00 às 18:00. Sábado, das 08:00 às 12:00. Domingo fechado.'],
+    ['Atendimento B2B e varejo', 'Segunda a sexta, das 08:00 às 18:00. Fechado aos sábados e domingos.'],
     ['Entrega e retirada', 'Retirada no balcão em até 2 horas úteis ou entrega programada em Anápolis e região. Frete grátis acima de R$ 100,00.'],
     ['Pagamento facilitado', 'Pix com QR Code na hora, cartão na entrega/retirada, dinheiro com troco, boleto bancário a prazo (sujeito a aprovação) ou simulação de cartão pelo catálogo.'],
     ['Pedidos no WhatsApp', 'Ao finalizar, o resumo estruturado com itens, variações e código do pedido vai direto para (62) 99564-1055.']
@@ -75,7 +75,7 @@ window.CARDAPIO = {
     ['Preços e códigos de prévia', 'Os códigos (Cód.) e nomes são reais do catálogo MultClean; os preços exibidos são ilustrativos para validação visual e de fluxo.'],
     ['Pedido mínimo para entrega', 'Entrega a partir de R$ 80,00. Para pedidos abaixo desse valor, a retirada no balcão está sempre disponível sem mínimo.'],
     ['Frete grátis e cupons', 'Entrega grátis automática em pedidos a partir de R$ 100,00. Cupons desta prévia: BEMVINDO10 (10% acima de R$ 200) e CLEAN25 (R$ 25 acima de R$ 350).'],
-    ['Horário de agendamento', 'Agendamentos seguem o expediente comercial: seg–sex 08:00–18:00 e sábado 08:00–12:00.'],
+    ['Horário de agendamento', 'Agendamentos seguem o expediente comercial: seg–sex 08:00–18:00.'],
     ['Boleto bancário a prazo', 'Escolha o prazo em dias (7, 14, 21, 28 ou 30) ou uma data de vencimento. O pedido entra como pré-venda e o boleto é enviado após a aprovação da MultClean.'],
     ['Pedidos nesta prévia', 'Nesta prévia, os pedidos ficam salvos neste navegador para você testar o fechamento e o acompanhamento na prática.']
   ],
@@ -94,7 +94,7 @@ window.CARDAPIO = {
       cidade: 'ANAPOLIS'
     },
     horario: {
-      dias: [1, 2, 3, 4, 5, 6],
+      dias: [1, 2, 3, 4, 5],
       abre: '08:00',
       fecha: '18:00',
       porDia: {
@@ -102,8 +102,7 @@ window.CARDAPIO = {
         2: ['08:00', '18:00'],
         3: ['08:00', '18:00'],
         4: ['08:00', '18:00'],
-        5: ['08:00', '18:00'],
-        6: ['08:00', '12:00']
+        5: ['08:00', '18:00']
       },
       intervalo: 30,
       preparoMin: 60,

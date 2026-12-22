@@ -71,15 +71,16 @@ function docOk(v){const d=String(v||'').replace(/\D/g,'');if(/^(\d)\1+$/.test(d)
 const bolTxt=b=>b?b.dias+' dia'+(b.dias>1?'s':'')+' · vence '+dBR(b.vencimento):'';
 // valor() = compra sem a entrega; tipo() = entrega ou retirada
 function mkBol(root,idp,valor,tipo){
-  const st={cnpj:'',reserva:'pix'};
+  const st={cnpj:'',reserva:'pix',ciente:false};
   root.className='bolw';
-  root.innerHTML=`<p class="bpr" id="${idp}R" aria-live="polite"></p>
+  root.innerHTML=`<div class="anl"><b>Boleto sujeito à análise do CNPJ</b><p>Antes de liberar, a ${esc(LOJA)} analisa o cadastro da empresa. O boleto pode não ser aprovado, e o pedido só entra em separação depois da aprovação.</p></div>
+    <p class="bpr" id="${idp}R" aria-live="polite"></p>
     <details class="bfx"><summary>Prazos por valor da compra</summary><dl>${BT.linhas(BOL).map(l=>`<dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd>`).join('')}</dl></details>
     <label for="${idp}C">${BOL.soCnpj?'CNPJ da empresa':'CNPJ ou CPF'}</label><input id="${idp}C" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off">
     <p class="lbr" id="${idp}L">Se o boleto não for aprovado, como prefere pagar?</p>
     <div class="brs" role="group" aria-labelledby="${idp}L">${BT.OUTRAS.map(p=>`<button type="button" data-rv="${p}"></button>`).join('')}</div>
-    <p class="box warn">O pedido só entra em separação depois que a ${esc(LOJA)} aprovar o boleto.</p>`;
-  const q=s=>root.querySelector(s),R=q('#'+idp+'R'),Cn=q('#'+idp+'C');
+    <label class="cie" id="${idp}T"><input type="checkbox" id="${idp}K"><span>Autorizo a análise do CNPJ e estou ciente de que o boleto pode não ser aprovado.</span></label>`;
+  const q=s=>root.querySelector(s),R=q('#'+idp+'R'),Cn=q('#'+idp+'C'),Ck=q('#'+idp+'K');
   function ui(){
     const n=BT.dias(BOL,valor());
     R.innerHTML=n?`<b>Prazo de ${n} dia${n>1?'s':''}</b><span>Vence em ${dBR(BT.vence(n))}</span>`:'';
@@ -87,15 +88,17 @@ function mkBol(root,idp,valor,tipo){
   }
   root.addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(b){st.reserva=b.dataset.rv;ui()}});
   Cn.addEventListener('input',()=>{Cn.value=docFmt(Cn.value);st.cnpj=Cn.value});
+  Ck.addEventListener('change',()=>{st.ciente=Ck.checked});
   return {
     ui,cnpj:()=>st.cnpj,
-    set(b){st.cnpj=(b&&b.cnpj)||st.cnpj||'';st.reserva=(b&&b.reserva)||'pix';Cn.value=st.cnpj;ui()},
+    set(b){st.cnpj=(b&&b.cnpj)||st.cnpj||'';st.reserva=(b&&b.reserva)||'pix';st.ciente=Ck.checked=!!(b&&b.autorizou_em);Cn.value=st.cnpj;ui()},
     get(){
       const n=BT.dias(BOL,valor());
       if(!n)return {ok:false,msg:'Boleto disponível em compras a partir de '+brl(BOL.minimo)+'.'};
       const ok=BOL.soCnpj?BT.cnpjOk(st.cnpj):docOk(st.cnpj);
       if(!ok)return {ok:false,foco:idp+'C',msg:!st.cnpj?(BOL.soCnpj?'Informe o CNPJ da empresa.':'Informe o CNPJ ou CPF.'):(BOL.soCnpj&&st.cnpj.replace(/\D/g,'').length===11?'O boleto é só para empresas. Informe um CNPJ.':'Documento inválido. Confira os números.')};
-      return {ok:true,data:{modo:'faixa',dias:n,vencimento:BT.vence(n),cnpj:docFmt(st.cnpj),reserva:st.reserva}};
+      if(!st.ciente)return {ok:false,foco:idp+'T',msg:'Marque a autorização para continuar com boleto.'};
+      return {ok:true,data:{modo:'faixa',dias:n,vencimento:BT.vence(n),cnpj:docFmt(st.cnpj),reserva:st.reserva,autorizou_em:new Date().toISOString()}};
     }
   };
 }
@@ -106,7 +109,7 @@ const bolOk=v=>BT.dias(BOL,v)!=null;
 function bolBtnUI(){
   const b=$('pBol');if(!b)return;b.hidden=!BOL.ativo;
   const k=calc(),ok=bolOk(k.sub-k.desc);b.disabled=!ok;BOL3.ui();
-  b.querySelector('small').innerHTML=ok?(BOL.soCnpj?'Só para empresas (CNPJ), sujeito à aprovação da loja':'Pagamento a prazo, sujeito à aprovação da loja'):`<span class="bmin">Disponível em compras a partir de ${esc(brl(BOL.minimo))}${BOL.soCnpj?', só para CNPJ':''}</span>`;
+  b.querySelector('small').innerHTML=ok?(BOL.soCnpj?'Só para empresas, sujeito à análise do CNPJ':'Pagamento a prazo, sujeito à análise da loja'):`<span class="bmin">Disponível em compras a partir de ${esc(brl(BOL.minimo))}${BOL.soCnpj?', só para CNPJ':''}</span>`;
   if(!ok&&ck.pay==='boleto'){ck.pay='pix';press($('pays'),$('pays').querySelector('[data-p=pix]'));$('bolW').hidden=true}
 }
 function taxaBairro(){const i=$('bai').value;return i===''?null:(EN.bairros||[])[+i][1]}
@@ -277,7 +280,7 @@ function nextOrderNumber(){
 }
 function buildWaMsg(order,lk){
   const lines=[fill(CFG.saudacao),''];
-  lines.push('*Pedido nº '+order.numero+'*'+(order.pagamento==='boleto'?' (pré-venda, aguardando aprovação do boleto)':NAENT(order.pagamento)?' (pré-venda, aguardando confirmação da loja)':' (pré-venda, aguardando pagamento)'));
+  lines.push('*Pedido nº '+order.numero+'*'+(order.pagamento==='boleto'?' (pré-venda, boleto em análise)':NAENT(order.pagamento)?' (pré-venda, aguardando confirmação da loja)':' (pré-venda, aguardando pagamento)'));
   lines.push('────────────────');
   order.itens.forEach(c=>{
     const tot=c.preco==null?'a confirmar':brl(c.preco*c.q);
@@ -294,7 +297,7 @@ function buildWaMsg(order,lk){
   if(order.pagamento==='boleto'&&order.boleto){
     if(order.boleto.cnpj)lines.push('*'+(BOL.soCnpj?'CNPJ':'CNPJ/CPF')+':* '+order.boleto.cnpj);
     if(order.boleto.reserva)lines.push('*Se o boleto não for aprovado:* '+BT.nome(order.boleto.reserva,order.tipo));
-    lines.push('_Boleto sujeito à análise e aprovação da loja._');
+    lines.push('_Boleto sujeito à análise do CNPJ. O cliente autorizou a análise._');
   }
   lines.push('*Recebimento:* '+(order.tipo==='entrega'?'Entrega — '+order.endereco+' ('+order.bairro+')':'Retirada na loja'));
   lines.push('*Quando:* '+order.quando_txt);
@@ -361,7 +364,7 @@ $('fin').onclick=()=>{
   };
   try{localStorage.setItem(PK+'-ultimo',JSON.stringify(ULT))}catch(e){}
   lembrar();
-  cart.length=0;save();ck.cup=null;$('cp').value='';$('ob').value='';$('tr').value='';
+  cart.length=0;save();ck.cup=null;BOL3.set({cnpj:BOL3.cnpj()});$('cp').value='';$('ob').value='';$('tr').value='';
   bag();ckGo(4);
 };
 
@@ -373,7 +376,7 @@ const ETAPAS={
   retirada:[['pre_venda','Pedido realizado'],['novo','Pedido confirmado'],['preparo','Em separação'],['pronto','Pronto para retirada'],['concluido','Retirado']],
   entrega:[['pre_venda','Pedido realizado'],['novo','Pedido confirmado'],['preparo','Em separação'],['saiu','Saiu para entrega'],['concluido','Entregue']]
 };
-function etapas(tipo,pay,st,fat,pend){return (ETAPAS[tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],st!=='pre_venda'?'Pedido realizado':pend?'Aguardando a loja confirmar o preço':pay==='boleto'?'Aguardando aprovação do boleto':NAENT(pay)?'Aguardando confirmação da loja':'Aguardando pagamento']:x[0]==='novo'&&pay==='boleto'&&fat?[x[0],'Boleto aprovado']:x)}
+function etapas(tipo,pay,st,fat,pend){return (ETAPAS[tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],st!=='pre_venda'?'Pedido realizado':pend?'Aguardando a loja confirmar o preço':pay==='boleto'?'Boleto em análise':NAENT(pay)?'Aguardando confirmação da loja':'Aguardando pagamento']:x[0]==='novo'&&pay==='boleto'&&fat?[x[0],'Boleto aprovado']:x)}
 function trk(st){
   const L=etapas(ULT.tipo,ULT.pay,st,ULT.fat,ULT.pend),i=L.findIndex(x=>x[0]===st);
   $('trk').innerHTML=st==='cancelado'?'<li class="x">Pedido cancelado pela loja</li>':L.map((x,k)=>`<li class="${k<=i?'ok':''} ${k===i?'now':''}">${esc(x[1])}</li>`).join('');
@@ -426,7 +429,7 @@ function showDone(){
   const pre=(ULT.st||'pre_venda')==='pre_venda';
   const env=ULT.env===2,meio=ULT.env===1;
   $('dn').textContent=pre?(env?'Pedido nº '+ULT.numero+' enviado!':meio?'Você enviou o pedido?':'Falta só enviar para a loja'):'Pedido nº '+ULT.numero+' confirmado!';
-  $('ds').textContent=pre&&!env?(meio?'A loja só recebe se você tocar em enviar dentro do WhatsApp.':'Seu pedido nº '+ULT.numero+' está pronto. Toque no botão verde.'):(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'. '+(pre?(ULT.pend?'A loja vai confirmar o preço dos itens sob consulta.':ULT.pay==='boleto'?'O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(ULT.pay)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(ULT.tipo==='entrega'?'na entrega.':'na retirada.'):'O pedido entra em separação assim que o pagamento for confirmado.'):'');
+  $('ds').textContent=pre&&!env?(meio?'A loja só recebe se você tocar em enviar dentro do WhatsApp.':'Seu pedido nº '+ULT.numero+' está pronto. Toque no botão verde.'):(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'. '+(pre?(ULT.pend?'A loja vai confirmar o preço dos itens sob consulta.':ULT.pay==='boleto'?'O CNPJ está em análise. O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(ULT.pay)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(ULT.tipo==='entrega'?'na entrega.':'na retirada.'):'O pedido entra em separação assim que o pagamento for confirmado.'):'');
   $('envW').hidden=!pre;$('envW').classList.toggle('feito',env);$('envW').classList.toggle('meio',meio);$('envP').hidden=$('envS').hidden=!meio;$('envT').textContent=env?'Pedido enviado ✓':'Envie o pedido para a loja';$('wa').textContent=env?'Enviar de novo':meio?'Não, abrir o WhatsApp de novo':'Enviar pedido pelo WhatsApp';$('sendH').hidden=env||meio;
   {const o=readOrders().find(x=>x.id===ULT.id),neg=pre&&o&&o.boleto_negado&&ULT.pay!=='boleto';$('negW').hidden=!neg;if(neg)$('negW').textContent='O boleto não foi aprovado para este pedido. A forma de pagamento agora é '+BT.frase(ULT.pay,ULT.tipo)+', a segunda opção que você escolheu. Você pode alterar abaixo.'}
   const lugar=ULT.tipo==='entrega'?'na entrega':'na retirada';
@@ -439,7 +442,7 @@ function showDone(){
   };
   $('payI').innerHTML=PI[ULT.pay]||'';$('payI').className='payi p-'+ULT.pay;
   $('payN').textContent=ULT.pay==='boleto'?'Boleto bancário':ULT.pay==='pix'?'Pix':ULT.pay==='cartao_online'?'Cartão online':ULT.pay==='dinheiro'?'Dinheiro '+lugar:'Cartão '+lugar;
-  $('payS').textContent=ULT.pay==='boleto'?(ULT.bol?bolTxt(ULT.bol)+(ULT.bol.cnpj?' · '+ULT.bol.cnpj:'')+'. ':'')+'Sujeito à aprovação da loja. O boleto é enviado depois da aprovação.':ULT.pay==='pix'?(ULT.pend?'O código Pix aparece aqui depois que a loja confirmar o valor.':'Use o botão “Copiar código Pix” acima.'):ULT.pay==='cartao_online'?'Indisponível nesta prévia.':ULT.pay==='dinheiro'?(ULT.troco?'Troco para '+brl(ULT.troco)+'.':'Sem troco.'):'Na maquininha, '+lugar+'.';
+  $('payS').textContent=ULT.pay==='boleto'?(ULT.bol?bolTxt(ULT.bol)+(ULT.bol.cnpj?' · '+ULT.bol.cnpj:'')+'. ':'')+'Em análise do CNPJ. O boleto é enviado depois da aprovação.':ULT.pay==='pix'?(ULT.pend?'O código Pix aparece aqui depois que a loja confirmar o valor.':'Use o botão “Copiar código Pix” acima.'):ULT.pay==='cartao_online'?'Indisponível nesta prévia.':ULT.pay==='dinheiro'?(ULT.troco?'Troco para '+brl(ULT.troco)+'.':'Sem troco.'):'Na maquininha, '+lugar+'.';
   $('payOk').hidden=true;
   $('pixW').hidden=!ULT.pix||(!!ULT.st&&ULT.st!=='pre_venda')||!!ULT.pago;
   if(ULT.pix){
