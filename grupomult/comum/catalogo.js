@@ -55,7 +55,7 @@ function cartao(f, k) {
   const bt = esg ? '' : `<button type="button" class="pl${n ? ' n' : ''}" data-mais="${f.i}"${k != null ? ` data-k="${k}"` : ''} data-n="${n}" aria-label="${n ? n + ' no pedido, adicionar mais' : um ? 'Adicionar' : 'Adicionar, com opções'}: ${esc(f.n)}">${rotulo(n)}</button>`;
   return `<article class="cd${esg ? ' off' : ''}"><span class="tl">${figura(f, s)}${md ? `<span class="md">${esc(md)}</span>` : ''}${temPromo(f) ? '<span class="pc">Oferta</span>' : ''}</span><span class="mk">${esc(f.m || '')}</span><button type="button" class="nm" data-abre="${f.i}"${k != null ? ` data-k="${k}"` : ''}>${esc(f.n)}</button><span class="lo">${op ? `<span class="op">${esc(op)}</span>` : ''}${esg ? '<span class="op">Esgotado</span>' : ''}${pr}</span><span class="pz">${pr}${bt}</span></article>`;
 }
-const prateleira = (tit, l, href, tot) => `<section class="sv"><div class="sh"><h2>${esc(tit)}</h2>${href ? `<a href="${href}">Ver ${tot > l.length ? 'todos (' + tot + ')' : 'todos'}</a>` : ''}</div><div class="rw">${l.map(x => cartao(x)).join('')}${href && tot > l.length ? `<a class="mr" href="${href}">Ver mais<br>${tot - l.length} produtos</a>` : ''}</div></section>`;
+const prateleira = (tit, l, href, tot) => `<section class="sv"><div class="sh"><h2>${esc(tit)}</h2>${href ? `<a href="${href}">Ver ${tot > l.length ? 'todos (' + tot + ')' : 'todos'}</a>` : ''}</div>${crAbre('sv-' + tit, 'Produtos anteriores', 'Próximos produtos')}<div class="rw">${l.map(x => cartao(x)).join('')}${href && tot > l.length ? `<a class="mr" href="${href}">Ver mais<br>${tot - l.length} produtos</a>` : ''}</div></div></section>`;
 // numa prateleira aparecem primeiro os marcados no painel, os com foto, os com preço e os com mais opções
 const vitrine = l => l.slice().sort((a, b) => (b.top - a.top) || (!!b.img - !!a.img) || (!!faixa(b) - !!faixa(a)) || b.s.length - a.s.length || a.n.localeCompare(b.n, 'pt-BR'));
 
@@ -63,18 +63,21 @@ const vitrine = l => l.slice().sort((a, b) => (b.top - a.top) || (!!b.img - !!a.
 const FT = CFG.fotosTipos || {};
 const SETA = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
 const crX = {}; // onde cada carrossel parou, para quem volta à página inicial
-function carrosseis() {
-  vw.querySelectorAll('.crw').forEach(w => {
+const crRO = window.ResizeObserver ? new ResizeObserver(l => l.forEach(x => x.target.dispatchEvent(new Event('scroll')))) : null;
+function carrosseis(raiz) {
+  if (crRO && raiz === vw) crRO.disconnect();
+  raiz.querySelectorAll('.crw').forEach(w => {
     const k = w.dataset.k, c = w.lastElementChild, bs = [...w.querySelectorAll('.crb')];
-    w.ui = () => { const fim = c.scrollWidth - c.clientWidth; crX[k] = c.scrollLeft; w.classList.toggle('so', fim < 4); bs[0].disabled = c.scrollLeft < 4; bs[1].disabled = c.scrollLeft > fim - 4; };
-    bs.forEach(b => { b.onclick = () => c.scrollBy({ left: b.dataset.cr * (c.clientWidth + 14), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
-    c.addEventListener('scroll', w.ui, { passive: true }); c.scrollLeft = crX[k] || 0; w.ui();
+    const ui = () => { const fim = c.scrollWidth - c.clientWidth; if (raiz === vw) crX[k] = c.scrollLeft; w.classList.toggle('so', fim < 4); bs[0].disabled = c.scrollLeft < 4; bs[1].disabled = c.scrollLeft > fim - 4; };
+    bs.forEach(b => { b.onclick = () => c.scrollBy({ left: b.dataset.cr * (c.clientWidth + 14) * .98, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
+    c.addEventListener('scroll', ui, { passive: true }); if (raiz === vw && crX[k]) c.scrollLeft = crX[k]; ui(); if (crRO) crRO.observe(c);
   });
+  if (raiz === vw) crRO && document.querySelectorAll('#sheet .crw').forEach(w => crRO.observe(w.lastElementChild));
 }
 const crAbre = (k, ant, prox) => `<div class="crw" data-k="${k}"><button type="button" class="crb" data-cr="-1" aria-label="${ant}">${SETA(-1)}</button><button type="button" class="crb" data-cr="1" aria-label="${prox}">${SETA(1)}</button>`;
 // no computador, os atalhos ocupam uma linha só: os que não cabem ficam de fora
 function atalhos() { const l = [...vw.querySelectorAll('.qk a')], t = l.length ? l[0].offsetTop : 0; l.forEach(a => { a.inert = a.offsetTop > t + 4; }); }
-addEventListener('resize', () => { vw.querySelectorAll('.crw').forEach(w => w.ui()); atalhos(); });
+addEventListener('resize', () => { atalhos(); });
 function telaInicio() {
   const A = CFG.abertura, qk = (CFG.rapidas || []).filter(t => porTipo[t]);
   const ped = ler('gm-' + ID + '-pedidos', []), vis = ler('gm-' + ID + '-vistos', []);
@@ -87,7 +90,7 @@ function telaInicio() {
   <section class="sc"><div class="wrap"><div class="sh"><div><h2>${esc(CFG.ambientes.titulo)}</h2><p>${esc(CFG.ambientes.texto)}</p></div></div>${crAbre('amb', 'Opções anteriores', 'Próximas opções')}<div class="amb">${CFG.ambientes.lista.map(a => `<a href="#/a/${a.id}">${ICONE(a.icone)}<b>${esc(a.nome)}</b><small>${esc(a.texto)}</small></a>`).join('')}</div></div></div></section>
   <section class="sc"><div class="wrap"><div class="bn ir"><h2>${esc(IR.titulo)}</h2><p>${esc(IR.texto)}</p><a class="btn1" href="${esc(IR.url)}">Ir para a ${esc(IR.nome)}</a></div></div></section>
   ${vs.length > 2 ? `<div class="wrap">${prateleira('Vistos por último', vs.slice(0, 12))}</div>` : ''}`;
-  carrosseis(); atalhos();
+  atalhos();
 }
 
 let lista = [], mostra = 0, PASSO = 30, obs = null;
@@ -232,6 +235,7 @@ function desenhaPD(tudo) {
   } else if (tudo) {
     const ig = vitrine(porTipo[f.t]).filter(x => x !== f && !esgotado(x)).slice(0, 8), co = combina([f.t], [f.i], 8);
     $('pdc').innerHTML = topo + (co.length ? prateleira('Combina com', co) : '') + (ig.length ? prateleira('Outros em ' + t.nome, ig, '#/c/' + t.depto + '/' + f.t, porTipo[f.t].length - 1) : '');
+    carrosseis($('pdc'));
   } else { const c = $('pdc'); c.querySelector('.pdt').outerHTML = foto; c.querySelector('[data-esp]').innerHTML = esp; const ax = c.querySelector('[data-eixos]'), ft = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.ax != null ? [document.activeElement.dataset.ax, document.activeElement.dataset.av] : null; ax.innerHTML = eixos ? '<p class="escq">Escolha as opções</p>' + eixos : ''; if (ft) { const b = [...ax.querySelectorAll('[data-ax]')].find(x => x.dataset.ax === ft[0] && x.dataset.av === ft[1]); b && b.focus({ preventScroll: true }); } }
   pePD();
 }
@@ -282,6 +286,7 @@ function desenhar(h) {
   const p = (h || '#/').replace(/^#\/?/, '').split('/').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } });
   obs && obs.disconnect(); obs = null;
   if (p[0] === 'c') telaCorredor(p[1], p[2]); else if (p[0] === 'b') telaBusca(p.slice(1).join('/')); else if (p[0] === 'a') telaAmbiente(p[1]); else if (p[0] === 'lista') telaLista(); else telaInicio();
+  carrosseis(vw);
   document.title = (vw.querySelector('h1') && p[0] ? vw.querySelector('h1').textContent + ' · ' : '') + CFG.nome + ' · Catálogo digital'; colar();
 }
 function guardarPos() { if (atual) pos[atual] = { y: scrollY, n: mostra }; }
@@ -323,6 +328,7 @@ function atualizar() { const E = vw.querySelector('[data-lista]'); if (E && E.re
   $('redes').innerHTML = Object.keys(I).filter(k => I[k][1]).map(k => `<a target="_blank" rel="noopener" href="${esc(I[k][1])}" aria-label="${I[k][0]} da ${esc(CFG.nome)}" title="${I[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[k][2]}</svg></a>`).join(''); }
 $('pv0').textContent = CFG.aviso; $('me').href = zap('Olá! Estou no catálogo da ' + CFG.nome + ' e procuro um produto.'); $('ptB').textContent = 'Falar no WhatsApp'; $('ajd').href = zap(AJ);
 // na página inicial a ajuda já está escrita logo abaixo dos 3 passos; o botão flutuante só entra depois deles
+carrosseis($('sheet'));
 const ajUI = () => { const a = document.querySelector('.ajl'); $('ajd').classList.toggle('off', !!a && a.offsetParent !== null && a.getBoundingClientRect().bottom > 60); }; addEventListener('scroll', ajUI, { passive: true }); addEventListener('hashchange', () => setTimeout(ajUI, 80)); addEventListener('resize', ajUI); setTimeout(ajUI, 0); setInterval(ajUI, 500);
 (CFG.infos || []).forEach(([h, p]) => { const a = document.createElement('article'); a.innerHTML = `<h3>${esc(h)}</h3><p>${esc(p)}</p>`; $('ig').appendChild(a); });
 (CFG.regras || []).forEach(([h, p]) => { const a = document.createElement('article'); a.innerHTML = `<h3>${esc(h)}</h3><p>${esc(p)}</p>`; $('rg').appendChild(a); });

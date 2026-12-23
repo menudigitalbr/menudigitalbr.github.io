@@ -465,7 +465,9 @@ main{display:block;min-height:60vh}
 .sv .pr b{font-size:15.5px}.sv .cd{flex:0 0 164px;scroll-snap-align:start;scroll-margin-left:16px}
 .sv .mr{flex:0 0 120px;display:grid;place-items:center;align-content:center;gap:4px;border-radius:16px;border:1.5px dashed var(--line);color:var(--acc-txt);font-weight:700;font-size:14px;text-decoration:none;text-align:center;padding:10px}
 .sv .mr:hover{border-color:var(--acc)}
-@media (min-width:900px){.sv .cd{flex-basis:196px}.sv .rw{margin:0;padding:2px 0 8px;scrollbar-width:thin}.sv .rw::-webkit-scrollbar{display:block;height:8px}.sv .rw::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}}
+/* setas grandes no computador; no celular é só arrastar com o dedo */
+@media (min-width:1000px){.sv .rw{gap:14px;margin:0;padding:2px 0 10px;scroll-snap-type:x mandatory}.sv .rw>*{flex:0 0 calc((100% - 56px)/5);scroll-margin-left:0}.sv .mr{scroll-snap-align:start}}
+@media (min-width:1200px){.sv .rw>*{flex-basis:calc((100% - 70px)/6)}}
 .mais{display:grid;justify-items:center;gap:8px;padding:8px 0 26px;color:var(--muted);font-size:14px}
 .vz{padding:34px 0 20px;display:grid;gap:12px;justify-items:start;max-width:56ch}
 .vz h2{font-size:24px;color:var(--deep)}.vz p{margin:0;color:var(--muted)}
@@ -529,7 +531,7 @@ main{display:block;min-height:60vh}
 .line .qty input{width:42px!important;min-height:40px!important}
 .pdb .qty button{width:46px}
 .pdb .add{justify-content:center;font-size:16px}
-.pdc .sv{padding-top:20px}.pdc .sv .rw{margin:0 -18px;padding:2px 18px 6px}.pdc .sv .cd{flex-basis:164px}
+.pdc .sv{padding-top:20px}.pdc .sv .rw{margin:0 -18px;padding:2px 18px 6px}.pdc .sv .rw>*{flex:0 0 164px}
 .pdc .sv h2{margin:0;font-size:17px}
 @media (min-width:860px){
   .pdp{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(920px,94vw);max-height:90vh;border-radius:24px;display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
@@ -714,3 +716,15 @@ body:has(.sheet.on) .ajd,body:has(#pd.on) .ajd{display:none}
 .gr .wrap{flex-wrap:wrap}
 @media (min-width:900px){.gr .mst{order:0;flex:1 1 auto;padding:0;border:0;font-size:13.5px;gap:34px}.mst b,.mst small{display:inline}}
 @media (min-width:1280px){.crw .crb{right:-38px;width:50px;height:50px}.crw .crb[data-cr="-1"]{right:auto;left:-38px}.crw[data-k=amb] .crb{top:calc(50% - 25px)}}
+/* setas das prateleiras e das sugestões do pedido */
+.sv .sh:has(+.crw:not(.so)),.upw .sh{padding-right:0}
+.sv .crb,.pane .crb{top:calc(50% - 22px)!important;width:44px;height:44px;right:-24px;box-shadow:0 8px 20px rgb(var(--nrgb) / .25)}.sv .crb[data-cr="-1"],.pane .crb[data-cr="-1"]{right:auto;left:-24px}.sv .crb:disabled,.pane .crb:disabled{opacity:0;pointer-events:none}
+@media (max-width:640px){.sv .crb,.pane .crb{display:none}}
+@media (min-width:1280px){.sv .crb{width:50px;height:50px;right:-42px}.sv .crb[data-cr="-1"]{left:-42px}}
+@media (min-width:641px){.pdc .sv .crw{margin:0 34px}.pdc .sv .crw.so{margin:0}.pdc .sv .rw{gap:10px;margin:0;padding:2px 0 8px}.pdc .sv .rw>*{scroll-margin-left:0}.pdc .sv .crb{width:44px;height:44px;right:-34px}.pdc .sv .crb[data-cr="-1"]{left:-34px}}
+/* no computador, dias e filtros quebram a linha em vez de rolar para o lado */
+@media (min-width:641px){.dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}}
+@media (min-width:1000px){.tb,.ft,.fct{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
+/* no computador, a seta fica no meio da altura do cartão */
+@media (min-width:1000px){.crw[data-k=cor] .crb{top:calc(50% - 29px)}.sv .crb{top:calc(50% - 26px)!important}}
+@media (min-width:1280px){.crw[data-k=cor] .crb{top:calc(50% - 32px)}.sv .crb{top:calc(50% - 29px)!important}}

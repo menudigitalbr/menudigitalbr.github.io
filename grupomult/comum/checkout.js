@@ -544,7 +544,7 @@ status();
 function fgUI(){const w=$('fg'),g=GA();if(!g||!cart.length){w.hidden=true;return}w.hidden=false;
   const k=calc(),v=k.sub-k.desc,f=g-v;
   w.innerHTML=f>0?`<span>Faltam <b>${esc(brl(f))}</b> para a entrega grátis</span><i style="--p:${Math.min(100,v/g*100).toFixed(0)}%"></i>`:`<span><b>✓ Entrega grátis</b> neste pedido</span><i style="--p:100%"></i>`}
-function upsell(){const w=$('upW'),c=cart.length?ctx.sugerir(cart):[];w.hidden=!c.length;$('ups').innerHTML=c.map(ctx.mini).join('')}
+function upsell(){const w=$('upW'),c=cart.length?ctx.sugerir(cart):[];w.hidden=!c.length;$('ups').innerHTML=c.map(ctx.mini).join('');$('ups').scrollLeft=0;$('ups').dispatchEvent(new Event('scroll'))}
 $('ups').addEventListener('click',e=>{const b=e.target.closest('.up');if(b)ctx.addMini(b.dataset.f)});
 const RK=PK+'-repetir';
 function againUI(){const w=$('again');let L=null;try{L=JSON.parse(localStorage.getItem(RK)||'null')}catch(e){}
