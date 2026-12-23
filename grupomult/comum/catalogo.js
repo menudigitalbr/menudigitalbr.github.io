@@ -61,19 +61,30 @@ const vitrine = l => l.slice().sort((a, b) => (b.top - a.top) || (!!b.img - !!a.
 
 /* ---------- telas ---------- */
 const FT = CFG.fotosTipos || {};
+const SETA = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
+let crX = 0; // onde o carrossel de corredores parou, para quem volta à página inicial
+function corredores() {
+  const c = vw.querySelector('.cr'), w = c.parentNode, bs = [...w.querySelectorAll('.crb')];
+  const ui = () => { const fim = c.scrollWidth - c.clientWidth; crX = c.scrollLeft; w.classList.toggle('so', fim < 4); bs[0].disabled = c.scrollLeft < 4; bs[1].disabled = c.scrollLeft > fim - 4; };
+  bs.forEach(b => { b.onclick = () => c.scrollBy({ left: b.dataset.cr * (c.clientWidth + 14), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
+  c.addEventListener('scroll', ui, { passive: true }); c.scrollLeft = crX; ui(); corredores.ui = ui;
+}
+// no computador, os atalhos ocupam uma linha só: os que não cabem ficam de fora
+function atalhos() { const l = [...vw.querySelectorAll('.qk a')], t = l.length ? l[0].offsetTop : 0; l.forEach(a => { a.inert = a.offsetTop > t + 4; }); }
+addEventListener('resize', () => { if (vw.querySelector('.crw')) { corredores.ui(); atalhos(); } });
 function telaInicio() {
   const A = CFG.abertura, qk = (CFG.rapidas || []).filter(t => porTipo[t]);
   const ped = ler('gm-' + ID + '-pedidos', []), vis = ler('gm-' + ID + '-vistos', []);
   const comp = []; (Array.isArray(ped) ? ped : []).forEach(o => (o.itens || []).forEach(i => { const r = porSku[i.pid]; if (r && !comp.includes(r[0])) comp.push(r[0]); }));
   const vs = vis.map(i => porId[i]).filter(Boolean), top = F.filter(f => f.top && !esgotado(f)), pro = F.filter(f => temPromo(f) && !esgotado(f));
   vw.innerHTML = `<section class="hr"><div class="gw" aria-hidden="true" style="--n:${A.palavra.length}">${esc(A.palavra)}</div><div class="wrap"><div><h1>${esc(A.titulo)}</h1><p class="sb">${esc(A.texto.replace('{itens}', (Math.floor(nItens / 50) * 50).toLocaleString('pt-BR')))}</p></div><div class="fx" aria-hidden="true">${A.fotos.map(x => `<img src="${esc(x)}" alt="">`).join('')}</div>
-    <div class="bx"><button type="button" class="bq" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg><span>${esc(A.busca)}</span><em>Buscar</em></button><a class="lpt" href="#/lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.500" width="14" height="16.500" rx="2.500"/><path d="M9 4.500V3h6v1.500M8.500 10l1 1 1.700-1.900M8.500 15.500l1 1 1.700-1.900M13.500 10.500h2.500M13.500 16h2.500"/></svg><span><i>Pedido rápido</i><b>Já tem a lista pronta?</b><small>Cole do WhatsApp ou da planilha</small></span><em>Colar lista</em></a><div class="qk" aria-label="Atalhos">${qk.map(t => `<a href="#/c/${M.TIPOS[t].depto}/${t}">${esc((CFG.apelidos || {})[t] || M.TIPOS[t].nome)}</a>`).join('')}</div><div class="mst" id="mstV"></div></div></div></section>
+    <div class="bx"><button type="button" class="bq" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg><span>${esc(A.busca)}</span><em>Buscar</em></button><a class="lpt" href="#/lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.500" width="14" height="16.500" rx="2.500"/><path d="M9 4.500V3h6v1.500M8.500 10l1 1 1.700-1.900M8.500 15.500l1 1 1.700-1.900M13.500 10.500h2.500M13.500 16h2.500"/></svg><span><i>Pedido rápido</i><b>Já tem a lista pronta?</b><small>Cole do WhatsApp ou da planilha</small></span><em>Colar lista</em></a><div class="qk" aria-label="Atalhos">${qk.map(t => `<a href="#/c/${M.TIPOS[t].depto}/${t}">${esc((CFG.apelidos || {})[t] || M.TIPOS[t].nome)}</a>`).join('')}</div></div></div></section>
   ${comp.length ? `<div class="wrap">${prateleira('Compre de novo', comp.slice(0, 12))}</div>` : ''}${top.length ? `<div class="wrap">${prateleira('Mais pedidos', top.slice(0, 12))}</div>` : ''}${pro.length ? `<div class="wrap">${prateleira('Ofertas', pro.slice(0, 12))}</div>` : ''}
-  <section class="sc"><div class="wrap"><ol class="cmo" aria-label="Como fazer o pedido"><li><b>Escolha o produto</b><span>Pelo corredor ou pela busca.</span></li><li><b>Toque em Adicionar</b><span>Repita para cada produto.</span></li><li><b>Envie o pedido</b><span>Pelo botão “Pedido”, lá em cima.</span></li></ol><p class="ajl">Ficou com dúvida? <a target="_blank" rel="noopener" href="${esc(zap(AJ))}">Fale com a loja no WhatsApp</a></p><div class="sh"><div><h2>Corredores</h2><p>Toque em um para ver os produtos.</p></div></div><div class="cr">${DEPS.filter(d => porDep[d.id]).map(d => `<a href="#/c/${d.id}"><span><b>${esc(d.nome)}</b><small>${pl(porDep[d.id].length, 'produto', 'produtos')}</small></span><span class="im">${d.foto ? `<img src="${esc(window.DADOS.raiz + 'img/' + d.foto + '.webp')}" alt="" loading="lazy">` : ICONE(d.icone)}</span></a>`).join('')}</div></div></section>
+  <section class="sc"><div class="wrap"><ol class="cmo" aria-label="Como fazer o pedido"><li><b>Escolha o produto</b><span>Pelo corredor ou pela busca.</span></li><li><b>Toque em Adicionar</b><span>Repita para cada produto.</span></li><li><b>Envie o pedido</b><span>Pelo botão “Pedido”, lá em cima.</span></li></ol><p class="ajl">Ficou com dúvida? <a target="_blank" rel="noopener" href="${esc(zap(AJ))}">Fale com a loja no WhatsApp</a></p><div class="sh"><div><h2>Corredores</h2><p>Toque em um para ver os produtos. Use a seta para ver mais.</p></div></div><div class="crw"><button type="button" class="crb" data-cr="-1" aria-label="Corredores anteriores">${SETA(-1)}</button><button type="button" class="crb" data-cr="1" aria-label="Próximos corredores">${SETA(1)}</button><div class="cr">${DEPS.filter(d => porDep[d.id]).map(d => `<a href="#/c/${d.id}"><span><b>${esc(d.nome)}</b><small>${pl(porDep[d.id].length, 'produto', 'produtos')}</small></span><span class="im">${d.foto ? `<img src="${esc(window.DADOS.raiz + 'img/' + d.foto + '.webp')}" alt="" loading="lazy">` : ICONE(d.icone)}</span></a>`).join('')}</div></div></div></section>
   <section class="sc"><div class="wrap"><div class="sh"><div><h2>${esc(CFG.ambientes.titulo)}</h2><p>${esc(CFG.ambientes.texto)}</p></div></div><div class="amb">${CFG.ambientes.lista.map(a => `<a href="#/a/${a.id}">${ICONE(a.icone)}<b>${esc(a.nome)}</b><small>${esc(a.texto)}</small></a>`).join('')}</div></div></section>
   <section class="sc"><div class="wrap"><div class="bn ir"><h2>${esc(IR.titulo)}</h2><p>${esc(IR.texto)}</p><a class="btn1" href="${esc(IR.url)}">Ir para a ${esc(IR.nome)}</a></div></div></section>
   ${vs.length > 2 ? `<div class="wrap">${prateleira('Vistos por último', vs.slice(0, 12))}</div>` : ''}`;
-  $('mstV').innerHTML = $('mst').innerHTML;
+  corredores(); atalhos();
 }
 
 let lista = [], mostra = 0, PASSO = 30, obs = null;
@@ -300,7 +311,6 @@ addEventListener('scroll', colar, { passive: true }); addEventListener('resize',
 function atualizar() { const E = vw.querySelector('[data-lista]'); if (E && E.recarrega) E.recarrega(); document.querySelectorAll('#vw .sv .pl,#pdc .sv .pl').forEach(b => { const f = porId[b.dataset.mais]; if (!f) return; const n = noPedido(f); b.classList.toggle('n', !!n); b.dataset.n = n; b.innerHTML = rotulo(n); }); }
 
 /* ---------- início ---------- */
-document.body.insertAdjacentHTML('beforeend', '<div id="mst" hidden></div>');
 { const R = CFG.redes || {}, I = {
   mapa: ['Como chegar', R.mapa, '<path d="M12 21s-6.500-6.200-6.500-11.200a6.500 6.500 0 0 1 13 0C18.500 14.800 12 21 12 21Z"/><circle class="f" cx="12" cy="9.800" r="2.300"/>'],
   instagram: ['Instagram', R.instagram, '<rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.700"/><circle class="f" cx="16.700" cy="7.300" r="1.200"/>'],

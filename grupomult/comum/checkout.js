@@ -526,9 +526,9 @@ function proxAbre(){
 }
 function status(){
   const A=LJ.aval,bs=[],j=janelaDia(new Date().getDay());
-  if(LJ.pausada)bs.push('<span class="pz">Pedidos pausados</span>');
-  else bs.push(abertoAgora()?`<span class="ab">Aberto agora · até ${esc(hTx(j[1]))}</span>`:`<span class="fc">Fechado agora · abre ${esc(proxAbre())}</span>`);
-  if(GA())bs.push(`<span>Entrega grátis a partir de ${esc(brl(GA()))}</span>`);
+  if(LJ.pausada)bs.push('<span class="pz"><b>Pedidos pausados</b></span>');
+  else bs.push(abertoAgora()?`<span class="ab"><b>Aberto agora</b> <small>até ${esc(hTx(j[1]))}</small></span>`:`<span class="fc"><b>Fechado agora</b> <small>abre ${esc(proxAbre())}</small></span>`);
+  if(GA())bs.push(`<span><b>Entrega grátis</b> <small>a partir de ${esc(brl(GA()))}</small></span>`);
   if(A&&A.total)bs.push(`<a href="#avs" class="av">★ ${esc(String(A.media).replace('.',','))} <small>(${A.total} ${A.total>1?'avaliações':'avaliação'})</small></a>`);
   $('mst').innerHTML=bs.join('');
   const pw=$('pzW');pw.hidden=!LJ.pausada;if(LJ.pausada)pw.textContent=(LJ.avisoPausa||'A loja está pausada no momento.')+' Você pode montar o pedido e finalizar quando a loja reabrir.';
