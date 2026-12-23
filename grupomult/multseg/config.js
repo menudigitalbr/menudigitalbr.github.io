@@ -45,6 +45,7 @@ window.CARDAPIO = {
     ['Taxa de entrega', 'Grátis a partir de R$ 100,00. Abaixo disso, a taxa depende da distância até a loja: até 5 km, R$ 8,00; até 10 km, R$ 12,00; até 15 km, R$ 15,00. Não há pedido mínimo.'],
     ['Boleto a prazo', 'Para empresas com CNPJ, com prazo conforme o valor da compra. Passa por análise do CNPJ e é enviado depois da aprovação da loja.'],
     ['Se faltar um produto', 'Embaixo de cada produto do pedido, você escolhe: a loja manda um item similar, vai o substituto que você indicar ou o produto sai do pedido. Na troca, vale o preço do produto enviado: se custar mais, você paga a diferença. Se você já pagou no Pix, a loja devolve o valor dele.'],
+    ['Nota fiscal', 'Ao preencher seus dados, marque “Quero nota fiscal” e informe o CPF ou CNPJ. A loja envia a nota pelo WhatsApp ou por e-mail depois que o pagamento é confirmado.'],
     ['Uma empresa, um pedido', 'MultClean e MultSeg são do mesmo grupo, mas cada uma recebe o próprio pedido.'],
     ['Pedidos nesta prévia', 'Os pedidos de teste ficam salvos só neste aparelho.']
   ],

@@ -8,19 +8,20 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multclean.svg">
-<script src="../config.js?v=37"></script>
-<script src="../../comum/motor.js?v=37"></script>
-<script src="../../comum/busca.js?v=37"></script>
-<script src="../../comum/icones.js?v=37"></script>
-<script src="../../comum/dados.js?v=37"></script>
-<script src="../../comum/boleto.js?v=37"></script>
-<script src="../../comum/pix.js?v=37"></script>
-<script src="../../comum/cancelamento.js?v=37"></script>
-<script src="../../comum/falta.js?v=37"></script>
-<script src="../../comum/contrato.js?v=37"></script>
-<script src="../../comum/mensagens.js?v=37"></script>
+<script src="../config.js?v=38"></script>
+<script src="../../comum/motor.js?v=38"></script>
+<script src="../../comum/busca.js?v=38"></script>
+<script src="../../comum/icones.js?v=38"></script>
+<script src="../../comum/dados.js?v=38"></script>
+<script src="../../comum/boleto.js?v=38"></script>
+<script src="../../comum/pix.js?v=38"></script>
+<script src="../../comum/cancelamento.js?v=38"></script>
+<script src="../../comum/falta.js?v=38"></script>
+<script src="../../comum/contrato.js?v=38"></script>
+<script src="../../comum/mensagens.js?v=38"></script>
+<script src="../../comum/nota.js?v=38"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=37">
+<link rel="stylesheet" href="../../comum/fontes.css?v=38">
 <style>
 :root{
   color-scheme:light;
@@ -241,6 +242,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 .fal-b{display:flex;width:max-content;align-items:center;min-height:34px;margin-top:5px;padding:0 13px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--deep);font:700 12.5px/1 var(--font-body)}.fal-b:hover{border-color:var(--cyan)}
 .fal-c,.ogrid p.fal-c{margin:10px 0 0;font-size:13.5px;line-height:1.4}.fal-c.r{color:#78350F}
 .faz.dev{background:#FEF3C7;border-color:#F59E0B}.faz.dev p{color:#5F3A06}.faz.dev small{display:block;margin-top:4px;font-weight:400}
+.nfb{display:grid;gap:10px;padding:13px 14px;border:1.5px solid var(--line-strong);border-radius:14px;background:#fff}.nfb.fazer{border-color:var(--navy);background:#EEF1FA}.nfb.alerta{border-color:#F59E0B;background:#FEF3C7}
+.nfb h4{margin:0;font:700 15.5px/1.25 var(--font-display);color:var(--deep)}.nfb p{margin:0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}.nfa{display:flex;flex-wrap:wrap;gap:8px}
+.nfl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:14px;line-height:1.35}.nfl dt{color:var(--muted)}.nfl dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.nfb details summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--deep);min-height:32px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.nfi{margin:0;font-size:14px;line-height:1.45}.nfi b{white-space:nowrap}.nfp{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5}.er-d{margin:6px 0 0;color:var(--warn);font-weight:700;font-size:14px}
+@media(max-width:520px){.nfl{grid-template-columns:1fr;gap:0}.nfl dd{margin-bottom:6px}.nfa .btn{flex:1 1 40%}.nfa .btn.gr{flex:1 1 100%}}
 .ft-o{margin:12px 0 0}.ft-r{display:grid;gap:6px;margin-top:8px}.ft-r button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:46px;padding:7px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;text-align:left;font-size:14px;color:var(--ink)}.ft-r button b{white-space:nowrap}
 .ft-r .ft-x{display:block;min-height:40px;padding:0;border:0;background:none;color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}#ftPw{margin-top:12px}
 .ft-r button[aria-pressed=true]{border-color:var(--ok);background:#DCF2E7}.ft-r button[aria-pressed=true] span::before{content:"✓ ";font-weight:700;color:var(--ok)}
@@ -459,7 +466,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=37">
+<link rel="stylesheet" href="../../comum/painel.css?v=38">
 <style>:root{  }</style>
 </head>
 <body>
@@ -503,6 +510,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       <span>Em andamento</span>
       <span class="bdg" id="bdgNovos" hidden>0</span>
     </button>
+    <button type="button" role="tab" class="tab-btn" data-tab="financeiro" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>
+      <span>Financeiro</span>
+      <span class="bdg pre" id="bdgFin" hidden>0</span>
+    </button>
     <button type="button" role="tab" class="tab-btn" data-tab="catalogo" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
       <span>Produtos</span>
@@ -536,6 +548,13 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     <div class="erp-bar" id="erpBar"></div>
     <div class="chips" id="filtrosAtivos" role="group" aria-label="Mostrar"></div>
     <div class="orders" id="listaAtivos"></div>
+  </section>
+
+  <!-- FINANCEIRO: notas fiscais -->
+  <section class="view" id="view-financeiro" role="tabpanel" hidden>
+    <div class="sec-head"><div><h2>Notas fiscais</h2><p>Emita a nota no Saurus, carregue o PDF no pedido e envie ao cliente.</p></div></div>
+    <div class="chips" id="filtrosFin" role="group" aria-label="Mostrar"></div>
+    <div class="orders" id="listaFin"></div>
   </section>
 
   <!-- PRODUTOS -->
@@ -667,7 +686,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=37"></script>
+<script src="../../comum/painel-catalogo.js?v=38"></script>
 <script>
 (function(){
   'use strict';
@@ -969,6 +988,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   let curTab = 'prevendas';
   let preFilter = 'todos';
   let activeFilter = 'todos';
+  let finFilter = 'pendentes';
   let hisFilter = 'todos';
   let hisPeriod = '30d';
   let resPeriod = '30d';
@@ -977,6 +997,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   let hisN = 30;
   const abertos = new Set(); // "Mais opções" e pedidos do histórico que estão abertos
   const pagoOuAprovado = o => !!o.pago || (o.pagamento === 'boleto' && !!o.faturamento_aprovado);
+  const nfEst = o => NOTA.estado(o, pagoOuAprovado(o)), nfPend = o => ['emitir', 'pronta', 'refazer', 'cancelada'].includes(nfEst(o));
   let knownOrderIds = new Set(readOrders().map(o => o.id));
 
   // Troca entre os painéis: mantém a aba e mostra quantas pré-vendas esperam na outra loja
@@ -996,6 +1017,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     bdg.hidden = novos === 0;
     $('bdgPreVenda').textContent = String(pres);
     $('bdgPreVenda').hidden = pres === 0;
+    const fin = orders.filter(nfPend).length;
+    $('bdgFin').textContent = String(fin); $('bdgFin').hidden = !fin;
     const paused = !!(EST && EST.loja && EST.loja.pausada);
     $('hdPauseBadge').hidden = !paused;
     $('bdgLoja').hidden = !paused;
@@ -1018,7 +1041,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   };
 
   // ---------- ABAS ----------
-  const ABAS = ['prevendas', 'pedidos', 'catalogo', 'historico', 'ajustes'];
+  const ABAS = ['prevendas', 'pedidos', 'financeiro', 'catalogo', 'historico', 'ajustes'];
   const AJ = [
     ['Loja', [
       ['pausa', 'Pausar loja', 'Interromper os pedidos temporariamente'],
@@ -1053,6 +1076,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     ABAS.forEach(t => { $('view-' + t).hidden = (t !== tab); });
     if (tab === 'prevendas') renderPreVendas();
     else if (tab === 'pedidos') renderPedidos();
+    else if (tab === 'financeiro') { finFilter = 'pendentes'; renderFin(); }
     else if (tab === 'catalogo') renderCatalogo();
     else if (tab === 'historico') renderHistorico();
     else renderAjustes();
@@ -1092,7 +1116,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   $('hdPauseBadge').onclick = e => { e.preventDefault(); e.stopPropagation(); sair(() => switchTab('ajustes', 'pausa')); };
 
   // Como usar: aparece sozinho na primeira vez e fica no botão do topo
-  const COMO = '<ol class="pas"><li><b>Pedido recebido.</b> Aparece em “Pré-vendas” com aviso sonoro.</li><li><b>Confirme.</b> Confira o pagamento e toque no botão verde.</li><li><b>Atualize o status.</b> Em “Em andamento”, avance cada etapa até a entrega ou retirada.</li><li><b>Envie ao Saurus.</b> No fim do dia, baixe a planilha dos pedidos aprovados.</li></ol><p><b>Acabou no estoque?</b> Toque em “Faltou” no produto, dentro do pedido.</p><p><b>Errou?</b> Toque em “Desfazer” no aviso ou em “Voltar etapa”, dentro de “Mais opções”.</p>';
+  const COMO = '<ol class="pas"><li><b>Pedido recebido.</b> Aparece em “Pré-vendas” com aviso sonoro.</li><li><b>Confirme.</b> Confira o pagamento e toque no botão verde.</li><li><b>Atualize o status.</b> Em “Em andamento”, avance cada etapa até a entrega ou retirada.</li><li><b>Envie ao Saurus.</b> No fim do dia, baixe a planilha dos pedidos aprovados.</li><li><b>Envie a nota fiscal.</b> Em “Financeiro”, carregue o PDF emitido no Saurus e envie ao cliente.</li></ol><p><b>Acabou no estoque?</b> Toque em “Faltou” no produto, dentro do pedido.</p><p><b>Errou?</b> Toque em “Desfazer” no aviso ou em “Voltar etapa”, dentro de “Mais opções”.</p>';
   $('btnComo').onclick = () => pergunta({ t: 'Como usar o painel', html: COMO, sim: 'Entendi', nao: 'Criar pedido de teste' }).then(v => { if (v === false) sair(() => switchTab('ajustes', 'treino')); });
   function comoUI(){
     let ja = ''; try { ja = localStorage.getItem('gm-como'); } catch (e) {}
@@ -1172,6 +1196,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       <hr>
       <div><b>Pagamento:</b> ${esc(payText(o))} · <b>${o.pago ? 'PAGO' : 'FALTA PAGAR'}</b></div>
       ${podeFaltar(o) && FALTA.geral(o) ? '<div><b>Se faltar produto:</b> ' + esc(FALTA.geral(o)) + '</div>' : ''}
+      ${o.nf ? '<div><b>Nota fiscal:</b> ' + esc(NOTA.nomeDoc(o.nf.doc) + ' ' + o.nf.doc) + '</div>' : ''}
       ${o.obs ? '<hr><div><b>Obs:</b> ' + esc(o.obs) + '</div>' : ''}
     `;
     window.print();
@@ -1180,7 +1205,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   // Example Order Generator (uses real products from current catalog)
   function createExampleOrder(){
     const clients = [
-      ['Condomínio Solaris', '62991234567', 'Jundiaí', 'Av. Brasil, 420 · Portaria B', 'Emitir NF-e para o CNPJ do condomínio.'],
+      ['Condomínio Solaris', '62991234567', 'Jundiaí', 'Av. Brasil, 420 · Portaria B', 'Entregar na portaria B.'],
       ['Clínica Vida Plena', '62998765432', 'Centro', 'Rua 15, 280 · Sala 04', 'Entregar na recepção.'],
       ['Restaurante Brasa Viva', '62994442211', 'Maracanã', 'Rua 9, 1180 · Fundos', ''],
       ['Academia Corpo Ativo', '62993338899', 'Cidade Jardim', 'Av. São Francisco, 2100', 'Favor ligar antes de chegar.'],
@@ -1268,6 +1293,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       boleto,
       pago: false,
       faturamento_aprovado: false,
+      ...(Math.random() > 0.5 ? { nf: { doc: '11.222.333/0001-81', nome: cl[0] + ' LTDA', ie: '', endereco: cl[3], cep: '75110-000', cidade: 'Anápolis - GO', por: 'whatsapp', email: '' } } : {}),
       obs: (!isEntrega ? cl[4] : (/retirada/i.test(cl[4]) ? 'Entregar na portaria principal.' : cl[4])),
       status: 'pre_venda',
       avaliado: false,
@@ -1365,6 +1391,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       ${o.reembolso && o.reembolso.valor > 0 && o.status !== 'cancelado' ? (o.reembolso.feito ? `<p class="fal-c">✓ ${esc(brl(o.reembolso.valor))} devolvidos ao cliente em ${esc(fmtDH(o.reembolso.feito_em))}.</p>` : `<div class="faz dev"><p>Devolva ${esc(brl(o.reembolso.valor))} ao cliente pelo produto que faltou.${o.pagamento === 'pix' ? '<small>No app do banco, abra o Pix recebido e procure a opção de devolver.</small>' : ''}</p><div class="faz-b"><button type="button" class="btn gr" data-devolvi="${id}">Já devolvi</button></div></div>`) : ''}
       ${o.cobranca && o.cobranca.valor > 0 && o.status !== 'cancelado' ? (o.cobranca.feito ? `<p class="fal-c">✓ Diferença de ${esc(brl(o.cobranca.valor))} recebida em ${esc(fmtDH(o.cobranca.feito_em))}.</p>` : `<div class="faz dev"><p>Receba mais ${esc(brl(o.cobranca.valor))} do cliente: é a diferença do produto trocado.</p><div class="faz-b"><button type="button" class="btn gr" data-recebi="${id}">Já recebi</button></div></div>`) : ''}
       ${p ? `<div class="faz"><p>${esc(p[0])}${p[5] ? `<small class="bh ${p[5][0]}">${esc(p[5][1])}</small>` : ''}</p>${p[1] ? `<div class="faz-b">${p[3] ? `<button type="button" class="btn" ${p[4]}>${esc(p[3])}</button>` : ''}<button type="button" class="btn ok gr" ${p[2]}>${esc(p[1])}</button></div>` : ''}</div>` : ''}
+      ${nfBox(o)}
       <div class="oact">
         <a class="btn wa-b" target="_blank" rel="noopener"${o.status === 'cancelado' ? ` data-avisa="${id}"` : ''} href="https://wa.me/${esc(waTelDe(o))}?text=${encodeURIComponent(waMsgDe(o))}">${o.status === 'cancelado' && !(o.cancelamento && o.cancelamento.avisou) ? 'Avisar o cliente' : 'Falar com o cliente'}</a>
         ${op('Imprimir', `data-print="${id}"`)}
@@ -1375,6 +1402,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           ${ativo && (o.status === 'saiu' || o.status === 'pronto') && !pagoOuAprovado(o) ? op('Concluir sem pagamento', `data-status="concluido" data-id="${id}"`) : ''}
           ${ativo ? `<label class="lin">Alterar forma de pagamento<select class="sel" data-pay="${id}">${Object.entries(PAY_LBL).filter(([k]) => o.pagamento === k || (k !== 'cartao_online' && !(k === 'boleto' && (o.itens || []).some(i => i.al)))).map(([k, v]) => `<option value="${k}" ${o.pagamento === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>` : ''}
           ${ativo && o.pagamento === 'boleto' ? `<label class="lin">Prazo do boleto (dias)<input class="in" type="number" inputmode="numeric" min="1" max="180" data-bold="${id}" value="${o.boleto ? esc(o.boleto.dias) : ''}"></label>` : ''}
+          ${o.status !== 'cancelado' ? op(o.nf ? 'Alterar dados da nota fiscal' : 'Pedir nota fiscal', `data-nfd="${id}"`) : ''}
           ${op('Copiar itens com código', `data-copy="${id}"`)}
           ${aprovado(o) || o.erp_enviado ? op(o.erp_enviado ? 'Marcar como não enviado ao Saurus' : 'Marcar como enviado ao Saurus', `data-erp="${id}"`) : ''}
           ${o.erp_enviado ? `<p class="dica">✓ Enviado ao Saurus em ${esc(fmtDH(o.erp_enviado_em))}</p>` : ''}
@@ -1431,6 +1459,103 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const nn = parseInt(f.numero, 10); if (nn && String(nn) === f.numero && !(ult.ano === ano && ult.n >= nn)) try { localStorage.setItem(K_CT, JSON.stringify({ ano, n: nn })); } catch (e) {}
     rerender();
   }
+  // ---------- NOTA FISCAL ----------
+  // A nota é emitida no Saurus. Aqui entra o PDF pronto: o painel confere se é deste pedido e ajuda a enviar (comum/nota.js)
+  function nfMuda(id, fn){ const all = readOrders(), o = all.find(x => x.id === id); if (!o || !o.nf) return null; fn(o.nf, o); o.atualizado_em = new Date().toISOString(); if (!writeOrders(all)) return null; updateHeaderBadges(); return o; }
+  const nfPara = n => n.por === 'email' ? 'por e-mail' : 'pelo WhatsApp';
+  function nfBox(o, aberto){
+    const e = nfEst(o), n = o.nf, id = esc(o.id); if (!e) return '';
+    const b = (t, a, c) => `<button type="button" class="btn${c || ''}" ${a}="${id}">${t}</button>`, nome = n.arq ? 'Nota' + (n.arq.numero ? ' nº ' + esc(n.arq.numero) : '') : '';
+    const dl = `<dl class="nfl">${NOTA.linhas(n).map(l => `<dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd>`).join('')}<dt>Valor do pedido</dt><dd>${esc(brl(o.total))}</dd></dl>`, dados = aberto ? dl : `<details><summary>Ver dados para a nota</summary>${dl}</details>`;
+    if (e === 'aguarda') return `<div class="nfb"><h4>Nota fiscal pedida</h4><p>Emita a nota depois que o pagamento for confirmado.</p>${dados}</div>`;
+    if (e === 'cancelada') return `<div class="nfb alerta"><h4>Este pedido foi cancelado</h4><p>${nome} já foi emitida. Cancele também no Saurus.</p><div class="nfa">${b('Já cancelei no Saurus', 'data-nfz', ' gr')}${b('Ver nota', 'data-nfv')}</div></div>`;
+    if (e === 'emitir') return `<div class="nfb fazer"><h4>Falta a nota fiscal</h4><p>Emita a nota no Saurus com estes dados e carregue o PDF aqui.${o.status === 'preparo' ? ' Separe os produtos antes: se algum faltar, o valor muda.' : ''}</p>${dados}<div class="nfa">${b('Carregar nota fiscal (PDF)', 'data-nfc', ' pri gr')}${b('Copiar dados', 'data-nfx', '')}</div></div>`;
+    if (e === 'refazer') return `<div class="nfb alerta"><h4>O pedido mudou depois da nota</h4><p>${nome} é de ${esc(brl(n.arq.total))}, e o pedido agora é de ${esc(brl(o.total))}. Corrija no Saurus e carregue a nova nota.</p>${dados}<div class="nfa">${b('Carregar nova nota (PDF)', 'data-nfc', ' pri gr')}${b('Ver nota atual', 'data-nfv')}</div></div>`;
+    if (e === 'enviada') return `<div class="nfb"><h4>✓ Nota fiscal enviada</h4><p>${nome}, enviada ${n.enviada.por === 'email' ? 'por e-mail' : 'pelo WhatsApp'} em ${esc(fmtDH(n.enviada.em))}.</p><div class="nfa">${b('Ver nota', 'data-nfv')}${b('Enviar de novo', 'data-nfe')}</div></div>`;
+    return `<div class="nfb fazer"><h4>${n.abriu ? 'Você enviou a nota ao cliente?' : 'Nota fiscal pronta para enviar'}</h4><p>${nome}. O cliente quer receber <b>${nfPara(n)}</b>${n.por === 'email' ? ': ' + esc(n.email) : ''}.</p><div class="nfa">${n.abriu ? b('Sim, já enviei', 'data-nfj', ' ok gr') + b('Abrir de novo', 'data-nfe') : b('Enviar nota fiscal', 'data-nfe', ' ok gr')}${b('Ver nota', 'data-nfv')}${b('Trocar arquivo', 'data-nfc')}</div></div>`;
+  }
+  // a loja preenche ou corrige os dados (cliente que pediu a nota depois, por exemplo)
+  async function nfDados(id, rerender){
+    const o = readOrders().find(x => x.id === id); if (!o) return; const lo = o.locacao || {};
+    let n = Object.assign({ doc: lo.doc || (o.boleto && o.boleto.cnpj) || o.cnpj || '', nome: o.nome, endereco: lo.endereco || (o.endereco ? o.endereco + (o.bairro && !/^outro/i.test(o.bairro) ? ', ' + o.bairro : '') : ''), cep: lo.cep || '', cidade: lo.cidade || 'Anápolis - GO', ie: '', email: '', por: 'whatsapp' }, o.nf), aviso = '', ruim = '';
+    const cp = (i, rot, v, x) => '<label for="' + i + '">' + rot + '</label><input class="in" id="' + i + '" value="' + esc(v || '') + '" ' + (x || '') + '>';
+    for (;;) {
+      const resp = pergunta({ t: 'Dados da nota fiscal', sim: 'Salvar', html: '<p>Pedido nº ' + esc(o.numero) + ', ' + esc(brl(o.total)) + '</p>' +
+        cp('nfC', 'CPF ou CNPJ', n.doc, 'inputmode="numeric" maxlength="18"') + cp('nfN', 'Nome completo ou razão social', n.nome, 'maxlength="90"') + cp('nfS', 'Inscrição estadual (se a empresa tiver)', n.ie, 'inputmode="numeric" maxlength="20"') +
+        cp('nfE', 'Endereço, com rua, número e bairro', n.endereco, 'maxlength="120"') + cp('nfP', 'CEP', n.cep, 'inputmode="numeric" maxlength="9"') + cp('nfI', 'Cidade', n.cidade, 'maxlength="50"') +
+        '<label for="nfO">Como o cliente quer receber</label><select class="sel" id="nfO"><option value="whatsapp">WhatsApp</option><option value="email"' + (n.por === 'email' ? ' selected' : '') + '>E-mail</option></select>' + cp('nfM', 'E-mail (se for enviar por e-mail)', n.email, 'type="email" maxlength="90"') });
+      $('nfC').oninput = () => { $('nfC').value = NOTA.docFmt($('nfC').value); }; $('nfP').oninput = () => { $('nfP').value = NOTA.cepFmt($('nfP').value); };
+      if (ruim) { const c = $(ruim); c.insertAdjacentHTML('afterend', '<p class="er-d" role="alert">' + esc(aviso) + '</p>'); c.focus(); c.scrollIntoView({ block: 'center' }); } else $('nfC').focus();
+      if (!(await resp)) return; const v = i => $(i).value.trim();
+      n = Object.assign({}, n, { doc: v('nfC'), nome: v('nfN'), ie: v('nfS'), endereco: v('nfE'), cep: v('nfP'), cidade: v('nfI'), por: v('nfO'), email: v('nfM') });
+      const f = NOTA.falta(n); if (!f) break; aviso = f[1]; ruim = { doc: 'nfC', nome: 'nfN', endereco: 'nfE', cep: 'nfP', cidade: 'nfI', email: 'nfM' }[f[0]];
+    }
+    const all = readOrders(), z = all.find(x => x.id === id); if (!z) return; const mudou = z.nf && z.nf.arq && ['doc', 'nome', 'ie', 'endereco', 'cep', 'cidade'].some(k => (z.nf[k] || '') !== (n[k] || ''));
+    z.nf = Object.assign({}, z.nf, { doc: n.doc, nome: n.nome, ie: n.ie, endereco: n.endereco, cep: n.cep, cidade: n.cidade, por: n.por, email: n.email });
+    if (!writeOrders(all)) return; updateHeaderBadges(); rerender();
+    toast(mudou ? 'Dados salvos. A nota já carregada tem os dados antigos: corrija no Saurus e toque em “Trocar arquivo”.' : 'Dados da nota fiscal do pedido nº ' + o.numero + ' salvos.', mudou ? 'er' : 'ok');
+  }
+  function nfCarregar(id, rerender){
+    const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/pdf,.pdf'; i.id = 'nfArq'; i.hidden = true; const velho = $('nfArq'); if (velho) velho.remove(); document.body.appendChild(i);
+    i.onchange = async () => {
+      const f = i.files[0]; i.remove(); if (!f) return;
+      if (f.size > 8e6) return toast('Arquivo muito grande. A nota do Saurus costuma ter menos de 1 MB.', 'er');
+      if (!/^%PDF-/.test(await f.slice(0, 5).text())) return toast('Este arquivo não é um PDF. Escolha a nota fiscal baixada do Saurus.', 'er');
+      const o = readOrders().find(x => x.id === id); if (!o || !o.nf) return;
+      toast('Conferindo a nota…'); const n = await NOTA.ler(f), p = NOTA.confere(n, o, (CFG.loja.empresa || {}).cnpj); $('toast').className = '';
+      const usa = !p.length || await pergunta({ t: n ? 'Esta nota é deste pedido?' : 'Confira a nota', html: '<p>Pedido nº ' + esc(o.numero) + ', de <b>' + esc(o.nome) + '</b></p><ul class="nfp">' + p.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>', sim: 'Usar esta nota', nao: 'Escolher outro arquivo', perigo: n ? 1 : 0 });
+      if (!usa) return usa === false ? nfCarregar(id, rerender) : undefined;
+      const outro = n && readOrders().find(x => x.id !== id && x.nf && x.nf.arq && x.nf.arq.chave === n.chave);
+      if (outro && !(await pergunta({ t: 'Nota já usada', p: 'A nota nº ' + n.numero + ' já está no pedido nº ' + outro.numero + ', de ' + outro.nome + '.', sim: 'Usar mesmo assim', nao: 'Voltar', perigo: 1 }))) return;
+      const pdf = new Blob([await f.arrayBuffer()], { type: 'application/pdf' });
+      try { await NOTA.guardar(id, pdf); } catch (e) { return toast('Não deu para guardar o arquivo neste aparelho. Tente de novo.', 'er'); }
+      if (!nfMuda(id, (x, z) => { x.arq = { numero: n ? n.numero : '', chave: n ? n.chave : '', total: z.total, em: new Date().toISOString() }; delete x.enviada; delete x.abriu; })) return;
+      rerender(); toast('Nota' + (n ? ' nº ' + n.numero : '') + ' carregada no pedido nº ' + o.numero + '. Agora é só enviar.', 'ok');
+    };
+    i.click();
+  }
+  const nfNome = o => 'Nota-fiscal' + (o.nf.arq.numero ? '-' + o.nf.arq.numero : '') + '-' + CFG.nome + '.pdf';
+  const nfSumiu = () => toast('O PDF desta nota não está neste aparelho. Carregue o arquivo de novo.', 'er');
+  async function nfVer(id){
+    const w = window.open('', '_blank'), pdf = await NOTA.pegar(id); if (!pdf) { if (w) w.close(); return nfSumiu(); }
+    const u = URL.createObjectURL(pdf); if (w) w.location.href = u; else location.href = u; setTimeout(() => URL.revokeObjectURL(u), 6e4);
+  }
+  // Prévia: sem servidor, o site não anexa sozinho. No celular, a tela de compartilhar já leva o PDF; no computador, baixa o PDF e abre a conversa.
+  // Na versão Cloudflare: e-mail sai do painel com o PDF anexado e o WhatsApp leva o link da nota.
+  async function nfEnviar(id, rerender){
+    const o = readOrders().find(x => x.id === id), pdf = await NOTA.pegar(id); if (!o || !o.nf) return; if (!pdf) return nfSumiu();
+    const arq = new File([pdf], nfNome(o), { type: 'application/pdf' }), msg = MENSAGENS.monta('nota', o, msgCtx()), email = o.nf.email;
+    const cel = matchMedia('(pointer:coarse)').matches && !!navigator.canShare && navigator.canShare({ files: [arq] });
+    let por = o.nf.por === 'email' && email ? 'email' : 'whatsapp';
+    const resp = pergunta({ t: 'Enviar nota fiscal', sim: ' ', html: '<p>' + (o.nf.arq.numero ? 'Nota nº ' + esc(o.nf.arq.numero) + ', p' : 'P') + 'edido nº ' + esc(o.numero) + '<br>Cliente: <b>' + esc(o.nome) + '</b></p>' +
+      (email ? '<div class="chips ft-o" role="group" aria-label="Enviar por"><button type="button" class="chip" data-np="whatsapp">WhatsApp</button><button type="button" class="chip" data-np="email">E-mail</button></div>' : '') + '<ol class="nfp" id="nfPs"></ol><p class="cn-m" id="nfT"></p>' });
+    const ver = () => {
+      const wa = por === 'whatsapp', para = wa ? 'a conversa de <b>' + esc(o.tel_fmt || o.tel) + '</b>' : '<b>' + esc(email) + '</b>';
+      document.querySelectorAll('#pg [data-np]').forEach(b => b.setAttribute('aria-pressed', b.dataset.np === por));
+      $('nfPs').innerHTML = (cel ? ['Toque no botão verde e escolha ' + (wa ? 'o WhatsApp' : 'o aplicativo de e-mail') + '. O PDF já vai junto.', 'Escolha ' + (wa ? para : 'enviar para ' + para) + ' e envie.']
+        : ['Toque no botão verde. O PDF vai para a pasta Downloads e ' + (wa ? 'o WhatsApp abre n' + para : 'o e-mail abre para ' + para) + ', com a mensagem pronta.', 'Anexe o arquivo <b>' + esc(nfNome(o)) + '</b> e envie.']).map(x => '<li>' + x + '</li>').join('');
+      $('nfT').textContent = msg; $('pgS').textContent = cel ? 'Compartilhar nota' : wa ? 'Abrir WhatsApp' : 'Abrir e-mail';
+    };
+    $('pgP').onclick = e => { const b = e.target.closest('[data-np]'); if (b) { por = b.dataset.np; ver(); } }; ver();
+    const ok = await resp; $('pgP').onclick = null; if (!ok) return;
+    if (cel) { try { await navigator.share({ files: [arq], text: msg }); } catch (e) { if (e && e.name === 'AbortError') return; return toast('O celular não deixou compartilhar. Toque em “Ver nota” e envie por lá.', 'er'); } }
+    else {
+      const url = por === 'whatsapp' ? 'https://wa.me/' + waTelDe(o) + '?text=' + encodeURIComponent(msg) : 'mailto:' + encodeURIComponent(email).replace('%40', '@') + '?subject=' + encodeURIComponent('Nota fiscal do pedido nº ' + o.numero + ' - ' + (EST.loja.nome || CFG.nome)) + '&body=' + encodeURIComponent(msg.replace(/\n/g, '\r\n'));
+      download(nfNome(o), 'application/pdf', pdf); if (por === 'whatsapp') window.open(url, '_blank', 'noopener'); else location.href = url;
+    }
+    nfMuda(id, n => { n.abriu = por; delete n.enviada; }); rerender();
+  }
+  // ---------- ABA FINANCEIRO ----------
+  function renderFin(){
+    const all = readOrders().filter(o => nfEst(o)), g = { pendentes: all.filter(nfPend), aguarda: all.filter(o => nfEst(o) === 'aguarda'), enviada: all.filter(o => nfEst(o) === 'enviada') };
+    $('filtrosFin').innerHTML = [['pendentes', 'Pendentes'], ['aguarda', 'Aguardando pagamento'], ['enviada', 'Enviadas']].map(([k, l]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${finFilter === k}">${l} <span class="cnt">${g[k].length}</span></button>`).join('');
+    $('filtrosFin').querySelectorAll('button').forEach(b => b.onclick = () => { finFilter = b.dataset.k; renderFin(); });
+    const l = g[finFilter].sort((a, b) => (finFilter === 'enviada' ? -1 : 1) * (new Date(a.criado_em) - new Date(b.criado_em)));
+    $('listaFin').innerHTML = l.length ? l.map(o => `<article class="ocard" data-oid="${esc(o.id)}"><div class="otop"><div class="otop-l"><h3>Pedido nº ${esc(o.numero)}</h3><b class="o-cl">${esc(o.nome)}</b><small>${esc(o.tel_fmt || o.tel || '')} · ${esc(payText(o))}</small></div><div class="obadges"><span class="badge st-${esc(o.status)}">${esc(STATUS_LBL[o.status] || o.status)}</span>${pagoTag(o)}</div></div>
+      ${nfBox(o, true)}
+      <div class="oact"><details class="mdet mais" data-m="${esc(o.id)}"><summary>Mais opções</summary><div class="mais-l">${o.status !== 'cancelado' ? `<button type="button" class="btn" data-nfd="${esc(o.id)}">Alterar dados da nota fiscal</button>` : ''}<button type="button" class="btn" data-copy="${esc(o.id)}">Copiar itens com código</button></div></details></div></article>`).join('')
+      : `<div class="empty"><h3>${{ pendentes: 'Nenhuma nota fiscal pendente', aguarda: 'Nenhum pedido aguardando pagamento', enviada: 'Nenhuma nota fiscal enviada' }[finFilter]}</h3><p>${{ pendentes: 'Quando um pedido com nota fiscal for pago, ele aparece aqui.', aguarda: 'Aqui ficam os pedidos com nota fiscal que ainda não foram pagos.', enviada: 'As notas enviadas ao cliente ficam guardadas aqui.' }[finFilter]}</p></div>`;
+  }
   // ---------- PRODUTO QUE FALTOU ----------
   const podeFaltar = o => ['pre_venda', 'novo', 'preparo'].includes(o.status);
   // tira n unidades do item k e, se for troca, põe o substituto logo abaixo. Devolve o registro
@@ -1482,6 +1607,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       if (f && f.dif > 0 && o0.pago) N.push('Devolva ' + brl(f.dif) + ' ao cliente. O pedido vai mostrar esse lembrete.');
       if (f && f.dif && o0.pagamento === 'boleto' && o0.faturamento_aprovado) N.push('O boleto já foi aprovado: emita com o novo valor, ' + brl(t.total) + '.');
       if (f && o0.erp_enviado) N.push('Este pedido já foi enviado ao Saurus: corrija lá também.');
+      if (f && f.dif && o0.nf && o0.nf.arq) N.push('A nota fiscal já foi emitida com outro valor. O Financeiro vai pedir uma nova.');
       pega('ftN').hidden = !N.length; pega('ftN').textContent = N.join(' ');
       const av = pega('ftA').checked; pega('ftV').hidden = !av || !f; pega('ftT').textContent = f ? msgFalta(t, f) : ''; pega('ftA').parentElement.hidden = tudo;
       S.disabled = !pronto; S.className = 'btn gr ' + (tudo ? 'bad sure' : 'ok');
@@ -1569,6 +1695,15 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         if (sem && !(await pergunta({ t: 'Concluir sem pagamento?', p: 'O pedido nº ' + o0.numero + ', de ' + brl(o0.total) + ', será concluído como não pago.', sim: 'Concluir sem pagamento', perigo: 1 }))) return;
         return mudar(o0.id, o => { if (novo === 'concluido' && bSt.dataset.pagar) { o.pago = true; o.pago_em = agora; } if (sem) o.concluido_sem_pagamento = true; o.status = novo; }, o => 'Pedido nº ' + o.numero + ': ' + (STATUS_LBL[o.status] || o.status).toLowerCase() + '.' + (novo === 'concluido' ? ' Disponível no Histórico.' : ''));
       }
+      const bNd = q('data-nfd'), bNc = q('data-nfc'), bNv = q('data-nfv'), bNe = q('data-nfe'), bNj = q('data-nfj'), bNx = q('data-nfx');
+      const bNz = q('data-nfz');
+      if (bNz) { const id = bNz.dataset.nfz, o = nfMuda(id, n => { n.cancelada = n.arq; delete n.arq; delete n.enviada; delete n.abriu; }); if (!o) return; rerender(); return toast('Nota fiscal do pedido nº ' + o.numero + ' marcada como cancelada no Saurus.', 'ok', () => { nfMuda(id, n => { n.arq = n.cancelada; delete n.cancelada; }); rerender(); }); }
+      if (bNd) return nfDados(bNd.dataset.nfd, rerender);
+      if (bNc) return nfCarregar(bNc.dataset.nfc, rerender);
+      if (bNv) return nfVer(bNv.dataset.nfv);
+      if (bNe) return nfEnviar(bNe.dataset.nfe, rerender);
+      if (bNx) { const o = readOrders().find(x => x.id === bNx.dataset.nfx); if (o && o.nf) copyText(NOTA.linhas(o.nf).map(l => l[0] + ': ' + l[1]).join('\n') + '\nPedido nº ' + o.numero + ': ' + brl(o.total), 'Dados da nota do pedido nº ' + o.numero + ' copiados.'); return; }
+      if (bNj) { const id = bNj.dataset.nfj, antes = nfMuda(id, n => { n.enviada = { em: agora, por: n.abriu || n.por }; }); if (!antes) return; rerender(); return toast('Nota fiscal marcada como enviada.', 'ok', () => { nfMuda(id, n => { delete n.enviada; }); rerender(); }); }
       const bCo = q('data-contrato');
       if (bCo) return contrato(bCo.dataset.contrato, rerender);
       const bFa = q('data-falta');
@@ -1676,7 +1811,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       status: STATUS_ERP[o.status] || o.status,
       cliente: o.nome || '',
       telefone: o.tel_fmt || o.tel || '',
-      documento: (o.boleto && o.boleto.cnpj) || o.cnpj || '',
+      documento: (o.nf && o.nf.doc) || (o.boleto && o.boleto.cnpj) || o.cnpj || '',
       pro_idProduto: i.al ? '' : i.pid || '',
       pro_codProduto: eanDe(i),
       pro_descProduto: i.nome || '',
@@ -1722,7 +1857,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   const fmtDH = iso => iso ? new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
   function jsonOrder(o, lote){
     return {
-      lote_envio: lote || '', numero: o.numero, criado_em: o.criado_em, status: o.status, cliente: { nome: o.nome, telefone: o.tel, documento: (o.boleto && o.boleto.cnpj) || o.cnpj || '' },
+      lote_envio: lote || '', numero: o.numero, criado_em: o.criado_em, status: o.status, cliente: { nome: o.nome, telefone: o.tel, documento: (o.nf && o.nf.doc) || (o.boleto && o.boleto.cnpj) || o.cnpj || '' },
+      nota_fiscal: o.nf ? { documento: o.nf.doc, nome: o.nf.nome, inscricao_estadual: o.nf.ie || '', endereco: o.nf.endereco, cep: o.nf.cep, cidade: o.nf.cidade, email: o.nf.email || '' } : null,
       recebimento: { tipo: o.tipo, bairro: o.bairro || '', endereco: o.endereco || '', quando: o.quando_txt || '' },
       itens: (o.itens || []).map(i => ({ pro_idProduto: i.al ? '' : i.pid || '', pro_codProduto: eanDe(i), unidade: unDe(i), produto: i.nome, variacao: i.det || '', quantidade: Number(i.q || 0), preco_unit: i.preco })),
       pagamento: { forma: o.pagamento, boleto: o.pagamento === 'boleto' ? (o.boleto || null) : null, pago: !!o.pago, faturamento_aprovado: !!o.faturamento_aprovado },
@@ -1771,6 +1907,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     if ($('irNovos')) $('irNovos').onclick = () => switchTab('prevendas');
   }
   bindOrderEvents($('listaAtivos'), () => renderPedidos());
+  bindOrderEvents($('listaFin'), () => renderFin());
 
   // ---------- TAB 2: CATÁLOGO (../../comum/painel-catalogo.js) ----------
   const CAT = window.PAINEL_CATALOGO({ $, pergunta, esc, brl, fmtNum, parseNum, toast, download, todayStr, CFG, alvo: $('view-catalogo'), aoCarregar: m => { porSku = m; } });
@@ -2315,7 +2452,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   $('btnClearOrders').onclick = async () => {
     const n = readOrders().length; if (!n) return toast('Não há pedidos para excluir.', '');
     if (!(await pergunta({ t: 'Excluir ' + (n === 1 ? '1 pedido' : 'todos os ' + n + ' pedidos') + '?', p: 'Inclui também os pedidos reais. Esta ação não pode ser desfeita. Recomendamos fazer um backup antes.', sim: 'Excluir tudo', perigo: 1, escrever: 'EXCLUIR' }))) return;
-    writeOrders([]);
+    writeOrders([]); NOTA.apagarLoja((CFG.sigla || 'gm') + '-').catch(() => {});
     knownOrderIds.clear();
     updateHeaderBadges();
     toast('Pedidos excluídos.', '');
@@ -2336,6 +2473,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       updateHeaderBadges();
       if (curTab === 'prevendas') renderPreVendas();
       else if (curTab === 'pedidos') renderPedidos();
+      else if (curTab === 'financeiro') renderFin();
       else if (curTab === 'historico') renderHistorico();
       else if (curSub === 'resumo') renderResumo();
     } else if (e.key === K_EST) {

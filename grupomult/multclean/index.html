@@ -14,12 +14,12 @@
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../img/icone-multclean.svg">
 <link rel="preload" href="../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../comum/fontes.css?v=37">
-<link rel="stylesheet" href="../comum/loja.css?v=37">
+<link rel="stylesheet" href="../comum/fontes.css?v=38">
+<link rel="stylesheet" href="../comum/loja.css?v=38">
 <style>:root{  }</style>
-<script src="config.js?v=37"></script>
-<script src="../comum/pix.js?v=37"></script>
-<script src="../comum/estado.js?v=37"></script>
+<script src="config.js?v=38"></script>
+<script src="../comum/pix.js?v=38"></script>
+<script src="../comum/estado.js?v=38"></script>
 </head>
 <body>
 <nav class="gr" aria-label="Lojas do Grupo Mult"><div class="wrap">
@@ -126,7 +126,26 @@
         <div class="opts2" id="per" role="group" aria-labelledby="perL" tabindex="-1"></div>
         <p class="fine" id="perI"></p>
       </div>
-      <label for="ob">Observações <small>(opcional)</small></label><textarea id="ob" rows="2" maxlength="300" placeholder="Ex.: preciso de nota fiscal no CNPJ 00.000…"></textarea>
+      <label class="cie nfq"><input type="checkbox" id="nfK" aria-controls="nfW"><span><b>Quero nota fiscal</b><small>No CPF ou no CNPJ da empresa</small></span></label>
+      <div class="ctd" id="nfW" hidden>
+        <p class="pgt">Dados para a nota fiscal</p>
+        <p class="ctn">A loja envia a nota depois que o pagamento é confirmado.</p>
+        <p class="ctn" id="nfA" hidden>O CPF ou CNPJ e o endereço são os mesmos do contrato do aluguel.</p>
+        <div id="nfD">
+          <label for="nfC">CPF ou CNPJ</label><input id="nfC" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="000.000.000-00">
+          <label for="nfN" id="nfNL">Nome completo ou razão social</label><input id="nfN" maxlength="90" autocomplete="off" placeholder="Como está no documento">
+          <label for="nfE">Endereço completo</label><input id="nfE" maxlength="120" autocomplete="off" placeholder="Ex.: Av. Brasil, 420, Centro">
+          <div class="ct2"><div><label for="nfP">CEP</label><input id="nfP" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="75000-000"></div><div><label for="nfI">Cidade</label><input id="nfI" maxlength="50" value="Anápolis - GO"></div></div>
+        </div>
+        <div id="nfSW" hidden><label for="nfS">Inscrição estadual <small>(se a empresa tiver)</small></label><input id="nfS" inputmode="numeric" maxlength="20" autocomplete="off"></div>
+        <label id="nfL">Como quer receber a nota?</label>
+        <div class="opts2" id="nfO" role="group" aria-labelledby="nfL">
+          <button type="button" class="opt" data-n="whatsapp" aria-pressed="true"><b>WhatsApp</b><small>No número informado acima</small></button>
+          <button type="button" class="opt" data-n="email" aria-pressed="false"><b>E-mail</b><small>No endereço que você informar</small></button>
+        </div>
+        <div id="nfMW" hidden><label for="nfM">E-mail para receber a nota</label><input id="nfM" type="email" inputmode="email" maxlength="90" autocomplete="email" placeholder="nome@empresa.com"></div>
+      </div>
+      <label for="ob">Observações <small>(opcional)</small></label><textarea id="ob" rows="2" maxlength="300" placeholder="Ex.: entregar na portaria"></textarea>
       <dl class="sum" id="sum2"></dl>
       <p class="err" id="er2" hidden></p>
       <button type="button" class="go" id="go2">Continuar para o pagamento</button>
@@ -224,16 +243,17 @@
   </div>
 </div>
 
-<script src="../comum/motor.js?v=37"></script>
-<script src="../comum/busca.js?v=37"></script>
-<script src="../comum/icones.js?v=37"></script>
-<script src="../comum/descricoes.js?v=37"></script>
-<script src="../comum/dados.js?v=37"></script>
-<script src="../comum/qrcode.js?v=37"></script>
-<script src="../comum/boleto.js?v=37"></script>
-<script src="../comum/cancelamento.js?v=37"></script>
-<script src="../comum/falta.js?v=37"></script>
-<script src="../comum/checkout.js?v=37"></script>
-<script src="../comum/catalogo.js?v=37"></script>
+<script src="../comum/motor.js?v=38"></script>
+<script src="../comum/busca.js?v=38"></script>
+<script src="../comum/icones.js?v=38"></script>
+<script src="../comum/descricoes.js?v=38"></script>
+<script src="../comum/dados.js?v=38"></script>
+<script src="../comum/qrcode.js?v=38"></script>
+<script src="../comum/boleto.js?v=38"></script>
+<script src="../comum/cancelamento.js?v=38"></script>
+<script src="../comum/falta.js?v=38"></script>
+<script src="../comum/nota.js?v=38"></script>
+<script src="../comum/checkout.js?v=38"></script>
+<script src="../comum/catalogo.js?v=38"></script>
 </body>
 </html>

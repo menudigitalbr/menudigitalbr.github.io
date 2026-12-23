@@ -80,13 +80,7 @@ const telD=()=>$('tel').value.replace(/\D/g,'');
 if(!(LJ.pix||{}).chave)document.querySelector('#pays [data-p=pix] small').textContent='A loja envia a chave pelo WhatsApp';
 const BT=window.BOLETO,BOL=BT.cfg(LJ.boleto);
 const dBR=s=>{if(!s)return '';const [y,m,d]=String(s).slice(0,10).split('-');return d+'/'+m+'/'+y};
-const docFmt=v=>{const d=String(v||'').replace(/\D/g,'').slice(0,14);
-  if(d.length<=11)return d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
-  return d.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2')};
-function docOk(v){const d=String(v||'').replace(/\D/g,'');if(/^(\d)\1+$/.test(d))return false;
-  if(d.length===11){let s=0;for(let i=0;i<9;i++)s+=+d[i]*(10-i);let r=s*10%11%10;if(r!==+d[9])return false;s=0;for(let i=0;i<10;i++)s+=+d[i]*(11-i);r=s*10%11%10;return r===+d[10]}
-  if(d.length===14){const calc=n=>{let s=0,p=n-7;for(let i=0;i<n;i++){s+=+d[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};return calc(12)===+d[12]&&calc(13)===+d[13]}
-  return false}
+const {docFmt,docOk}=window.NOTA; // também usados na nota fiscal
 const bolTxt=b=>b?b.dias+' dia'+(b.dias>1?'s':'')+' · vence '+dBR(b.vencimento):'';
 // valor() = compra sem a entrega; tipo() = entrega ou retirada
 function mkBol(root,idp,valor,tipo){
@@ -177,7 +171,7 @@ function ckGo(n){
   $('sh').textContent=['','Seu pedido','Seus dados','Pagamento','Seu pedido'][n];
   $('ckS').hidden=n===4;[...$('ckS').children].forEach((li,i)=>{li.className=i+1===n?'on':i+1<n?'ok':''});
   $('ckB').hidden=!(n===2||n===3||(n===4&&cart.length));
-  if(n===2){ck.al=temAl();recUI();preencher();baiUI();prep2();sumHTML('sum2',2)}
+  if(n===2){ck.al=temAl();recUI();preencher();nfUI();baiUI();prep2();sumHTML('sum2',2)}
   if(n===3)resumo();
   if(n===4)showDone();
   $('pane').scrollTop=0;
@@ -215,6 +209,27 @@ function recUI(){
 $('ctC').addEventListener('input',()=>{$('ctC').value=docFmt($('ctC').value)});
 $('ctP').addEventListener('input',()=>{const d=$('ctP').value.replace(/\D/g,'').slice(0,8);$('ctP').value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d});
 const locDe=()=>temAl()?{doc:$('ctC').value.trim(),endereco:$('ctE').value.trim(),cep:$('ctP').value.trim(),cidade:$('ctI').value.trim()}:null;
+// ---------- Nota fiscal: o cliente pede aqui, a loja emite no Saurus e envia pelo painel (comum/nota.js) ----------
+const NF=window.NOTA,nfPor=()=>$('nfO').querySelector('[aria-pressed=true]').dataset.n,NFC={doc:'nfC',nome:'nfN',endereco:'nfE',cep:'nfP',cidade:'nfI',email:'nfM'};
+function nfUI(){
+  const on=$('nfK').checked,al=temAl();$('nfW').hidden=!on;$('nfD').hidden=al;$('nfA').hidden=!al;
+  $('nfSW').hidden=!NF.ehCnpj(al?$('ctC').value:$('nfC').value);$('nfMW').hidden=nfPor()!=='email';
+}
+const nfDe=()=>{
+  if(!$('nfK').checked)return null;const al=temAl(),v=i=>$(i).value.trim(),doc=al?v('ctC'):v('nfC'),por=nfPor();
+  return {doc,nome:al?v('nm'):v('nfN'),endereco:al?v('ctE'):v('nfE'),cep:al?v('ctP'):v('nfP'),cidade:al?v('ctI'):v('nfI'),ie:NF.ehCnpj(doc)?v('nfS'):'',por,email:por==='email'?v('nfM'):''};
+};
+$('nfK').addEventListener('change',()=>{
+  if($('nfK').checked&&!temAl()){ // aproveita o que a pessoa já preencheu
+    const poe=(i,v)=>{if(v&&!$(i).value.trim())$(i).value=v};
+    poe('nfC',BOL3.cnpj());poe('nfN',$('nm').value.trim());
+    if(ck.rec==='ent'&&$('en').value.trim()){const b=$('bai').value===''?'':EN.bairros[+$('bai').value][0];poe('nfE',$('en').value.trim()+(b&&!/^outro/i.test(b)?', '+b:''))}
+  }
+  nfUI();$('er2').hidden=true});
+$('nfC').addEventListener('input',()=>{$('nfC').value=docFmt($('nfC').value);nfUI()});
+$('ctC').addEventListener('input',nfUI);
+$('nfP').addEventListener('input',()=>{$('nfP').value=NF.cepFmt($('nfP').value)});
+$('nfO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('nfO'),b);nfUI();if(nfPor()==='email')$('nfM').focus()});
 function prep2(){
   const ant=antMax(),ab=abertoAgora(),agoraB=$('qd').querySelector('[data-q=agora]'),I=$('qdI');
   tempos();agoraB.disabled=ant>0;
@@ -259,12 +274,13 @@ function val2(){
     if($('ctP').value.replace(/\D/g,'').length!==8)return erro('er2','Informe o CEP, com 8 números.','ctP');
     if($('ctI').value.trim().length<3)return erro('er2','Informe a cidade.','ctI');
   }
+  {const n=nfDe(),f=n&&NF.falta(n);if(f)return erro('er2',f[1],temAl()&&f[0]!=='email'?{doc:'ctC',nome:'nm',endereco:'ctE',cep:'ctP',cidade:'ctI'}[f[0]]:NFC[f[0]])}
   if(ck.qd==='agendado'&&!ck.dia)return erro('er2','Escolha o dia.');
   if(ck.qd==='agendado'&&!ck.per)return erro('er2','Escolha manhã ou tarde.','per');
   if(ck.qd==='agora'&&antMax()>0)return erro('er2','Este pedido precisa de agendamento. Escolha o dia e o período.');
   return true;
 }
-$('go2').onclick=()=>{if(val2())ckGo(3)};
+$('go2').onclick=()=>{if(!val2())return;const n=nfDe();if(n&&NF.ehCnpj(n.doc)&&!BOL3.cnpj())BOL3.set({cnpj:n.doc});ckGo(3)};
 
 // Etapa 3: pagamento e resumo
 // ---------- Janela "Se este produto faltar", aberta pela sacola ----------
@@ -360,6 +376,7 @@ function buildWaMsg(order,lk){
   lines.push('*Cliente:* '+order.nome);
   lines.push('*WhatsApp:* '+order.tel_fmt);
   if(order.locacao)lines.push('*Dados para o contrato do aluguel:* CPF/CNPJ '+order.locacao.doc+'. '+order.locacao.endereco+', CEP '+order.locacao.cep+', '+order.locacao.cidade);
+  if(order.nf)lines.push('*Nota fiscal:* '+NF.linhas(order.nf).map(l=>l[0]+': '+l[1]).join('. ')+'. Enviar por '+(order.nf.por==='email'?'e-mail':'WhatsApp'));
   if(order.obs)lines.push('*Observações:* '+order.obs);
   // Na prévia o link só abre no aparelho do cliente; volta para a mensagem quando os pedidos estiverem na nuvem.
   return lines.join('\n');
@@ -397,6 +414,7 @@ $('fin').onclick=()=>{
     periodo:ck.qd==='agendado'?ck.per:'',
     itens:cart.map(itemDe),
     ...(temAl()?{locacao:locDe()}:{}),
+    ...(nfDe()?{nf:nfDe()}:{}),
     valor_pendente:k.pend,
     subtotal:k.sub,
     desconto:k.desc,
@@ -614,18 +632,19 @@ $('ultB').onclick=()=>ckGo(4);
 
 // Cliente recorrente
 const CK=PK+'-cliente',guardado=()=>{try{return JSON.parse(localStorage.getItem(CK)||'null')||{}}catch(e){return {}}};
-function lembrar(){try{localStorage.setItem(CK,JSON.stringify({nm:$('nm').value.trim(),tel:$('tel').value,rec:ck.rec,bai:ck.rec==='ent'?EN.bairros[+$('bai').value][0]:'',en:$('en').value.trim(),cpl:$('cpl').value.trim(),doc:BOL3.cnpj(),loc:locDe()||guardado().loc}));
+function lembrar(){try{localStorage.setItem(CK,JSON.stringify({nm:$('nm').value.trim(),tel:$('tel').value,rec:ck.rec,bai:ck.rec==='ent'?EN.bairros[+$('bai').value][0]:'',en:$('en').value.trim(),cpl:$('cpl').value.trim(),doc:BOL3.cnpj(),loc:locDe()||guardado().loc,nf:nfDe()||{...guardado().nf,off:1}}));
   localStorage.setItem(RK,JSON.stringify(cart.map(c=>({pid:c.pid,q:c.q,name:c.name}))))}catch(e){}}
 let preenchido=false;
 function preencher(){if(preenchido)return;preenchido=true;let C=null;try{C=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
   // quem já digitou o próprio nome não é atropelado; o nome do pedido anterior, sim, pede confirmação
   if(!C||!C.nm||($('nm').value.trim()&&$('nm').value.trim()!==C.nm))return;$('nm').value=C.nm||'';$('tel').value=C.tel||'';$('en').value=C.en||'';$('cpl').value=C.cpl||'';if(C.doc)BOL3.set({cnpj:C.doc});if(C.loc){$('ctC').value=C.loc.doc||'';$('ctE').value=C.loc.endereco||'';$('ctP').value=C.loc.cep||'';$('ctI').value=C.loc.cidade||'Anápolis - GO'}
+  if(C.nf){Object.keys(NFC).forEach(k=>{if(C.nf[k])$(NFC[k]).value=C.nf[k]});$('nfS').value=C.nf.ie||'';press($('nfO'),$('nfO').querySelector('[data-n='+(C.nf.por==='email'?'email':'whatsapp')+']'));$('nfK').checked=!C.nf.off;nfUI()}
   const bi=(EN.bairros||[]).findIndex(b=>b[0]===C.bai);if(bi>=0)$('bai').value=String(bi);
   if(C.rec==='ent'){const b=$('rec').querySelector('[data-r=ent]');b&&b.click()}
   const w=$('hiW');w.hidden=false;$('hiT').innerHTML='<b>Este pedido é para '+esc(C.nm)+'?</b>Os dados do último pedido já estão preenchidos.'}
 $('hiS').onclick=()=>{$('hiW').hidden=true;$('rec').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
 $('nm').addEventListener('input',()=>{$('hiW').hidden=true}); // trocou o nome à mão: não precisa mais perguntar
-$('hiX').onclick=()=>{ck.fal='retirar';try{localStorage.removeItem(PK+'-falta');localStorage.removeItem(CK);localStorage.removeItem(RK)}catch(e){}['nm','tel','en','cpl','bolC','ctC','ctE','ctP'].forEach(i=>{$(i).value='';$(i).dispatchEvent(new Event('input'))});$('bai').value='';$('hiW').hidden=true;const b=$('rec').querySelector('[data-r=ret]');b&&b.click();$('nm').focus()};
+$('hiX').onclick=()=>{ck.fal='retirar';try{localStorage.removeItem(PK+'-falta');localStorage.removeItem(CK);localStorage.removeItem(RK)}catch(e){}['nm','tel','en','cpl','bolC','ctC','ctE','ctP','nfC','nfN','nfE','nfP','nfS','nfM'].forEach(i=>{$(i).value='';$(i).dispatchEvent(new Event('input'))});$('bai').value='';$('nfK').checked=false;nfUI();$('hiW').hidden=true;const b=$('rec').querySelector('[data-r=ret]');b&&b.click();$('nm').focus()};
 
 // Avaliação local após conclusão
 let nota=0;

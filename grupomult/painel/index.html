@@ -8,7 +8,7 @@
 <!-- Página gerada por ferramentas/montar-paginas.js. Mudar em ferramentas/modelos/grupo-painel.html. -->
 <title>Painel · Grupo Mult</title>
 <link rel="icon" href="../img/icone-grupomult.svg">
-<link rel="stylesheet" href="../comum/fontes.css?v=37">
+<link rel="stylesheet" href="../comum/fontes.css?v=38">
 <style>
 :root{
   color-scheme:light;
@@ -229,6 +229,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 .fal-b{display:flex;width:max-content;align-items:center;min-height:34px;margin-top:5px;padding:0 13px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--deep);font:700 12.5px/1 var(--font-body)}.fal-b:hover{border-color:var(--cyan)}
 .fal-c,.ogrid p.fal-c{margin:10px 0 0;font-size:13.5px;line-height:1.4}.fal-c.r{color:#78350F}
 .faz.dev{background:#FEF3C7;border-color:#F59E0B}.faz.dev p{color:#5F3A06}.faz.dev small{display:block;margin-top:4px;font-weight:400}
+.nfb{display:grid;gap:10px;padding:13px 14px;border:1.5px solid var(--line-strong);border-radius:14px;background:#fff}.nfb.fazer{border-color:var(--navy);background:#EEF1FA}.nfb.alerta{border-color:#F59E0B;background:#FEF3C7}
+.nfb h4{margin:0;font:700 15.5px/1.25 var(--font-display);color:var(--deep)}.nfb p{margin:0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}.nfa{display:flex;flex-wrap:wrap;gap:8px}
+.nfl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:14px;line-height:1.35}.nfl dt{color:var(--muted)}.nfl dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.nfb details summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--deep);min-height:32px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.nfi{margin:0;font-size:14px;line-height:1.45}.nfi b{white-space:nowrap}.nfp{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5}.er-d{margin:6px 0 0;color:var(--warn);font-weight:700;font-size:14px}
+@media(max-width:520px){.nfl{grid-template-columns:1fr;gap:0}.nfl dd{margin-bottom:6px}.nfa .btn{flex:1 1 40%}.nfa .btn.gr{flex:1 1 100%}}
 .ft-o{margin:12px 0 0}.ft-r{display:grid;gap:6px;margin-top:8px}.ft-r button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:46px;padding:7px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;text-align:left;font-size:14px;color:var(--ink)}.ft-r button b{white-space:nowrap}
 .ft-r .ft-x{display:block;min-height:40px;padding:0;border:0;background:none;color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}#ftPw{margin-top:12px}
 .ft-r button[aria-pressed=true]{border-color:var(--ok);background:#DCF2E7}.ft-r button[aria-pressed=true] span::before{content:"✓ ";font-weight:700;color:var(--ok)}
@@ -447,7 +453,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../comum/painel.css?v=37">
+<link rel="stylesheet" href="../comum/painel.css?v=38">
 </head>
 <body>
 <header class="top"><div class="hin">
@@ -461,8 +467,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   <p class="nota">Prévia: aqui só aparecem pedidos feitos <b>neste aparelho</b>. Os pedidos feitos no celular dos clientes chegam pelo WhatsApp.</p>
   <div class="gp" id="gp"></div>
 </main>
-<script src="../comum/motor.js?v=37"></script>
-<script src="../comum/dados.js?v=37"></script>
+<script src="../comum/motor.js?v=38"></script>
+<script src="../comum/dados.js?v=38"></script>
 <script>
 (function () {
   'use strict';

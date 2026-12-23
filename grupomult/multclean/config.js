@@ -58,6 +58,7 @@ window.CARDAPIO = {
     ['Boleto a prazo', 'Para empresas com CNPJ, com prazo conforme o valor da compra. Passa por análise do CNPJ e é enviado depois da aprovação da loja.'],
     ['Aluguel de enceradeira', 'R$ 80,00 por dia, com disco de 350 mm ou 510 mm, 220 V. Retirada e devolução na loja, com contrato assinado na retirada. A diária conta até a devolução, e dias a mais são cobrados. Pagamento no Pix, cartão ou dinheiro, sem boleto.'],
     ['Se faltar um produto', 'Embaixo de cada produto do pedido, você escolhe: a loja manda um item similar, vai o substituto que você indicar ou o produto sai do pedido. Na troca, vale o preço do produto enviado: se custar mais, você paga a diferença. Se você já pagou no Pix, a loja devolve o valor dele.'],
+    ['Nota fiscal', 'Ao preencher seus dados, marque “Quero nota fiscal” e informe o CPF ou CNPJ. A loja envia a nota pelo WhatsApp ou por e-mail depois que o pagamento é confirmado.'],
     ['Uma empresa, um pedido', 'MultClean e MultSeg são do mesmo grupo, mas cada uma recebe o próprio pedido.'],
     ['Pedidos nesta prévia', 'Os pedidos de teste ficam salvos só neste aparelho.']
   ],

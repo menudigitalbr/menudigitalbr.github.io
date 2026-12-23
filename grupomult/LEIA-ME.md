@@ -86,3 +86,11 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - A loja não usa link de pagamento.
 - Horário das duas lojas: segunda a sexta, 8h às 18h. Sem atendimento no sábado.
 - O painel avisa se o CNPJ já teve boleto aprovado pelo site. Não guardar consulta de crédito nem motivo de recusa.
+
+## Nota fiscal (pedido da dona, 23/12/2026)
+- **A nota é emitida no Saurus, nunca por modelo:** a chave de acesso e o protocolo vêm da Sefaz. O painel só recebe o PDF pronto. Regra da loja: a nota sai depois do pagamento confirmado (ou do boleto aprovado).
+- No pedido, “Quero nota fiscal” abre CPF ou CNPJ, nome, endereço, CEP, cidade, inscrição estadual e como receber (WhatsApp ou e-mail). Com aluguel, usa os dados do contrato. Fica em `pedido.nf`.
+- No painel, aba **Financeiro**: Pendentes, Aguardando pagamento e Enviadas. Passos: carregar o PDF, enviar, confirmar que enviou. O mesmo quadro aparece no cartão do pedido. Quem pediu a nota depois entra por Mais opções > Pedir nota fiscal.
+- Ao carregar, `comum/nota.js` lê o PDF (`comum/pdfjs`, só baixado nessa hora) e confere a chave de acesso, o CNPJ da loja, o CPF ou CNPJ do cliente e o total. Se algo não bate, pergunta antes de usar. Se o total do pedido mudar depois, pede uma nota nova; se o pedido for cancelado, lembra de cancelar no Saurus.
+- Prévia: o PDF fica guardado só no aparelho (IndexedDB `gm-notas`) e não entra no backup. No celular, compartilhar já leva o PDF; no computador, o PDF é baixado e a pessoa anexa na conversa.
+- Na versão Cloudflare: PDF e XML no R2, e-mail saindo do painel com os anexos, link privado da nota no WhatsApp e login próprio do financeiro. Ver se a API do Saurus devolve a nota pronta: aí não precisa carregar à mão.

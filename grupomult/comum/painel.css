@@ -158,8 +158,8 @@
 /* celular: as partes do painel ficam embaixo, sempre à vista */
 @media (max-width:760px){
   .tabs-wrap{position:fixed;top:auto!important;bottom:0;left:0;right:0;z-index:60;border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -6px 22px rgba(10,21,78,.12);padding-bottom:env(safe-area-inset-bottom)}
-  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:5px 4px;overflow:visible}
-  .tab-btn{position:relative;flex-direction:column;justify-content:center;gap:4px;min-height:58px;padding:4px 1px;font-size:11.5px;line-height:1.1;white-space:normal;text-align:center;border-radius:12px}.tab-btn svg{width:22px;height:22px}
+  .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding:5px 3px;overflow:visible}
+  .tab-btn{position:relative;flex-direction:column;justify-content:center;gap:4px;min-height:58px;padding:4px 0;font-size:clamp(9.5px,2.75vw,11.5px);line-height:1.1;white-space:normal;text-align:center;border-radius:12px}.tab-btn svg{width:22px;height:22px}
   .tab-btn .bdg{position:absolute;top:2px;left:calc(50% + 6px)}
   main{padding-bottom:112px!important}#toast{bottom:84px}.salva{bottom:calc(72px + env(safe-area-inset-bottom));margin:0 -15px -15px;padding:12px 15px}.salva .btn{width:100%}
   .oact>.btn{flex:1 1 40%}.mdet.mais{flex-basis:100%}.mais summary{justify-content:center;width:100%}

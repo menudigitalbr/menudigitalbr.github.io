@@ -792,3 +792,5 @@ body:has(.sheet.on) .ajd,body:has(#pd.on) .ajd{display:none}
 .mini .rsa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin:0 0 8px;font-size:14.5px;line-height:1.35}.mini p+.rsa{margin:8px 0 0}.mini .rsa b{overflow-wrap:anywhere}
 .mini .rsa button{min-height:40px;padding:0 4px;font-weight:700;font-size:14px;color:var(--acc-txt);text-decoration:underline;text-underline-offset:3px}
 .mini .rsa.at{padding:5px 11px;border-radius:11px;background:#FFF1C2;border:2px solid var(--amber);color:#3D2503}.mini .rsa.at button{color:#3D2503}
+/* pedir nota fiscal */
+.pane .nfq{align-items:center}.nfq b{display:block;font-size:16px;color:var(--deep)}.nfq small{display:block;font-size:13.5px;font-weight:400;color:var(--muted,#4E5E7A)}#nfW{margin-top:10px}#nfW .ctn+.ctn{margin-top:6px}
