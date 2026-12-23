@@ -8,20 +8,20 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multclean.svg">
-<script src="../config.js?v=38"></script>
-<script src="../../comum/motor.js?v=38"></script>
-<script src="../../comum/busca.js?v=38"></script>
-<script src="../../comum/icones.js?v=38"></script>
-<script src="../../comum/dados.js?v=38"></script>
-<script src="../../comum/boleto.js?v=38"></script>
-<script src="../../comum/pix.js?v=38"></script>
-<script src="../../comum/cancelamento.js?v=38"></script>
-<script src="../../comum/falta.js?v=38"></script>
-<script src="../../comum/contrato.js?v=38"></script>
-<script src="../../comum/mensagens.js?v=38"></script>
-<script src="../../comum/nota.js?v=38"></script>
+<script src="../config.js?v=39"></script>
+<script src="../../comum/motor.js?v=39"></script>
+<script src="../../comum/busca.js?v=39"></script>
+<script src="../../comum/icones.js?v=39"></script>
+<script src="../../comum/dados.js?v=39"></script>
+<script src="../../comum/boleto.js?v=39"></script>
+<script src="../../comum/pix.js?v=39"></script>
+<script src="../../comum/cancelamento.js?v=39"></script>
+<script src="../../comum/falta.js?v=39"></script>
+<script src="../../comum/contrato.js?v=39"></script>
+<script src="../../comum/mensagens.js?v=39"></script>
+<script src="../../comum/nota.js?v=39"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=38">
+<link rel="stylesheet" href="../../comum/fontes.css?v=39">
 <style>
 :root{
   color-scheme:light;
@@ -466,7 +466,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=38">
+<link rel="stylesheet" href="../../comum/painel.css?v=39">
 <style>:root{  }</style>
 </head>
 <body>
@@ -686,7 +686,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=38"></script>
+<script src="../../comum/painel-catalogo.js?v=39"></script>
 <script>
 (function(){
   'use strict';
@@ -1522,26 +1522,34 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   }
   // Prévia: sem servidor, o site não anexa sozinho. No celular, a tela de compartilhar já leva o PDF; no computador, baixa o PDF e abre a conversa.
   // Na versão Cloudflare: e-mail sai do painel com o PDF anexado e o WhatsApp leva o link da nota.
+  // e-mail aberto no navegador, já preenchido. "mailto" só serve para quem tem programa de e-mail instalado
+  const K_EM = PK + '-email-web', EMAILS = {
+    outlook: ['Outlook ou Hotmail', (p, a, m) => 'https://outlook.live.com/mail/0/deeplink/compose?to=' + p + '&subject=' + a + '&body=' + m],
+    gmail: ['Gmail', (p, a, m) => 'https://mail.google.com/mail/?view=cm&fs=1&to=' + p + '&su=' + a + '&body=' + m],
+    outro: ['Programa do computador', (p, a, m) => 'mailto:' + p.replace('%40', '@') + '?subject=' + a + '&body=' + m] };
   async function nfEnviar(id, rerender){
     const o = readOrders().find(x => x.id === id), pdf = await NOTA.pegar(id); if (!o || !o.nf) return; if (!pdf) return nfSumiu();
     const arq = new File([pdf], nfNome(o), { type: 'application/pdf' }), msg = MENSAGENS.monta('nota', o, msgCtx()), email = o.nf.email;
     const cel = matchMedia('(pointer:coarse)').matches && !!navigator.canShare && navigator.canShare({ files: [arq] });
-    let por = o.nf.por === 'email' && email ? 'email' : 'whatsapp';
+    let por = o.nf.por === 'email' && email ? 'email' : 'whatsapp', web = ''; try { web = localStorage.getItem(K_EM) || ''; } catch (e) {}
+    if (!EMAILS[web]) web = /@gmail\./i.test((CFG.redes || {}).email || '') ? 'gmail' : 'outlook';
     const resp = pergunta({ t: 'Enviar nota fiscal', sim: ' ', html: '<p>' + (o.nf.arq.numero ? 'Nota nº ' + esc(o.nf.arq.numero) + ', p' : 'P') + 'edido nº ' + esc(o.numero) + '<br>Cliente: <b>' + esc(o.nome) + '</b></p>' +
-      (email ? '<div class="chips ft-o" role="group" aria-label="Enviar por"><button type="button" class="chip" data-np="whatsapp">WhatsApp</button><button type="button" class="chip" data-np="email">E-mail</button></div>' : '') + '<ol class="nfp" id="nfPs"></ol><p class="cn-m" id="nfT"></p>' });
+      (email ? '<div class="chips ft-o" role="group" aria-label="Enviar por"><button type="button" class="chip" data-np="whatsapp">WhatsApp</button><button type="button" class="chip" data-np="email">E-mail</button></div>' : '') + (cel ? '' : '<div id="nfW"><label>Qual e-mail a loja usa?</label><div class="chips" role="group" aria-label="E-mail da loja">' + Object.keys(EMAILS).map(k => '<button type="button" class="chip" data-nw="' + k + '">' + EMAILS[k][0] + '</button>').join('') + '</div></div>') + '<ol class="nfp" id="nfPs"></ol><p class="cn-m" id="nfT"></p>' });
     const ver = () => {
       const wa = por === 'whatsapp', para = wa ? 'a conversa de <b>' + esc(o.tel_fmt || o.tel) + '</b>' : '<b>' + esc(email) + '</b>';
       document.querySelectorAll('#pg [data-np]').forEach(b => b.setAttribute('aria-pressed', b.dataset.np === por));
+      document.querySelectorAll('#pg [data-nw]').forEach(b => b.setAttribute('aria-pressed', b.dataset.nw === web)); if ($('nfW')) $('nfW').hidden = wa;
       $('nfPs').innerHTML = (cel ? ['Toque no botão verde e escolha ' + (wa ? 'o WhatsApp' : 'o aplicativo de e-mail') + '. O PDF já vai junto.', 'Escolha ' + (wa ? para : 'enviar para ' + para) + ' e envie.']
-        : ['Toque no botão verde. O PDF vai para a pasta Downloads e ' + (wa ? 'o WhatsApp abre n' + para : 'o e-mail abre para ' + para) + ', com a mensagem pronta.', 'Anexe o arquivo <b>' + esc(nfNome(o)) + '</b> e envie.']).map(x => '<li>' + x + '</li>').join('');
+        : ['Toque no botão verde. O PDF vai para a pasta Downloads e ' + (wa ? 'o WhatsApp abre n' + para : 'o e-mail abre em outra aba, para ' + para) + ', com a mensagem pronta.' + (wa ? '' : ' Se pedir, entre no e-mail da loja.'), 'Toque no clipe, escolha o arquivo <b>' + esc(nfNome(o)) + '</b> e envie.']).map(x => '<li>' + x + '</li>').join('');
       $('nfT').textContent = msg; $('pgS').textContent = cel ? 'Compartilhar nota' : wa ? 'Abrir WhatsApp' : 'Abrir e-mail';
     };
-    $('pgP').onclick = e => { const b = e.target.closest('[data-np]'); if (b) { por = b.dataset.np; ver(); } }; ver();
+    $('pgP').onclick = e => { const b = e.target.closest('[data-np]'); const w = e.target.closest('[data-nw]'); if (b) { por = b.dataset.np; ver(); } if (w) { web = w.dataset.nw; ver(); } }; ver();
     const ok = await resp; $('pgP').onclick = null; if (!ok) return;
     if (cel) { try { await navigator.share({ files: [arq], text: msg }); } catch (e) { if (e && e.name === 'AbortError') return; return toast('O celular não deixou compartilhar. Toque em “Ver nota” e envie por lá.', 'er'); } }
     else {
-      const url = por === 'whatsapp' ? 'https://wa.me/' + waTelDe(o) + '?text=' + encodeURIComponent(msg) : 'mailto:' + encodeURIComponent(email).replace('%40', '@') + '?subject=' + encodeURIComponent('Nota fiscal do pedido nº ' + o.numero + ' - ' + (EST.loja.nome || CFG.nome)) + '&body=' + encodeURIComponent(msg.replace(/\n/g, '\r\n'));
-      download(nfNome(o), 'application/pdf', pdf); if (por === 'whatsapp') window.open(url, '_blank', 'noopener'); else location.href = url;
+      const E = encodeURIComponent, url = por === 'whatsapp' ? 'https://wa.me/' + waTelDe(o) + '?text=' + E(msg) : EMAILS[web][1](E(email), E('Nota fiscal do pedido nº ' + o.numero + ' - ' + (EST.loja.nome || CFG.nome)), E(msg.replace(/\n/g, '\r\n')));
+      if (por === 'email') try { localStorage.setItem(K_EM, web); } catch (e) {}
+      download(nfNome(o), 'application/pdf', pdf); if (por === 'email' && web === 'outro') location.href = url; else window.open(url, '_blank', 'noopener');
     }
     nfMuda(id, n => { n.abriu = por; delete n.enviada; }); rerender();
   }
