@@ -31,7 +31,7 @@ function add(f, k, q) { const s = f.s[k]; if (!s || s.esg) return false; const e
 const addSku = (pid, q) => { if (alTam(pid)) { alugar(alTam(pid), q || 1); CK.bag(); return true; } const r = porSku[pid]; if (!r || !add(r[0], r[1], q || 1)) return false; CK.bag(); return true; };
 // aluguel de enceradeira (config.js > aluguel): a quantidade no pedido é o número de diárias
 const AL = CFG.aluguel, alPid = t => 'aluguel-' + t, alTam = pid => AL && (AL.tamanhos.find(x => alPid(x[0]) === pid) || [])[0];
-const linhaAl = (t, q) => ({ key: alPid(t), pid: alPid(t), name: AL.titulo + ' ' + t + ' mm', det: 'diária de ' + brl(AL.diaria), price: AL.diaria, q, ean: '', un: 'diária', al: 1 });
+const linhaAl = (t, q) => ({ key: alPid(t), pid: alPid(t), name: AL.titulo + ' ' + t + ' mm', det: AL.volts + ' V, diária de ' + brl(AL.diaria), price: AL.diaria, q, ean: '', un: 'diária', al: 1 });
 function alugar(t, q) { const ex = cart.find(c => c.pid === alPid(t)); if (ex) ex.q = q; else cart.push(linhaAl(t, q)); save(); }
 const noPedido = f => { const ids = new Set(f.s.map(s => s[0])); return cart.reduce((a, c) => a + (ids.has(c.pid) ? c.q : 0), 0); };
 let tT = 0; function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => e.classList.remove('on'), 3200); }
@@ -206,7 +206,7 @@ function desenhaAl() {
   <p class="all" id="alT">Tamanho do disco</p><div class="opts2" role="group" aria-labelledby="alT">${AL.tamanhos.map(x => `<button type="button" class="opt" data-alt="${x[0]}" aria-pressed="${x[0] === alS.t}"><b>${x[0]} mm</b><small>${esc(x[1])}</small></button>`).join('')}</div><p class="err" data-ale hidden>Escolha o tamanho do disco.</p>
   <p class="all">Quantos dias de aluguel?</p><div class="alq"><div class="qty"><button type="button" data-alq="-1"${alS.q < 2 ? ' disabled' : ''} aria-label="Menos um dia">−</button><input inputmode="numeric" maxlength="2" value="${alS.q}" data-ali aria-label="Dias de aluguel"><button type="button" data-alq="1" aria-label="Mais um dia">+</button></div><span>Total <b>${brl(AL.diaria * alS.q)}</b></span></div>
   <button type="button" class="btn1" data-ala>${c ? (c.q === alS.q ? '✓ No pedido: ' + diarias(c.q) : 'Atualizar para ' + diarias(alS.q)) : 'Adicionar aluguel ao pedido'}</button>
-  <p class="aln">${esc(AL.nota)}</p>`;
+  <ul class="aln">${AL.notas.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 }
 // só os discos do tamanho da máquina escolhida; sem escolha, os dos dois tamanhos
 function discosAl() {
@@ -364,8 +364,8 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-abre]'); if (b) { if ($('bs').classList.contains('on')) lembraBusca($('bq').value); abrirDe(b.dataset.abre, b.dataset.k != null ? +b.dataset.k : null); }
 });
 function abrirDe(i, k) { if ($('bs').classList.contains('on')) { $('bs').classList.remove('on'); history.replaceState({ g: 1 }, '', atual || '#/'); } if (!history.state || !history.state.g) history.replaceState({ g: 1 }, ''); abrirPD(i, k); }
-addEventListener('keydown', e => { if (e.key === 'Escape') { if (CK.aberto()) CK.close(); else if ($('bs').classList.contains('on')) fecharBusca(); else if ($('pd').classList.contains('on')) fecharPD(); } if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName) && !CK.aberto()) { e.preventDefault(); abrirBusca(''); }
-  if (e.key === 'Tab') { const d = CK.aberto() ? $('pane') : $('bs').classList.contains('on') ? $('bs') : $('pd').classList.contains('on') ? $('pd') : null; if (!d) return; const l = [...d.querySelectorAll('button,a[href],input,select,textarea,[tabindex]')].filter(x => !x.disabled && x.offsetParent !== null); if (!l.length) return; const i = l.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); l[l.length - 1].focus(); } else if (!e.shiftKey && (i === l.length - 1 || i < 0)) { e.preventDefault(); l[0].focus(); } } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (CK.fsFecha()) return; if (CK.aberto()) CK.close(); else if ($('bs').classList.contains('on')) fecharBusca(); else if ($('pd').classList.contains('on')) fecharPD(); } if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName) && !CK.aberto()) { e.preventDefault(); abrirBusca(''); }
+  if (e.key === 'Tab') { const d = !$('fs').hidden ? $('fs') : CK.aberto() ? $('pane') : $('bs').classList.contains('on') ? $('bs') : $('pd').classList.contains('on') ? $('pd') : null; if (!d) return; const l = [...d.querySelectorAll('button,a[href],input,select,textarea,[tabindex]')].filter(x => !x.disabled && x.offsetParent !== null); if (!l.length) return; const i = l.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); l[l.length - 1].focus(); } else if (!e.shiftKey && (i === l.length - 1 || i < 0)) { e.preventDefault(); l[0].focus(); } } });
 function colar() { const r = document.documentElement.style; r.setProperty('--hdt', hdH() + 'px'); const b = vw.querySelector('.fb'); b && b.classList.toggle('prs', b.getBoundingClientRect().top <= hdH() + 1); }
 addEventListener('scroll', colar, { passive: true }); addEventListener('resize', colar);
 // quantidades nos cartões depois de mexer no pedido
@@ -387,9 +387,11 @@ const ajUI = () => { const a = document.querySelector('.ajl'); $('ajd').classLis
 (CFG.regras || []).forEach(([h, p]) => { const a = document.createElement('article'); a.innerHTML = `<h3>${esc(h)}</h3><p>${esc(p)}</p>`; $('rg').appendChild(a); });
 const mini = f => { const x = faixa(f); return `<button type="button" class="up" data-f="${f.i}"><span class="mim">${figura(f)}</span><b>${esc(f.n)}</b><span class="upf"><span class="price">${x ? brl(x[0]) : ''}</span><i aria-hidden="true">Adicionar</i></span></button>`; };
 const CK = window.CHECKOUT({ $, esc, brl, CFG, cart, save, irma: IR, mudou: () => { if (pronto) atualizar(); }, addSku, mini,
-  sugerir: c => { if (!pronto) return []; const fs = c.map(x => (porSku[x.pid] || [])[0]).filter(Boolean); const t = fs.map(f => f.t); if (c.some(x => x.al)) t.push('enceradeira'); return combina([...new Set(t)], fs.map(f => f.i), 6); },
+  sugerir: c => { if (!pronto) return []; const fs = c.map(x => (porSku[x.pid] || [])[0]).filter(Boolean); const t = fs.map(f => f.t); if (c.some(x => x.al)) t.unshift('enceradeira'); return combina([...new Set(t)], fs.map(f => f.i), 6); },
+  produto: pid => { const r = porSku[pid]; return r && { pid, nome: r[0].n, det: (r[0].s[r[1]][4] || []).filter(Boolean).join(' · '), preco: preco(r[0].s[r[1]]), fig: figura(r[0], r[0].s[r[1]]) }; },
+  similares: pid => { const r = porSku[pid], l = []; if (!r) return l; (porTipo[r[0].t] || []).forEach(f => f.s.forEach(s => { if (s[0] !== String(pid) && !s.esg && preco(s) != null) l.push({ pid: s[0], nome: f.n, det: (s[4] || []).filter(Boolean).join(' · '), preco: preco(s), fig: figura(f, s) }); })); const s = r[0].s[r[1]]; return window.FALTA.parecidos({ nome: r[0].n, det: (s[4] || []).join(' '), preco: preco(s) }, l, 6); },
   addMini: i => { const f = porId[i]; if (!f) return; if (f.s.length === 1) { add(f, 0, 1); CK.bag(); } else { CK.close(true); if (history.state && history.state.sh) history.replaceState({ g: 1 }, ''); abrirPD(i); } },
-  conferir: () => { const fora = []; for (let i = cart.length - 1; i >= 0; i--) { const c = cart[i], r = porSku[c.pid]; if (alTam(c.pid)) { c.price = AL.diaria; continue; } if (!r || r[0].s[r[1]].esg) { fora.push(c.name); cart.splice(i, 1); continue; } c.price = preco(r[0].s[r[1]]); } save(); return fora.reverse(); } });
+  conferir: () => { const fora = []; for (let i = cart.length - 1; i >= 0; i--) { const c = cart[i], r = porSku[c.pid]; if (alTam(c.pid)) { Object.assign(c, linhaAl(alTam(c.pid), c.q)); continue; } if (c.sub) { const z = porSku[c.sub.pid]; if (!z || z[0].s[z[1]].esg) { delete c.sub; delete c.falta; } else c.sub.preco = preco(z[0].s[z[1]]); } if (!r || r[0].s[r[1]].esg) { fora.push(c.name); cart.splice(i, 1); continue; } c.price = preco(r[0].s[r[1]]); } save(); return fora.reverse(); } });
 window.__gm = { get F() { return F; }, cart, buscar: q => B.buscar(IDX, q) };
 
 vw.innerHTML = `<div class="wrap"><div class="gd" style="padding-top:26px">${'<div class="sk"></div>'.repeat(8)}</div></div>`;

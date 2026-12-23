@@ -47,7 +47,7 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - Corredores, tipos e regras de separação: `comum/motor.js`. O campo `loja` do corredor decide em qual empresa ele aparece.
 - Na tela, o corredor se chama **categoria** (“Compre por categoria”, pedido da dona em 23/12/2026). No código continua `corredor`/`depto`.
 - Dentro da categoria, mais de 6 tipos viram carrossel com setas (`telaCorredor` em `comum/catalogo.js`); até 6 ficam todos à vista.
-- Aluguel de enceradeira (só MultClean): `multclean/config.js > aluguel` (diária, tamanhos, produtos que vão junto). Tela `#/aluguel` em `comum/catalogo.js`. No pedido, a quantidade é o número de diárias e o item leva `al: 1`; não tem código do Saurus e sai em branco na planilha.
+- Aluguel de enceradeira (só MultClean): `multclean/config.js > aluguel` (diária, tamanhos, produtos que vão junto). Tela `#/aluguel` em `comum/catalogo.js`. Máquinas 220 V, **só retirada na loja** (com aluguel no pedido, a entrega fica desligada e não há conta de frete grátis) e com caução, cujo valor a dona ainda vai informar. No pedido, a quantidade é o número de diárias e o item leva `al: 1`; não tem código do Saurus e sai em branco na planilha.
 - Visual das lojas: `comum/loja.css` e `ferramentas/modelos/`. Depois de mudar um modelo: `node ferramentas/montar-paginas.js 2` (aumentar o número a cada publicação).
 - Fotos: pôr em `fotos/` com o código do Saurus ou de barras no nome e rodar `node ferramentas/fotos.js`.
 - Pedidos: cada loja guarda os seus (`gm-multclean-*` e `gm-multseg-*`). Cada item leva o ID do Saurus, o código de barras e a unidade, prontos para a integração.
@@ -63,10 +63,11 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - No pedido do cliente, "enviado" só aparece depois que a pessoa confirma que tocou em enviar no WhatsApp.
 
 ## Produto em falta (pedido da dona, 23/12/2026)
-- No pagamento, o cliente escolhe o que fazer se um produto faltar: **A loja escolhe um item similar** ou **Reembolsar valor** (Pix, porque já pagou) / **Retirar do pedido** (cartão, dinheiro e boleto). Vale para o pedido todo ou produto por produto. Guardado em `itens[].falta` (`similar` ou `retirar`); o nome muda sozinho se o pagamento mudar. Textos em `comum/falta.js`.
+- Na aba Produtos do pedido, embaixo de cada item (como no iFood; a dona pediu para sair do pagamento), o botão “Se faltar” abre a janela com três caminhos: **A loja escolhe um item similar**, **Retirar do pedido** ou um **substituto** que o cliente aponta entre os 6 mais parecidos. “Usar esta escolha em todos os produtos” vale para os dois primeiros. O padrão é retirar.
+- Guardado em `itens[].falta` (`similar`, `retirar` ou `trocar`, este com `itens[].sub`). “Retirar do pedido” aparece como **Reembolsar valor** quando o pagamento é Pix, porque já foi pago; o nome muda sozinho se o pagamento mudar. Textos em `comum/falta.js`.
 - No painel, botão **Faltou** em cada item até a separação: quantidade que faltou, troca por outro produto ou retirada, aviso pronto no WhatsApp e “Marcar como esgotado no site”. Tem “Desfazer”. Se for o único produto, leva ao cancelamento.
 - Registro em `pedido.faltas`; se já foi pago, o valor a devolver fica em `pedido.reembolso`, com lembrete no pedido até tocar em “Já devolvi”.
-- Quando falta produto, o cliente não perde cupom, entrega grátis nem prazo do boleto. Na troca, o preço sugerido é o menor entre os dois produtos; a loja pode mudar.
+- Quando falta produto, o cliente não perde cupom, entrega grátis nem prazo do boleto. Na troca, o preço sugerido é o menor entre os dois produtos; a loja pode mudar. A dona ainda vai decidir se o cliente paga a diferença quando o similar é mais caro.
 - Na versão Cloudflare, repetir estas regras no servidor.
 
 ## Linguagem das telas

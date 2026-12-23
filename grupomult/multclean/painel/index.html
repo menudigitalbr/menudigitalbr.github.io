@@ -8,18 +8,18 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multclean.svg">
-<script src="../config.js?v=30"></script>
-<script src="../../comum/motor.js?v=30"></script>
-<script src="../../comum/busca.js?v=30"></script>
-<script src="../../comum/icones.js?v=30"></script>
-<script src="../../comum/dados.js?v=30"></script>
-<script src="../../comum/boleto.js?v=30"></script>
-<script src="../../comum/pix.js?v=30"></script>
-<script src="../../comum/cancelamento.js?v=30"></script>
-<script src="../../comum/falta.js?v=30"></script>
-<script src="../../comum/mensagens.js?v=30"></script>
+<script src="../config.js?v=31"></script>
+<script src="../../comum/motor.js?v=31"></script>
+<script src="../../comum/busca.js?v=31"></script>
+<script src="../../comum/icones.js?v=31"></script>
+<script src="../../comum/dados.js?v=31"></script>
+<script src="../../comum/boleto.js?v=31"></script>
+<script src="../../comum/pix.js?v=31"></script>
+<script src="../../comum/cancelamento.js?v=31"></script>
+<script src="../../comum/falta.js?v=31"></script>
+<script src="../../comum/mensagens.js?v=31"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=30">
+<link rel="stylesheet" href="../../comum/fontes.css?v=31">
 <style>
 :root{
   color-scheme:light;
@@ -458,7 +458,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=30">
+<link rel="stylesheet" href="../../comum/painel.css?v=31">
 <style>:root{  }</style>
 </head>
 <body>
@@ -666,7 +666,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=30"></script>
+<script src="../../comum/painel-catalogo.js?v=31"></script>
 <script>
 (function(){
   'use strict';
@@ -1146,7 +1146,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   function printOrder(o){
     const storeName = (EST.loja && EST.loja.nome) || CFG.nome;
     const itemsRows = (o.itens || []).map(i =>
-      '<tr><td>' + esc(i.q) + '× ' + esc(i.nome) + (i.det ? '<br>&nbsp;&nbsp;<small>' + esc(i.det) + '</small>' : '') + '</td>' +
+      '<tr><td>' + esc(i.q) + '× ' + esc(i.nome) + (i.det ? '<br>&nbsp;&nbsp;<small>' + esc(i.det) + '</small>' : '') + (podeFaltar(o) && FALTA.noItem(i, o) ? '<br>&nbsp;&nbsp;<small>Se faltar: ' + esc(FALTA.noItem(i, o)) + '</small>' : '') + '</td>' +
       '<td>' + (i.preco == null ? 'a conf.' : esc(brl(i.preco * i.q))) + '</td></tr>'
     ).join('');
     $('printArea').innerHTML = `
@@ -1170,7 +1170,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       </table>
       <hr>
       <div><b>Pagamento:</b> ${esc(payText(o))} · <b>${o.pago ? 'PAGO' : 'FALTA PAGAR'}</b></div>
-      ${podeFaltar(o) && FALTA.escolha(o) ? '<div><b>Se faltar produto:</b> ' + FALTA.linhas(o).map(esc).join('<br>') + '</div>' : ''}
+      ${podeFaltar(o) && FALTA.geral(o) ? '<div><b>Se faltar produto:</b> ' + esc(FALTA.geral(o)) + '</div>' : ''}
       ${o.obs ? '<hr><div><b>Obs:</b> ' + esc(o.obs) + '</div>' : ''}
     `;
     window.print();
@@ -1338,9 +1338,9 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         <div>
           <h4>Itens (${qt})</h4>
           <ul class="oitems">
-            ${(o.itens || []).map((c, k) => `<li${c.preco == null ? ' class="sp"' : ''}><span><b>${esc(c.q)}×</b> ${esc(c.nome)}${c.det ? `<small>${esc(c.det)}</small>` : ''}${c.troca ? `<small>No lugar de ${esc(c.troca)}</small>` : ''}${podeFaltar(o) ? `<button type="button" class="fal-b" data-falta="${id}" data-k="${k}" aria-label="Faltou no estoque: ${esc(c.nome)}">Faltou</button>` : ''}</span>${c.preco == null ? (ativo ? `<span class="pv-in"><label>Preço unitário <input inputmode="decimal" placeholder="0,00" data-pvi="${id}" data-pid="${esc(c.pid)}" aria-label="Preço de uma unidade de ${esc(c.nome)}"></label></span>` : '<span>a confirmar</span>') : `<span>${esc(brl(Number(c.preco) * Number(c.q)))}</span>`}</li>`).join('')}
+            ${(o.itens || []).map((c, k) => `<li${c.preco == null ? ' class="sp"' : ''}><span><b>${esc(c.q)}×</b> ${esc(c.nome)}${c.det ? `<small>${esc(c.det)}</small>` : ''}${c.troca ? `<small>No lugar de ${esc(c.troca)}</small>` : ''}${c.al && ativo ? '<small>Combine a caução e a devolução com o cliente</small>' : ''}${podeFaltar(o) && FALTA.noItem(c, o) ? `<small><b>Se faltar:</b> ${esc(FALTA.noItem(c, o))}</small>` : ''}${podeFaltar(o) ? `<button type="button" class="fal-b" data-falta="${id}" data-k="${k}" aria-label="Faltou no estoque: ${esc(c.nome)}">Faltou</button>` : ''}</span>${c.preco == null ? (ativo ? `<span class="pv-in"><label>Preço unitário <input inputmode="decimal" placeholder="0,00" data-pvi="${id}" data-pid="${esc(c.pid)}" aria-label="Preço de uma unidade de ${esc(c.nome)}"></label></span>` : '<span>a confirmar</span>') : `<span>${esc(brl(Number(c.preco) * Number(c.q)))}</span>`}</li>`).join('')}
           </ul>
-          ${podeFaltar(o) && FALTA.escolha(o) ? `<p class="fal-c"><b>Se faltar produto:</b> ${FALTA.linhas(o).map(esc).join('<br>')}</p>` : ''}
+          ${podeFaltar(o) && FALTA.geral(o) ? `<p class="fal-c"><b>Se faltar produto:</b> ${esc(FALTA.geral(o))}</p>` : ''}
           ${(o.faltas || []).map(f => `<p class="fal-c r"><b>Faltou:</b> ${esc(FALTA.ocorrido(f))}</p>`).join('')}
           ${o.obs ? `<div class="obs-box"><b>Observações:</b> ${esc(o.obs)}</div>` : ''}
         </div>
@@ -1400,7 +1400,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   const podeFaltar = o => ['pre_venda', 'novo', 'preparo'].includes(o.status);
   // tira n unidades do item k e, se for troca, põe o substituto logo abaixo. Devolve o registro
   function aplicaFalta(o, k, n, acao, sub){
-    const it = o.itens[k], antes = Number(o.total || 0), novo = acao === 'similar' && sub ? { pid: sub.pid, nome: sub.nome, det: sub.det, q: n, preco: sub.preco, ean: sub.ean, un: sub.un, falta: it.falta || '', troca: FALTA.prod(it) } : null;
+    const it = o.itens[k], antes = Number(o.total || 0), novo = acao === 'similar' && sub ? { pid: sub.pid, nome: sub.nome, det: sub.det, q: n, preco: sub.preco, ean: sub.ean, un: sub.un, falta: it.falta === 'trocar' ? '' : it.falta || '', troca: FALTA.prod(it) } : null;
     const f = { em: new Date().toISOString(), pid: it.pid, nome: it.nome, det: it.det || '', q: n, preco: it.preco, acao, novo: novo && { pid: novo.pid, nome: novo.nome, det: novo.det, preco: novo.preco } };
     it.q -= n; o.itens.splice(k, it.q > 0 ? 0 : 1); if (novo) o.itens.splice(it.q > 0 ? k + 1 : k, 0, novo);
     refazTotal(o, true); f.dif = Math.round((antes - o.total) * 100) / 100;
@@ -1417,18 +1417,18 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       const det = (s[4] || []).filter(Boolean).join(' · '); if (ps.length) { const t = nm([x.f.n, det, x.f.m || '', pid, s[2] || ''].join(' ')); if (!ps.every(w => t.includes(w))) return; }
       l.push({ pid, nome: x.f.n, det, preco: s[1], ean: s[2] || '', un: s[3] || '' });
     });
-    // primeiro os parecidos no nome e no preço
-    const w0 = nm(it.nome + ' ' + (it.det || '')).split(/\s+/).filter(w => w.length > 1), nota = x => { const t = nm(x.nome + ' ' + x.det); return w0.filter(w => t.includes(w)).length / (w0.length || 1) - (it.preco ? Math.min(1, Math.abs(x.preco - it.preco) / it.preco) * 0.5 : 0); };
-    return l.map(x => [nota(x), x]).sort((a, b) => b[0] - a[0]).slice(0, 5).map(x => x[1]);
+    return FALTA.parecidos(it, l, 5);
   }
   async function faltou(id, k, rerender, cancelar){
     const o0 = readOrders().find(x => x.id === id), it = o0 && o0.itens[k]; if (!it) return;
     const q = Number(it.q || 1), noSite = !!porSku[it.pid], pega = i => $(i), esc1 = FALTA.nome;
-    let acao = !it.al && it.falta === 'similar' ? 'similar' : 'retirar', sub = null, achados = [];
+    // o cliente já disse o que quer no lugar: vem escolhido, se ainda tiver
+    const quer = it.falta === 'trocar' && it.sub, qz = quer && porSku[quer.pid], tem = qz && !qz.s.esg && !qz.s.oc && qz.s[1] > 0;
+    let acao = !it.al && ['similar', 'trocar'].includes(it.falta) ? 'similar' : 'retirar', achados = [], sub = tem ? { pid: quer.pid, nome: qz.f.n, det: (qz.s[4] || []).filter(Boolean).join(' · '), preco: qz.s[1], ean: qz.s[2] || '', un: qz.s[3] || '' } : null;
     const resp = pergunta({ t: 'Faltou no estoque', html:
-      '<p><b>' + esc(FALTA.prod(it)) + '</b></p>' + (it.falta ? '<p class="fal-c" style="margin:0 0 4px">O cliente escolheu: <b>' + esc(esc1(it.falta, o0)) + '</b></p>' : '') +
+      '<p><b>' + esc(FALTA.prod(it)) + '</b></p>' + (it.falta ? '<p class="fal-c" style="margin:0 0 4px">O cliente escolheu: <b>' + esc(FALTA.doItem(it, o0)) + '</b>' + (quer && !tem ? '. Esse produto também está indisponível.' : '') + '</p>' : '') +
       (q > 1 ? '<label for="ftQ">' + (it.al ? 'Quantas diárias retirar?' : 'Quantos faltaram?') + ' (o pedido tem ' + q + ')</label><input class="in" id="ftQ" type="number" inputmode="numeric" min="1" max="' + q + '" value="' + q + '">' : '') +
-      (it.al ? '' : '<div class="chips ft-o" role="group" aria-label="O que fazer"><button type="button" class="chip" data-fa="similar">Trocar por um similar</button><button type="button" class="chip" data-fa="retirar">' + esc(esc1('retirar', o0) === 'Reembolsar valor' ? 'Retirar e reembolsar' : 'Retirar do pedido') + '</button></div>') +
+      (it.al ? '' : '<div class="chips ft-o" role="group" aria-label="O que fazer"><button type="button" class="chip" data-fa="similar">Trocar por outro produto</button><button type="button" class="chip" data-fa="retirar">' + esc(esc1('retirar', o0) === 'Reembolsar valor' ? 'Retirar e reembolsar' : 'Retirar do pedido') + '</button></div>') +
       '<div id="ftS"><label for="ftB">Produto que vai no lugar</label><input class="in" type="search" id="ftB" placeholder="Buscar por nome, marca ou código" autocomplete="off"><div class="ft-r" id="ftR"></div><div id="ftPw" hidden><label for="ftP">Preço unitário para o cliente</label><input class="in" id="ftP" inputmode="decimal"><p class="dica" id="ftPh"></p></div></div>' +
       '<p class="obs-box" id="ftN" hidden></p>' +
       (noSite ? '<label class="cn-a"><input type="checkbox" id="ftE" checked> Marcar como esgotado no site</label>' : '') +
@@ -1453,9 +1453,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       S.disabled = !pronto || !!caro; S.className = 'btn gr ' + (tudo ? 'bad sure' : 'ok');
       S.textContent = tudo ? 'Cancelar o pedido' : !pronto ? (sub ? 'Informe o preço' : 'Escolha o produto') : (acao === 'similar' ? 'Trocar' : 'Retirar') + (av ? ' e avisar o cliente' : ' sem avisar');
     }
-    pega('pgP').onclick = e => { const a = e.target.closest('[data-fa]'), s = e.target.closest('[data-fs]'); if (e.target.closest('[data-fx]')) { sub = null; listar(); ver(); return; } if (a) { acao = a.dataset.fa; ver(); } if (s && !sub) { sub = achados[+s.dataset.fs]; pega('ftP').value = fmtNum(it.preco == null ? sub.preco : Math.min(it.preco, sub.preco)); listar(); ver(); } };
+    pega('pgP').onclick = e => { const a = e.target.closest('[data-fa]'), s = e.target.closest('[data-fs]'); if (e.target.closest('[data-fx]')) { sub = null; listar(); ver(); return; } if (a) { acao = a.dataset.fa; ver(); } if (s && !sub) { sub = achados[+s.dataset.fs]; poePreco(); listar(); ver(); } };
     pega('pgP').oninput = e => { if (e.target.id === 'ftB') listar(); else ver(); };
-    listar(); ver();
+    const poePreco = () => { pega('ftP').value = fmtNum(it.preco == null ? sub.preco : Math.min(it.preco, sub.preco)); };
+    if (sub) poePreco(); listar(); ver();
     const ok = await resp, qn = n(), pr = sub ? parseNum(pega('ftP').value) : null, avisa = pega('ftA').checked, esg = noSite && pega('ftE').checked; pega('pgP').onclick = pega('pgP').oninput = null; S.disabled = false;
     if (!ok) return;
     const some = v => { if (!esg) return; const a = DADOS.ajustes(), z = Object.assign({}, a.s[it.pid]); if (v) z.e = true; else delete z.e; if (Object.keys(z).length) a.s[it.pid] = z; else delete a.s[it.pid]; if (DADOS.salvarAjustes(a)) CAT.recarregar(); };

@@ -99,6 +99,7 @@
         <button type="button" class="opt" data-r="ret" aria-pressed="true"><b>Retirar na loja</b><small id="retT"></small></button>
         <button type="button" class="opt" data-r="ent" aria-pressed="false"><b>Entrega</b><small id="entT"></small></button>
       </div>
+      <p class="box warn" id="alW" hidden></p>
       <p class="box" id="retW"></p>
       <div id="entW" hidden>
         <label for="bai">Bairro</label><select id="bai"><option value="">Selecione o bairro</option></select>
@@ -134,18 +135,11 @@
       </div>
       <div id="bolW" hidden></div>
       <div id="trW" hidden><label for="tr">Troco para quanto?</label><input id="tr" inputmode="decimal" maxlength="10" placeholder="Ex.: 200 (deixe vazio se não precisar)"></div>
-      <div class="ftw" id="ftW">
-        <p class="pgt" id="ftH">Se algum produto faltar no estoque</p>
-        <div class="pays" id="ftO" role="group" aria-labelledby="ftH">
-          <button type="button" class="opt fto" data-ft="similar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.500h15M15.500 4 19 7.500 15.500 11M20 16.500H5M8.500 13 5 16.500 8.500 20"/></svg><span><b></b><small></small></span></button>
-          <button type="button" class="opt fto" data-ft="retirar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="ftI"></svg><span><b></b><small></small></span></button>
-        </div>
-        <details class="ftd" id="ftD"><summary>Escolher produto por produto</summary><div id="ftL"></div></details>
-      </div>
       <h3 class="rh">Resumo do pedido</h3>
       <div class="mini" id="mini"></div>
       <dl class="sum" id="sum3"></dl>
       <div class="tot"><span>Total</span><span class="price" id="tot3">R$ 0,00</span></div>
+      <p class="box warn" id="cauW" hidden></p>
       <p class="box warn" id="pendW" hidden>Há itens com preço sob consulta. A loja confirma o valor antes de cobrar. Nada é pago agora.</p>
       <p class="err" id="er3" hidden></p>
       <button type="button" class="go fin" id="fin">Finalizar pedido</button>
@@ -204,6 +198,22 @@
       </div>
       <button type="button" class="go sec" id="nov">Fazer outro pedido</button>
     </section>
+  </div>
+  <div class="fs" id="fs" role="dialog" aria-modal="true" aria-labelledby="fsH" hidden>
+    <div class="bg" id="fsBg"></div>
+    <div class="fsp">
+      <div class="fsi" id="fsI"></div>
+      <div class="fsc">
+        <h3 id="fsH">Se este produto faltar no estoque</h3>
+        <div class="pays" id="fsO" role="group" aria-labelledby="fsH">
+          <button type="button" class="opt fto" data-ft="similar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.500h15M15.500 4 19 7.500 15.500 11M20 16.500H5M8.500 13 5 16.500 8.500 20"/></svg><span><b>A loja escolhe um item similar</b><small>A loja avisa qual produto vai no lugar.</small></span></button>
+          <button type="button" class="opt fto" data-ft="retirar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.200 11.500H6.200L5 8ZM8.500 8a3.500 3.500 0 0 1 7 0M9.500 13.700h5"/></svg><span><b>Retirar do pedido</b><small>Se você pagar no Pix, a loja devolve o valor.</small></span></button>
+        </div>
+        <label class="cie" id="fsT"><input type="checkbox" id="fsA"><span>Usar esta escolha em todos os produtos</span></label>
+        <div id="fsS"><p class="fsl" id="fsL">Ou escolha o que vai no lugar</p><div class="fsr" id="fsR" role="group" aria-labelledby="fsL"></div></div>
+      </div>
+      <div class="fsb"><button type="button" class="go fin" id="fsK">Confirmar escolha</button><button type="button" class="go sec" id="fsX">Voltar</button></div>
+    </div>
   </div>
 </div>
 
