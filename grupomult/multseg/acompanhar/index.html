@@ -8,13 +8,14 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multseg.svg">
-<script src="../config.js?v=29"></script>
-<script src="../../comum/qrcode.js?v=29"></script>
-<script src="../../comum/boleto.js?v=29"></script>
-<script src="../../comum/pix.js?v=29"></script>
-<script src="../../comum/cancelamento.js?v=29"></script>
+<script src="../config.js?v=30"></script>
+<script src="../../comum/qrcode.js?v=30"></script>
+<script src="../../comum/boleto.js?v=30"></script>
+<script src="../../comum/pix.js?v=30"></script>
+<script src="../../comum/cancelamento.js?v=30"></script>
+<script src="../../comum/falta.js?v=30"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=29">
+<link rel="stylesheet" href="../../comum/fontes.css?v=30">
 <style>
 :root{
   --bg:#F1F7FB;--card:#FFFFFF;--navy:#243670;--deep:#28378C;--cyan:#1DA8E1;--cyan-soft:#E2F4FC;
@@ -241,6 +242,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
         ${o.status==='pre_venda'?`<p class="sub" style="margin:10px 0 0">${o.valor_pendente?'A loja vai confirmar o preço dos itens sob consulta. O pagamento é feito depois.':o.pagamento==='boleto'?'O CNPJ está em análise. O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(o)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(o.tipo==='entrega'?'na entrega.':'na retirada.'):(o.pagamento==='pix'&&!LJ.pix.chave?'A loja envia a chave Pix pelo WhatsApp. ':'')+'O pedido entra em separação assim que o pagamento for confirmado.'}</p>`:''}
         ${o.status==='pre_venda'&&o.boleto_negado&&o.pagamento!=='boleto'?`<p class="neg">O boleto não foi aprovado para este pedido. A forma de pagamento agora é ${esc(BOLETO.frase(o.pagamento,o.tipo))}, a segunda opção que você escolheu.</p>`:''}
         ${o.status==='cancelado'?`<p class="neg">${esc(CANCELAR.cliente(o))}</p>`:''}
+        ${(l=>l.length?`<div class="neg"><b>Produto em falta no estoque</b>${l.map(t=>`<p style="margin:5px 0 0">${esc(t)}</p>`).join('')}</div>`:'')(FALTA.cliente(o))}
         <p class="meta-u">Atualizado às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</p>
       </section>
 
@@ -248,7 +250,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
 
       <section class="card">
         <h2>Itens do pedido</h2>
-        <div class="items">${o.itens.map(c=>`<div class="it"><div><b>${c.q}× ${esc(c.nome)}</b>${c.det?`<small>${esc(c.det)}</small>`:''}</div><span>${c.preco==null?'a confirmar':brl(c.preco*c.q)}</span></div>`).join('')}</div>
+        <div class="items">${o.itens.map(c=>`<div class="it"><div><b>${c.q}× ${esc(c.nome)}</b>${c.det?`<small>${esc(c.det)}</small>`:''}${c.troca?`<small>No lugar de ${esc(c.troca)}</small>`:''}</div><span>${c.preco==null?'a confirmar':brl(c.preco*c.q)}</span></div>`).join('')}</div>
         <dl class="sum">
           <dt>Subtotal</dt><dd>${brl(o.subtotal)}</dd>
           ${o.desconto>0?`<dt>Desconto${o.cupom?' ('+esc(o.cupom)+')':''}</dt><dd class="neg">− ${brl(o.desconto)}</dd>`:''}
@@ -263,6 +265,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
           <div><small>Cliente</small><b>${esc(o.nome)}</b><br>${esc(o.tel_fmt||o.tel)}</div>
           <div><small>${o.tipo==='entrega'?'Endereço de entrega':'Endereço de retirada'}</small>${o.tipo==='entrega'?esc(o.endereco)+' — '+esc(o.bairro):esc(RET_END)}</div>
           <div><small>Pagamento</small><b>${esc(payLabel(o))}</b></div>
+          ${FALTA.escolha(o)&&PODE.concat('preparo').includes(o.status)?`<div><small>Se faltar produto</small>${FALTA.linhas(o).map(esc).join('<br>')}</div>`:''}
           ${o.obs?`<div><small>Observações</small>${esc(o.obs)}</div>`:''}
         </div>
         ${podeTrocar&&!showPayEdit?`<button type="button" class="btn cyan" id="btnTrp">Alterar forma de pagamento</button>`:''}

@@ -7,10 +7,10 @@ const PHONE=String(CFG.whatsapp||'').replace(/\D/g,''),PHONE_FMT=CFG.whatsappFor
 const fill=t=>String(t).split('{loja}').join(LOJA);
 function sums(){let t=0,pend=false;cart.forEach(c=>{if(c.price==null)pend=true;else t+=c.price*c.q});return {t:Math.round(t*100)/100,pend}}
 function bag(){
-  const n=cart.reduce((a,c)=>a+c.q,0),{t,pend}=sums();
+  const n=cart.reduce((a,c)=>a+(c.al?1:c.q),0),{t,pend}=sums(); // aluguel conta como 1 item, não pelas diárias
   $('bagN').textContent=n;$('barN').textContent=n+(n===1?' item · Ver pedido':' itens · Ver pedido');$('barT').textContent=(t||!pend?brl(t):'')+(pend?(t?' +':'a confirmar'):'');$('pend').hidden=!pend;
   $('bar').classList.toggle('on',cart.length>0);
-  $('lines').innerHTML=cart.map((c,k)=>`<div class="line"><span class="t">${esc(c.name)}</span><div class="qty"><button type="button" data-lq="${k}" data-d="-1"${c.q<2?' disabled':''} aria-label="Menos um: ${esc(c.name)}">−</button><input inputmode="numeric" maxlength="4" value="${c.q}" data-lqi="${k}" aria-label="Quantidade: ${esc(c.name)}"><button type="button" data-lq="${k}" data-d="1" aria-label="Mais um: ${esc(c.name)}">+</button></div><span class="s">${c.det?'<span>'+esc(c.det)+'</span>':''}<span class="price">${c.price==null?'preço sob consulta':brl(c.price*c.q)}</span><button type="button" class="tir" data-lx="${k}" aria-label="Remover do pedido: ${esc(c.name)}"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Remover</button></span></div>`).join('')||'<div class="empty"><p><b>Seu pedido está vazio.</b></p><p>Volte para a loja e toque em “Adicionar” nos produtos.</p><button type="button" class="btn1" data-vz>Escolher produtos</button></div>';
+  $('lines').innerHTML=cart.map((c,k)=>`<div class="line"><span class="t">${esc(c.name)}</span><div class="qty"><button type="button" data-lq="${k}" data-d="-1"${c.q<2?' disabled':''} aria-label="Menos um: ${esc(c.name)}">−</button><input inputmode="numeric" maxlength="4" value="${c.q}" data-lqi="${k}" aria-label="Quantidade: ${esc(c.name)}"><button type="button" data-lq="${k}" data-d="1" aria-label="Mais um: ${esc(c.name)}">+</button></div><span class="s">${c.al?'<span>'+c.q+(c.q>1?' diárias':' diária')+' de '+brl(c.price)+'</span>':c.det?'<span>'+esc(c.det)+'</span>':''}<span class="price">${c.price==null?'preço sob consulta':brl(c.price*c.q)}</span><button type="button" class="tir" data-lx="${k}" aria-label="Remover do pedido: ${esc(c.name)}"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Remover</button></span></div>`).join('')||'<div class="empty"><p><b>Seu pedido está vazio.</b></p><p>Volte para a loja e toque em “Adicionar” nos produtos.</p><button type="button" class="btn1" data-vz>Escolher produtos</button></div>';
   link();ctx.mudou&&ctx.mudou();
 }
 $('lines').addEventListener('click',e=>{if(e.target.closest('[data-vz]')){close();return}const x=e.target.closest('[data-lx]');if(x){cart.splice(+x.dataset.lx,1);save();bag();return}const t=e.target.closest('[data-lq]');if(!t)return;const c=cart[+t.dataset.lq];c.q+=+t.dataset.d;if(c.q<1)cart.splice(+t.dataset.lq,1);save();bag()});
@@ -18,7 +18,7 @@ $('lines').addEventListener('change',e=>{const t=e.target.closest('[data-lqi]');
 
 // ---------- Checkout em etapas, cupom, entrega/retirada, horário B2B por dia, Pix local e acompanhamento ----------
 const LJ=CFG.loja||{},HO=LJ.horario||{},EN=LJ.entrega||{},RT=LJ.retirada||{};
-const ck={st:1,cup:null,rec:'ret',qd:'agora',dia:'',per:'',pay:'pix',busy:false};
+const ck={st:1,cup:null,rec:'ret',qd:'agora',dia:'',per:'',pay:'pix',fal:'retirar',busy:false};
 let ULT=null;try{ULT=JSON.parse(localStorage.getItem(PK+'-ultimo')||'null')}catch(e){}
 if(ULT&&(!ULT.id||Date.now()-(ULT.em||0)>7*864e5))ULT=null;
 
@@ -246,7 +246,20 @@ function val2(){
 $('go2').onclick=()=>{if(val2())ckGo(3)};
 
 // Etapa 3: pagamento e resumo
-$('pays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;press($('pays'),b);ck.pay=b.dataset.p;$('trW').hidden=ck.pay!=='dinheiro';$('bolW').hidden=ck.pay!=='boleto';$('er3').hidden=true});
+// ---------- Se um produto faltar (textos em comum/falta.js) ----------
+const FTI={devolve:'<path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v4.500h4.500"/><path d="M14.200 9.600c-.4-.8-1.200-1.200-2.200-1.200-1.200 0-2.200.6-2.200 1.700 0 2.500 4.500 1.200 4.500 3.700 0 1.100-1 1.800-2.300 1.800-1.100 0-2-.5-2.400-1.300M12 7.200v1.200M12 15.600v1.200"/>',retira:'<path d="M5 8h14l-1.200 11.500H6.200L5 8ZM8.500 8a3.500 3.500 0 0 1 7 0M9.500 13.700h5"/>'};
+const ftDe=c=>c.falta||ck.fal,ftIt=()=>cart.filter(c=>!c.al);
+function ftUI(){
+  const l=ftIt(),o={pagamento:ck.pay},vs=[...new Set(l.map(ftDe))];$('ftW').hidden=!l.length;if(!l.length)return;
+  if(vs.length===1&&l.some(c=>c.falta)){ck.fal=vs[0];l.forEach(c=>{delete c.falta});save()}
+  $('ftO').querySelectorAll('[data-ft]').forEach(b=>{const v=b.dataset.ft;b.setAttribute('aria-pressed',vs.length===1&&vs[0]===v);b.querySelector('b').textContent=FALTA.nome(v,o);b.querySelector('small').textContent=FALTA.dica(v,o)});
+  $('ftI').innerHTML=ck.pay==='pix'?FTI.devolve:FTI.retira;
+  $('ftD').hidden=l.length<2;
+  $('ftL').innerHTML=l.map(c=>`<div class="fti"><span>${esc(c.name)}${c.det?`<small>${esc(c.det)}</small>`:''}</span><div class="brs" role="group" aria-label="Se faltar: ${esc(c.name)}">${['similar','retirar'].map(v=>`<button type="button" data-fv="${v}" data-fp="${esc(c.pid)}" aria-pressed="${ftDe(c)===v}">${FALTA.curto(v,o)}</button>`).join('')}</div></div>`).join('');
+}
+$('ftO').addEventListener('click',e=>{const b=e.target.closest('[data-ft]');if(!b)return;ck.fal=b.dataset.ft;cart.forEach(c=>{delete c.falta});save();ftUI()});
+$('ftL').addEventListener('click',e=>{const b=e.target.closest('[data-fv]');if(!b)return;const p=b.dataset.fp,v=b.dataset.fv;ftIt().forEach(c=>{c.falta=c.pid===p?v:ftDe(c)});save();ftUI();const n=$('ftL').querySelector(`[data-fp="${CSS.escape(p)}"][data-fv="${v}"]`);n&&n.focus({preventScroll:true})});
+$('pays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;press($('pays'),b);ck.pay=b.dataset.p;$('trW').hidden=ck.pay!=='dinheiro';$('bolW').hidden=ck.pay!=='boleto';$('er3').hidden=true;ftUI()});
 function quandoTxt(){return ck.qd==='agendado'?fdia(ck.dia).l+', '+PER[ck.per][1]:'O quanto antes'+(t=>t?' ('+t.charAt(0).toLowerCase()+t.slice(1)+')':'')(ck.rec==='ent'?entTxt():retTxt())}
 function payLabel(pay,tipo,troco,bol){
   const lugar=tipo==='entrega'?'na entrega':'na retirada';
@@ -261,7 +274,7 @@ function resumo(){
   $('mini').innerHTML=cart.map(c=>`<p><span>${c.q}× ${esc(c.name)}</span><span>${c.price==null?'a confirmar':esc(brl(c.price*c.q))}</span></p>`).join('')
     +`<p class="mt"><span>${ck.rec==='ent'?'Entrega: '+esc(EN.bairros[+$('bai').value]?EN.bairros[+$('bai').value][0]:''):'Retirada na loja'}</span><span></span></p><p class="mt"><span>${esc(quandoTxt())}</span><span></span></p>`;
   $('tot3').textContent=brl(k.total);$('fin').textContent='Finalizar pedido'+(k.pend?'':' · '+brl(k.total));bolBtnUI();
-  $('pendW').hidden=!k.pend;
+  $('pendW').hidden=!k.pend;ftUI();
 }
 
 // Pix BR Code estático com CRC16 real
@@ -291,7 +304,7 @@ function buildWaMsg(order,lk){
   lines.push('────────────────');
   order.itens.forEach(c=>{
     const tot=c.preco==null?'a confirmar':brl(c.preco*c.q);
-    lines.push('• '+c.q+'× '+c.nome+(c.det?' ('+c.det+')':'')+' [cód. '+c.pid+'] — '+tot);
+    lines.push('• '+c.q+'× '+c.nome+(c.det?' ('+c.det+')':'')+(c.al?'':' [cód. '+c.pid+']')+' — '+tot);
   });
   lines.push('────────────────');
   lines.push('Subtotal: '+brl(order.subtotal));
@@ -306,6 +319,7 @@ function buildWaMsg(order,lk){
     if(order.boleto.reserva)lines.push('*Se o boleto não for aprovado:* '+BT.nome(order.boleto.reserva,order.tipo));
     lines.push('_Boleto sujeito à análise do CNPJ. O cliente autorizou a análise._');
   }
+  {const f=FALTA.linhas(order);if(f.length===1)lines.push('*Se faltar produto:* '+f[0]);else if(f.length)lines.push('*Se faltar produto:*',...f.map(x=>'• '+x))}
   lines.push('*Recebimento:* '+(order.tipo==='entrega'?'Entrega — '+order.endereco+' ('+order.bairro+')':'Retirada na loja'));
   lines.push('*Quando:* '+order.quando_txt);
   lines.push('*Cliente:* '+order.nome);
@@ -345,7 +359,7 @@ $('fin').onclick=()=>{
     quando_txt:qtxt,
     agendado_para:ag,
     periodo:ck.qd==='agendado'?ck.per:'',
-    itens:cart.map(c=>({pid:c.pid||'',nome:c.name,det:c.det,q:c.q,preco:c.price==null?null:c.price,ean:c.ean||'',un:c.un||''})),
+    itens:cart.map(c=>({pid:c.pid||'',nome:c.name,det:c.det,q:c.q,preco:c.price==null?null:c.price,ean:c.ean||'',un:c.un||'',...(c.al?{al:1}:{falta:ftDe(c)})})),
     valor_pendente:k.pend,
     subtotal:k.sub,
     desconto:k.desc,
@@ -372,7 +386,7 @@ $('fin').onclick=()=>{
   };
   try{localStorage.setItem(PK+'-ultimo',JSON.stringify(ULT))}catch(e){}
   lembrar();
-  cart.length=0;save();ck.cup=null;BOL3.set({cnpj:BOL3.cnpj()});$('cp').value='';$('ob').value='';$('tr').value='';
+  cart.length=0;save();ck.cup=null;$('ftD').open=false;BOL3.set({cnpj:BOL3.cnpj()});$('cp').value='';$('ob').value='';$('tr').value='';
   bag();ckGo(4);
 };
 
@@ -398,8 +412,8 @@ function syncLocalStatus(){
   trk(o.status);rateUI(o);trpUI(o.status);
   $('pixW').hidden=!ULT.pix||o.status!=='pre_venda'||!!o.pago;
   if(eraPre!==(o.status==='pre_venda')||(stAnt==='cancelado')!==(o.status==='cancelado')){try{localStorage.setItem(PK+'-ultimo',JSON.stringify(ULT))}catch(e){}showDone();return}
-  if(o.total!==ULT.total||!!o.valor_pendente!==!!ULT.pend||o.pagamento!==ULT.pay||o.troco!==ULT.troco||JSON.stringify(o.boleto||null)!==JSON.stringify(ULT.bol||null)){
-    ULT.pay=o.pagamento;ULT.troco=o.troco;ULT.bol=o.boleto||null;ULT.total=o.total;ULT.pend=!!o.valor_pendente;
+  if(o.total!==ULT.total||!!o.valor_pendente!==!!ULT.pend||o.pagamento!==ULT.pay||o.troco!==ULT.troco||JSON.stringify(o.boleto||null)!==JSON.stringify(ULT.bol||null)||FALTA.chave(o)!==(ULT.fk||'')){
+    ULT.pay=o.pagamento;ULT.troco=o.troco;ULT.bol=o.boleto||null;ULT.total=o.total;ULT.pend=!!o.valor_pendente;ULT.fk=FALTA.chave(o);
     ULT.pix=o.pagamento==='pix'&&!o.valor_pendente?pixPayload(ULT.total,'MC'+ULT.numero):'';
     ULT.msg=buildWaMsg(o,trkLink(o.id));
     try{localStorage.setItem(PK+'-ultimo',JSON.stringify(ULT))}catch(e){}
@@ -441,6 +455,7 @@ function showDone(){
   $('ds').textContent=can?'':pre&&!env?(meio?'A loja só recebe se você tocar em enviar dentro do WhatsApp.':'Seu pedido nº '+ULT.numero+' está pronto. Toque no botão verde.'):(ULT.tipo==='entrega'?'Entrega: ':'Retirada: ')+ULT.quando+'. '+(pre?(ULT.pend?'A loja vai confirmar o preço dos itens sob consulta.':ULT.pay==='boleto'?'O CNPJ está em análise. O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(ULT.pay)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(ULT.tipo==='entrega'?'na entrega.':'na retirada.'):'O pedido entra em separação assim que o pagamento for confirmado.'):'');
   $('envW').hidden=!pre;$('envW').classList.toggle('feito',env);$('envW').classList.toggle('meio',meio);$('envP').hidden=$('envS').hidden=!meio;$('envT').textContent=env?'Pedido enviado ✓':'Envie o pedido para a loja';$('wa').textContent=env?'Enviar de novo':meio?'Não, abrir o WhatsApp de novo':'Enviar pedido pelo WhatsApp';$('sendH').hidden=env||meio;
   {const o=readOrders().find(x=>x.id===ULT.id),neg=pre&&o&&o.boleto_negado&&ULT.pay!=='boleto';$('negW').hidden=!neg&&!(can&&o);if(can&&o)$('negW').textContent=CANCELAR.cliente(o);else if(neg)$('negW').textContent='O boleto não foi aprovado para este pedido. A forma de pagamento agora é '+BT.frase(ULT.pay,ULT.tipo)+', a segunda opção que você escolheu. Você pode alterar abaixo.'}
+  {const o=readOrders().find(x=>x.id===ULT.id),l=o?FALTA.cliente(o):[];$('ftC').hidden=!l.length;$('ftC').innerHTML=l.length?'<b>Produto em falta no estoque</b>'+l.map(t=>'<p>'+esc(t)+'</p>').join(''):''}
   const lugar=ULT.tipo==='entrega'?'na entrega':'na retirada';
   const PI={
     pix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20.5 12 12 20.5 3.5 12Z"/><path d="M8.5 12h7"/></svg>',
@@ -451,7 +466,7 @@ function showDone(){
   };
   $('payI').innerHTML=PI[ULT.pay]||'';$('payI').className='payi p-'+ULT.pay;
   $('payN').textContent=ULT.pay==='boleto'?'Boleto bancário':ULT.pay==='pix'?'Pix':ULT.pay==='cartao_online'?'Cartão online':ULT.pay==='dinheiro'?'Dinheiro '+lugar:'Cartão '+lugar;
-  $('payS').textContent=ULT.pay==='boleto'?(ULT.bol?bolTxt(ULT.bol)+(ULT.bol.cnpj?' · '+ULT.bol.cnpj:'')+'. ':'')+'Em análise do CNPJ. O boleto é enviado depois da aprovação.':ULT.pay==='pix'?(ULT.pend&&(LJ.pix||{}).chave?'O código Pix aparece aqui depois que a loja confirmar o valor.':ULT.pix?'Use o botão “Copiar código Pix” acima.':'A loja envia a chave Pix pelo WhatsApp.'):ULT.pay==='cartao_online'?'Indisponível nesta prévia.':ULT.pay==='dinheiro'?(ULT.troco?'Troco para '+brl(ULT.troco)+'.':'Sem troco.'):'Na maquininha, '+lugar+'.';
+  $('payS').textContent=ULT.pay==='boleto'?(ULT.bol?bolTxt(ULT.bol)+(ULT.bol.cnpj?' · '+ULT.bol.cnpj:'')+'. ':'')+'Em análise do CNPJ. O boleto é enviado depois da aprovação.':ULT.pay==='pix'?(ULT.pago?'Pagamento confirmado.':ULT.pend&&(LJ.pix||{}).chave?'O código Pix aparece aqui depois que a loja confirmar o valor.':ULT.pix?'Use o botão “Copiar código Pix” acima.':'A loja envia a chave Pix pelo WhatsApp.'):ULT.pay==='cartao_online'?'Indisponível nesta prévia.':ULT.pay==='dinheiro'?(ULT.troco?'Troco para '+brl(ULT.troco)+'.':'Sem troco.'):'Na maquininha, '+lugar+'.';
   $('payOk').hidden=true;
   $('pixW').hidden=!ULT.pix||(!!ULT.st&&ULT.st!=='pre_venda')||!!ULT.pago;
   if(ULT.pix){
@@ -561,11 +576,11 @@ $('ultB').onclick=()=>ckGo(4);
 
 // Cliente recorrente
 const CK=PK+'-cliente';
-function lembrar(){try{localStorage.setItem(CK,JSON.stringify({nm:$('nm').value.trim(),tel:$('tel').value,rec:ck.rec,bai:ck.rec==='ent'?EN.bairros[+$('bai').value][0]:'',en:$('en').value.trim(),cpl:$('cpl').value.trim(),doc:BOL3.cnpj()}));
+function lembrar(){try{localStorage.setItem(CK,JSON.stringify({nm:$('nm').value.trim(),tel:$('tel').value,rec:ck.rec,bai:ck.rec==='ent'?EN.bairros[+$('bai').value][0]:'',en:$('en').value.trim(),cpl:$('cpl').value.trim(),doc:BOL3.cnpj(),fal:ck.fal}));
   localStorage.setItem(RK,JSON.stringify(cart.map(c=>({pid:c.pid,q:c.q,name:c.name}))))}catch(e){}}
 let preenchido=false;
 function preencher(){if(preenchido)return;preenchido=true;let C=null;try{C=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
-  if(!C||$('nm').value.trim())return;$('nm').value=C.nm||'';$('tel').value=C.tel||'';$('en').value=C.en||'';$('cpl').value=C.cpl||'';if(C.doc)BOL3.set({cnpj:C.doc});
+  if(!C||$('nm').value.trim())return;if(C.fal==='similar'||C.fal==='retirar')ck.fal=C.fal;$('nm').value=C.nm||'';$('tel').value=C.tel||'';$('en').value=C.en||'';$('cpl').value=C.cpl||'';if(C.doc)BOL3.set({cnpj:C.doc});
   const bi=(EN.bairros||[]).findIndex(b=>b[0]===C.bai);if(bi>=0)$('bai').value=String(bi);
   if(C.rec==='ent'){const b=$('rec').querySelector('[data-r=ent]');b&&b.click()}
   const w=$('hiW');w.hidden=false;$('hiT').textContent='Que bom te ver de novo, '+(C.nm||'').split(' ')[0]+'! Seus dados já estão preenchidos.'}

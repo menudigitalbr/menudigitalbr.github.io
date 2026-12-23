@@ -28,7 +28,11 @@ const cart = (() => { const c = ler(K_CART, []); return Array.isArray(c) ? c.fil
 const save = () => gravar(K_CART, cart);
 const linhaDe = (f, s) => ({ key: s[0], pid: s[0], fid: f.i, name: f.n, det: (s[4] || []).filter(Boolean).join(' · '), price: preco(s), q: 1, ean: s[2] || '', un: s[3] || '' });
 function add(f, k, q) { const s = f.s[k]; if (!s || s.esg) return false; const ex = cart.find(c => c.pid === s[0]); if (ex) { ex.q = Math.min(9999, ex.q + q); } else cart.push(Object.assign(linhaDe(f, s), { q })); save(); return true; }
-const addSku = (pid, q) => { const r = porSku[pid]; if (!r || !add(r[0], r[1], q || 1)) return false; CK.bag(); return true; };
+const addSku = (pid, q) => { if (alTam(pid)) { alugar(alTam(pid), q || 1); CK.bag(); return true; } const r = porSku[pid]; if (!r || !add(r[0], r[1], q || 1)) return false; CK.bag(); return true; };
+// aluguel de enceradeira (config.js > aluguel): a quantidade no pedido é o número de diárias
+const AL = CFG.aluguel, alPid = t => 'aluguel-' + t, alTam = pid => AL && (AL.tamanhos.find(x => alPid(x[0]) === pid) || [])[0];
+const linhaAl = (t, q) => ({ key: alPid(t), pid: alPid(t), name: AL.titulo + ' ' + t + ' mm', det: 'diária de ' + brl(AL.diaria), price: AL.diaria, q, ean: '', un: 'diária', al: 1 });
+function alugar(t, q) { const ex = cart.find(c => c.pid === alPid(t)); if (ex) ex.q = q; else cart.push(linhaAl(t, q)); save(); }
 const noPedido = f => { const ids = new Set(f.s.map(s => s[0])); return cart.reduce((a, c) => a + (ids.has(c.pid) ? c.q : 0), 0); };
 let tT = 0; function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => e.classList.remove('on'), 3200); }
 
@@ -55,7 +59,7 @@ function cartao(f, k) {
   const bt = esg ? '' : `<button type="button" class="pl${n ? ' n' : ''}" data-mais="${f.i}"${k != null ? ` data-k="${k}"` : ''} data-n="${n}" aria-label="${n ? n + ' no pedido, adicionar mais' : um ? 'Adicionar' : 'Adicionar, com opções'}: ${esc(f.n)}">${rotulo(n)}</button>`;
   return `<article class="cd${esg ? ' off' : ''}"><span class="tl">${figura(f, s)}${md ? `<span class="md">${esc(md)}</span>` : ''}${temPromo(f) ? '<span class="pc">Oferta</span>' : ''}</span><span class="mk">${esc(f.m || '')}</span><button type="button" class="nm" data-abre="${f.i}"${k != null ? ` data-k="${k}"` : ''}>${esc(f.n)}</button><span class="lo">${op ? `<span class="op">${esc(op)}</span>` : ''}${esg ? '<span class="op">Esgotado</span>' : ''}${pr}</span><span class="pz">${pr}${bt}</span></article>`;
 }
-const prateleira = (tit, l, href, tot) => `<section class="sv"><div class="sh"><h2>${esc(tit)}</h2>${href ? `<a href="${href}">Ver ${tot > l.length ? 'todos (' + tot + ')' : 'todos'}</a>` : ''}</div>${crAbre('sv-' + tit, 'Produtos anteriores', 'Próximos produtos')}<div class="rw">${l.map(x => cartao(x)).join('')}${href && tot > l.length ? `<a class="mr" href="${href}">Ver mais<br>${tot - l.length} produtos</a>` : ''}</div></div></section>`;
+const prateleira = (tit, l, href, tot) => `<section class="sv"><div class="sh"><h2>${esc(tit)}</h2>${href ? `<a href="${href}">Ver ${tot > l.length ? 'todos (' + tot + ')' : 'todos'}</a>` : ''}</div>${crAbre('sv-' + tit, 'Produtos anteriores', 'Próximos produtos')}<div class="rw">${l.map(x => Array.isArray(x) ? cartao(x[0], x[1]) : cartao(x)).join('')}${href && tot > l.length ? `<a class="mr" href="${href}">Ver mais<br>${tot - l.length} produtos</a>` : ''}</div></div></section>`;
 // numa prateleira aparecem primeiro os marcados no painel, os com foto, os com preço e os com mais opções
 const vitrine = l => l.slice().sort((a, b) => (b.top - a.top) || (!!b.img - !!a.img) || (!!faixa(b) - !!faixa(a)) || b.s.length - a.s.length || a.n.localeCompare(b.n, 'pt-BR'));
 
@@ -98,7 +102,8 @@ function telaInicio() {
   vw.innerHTML = `<section class="hr"><div class="gw" aria-hidden="true" style="--n:${A.palavra.length}">${esc(A.palavra)}</div><div class="wrap"><div><h1>${esc(A.titulo)}</h1><p class="sb">${esc(A.texto.replace('{itens}', (Math.floor(nItens / 50) * 50).toLocaleString('pt-BR')))}</p></div><div class="fx" aria-hidden="true">${A.fotos.map(x => `<img src="${esc(x)}" alt="">`).join('')}</div>
     <div class="bx"><button type="button" class="bq" data-busca><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg><span>${esc(A.busca)}</span><em>Buscar</em></button><a class="lpt" href="#/lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.500" width="14" height="16.500" rx="2.500"/><path d="M9 4.500V3h6v1.500M8.500 10l1 1 1.700-1.900M8.500 15.500l1 1 1.700-1.900M13.500 10.500h2.500M13.500 16h2.500"/></svg><span><i>Pedido rápido</i><b>Já tem a lista pronta?</b><small>Cole do WhatsApp ou da planilha</small></span><em>Colar lista</em></a><div class="qk" aria-label="Atalhos">${qk.map(t => `<a href="#/c/${M.TIPOS[t].depto}/${t}">${esc((CFG.apelidos || {})[t] || M.TIPOS[t].nome)}</a>`).join('')}</div></div></div></section>
   ${comp.length ? `<div class="wrap">${prateleira('Compre de novo', comp.slice(0, 12))}</div>` : ''}${top.length ? `<div class="wrap">${prateleira('Mais pedidos', top.slice(0, 12))}</div>` : ''}${pro.length ? `<div class="wrap">${prateleira('Ofertas', pro.slice(0, 12))}</div>` : ''}
-  <section class="sc"><div class="wrap"><ol class="cmo" aria-label="Como fazer o pedido"><li><b>Escolha o produto</b><span>Pelo corredor ou pela busca.</span></li><li><b>Toque em Adicionar</b><span>Repita para cada produto.</span></li><li><b>Envie o pedido</b><span>Pelo botão “Pedido”, lá em cima.</span></li></ol><p class="ajl">Ficou com dúvida? <a target="_blank" rel="noopener" href="${esc(zap(AJ))}">Fale com a loja no WhatsApp</a></p><div class="sh"><div><h2>Corredores</h2><p>Toque em um para ver os produtos. Use a seta para ver mais.</p></div></div>${crAbre('cor', 'Corredores anteriores', 'Próximos corredores')}<div class="cr">${DEPS.filter(d => porDep[d.id]).map(d => `<a href="#/c/${d.id}"><span><b>${esc(d.nome)}</b><small>${pl(porDep[d.id].length, 'produto', 'produtos')}</small></span><span class="im">${d.foto ? `<img src="${esc(window.DADOS.raiz + 'img/' + d.foto + '.webp')}" alt="" loading="lazy">` : ICONE(d.icone)}</span></a>`).join('')}</div></div></div></section>
+  <section class="sc"><div class="wrap"><ol class="cmo" aria-label="Como fazer o pedido"><li><b>Escolha o produto</b><span>Pela categoria ou pela busca.</span></li><li><b>Toque em Adicionar</b><span>Repita para cada produto.</span></li><li><b>Envie o pedido</b><span>Pelo botão “Pedido”, lá em cima.</span></li></ol><p class="ajl">Ficou com dúvida? <a target="_blank" rel="noopener" href="${esc(zap(AJ))}">Fale com a loja no WhatsApp</a></p><div class="sh"><div><h2>Compre por categoria</h2><p>Toque em uma para ver os produtos. Use a seta para ver mais.</p></div></div>${crAbre('cor', 'Categorias anteriores', 'Próximas categorias')}<div class="cr">${DEPS.filter(d => porDep[d.id]).map(d => `<a href="#/c/${d.id}"><span><b>${esc(d.nome)}</b><small>${pl(porDep[d.id].length, 'produto', 'produtos')}</small></span><span class="im">${d.foto ? `<img src="${esc(window.DADOS.raiz + 'img/' + d.foto + '.webp')}" alt="" loading="lazy">` : ICONE(d.icone)}</span></a>`).join('')}</div></div></div></section>
+  ${AL ? `<section class="sc"><div class="wrap"><a class="alc" href="#/aluguel"><span class="im"><img src="${esc(alFoto())}" alt="" loading="lazy"></span><span class="tx"><b>${esc(AL.titulo)}</b><small>${esc(AL.chamada)}</small><strong>${brl(AL.diaria)} <i>por dia</i></strong></span><em>Ver aluguel</em></a></div></section>` : ''}
   <section class="sc"><div class="wrap"><div class="sh"><div><h2>${esc(CFG.ambientes.titulo)}</h2><p>${esc(CFG.ambientes.texto)}</p></div></div>${crAbre('amb', 'Opções anteriores', 'Próximas opções')}<div class="amb">${CFG.ambientes.lista.map(a => `<a href="#/a/${a.id}">${ICONE(a.icone)}<b>${esc(a.nome)}</b><small>${esc(a.texto)}</small></a>`).join('')}</div></div></div></section>
   <section class="sc"><div class="wrap"><div class="bn ir"><h2>${esc(IR.titulo)}</h2><p>${esc(IR.texto)}</p><a class="btn1" href="${esc(IR.url)}">Ir para a ${esc(IR.nome)}</a></div></div></section>
   ${vs.length > 2 ? `<div class="wrap">${prateleira('Vistos por último', vs.slice(0, 12))}</div>` : ''}`;
@@ -151,45 +156,80 @@ function listar(base, chave) {
 const barraTipos = (d, at) => `<div class="fb"><div class="wrap">${crAbre('tb-' + d.id, 'Tipos anteriores', 'Próximos tipos')}<nav class="tb" aria-label="Tipos em ${esc(d.nome)}"><a href="#/c/${d.id}"${at ? '' : ' aria-current="page"'}>Tudo</a>${tiposDe(d.id).map(t => `<a href="#/c/${d.id}/${t}"${t === at ? ' aria-current="page"' : ''}>${esc(M.TIPOS[t].nome)} <small>${porTipo[t].length}</small></a>`).join('')}</nav></div></div></div>`;
 function telaCorredor(id, tipo) {
   const d = DEPS.find(x => x.id === id), l = d && porDep[id]; if (!l && IR && M.DEP[id] && M.DEP[id].loja === IR.id) return telaVazia(M.DEP[id].nome + ' agora fica na ' + IR.nome, 'As duas lojas são do mesmo grupo.', `<a class="btn1" href="${esc(IR.url)}#/c/${esc(id)}">Ver na ${esc(IR.nome)}</a>`);
-  if (!l) return telaVazia('Este corredor não existe mais', 'Os produtos podem ter mudado de lugar.');
+  if (!l) return telaVazia('Esta categoria não existe mais', 'Os produtos podem ter mudado de lugar.');
   const ts = tiposDe(id), t = tipo && porTipo[tipo] && M.TIPOS[tipo].depto === id ? tipo : '';
   if (!t && ts.length > 1) {
     const cz = ts.length > 6; // até 6 tipos cabem em duas linhas no celular; acima disso, carrossel
-    vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">‹ Corredores</a></div><h1>${esc(d.nome)}</h1><div class="sh tsh"><p class="ct">${pl(l.length, 'produto', 'produtos')} em ${pl(ts.length, 'tipo', 'tipos')}${cz ? '<span>. Use a seta para ver mais.</span>' : ''}</p></div>
+    vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">‹ Categorias</a></div><h1>${esc(d.nome)}</h1><div class="sh tsh"><p class="ct">${pl(l.length, 'produto', 'produtos')} em ${pl(ts.length, 'tipo', 'tipos')}${cz ? '<span>. Use a seta para ver mais.</span>' : ''}</p></div>
     ${cz ? crAbre('ty-' + id, 'Tipos anteriores', 'Próximos tipos') : '<div>'}<nav class="ty${cz ? ' cz' : ''}" aria-label="Tipos">${ts.map(x => `<a href="#/c/${id}/${x}">${ICONE(M.TIPOS[x].icone)}<span>${esc(M.TIPOS[x].nome)}</span><small>${porTipo[x].length}</small></a>`).join('')}</nav></div>
-    ${ts.map(x => prateleira(M.TIPOS[x].nome, vitrine(porTipo[x]).slice(0, 8), '#/c/' + id + '/' + x, porTipo[x].length)).join('')}<div style="height:20px"></div></div></div>`; return;
+    ${AL && id === 'maquinas' ? alLink() : ''}${ts.map(x => prateleira(M.TIPOS[x].nome, vitrine(porTipo[x]).slice(0, 8), '#/c/' + id + '/' + x, porTipo[x].length)).join('')}<div style="height:20px"></div></div></div>`; return;
   }
   const tt = t || ts[0], p = porTipo[tt];
-  vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">Corredores</a> › <a href="#/c/${id}">${esc(d.curto)}</a></div><h1>${esc(ts.length > 1 ? M.TIPOS[tt].nome : d.nome)}</h1><p class="ct">${pl(p.length, 'produto', 'produtos')}</p></div>${ts.length > 1 ? barraTipos(d, tt) : ''}<div class="wrap" data-lista></div></div>`;
+  vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">Categorias</a> › <a href="#/c/${id}">${esc(d.curto)}</a></div><h1>${esc(ts.length > 1 ? M.TIPOS[tt].nome : d.nome)}</h1><p class="ct">${pl(p.length, 'produto', 'produtos')}</p>${AL && tt === 'enceradeira' ? alLink() : ''}</div>${ts.length > 1 ? barraTipos(d, tt) : ''}<div class="wrap" data-lista></div></div>`;
   listar(vitrine(p).map(f => ({ f })), 'c/' + tt);
 }
 function centraTipo() { const a = vw.querySelector('.tb [aria-current]'); if (a) { const b = a.parentElement; b.scrollLeft = a.offsetLeft - b.offsetLeft - b.clientWidth / 2 + a.offsetWidth / 2; } }
 function telaBusca(q) {
   const r = B.buscar(IDX, q);
-  vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">‹ Início</a></div><h1>“${esc(q)}”</h1><p class="ct">${r.length ? (r.parcial ? 'Nada com todas as palavras. Veja os mais parecidos:' : pl(r.length, 'produto encontrado', 'produtos encontrados')) : 'Nenhum produto encontrado na ' + esc(CFG.nome)}</p><div data-irma></div>${r.length ? '' : semNada(q)}</div><div class="wrap" data-lista></div></div>`;
+  vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">‹ Início</a></div><h1>“${esc(q)}”</h1><p class="ct">${r.length ? (r.parcial ? 'Nada com todas as palavras. Veja os mais parecidos:' : pl(r.length, 'produto encontrado', 'produtos encontrados')) : 'Nenhum produto encontrado na ' + esc(CFG.nome)}</p>${alBusca(q)}<div data-irma></div>${r.length ? '' : semNada(q)}</div><div class="wrap" data-lista></div></div>`;
   if (r.length) listar(r.map(x => ({ f: x.f, k: x.exato ? x.sku : null })), 'b/' + q);
   carregarIrma().then(o => { const e = vw.querySelector('[data-irma]'), x = B.buscar(o.idx, q); if (e && x.length && !x.parcial) e.innerHTML = `<a class="cx" href="${esc(IR.url)}#/b/${encodeURIComponent(q)}"><span>A <b>${esc(IR.nome)}</b> tem ${pl(x.length, 'produto', 'produtos')} para “${esc(q)}”.</span><span>Ver lá ›</span></a>`; });
 }
 const AJ = 'Olá! Estou no site da ' + CFG.nome + ' e preciso de ajuda para fazer meu pedido.';
 const zap = t => 'https://wa.me/' + String(CFG.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
-const semNada = q => `<div class="vz"><p>Confira a escrita ou tente uma palavra só, como “detergente”. Também dá para buscar pelo código de barras.</p><a class="btn1" target="_blank" rel="noopener" href="${esc(zap('Olá! Procuro por "' + q + '" e não achei no catálogo da ' + CFG.nome + '. Vocês têm?'))}">Perguntar no WhatsApp</a><a class="lk" href="#/">Ver os corredores</a></div>`;
-const telaVazia = (h, p, bt) => { vw.innerHTML = `<div class="wrap"><div class="vz"><h2>${esc(h)}</h2><p>${esc(p)}</p>${bt || '<a class="btn1" href="#/">Ver os corredores</a>'}</div></div>`; };
+const semNada = q => `<div class="vz"><p>Confira a escrita ou tente uma palavra só, como “detergente”. Também dá para buscar pelo código de barras.</p><a class="btn1" target="_blank" rel="noopener" href="${esc(zap('Olá! Procuro por "' + q + '" e não achei no catálogo da ' + CFG.nome + '. Vocês têm?'))}">Perguntar no WhatsApp</a><a class="lk" href="#/">Ver as categorias</a></div>`;
+const telaVazia = (h, p, bt) => { vw.innerHTML = `<div class="wrap"><div class="vz"><h2>${esc(h)}</h2><p>${esc(p)}</p>${bt || '<a class="btn1" href="#/">Ver as categorias</a>'}</div></div>`; };
 function telaAmbiente(id) {
-  const a = CFG.ambientes.lista.find(x => x.id === id); if (!a) return telaVazia('Página não encontrada', 'Escolha um corredor para continuar.');
+  const a = CFG.ambientes.lista.find(x => x.id === id); if (!a) return telaVazia('Página não encontrada', 'Escolha uma categoria para continuar.');
   const ts = a.tipos.filter(t => porTipo[t]);
   vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">‹ Início</a></div><h1>${esc(a.nome)}</h1><p class="ct">${esc(a.texto)}</p>${ts.map(t => prateleira(M.TIPOS[t].nome, vitrine(porTipo[t]).slice(0, 10), '#/c/' + M.TIPOS[t].depto + '/' + t, porTipo[t].length)).join('')}<a class="cx" style="margin:18px 0 24px" href="${esc(IR.url)}"><span>${esc(IR.texto)}</span><span>Ir para a ${esc(IR.nome)} ›</span></a></div></div>`;
 }
 
 /* ---------- lista rápida ---------- */
 let LR = null, LRtxt = '';
+/* ---------- aluguel de enceradeira ---------- */
+const alS = { t: 0, q: 1 }, alFoto = () => window.DADOS.raiz + 'img/' + AL.foto + '.webp', diarias = n => pl(n, 'diária', 'diárias');
+// aviso nas telas de quem procura enceradeira para comprar ou busca por aluguel
+const alLink = () => `<a class="cx" href="#/aluguel"><span><b>${esc(AL.titulo)}</b> por ${brl(AL.diaria)} a diária.</span><span>Ver aluguel ›</span></a>`;
+const alBusca = q => AL && /ALUG|LOCAC|LOCAR|DIARIA|ENCERAD/.test(M.norm(q)) ? alLink() : '';
+function telaAluguel() {
+  if (!AL) return telaVazia('Página não encontrada', 'Escolha uma categoria para continuar.');
+  const no = AL.tamanhos.map(x => cart.find(c => c.pid === alPid(x[0]))).filter(Boolean); if (!alS.t && no.length) { alS.t = alTam(no[0].pid); alS.q = no[0].q; }
+  vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">‹ Início</a></div><h1>${esc(AL.titulo)}</h1><p class="ct">${esc(AL.chamada)}</p>
+  <div class="alg"><div class="im"><img src="${esc(alFoto())}" alt=""><small>Imagem ilustrativa</small></div><div class="fm" data-al></div></div><div data-ald></div>
+  ${(l => l.length ? prateleira('Costumam levar junto', l) : '')(AL.juntos.map(i => porSku[i]).filter(r => r && !r[0].s[r[1]].esg).map(r => [r[0], r[0].s.length > 1 ? r[1] : null]))}<div style="height:24px"></div></div></div>`;
+  desenhaAl(); discosAl();
+}
+function desenhaAl() {
+  const E = vw.querySelector('[data-al]'); if (!E) return; const c = alS.t && cart.find(x => x.pid === alPid(alS.t));
+  E.innerHTML = `<p class="alp"><b>${brl(AL.diaria)}</b> por dia</p>
+  <p class="all" id="alT">Tamanho do disco</p><div class="opts2" role="group" aria-labelledby="alT">${AL.tamanhos.map(x => `<button type="button" class="opt" data-alt="${x[0]}" aria-pressed="${x[0] === alS.t}"><b>${x[0]} mm</b><small>${esc(x[1])}</small></button>`).join('')}</div><p class="err" data-ale hidden>Escolha o tamanho do disco.</p>
+  <p class="all">Quantos dias de aluguel?</p><div class="alq"><div class="qty"><button type="button" data-alq="-1"${alS.q < 2 ? ' disabled' : ''} aria-label="Menos um dia">−</button><input inputmode="numeric" maxlength="2" value="${alS.q}" data-ali aria-label="Dias de aluguel"><button type="button" data-alq="1" aria-label="Mais um dia">+</button></div><span>Total <b>${brl(AL.diaria * alS.q)}</b></span></div>
+  <button type="button" class="btn1" data-ala>${c ? (c.q === alS.q ? '✓ No pedido: ' + diarias(c.q) : 'Atualizar para ' + diarias(alS.q)) : 'Adicionar aluguel ao pedido'}</button>
+  <p class="aln">${esc(AL.nota)}</p>`;
+}
+// só os discos do tamanho da máquina escolhida; sem escolha, os dos dois tamanhos
+function discosAl() {
+  const E = vw.querySelector('[data-ald]'); if (!E) return; const ts = alS.t ? [alS.t] : AL.tamanhos.map(x => x[0]), l = [];
+  (porTipo.disco || []).forEach(f => f.s.forEach((s, k) => { if (!s.esg && ts.some(t => new RegExp('(^|\\D)' + t + '(\\D|$)').test(f.n + ' ' + (s[4] || []).join(' ')))) l.push([f, f.s.length > 1 ? k : null]); }));
+  E.innerHTML = l.length ? prateleira(alS.t ? 'Discos de ' + alS.t + ' mm' : 'Discos para enceradeira', l) : ''; carrosseis(E);
+}
+vw.addEventListener('click', e => {
+  const E = e.target.closest('[data-al]'); if (!E) return; const t = e.target.closest('[data-alt]'), q = e.target.closest('[data-alq]');
+  if (t) { alS.t = +t.dataset.alt; const c = cart.find(x => x.pid === alPid(alS.t)); if (c) alS.q = c.q; desenhaAl(); discosAl(); vw.querySelector(`[data-alt="${alS.t}"]`).focus({ preventScroll: true }); }
+  else if (q) { alS.q = Math.min(60, Math.max(1, alS.q + +q.dataset.alq)); desenhaAl(); const b = vw.querySelector(`[data-alq="${q.dataset.alq}"]`); b && b.focus({ preventScroll: true }); }
+  else if (e.target.closest('[data-ala]')) { if (!alS.t) { const x = E.querySelector('[data-ale]'); x.hidden = false; E.querySelector('.opts2').classList.add('ruim'); x.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } alugar(alS.t, alS.q); CK.bag(); desenhaAl(); toast('Aluguel no pedido: ' + alS.t + ' mm, ' + diarias(alS.q)); }
+});
+vw.addEventListener('change', e => { if (e.target.matches('[data-ali]')) { alS.q = Math.min(60, Math.max(1, parseInt(e.target.value.replace(/\D/g, ''), 10) || 1)); desenhaAl(); } });
 function telaLista() {
-  vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">‹ Início</a></div><h1>Pedido rápido pela lista</h1><p class="ct">Para quem já tem tudo anotado. Quer escolher um por um? <a class="lk0" href="#/">Veja os corredores</a>.</p><div class="lr"><div><label class="ps" for="lrT"><i>1</i><span><b>Cole ou escreva sua lista</b><small>Um produto em cada linha, com a quantidade.</small></span></label><textarea id="lrT" placeholder="${esc(CFG.exemploLista.join('\n'))}">${esc(LRtxt)}</textarea><div class="ac0"><button type="button" class="btn1" id="lrB">Encontrar produtos</button><button type="button" class="btn1 cl" id="lrE">Ver um exemplo</button></div><p class="ex">Procura na ${esc(CFG.nome)} e na ${esc(IR.nome)} ao mesmo tempo.</p></div><div id="lrR"></div></div></div></div>`;
+  vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">‹ Início</a></div><h1>Pedido rápido pela lista</h1><p class="ct">Para quem já tem tudo anotado. Quer escolher um por um? <a class="lk0" href="#/">Veja as categorias</a>.</p><div class="lr"><div><label class="ps" for="lrT"><i>1</i><span><b>Cole ou escreva sua lista</b><small>Um produto em cada linha, com a quantidade.</small></span></label><textarea id="lrT" placeholder="${esc(CFG.exemploLista.join('\n'))}">${esc(LRtxt)}</textarea><div class="ac0"><button type="button" class="btn1" id="lrB">Encontrar produtos</button><button type="button" class="btn1 cl" id="lrE">Ver um exemplo</button></div><p class="ex">Procura na ${esc(CFG.nome)} e na ${esc(IR.nome)} ao mesmo tempo.</p></div><div id="lrR"></div></div></div></div>`;
   $('lrB').onclick = () => { LRtxt = $('lrT').value; processar(); }; $('lrE').onclick = () => { LRtxt = $('lrT').value = CFG.exemploLista.join('\n'); processar(); };
   if (LR) desenhaLR(); else $('lrR').innerHTML = `<p class="ps"><i>2</i><span><b>Confira os produtos</b><small>Eles aparecem aqui depois que você tocar em “Encontrar produtos”.</small></span></p>`;
 }
 async function processar() {
   const o = await carregarIrma(), ls = LRtxt.split(/\r?\n|;/).map(B.linha).filter(Boolean).slice(0, 80);
   LR = ls.map(l => {
+    if (AL && /ALUG|LOCAC|LOCAR/.test(M.norm(l.txt))) return { q: l.q, txt: l.txt, op: [], i: 0, al: 1 };
     const a = B.buscar(IDX, l.txt, 6), b = B.buscar(o.idx, l.txt, 6), op = [];
     a.forEach(x => op.push({ f: x.f, k: x.sku, n: x.n - (a.parcial ? 1 : 0), l: ID })); b.forEach(x => op.push({ f: x.f, k: x.sku, n: x.n - (b.parcial ? 1 : 0) - 0.02, l: IR.id }));
     op.sort((x, y) => y.n - x.n); return { q: l.q, txt: l.txt, op: op.filter(x => !x.f.s[x.k].esg).slice(0, 8), i: 0, talvez: !!(op[0] && op[0].n < 1.15) };
@@ -200,7 +240,7 @@ const nomeOp = x => x.f.n + (x.f.s.length > 1 ? ' · ' + (x.f.s[x.k][4] || []).f
 function desenhaLR() {
   const r = $('lrR'); if (!r) return; if (!LR.length) { r.innerHTML = '<div class="vz"><p>Escreva ou cole pelo menos um produto.</p></div>'; return; }
   const ok = LR.filter(x => x.op.length), n = ok.length, tot = ok.reduce((a, x) => { const p = preco(x.op[x.i].f.s[x.op[x.i].k]); return a + (p || 0) * x.q; }, 0), falta = ok.some(x => preco(x.op[x.i].f.s[x.op[x.i].k]) == null);
-  r.innerHTML = `<p class="ps"><i>2</i><span><b>Confira os produtos</b><small>Toque no nome para ver a foto e os detalhes.</small></span></p><div class="li2">${LR.map((x, i) => { if (!x.op.length) return `<div class="lx no"><div class="c1" style="grid-template-columns:minmax(0,1fr) 44px"><span><b>${esc(x.txt)}</b><small>Não encontramos na ${esc(CFG.nome)} nem na ${esc(IR.nome)}.</small></span><button type="button" class="rm" data-lrr="${i}" aria-label="Remover da lista"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><small>Remover</small></button></div></div>`;
+  r.innerHTML = `<p class="ps"><i>2</i><span><b>Confira os produtos</b><small>Toque no nome para ver a foto e os detalhes.</small></span></p><div class="li2">${LR.map((x, i) => { if (!x.op.length) return `<div class="lx no"><div class="c1" style="grid-template-columns:minmax(0,1fr) 44px"><span><b>${esc(x.txt)}</b><small>${x.al ? '<a class="lk0" href="#/aluguel">Escolher o aluguel</a>' : `Não encontramos na ${esc(CFG.nome)} nem na ${esc(IR.nome)}.`}</small></span><button type="button" class="rm" data-lrr="${i}" aria-label="Remover da lista"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><small>Remover</small></button></div></div>`;
     const o = x.op[x.i], s = o.f.s[o.k];
     return `<div class="lx"><span class="de">Você pediu: ${esc(x.txt)}${x.talvez ? ' · <b style="display:inline;font-size:inherit">confira se é este</b>' : ''}</span><div class="c1"><button type="button" class="tl" data-lrv="${i}" tabindex="-1" aria-hidden="true">${figura(o.f, s)}</button><span><button type="button" class="vn" data-lrv="${i}"><b>${esc(nomeOp(o))}${o.l !== ID ? `<span class="tg">${esc(IR.nome)}</span>` : ''}</b><em>Ver foto e detalhes</em></button><small>${preco(s) == null ? 'Preço sob consulta' : brl(preco(s)) + (s[3] ? ' por ' + esc(s[3]) : '')}</small></span><button type="button" class="rm" data-lrr="${i}" aria-label="Remover da lista"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><small>Remover</small></button></div><div class="c2"><div class="qty"><button type="button" data-lrq="${i}" data-d="-1" aria-label="Menos">−</button><input inputmode="numeric" maxlength="4" value="${x.q}" data-lri="${i}" aria-label="Quantidade"><button type="button" data-lrq="${i}" data-d="1" aria-label="Mais">+</button></div>${x.op.length > 1 ? `<select data-lrs="${i}" aria-label="Trocar produto">${x.op.map((y, k) => `<option value="${k}"${k === x.i ? ' selected' : ''}>${esc(nomeOp(y))}${preco(y.f.s[y.k]) == null ? '' : ' · ' + brl(preco(y.f.s[y.k]))}</option>`).join('')}</select>` : ''}</div></div>`; }).join('')}</div>${n ? `<div class="lrf" style="margin-top:12px"><button type="button" class="btn1" style="justify-self:stretch;min-height:54px" id="lrA">Adicionar ${pl(n, 'produto', 'produtos')} ao pedido · ${brl(tot)}${falta ? ' +' : ''}</button></div>` : ''}`;
 }
@@ -280,11 +320,11 @@ function sugerirBusca() {
   const q = $('bq').value.trim(), R = $('bsr');
   if (q.length < 2) {
     const u = ler('gm-' + ID + '-buscas', []);
-    R.innerHTML = `${u.length ? `<h3>Suas últimas buscas</h3><div class="wr">${u.map(x => `<button type="button" class="chip" data-bq="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}<h3>Mais procurados</h3><div class="wr">${(CFG.rapidas || []).filter(t => porTipo[t]).map(t => `<a class="chip" href="#/c/${M.TIPOS[t].depto}/${t}">${esc((CFG.apelidos || {})[t] || M.TIPOS[t].nome)}</a>`).join('')}</div><h3>Corredores</h3><div class="wr">${DEPS.filter(d => porDep[d.id]).map(d => `<a class="chip" href="#/c/${d.id}">${esc(d.curto)}</a>`).join('')}</div>`; return;
+    R.innerHTML = `${u.length ? `<h3>Suas últimas buscas</h3><div class="wr">${u.map(x => `<button type="button" class="chip" data-bq="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}<h3>Mais procurados</h3><div class="wr">${(CFG.rapidas || []).filter(t => porTipo[t]).map(t => `<a class="chip" href="#/c/${M.TIPOS[t].depto}/${t}">${esc((CFG.apelidos || {})[t] || M.TIPOS[t].nome)}</a>`).join('')}</div><h3>Categorias</h3><div class="wr">${DEPS.filter(d => porDep[d.id]).map(d => `<a class="chip" href="#/c/${d.id}">${esc(d.curto)}</a>`).join('')}</div>`; return;
   }
   const r = B.buscar(IDX, q), c = {}; if (!r.parcial) r.slice(0, 60).forEach((x, i) => { c[x.f.t] = (c[x.f.t] || 0) + 1 / (i + 4); });
   const ts = Object.keys(c).sort((a, b) => c[b] - c[a]).slice(0, 3);
-  R.innerHTML = `${ts.length && r.length > 3 ? `<div class="wr" style="margin-bottom:10px">${ts.map(t => `<a class="chip" href="#/c/${M.TIPOS[t].depto}/${t}">${esc(M.TIPOS[t].nome)} <small>(${porTipo[t].length})</small></a>`).join('')}</div>` : ''}${r.parcial ? '<h3>Nada com todas as palavras. Parecidos:</h3>' : ''}${r.slice(0, 12).map(x => linhaR(x, q)).join('')}${r.length > 12 ? `<a class="tdo" href="#/b/${encodeURIComponent(q)}">Ver os ${r.length} resultados</a>` : ''}${r.length ? '' : `<h3>Nada encontrado na ${esc(CFG.nome)}</h3>`}<div data-irb></div>${r.length ? '' : semNada(q)}`;
+  R.innerHTML = `${alBusca(q)}${ts.length && r.length > 3 ? `<div class="wr" style="margin-bottom:10px">${ts.map(t => `<a class="chip" href="#/c/${M.TIPOS[t].depto}/${t}">${esc(M.TIPOS[t].nome)} <small>(${porTipo[t].length})</small></a>`).join('')}</div>` : ''}${r.parcial ? '<h3>Nada com todas as palavras. Parecidos:</h3>' : ''}${r.slice(0, 12).map(x => linhaR(x, q)).join('')}${r.length > 12 ? `<a class="tdo" href="#/b/${encodeURIComponent(q)}">Ver os ${r.length} resultados</a>` : ''}${r.length ? '' : `<h3>Nada encontrado na ${esc(CFG.nome)}</h3>`}<div data-irb></div>${r.length ? '' : semNada(q)}`;
   carregarIrma().then(o => { if ($('bq').value.trim() !== q) return; const x = B.buscar(o.idx, q), e = R.querySelector('[data-irb]'); if (e && x.length && !x.parcial) e.innerHTML = `<a class="cx" href="${esc(IR.url)}#/b/${encodeURIComponent(q)}"><span>A <b>${esc(IR.nome)}</b> tem ${pl(x.length, 'produto', 'produtos')} para “${esc(q)}”.</span><span>Ver lá ›</span></a>`; });
 }
 const lembraBusca = q => { q = q.trim(); if (q.length < 2) return; const u = ler('gm-' + ID + '-buscas', []).filter(x => x.toLowerCase() !== q.toLowerCase()); u.unshift(q); gravar('gm-' + ID + '-buscas', u.slice(0, 6)); };
@@ -298,7 +338,7 @@ const hdH = () => document.querySelector('.hd').offsetHeight;
 function desenhar(h) {
   const p = (h || '#/').replace(/^#\/?/, '').split('/').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } });
   obs && obs.disconnect(); obs = null;
-  if (p[0] === 'c') telaCorredor(p[1], p[2]); else if (p[0] === 'b') telaBusca(p.slice(1).join('/')); else if (p[0] === 'a') telaAmbiente(p[1]); else if (p[0] === 'lista') telaLista(); else telaInicio();
+  if (p[0] === 'c') telaCorredor(p[1], p[2]); else if (p[0] === 'b') telaBusca(p.slice(1).join('/')); else if (p[0] === 'a') telaAmbiente(p[1]); else if (p[0] === 'lista') telaLista(); else if (p[0] === 'aluguel') telaAluguel(); else telaInicio();
   carrosseis(vw); centraTipo();
   document.title = (vw.querySelector('h1') && p[0] ? vw.querySelector('h1').textContent + ' · ' : '') + CFG.nome + ' · Catálogo digital'; colar();
 }
@@ -329,7 +369,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (CK.aberto()) CK
 function colar() { const r = document.documentElement.style; r.setProperty('--hdt', hdH() + 'px'); const b = vw.querySelector('.fb'); b && b.classList.toggle('prs', b.getBoundingClientRect().top <= hdH() + 1); }
 addEventListener('scroll', colar, { passive: true }); addEventListener('resize', colar);
 // quantidades nos cartões depois de mexer no pedido
-function atualizar() { const E = vw.querySelector('[data-lista]'); if (E && E.recarrega) E.recarrega(); document.querySelectorAll('#vw .sv .pl,#pdc .sv .pl').forEach(b => { const f = porId[b.dataset.mais]; if (!f) return; const n = noPedido(f); b.classList.toggle('n', !!n); b.dataset.n = n; b.innerHTML = rotulo(n); }); }
+function atualizar() { const E = vw.querySelector('[data-lista]'); if (E && E.recarrega) E.recarrega(); desenhaAl(); document.querySelectorAll('#vw .sv .pl,#pdc .sv .pl').forEach(b => { const f = porId[b.dataset.mais]; if (!f) return; const n = noPedido(f); b.classList.toggle('n', !!n); b.dataset.n = n; b.innerHTML = rotulo(n); }); }
 
 /* ---------- início ---------- */
 { const R = CFG.redes || {}, I = {
@@ -347,9 +387,9 @@ const ajUI = () => { const a = document.querySelector('.ajl'); $('ajd').classLis
 (CFG.regras || []).forEach(([h, p]) => { const a = document.createElement('article'); a.innerHTML = `<h3>${esc(h)}</h3><p>${esc(p)}</p>`; $('rg').appendChild(a); });
 const mini = f => { const x = faixa(f); return `<button type="button" class="up" data-f="${f.i}"><span class="mim">${figura(f)}</span><b>${esc(f.n)}</b><span class="upf"><span class="price">${x ? brl(x[0]) : ''}</span><i aria-hidden="true">Adicionar</i></span></button>`; };
 const CK = window.CHECKOUT({ $, esc, brl, CFG, cart, save, irma: IR, mudou: () => { if (pronto) atualizar(); }, addSku, mini,
-  sugerir: c => { if (!pronto) return []; const fs = c.map(x => (porSku[x.pid] || [])[0]).filter(Boolean); return combina([...new Set(fs.map(f => f.t))], fs.map(f => f.i), 6); },
+  sugerir: c => { if (!pronto) return []; const fs = c.map(x => (porSku[x.pid] || [])[0]).filter(Boolean); const t = fs.map(f => f.t); if (c.some(x => x.al)) t.push('enceradeira'); return combina([...new Set(t)], fs.map(f => f.i), 6); },
   addMini: i => { const f = porId[i]; if (!f) return; if (f.s.length === 1) { add(f, 0, 1); CK.bag(); } else { CK.close(true); if (history.state && history.state.sh) history.replaceState({ g: 1 }, ''); abrirPD(i); } },
-  conferir: () => { const fora = []; for (let i = cart.length - 1; i >= 0; i--) { const c = cart[i], r = porSku[c.pid]; if (!r || r[0].s[r[1]].esg) { fora.push(c.name); cart.splice(i, 1); continue; } c.price = preco(r[0].s[r[1]]); } save(); return fora.reverse(); } });
+  conferir: () => { const fora = []; for (let i = cart.length - 1; i >= 0; i--) { const c = cart[i], r = porSku[c.pid]; if (alTam(c.pid)) { c.price = AL.diaria; continue; } if (!r || r[0].s[r[1]].esg) { fora.push(c.name); cart.splice(i, 1); continue; } c.price = preco(r[0].s[r[1]]); } save(); return fora.reverse(); } });
 window.__gm = { get F() { return F; }, cart, buscar: q => B.buscar(IDX, q) };
 
 vw.innerHTML = `<div class="wrap"><div class="gd" style="padding-top:26px">${'<div class="sk"></div>'.repeat(8)}</div></div>`;

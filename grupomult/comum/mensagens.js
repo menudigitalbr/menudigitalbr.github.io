@@ -3,7 +3,7 @@
    {cliente}, {total}... são trocados pelos dados de cada pedido. */
 window.MENSAGENS = (function () {
   const OI = 'Olá, {cliente}! Aqui é da {loja}. ', FIM = '\n\n{aviso do pagamento}\n\nSe quiser fazer outro pedido ou tiver alguma dúvida, é só responder aqui.';
-  const NOMES = { cliente: 'Nome do cliente', loja: 'Nome da loja', pedido: 'Número do pedido', total: 'Valor total', pagamento: 'Forma de pagamento', prazo: 'Dia e período', 'endereco da loja': 'Endereço da loja', motivo: 'Motivo', 'aviso do pagamento': 'Aviso do pagamento' };
+  const NOMES = { cliente: 'Nome do cliente', loja: 'Nome da loja', pedido: 'Número do pedido', total: 'Valor total', pagamento: 'Forma de pagamento', prazo: 'Dia e período', 'endereco da loja': 'Endereço da loja', motivo: 'Motivo', 'aviso do pagamento': 'Aviso do pagamento', produto: 'Produto que faltou', substituto: 'Produto que vai no lugar', 'valor a devolver': 'Valor a devolver', 'aviso do valor': 'Aviso do valor' };
   const ACENTO = { 'endereco da loja': 'endereço da loja' }; // como aparece no texto
   const B = ['cliente', 'loja', 'pedido', 'total', 'pagamento', 'prazo'];
   // ex = pedido de exemplo da prévia; falta = aviso quando um dado importante é retirado do texto
@@ -16,6 +16,13 @@ window.MENSAGENS = (function () {
       { id: 'separacao', nome: 'Pedido em separação', quando: 'Pedido aprovado, antes de sair ou ficar pronto.', dados: B, txt: OI + 'Seu pedido nº {pedido} foi aprovado e está em separação.' },
       { id: 'saiu', nome: 'Saiu para entrega', quando: 'Pedido a caminho do cliente.', dados: B, txt: OI + 'Seu pedido nº {pedido} saiu para entrega.' },
       { id: 'pronto', nome: 'Pronto para retirada', quando: 'Pedido esperando o cliente na loja.', dados: B.concat('endereco da loja'), ex: { tipo: 'retirada' }, txt: OI + 'Seu pedido nº {pedido} está pronto para retirada.' }]],
+    ['Produto em falta', [
+      { id: 'falta_similar', nome: 'Produto trocado por um similar', quando: 'Ao tocar em “Faltou” e escolher outro produto.', dados: ['cliente', 'loja', 'pedido', 'total', 'produto', 'substituto', 'aviso do valor'], ex: { falta: { produto: '2× Detergente Neutro 5 L', substituto: '2× Detergente Coco 5 L' } }, falta: { substituto: 'Sem “Produto que vai no lugar”, o cliente não sabe o que vai receber.' }, txt: OI + 'Um produto do seu pedido nº {pedido} acabou no estoque: {produto}.\n\nNo lugar, separamos: {substituto}. {aviso do valor}\n\nSe preferir outra opção, é só responder aqui.' },
+      { id: 'falta_retirar', nome: 'Produto retirado do pedido', quando: 'Ao tocar em “Faltou” e retirar o produto.', dados: ['cliente', 'loja', 'pedido', 'total', 'produto', 'aviso do valor'], ex: { pago: true, pagamento: 'pix', falta: { produto: '2× Detergente Neutro 5 L', devolver: 58 } }, falta: { 'aviso do valor': 'Sem “Aviso do valor”, o cliente não sabe o que muda no pagamento.' }, txt: OI + 'Um produto do seu pedido nº {pedido} acabou no estoque e saiu do pedido: {produto}.\n\n{aviso do valor} O restante segue normalmente.\n\nSe tiver alguma dúvida, é só responder aqui.' }]],
+    ['Avisos do valor quando falta produto', [
+      { id: 'av_fpago', nome: 'Pedido já pago', quando: 'Entra no lugar de {aviso do valor}.', dados: ['total', 'pedido', 'valor a devolver'], ex: { falta: { devolver: 58 } }, txt: 'Vamos devolver {valor a devolver} para você.' },
+      { id: 'av_fpix', nome: 'Pix ainda não pago', quando: 'Entra no lugar de {aviso do valor}.', dados: ['total', 'pedido'], ex: { pagamento: 'pix' }, txt: 'O novo total é {total}. Se você já pagou o Pix, vamos devolver a diferença.' },
+      { id: 'av_ftotal', nome: 'Outros casos', quando: 'Entra no lugar de {aviso do valor}.', dados: ['total', 'pedido'], txt: 'O total do pedido é {total}.' }]],
     ['Concluídos e cancelados', [
       { id: 'concluido', nome: 'Pedido concluído', quando: 'Para falar com o cliente depois da entrega ou retirada.', dados: B, txt: OI + 'É sobre o seu pedido nº {pedido}.' },
       { id: 'cancelado', nome: 'Pedido cancelado pela loja', quando: 'Ao cancelar um pedido.', dados: ['cliente', 'loja', 'pedido', 'total', 'motivo', 'aviso do pagamento'], ex: { pagamento: 'pix', cancelamento: { motivo: 'estoque' } }, falta: { 'aviso do pagamento': 'Sem “Aviso do pagamento”, o cliente pode pagar um pedido cancelado.' }, txt: 'Olá, {cliente}! Aqui é da {loja}.\n\nO seu pedido nº {pedido} foi cancelado. {motivo} Pedimos desculpas pelo transtorno.' + FIM },
@@ -39,12 +46,14 @@ window.MENSAGENS = (function () {
     return { novo: 'separacao', preparo: 'separacao', saiu: 'saiu', pronto: 'pronto' }[o.status] || 'concluido';
   }
   const aviso = o => o.pago ? 'av_pago' : o.pagamento === 'pix' && !o.valor_pendente ? 'av_pix' : o.pagamento === 'boleto' && o.faturamento_aprovado ? 'av_boleto' : '';
+  const avisoF = o => { const f = o.falta || {}; return f.devolver > 0 ? 'av_fpago' : o.pagamento === 'pix' && !o.pago && !o.valor_pendente && f.mudou ? 'av_fpix' : 'av_ftotal'; };
   // monta o texto final. ctx = { loja, endereco, textos }
   function monta(id, o, ctx) {
     const mot = o.cancelamento && window.CANCELAR.frase(o.cancelamento.motivo), q = String(o.quando_txt || 'O quanto antes');
-    const v = { cliente: o.nome, loja: ctx.loja, pedido: o.numero, total: window.BOLETO.brl(o.total), prazo: q.charAt(0).toLowerCase() + q.slice(1), 'endereco da loja': ctx.endereco || '',
+    const fa = o.falta || {}, v = { produto: fa.produto || '', substituto: fa.substituto || '', 'valor a devolver': window.BOLETO.brl(fa.devolver || 0), cliente: o.nome, loja: ctx.loja, pedido: o.numero, total: window.BOLETO.brl(o.total), prazo: q.charAt(0).toLowerCase() + q.slice(1), 'endereco da loja': ctx.endereco || '',
       pagamento: o.pagamento === 'boleto' ? 'boleto bancário' : o.pagamento === 'cartao_online' ? 'cartão online' : window.BOLETO.frase(o.pagamento, o.tipo), motivo: mot ? 'Motivo: ' + mot + '.' : '' };
-    const troca = t => t.replace(RE, (z, k) => { const x = norm(k); return x === 'aviso do pagamento' ? (aviso(o) ? texto(aviso(o), ctx.textos).replace(RE, (y, w) => (v[norm(w)] == null ? '' : v[norm(w)])) : '') : v[x] == null ? '' : v[x]; });
+    const dentro = av => texto(av, ctx.textos).replace(RE, (y, k) => { const x = norm(k); return av === 'av_pago' && x === 'total' ? window.BOLETO.brl(window.CANCELAR.devolver(o)) : v[x] == null ? '' : v[x]; });
+    const troca = t => t.replace(RE, (z, k) => { const x = norm(k); return x === 'aviso do pagamento' ? (aviso(o) ? dentro(aviso(o)) : '') : x === 'aviso do valor' ? dentro(avisoF(o)) : v[x] == null ? '' : v[x]; });
     return troca(texto(id, ctx.textos)).replace(/[ \t]{2,}/g, ' ').replace(/ +([.,!?])(?=\s|$)/g, '$1').replace(/[ \t]+$/gm, '').replace(/^[ \t]+/gm, '').replace(/\n{3,}/g, '\n\n').trim();
   }
   const EX = { nome: 'Maria', numero: 1001, total: 289, tipo: 'entrega', pagamento: 'dinheiro', quando_txt: 'quarta-feira, 23/12, à tarde' };

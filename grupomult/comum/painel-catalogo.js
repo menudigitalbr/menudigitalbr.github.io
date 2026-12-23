@@ -19,7 +19,7 @@ window.PAINEL_CATALOGO = function (P) {
   function montar() {
     montado = true;
     alvo.innerHTML = `<div class="sec-head"><div><h2>Produtos</h2><p>Edite preços, fotos e descrições. As alterações são salvas automaticamente.</p></div><span class="save-st" id="ctSt"></span></div>
-    <div class="ct-bar"><input class="in" type="search" id="ctQ" placeholder="Buscar por nome, marca ou código" aria-label="Buscar produto"><select class="sel" id="ctD" aria-label="Corredor"></select><select class="sel" id="ctT" aria-label="Tipo"></select></div>
+    <div class="ct-bar"><input class="in" type="search" id="ctQ" placeholder="Buscar por nome, marca ou código" aria-label="Buscar produto"><select class="sel" id="ctD" aria-label="Categoria"></select><select class="sel" id="ctT" aria-label="Tipo"></select></div>
     <div class="chips" id="ctF" role="group" aria-label="Filtros"></div><div class="ct-l" id="ctL"></div><div class="chips" id="ctM" style="justify-content:center"></div>
     <details class="box mdet" id="impBox"><summary>Atualizar todos os produtos pela planilha do Saurus</summary><p style="margin:0">Atualiza as duas lojas. Você revisa as alterações antes de confirmar.</p>
       <div class="chips"><label class="btn pri" for="ctArq" style="cursor:pointer">Selecionar planilha</label><input type="file" id="ctArq" accept=".xlsx,.xls,.csv" hidden></div><div id="impR"></div></details><p class="dica" id="ctSub"></p>`;
@@ -36,7 +36,7 @@ window.PAINEL_CATALOGO = function (P) {
     $('ctSub').innerHTML = `${F.length.toLocaleString('pt-BR')} produtos na ${NOME[L]}, contando tamanhos e cores são ${itens.toLocaleString('pt-BR')}. Lista do Saurus de ${gerado ? esc(new Date(gerado).toLocaleDateString('pt-BR')) : '—'}.${loc ? ' <b>Usando a planilha importada neste aparelho.</b> <button type="button" class="btn sm" id="ctVolta">Restaurar catálogo publicado</button>' : ''}`;
     if ($('ctVolta')) $('ctVolta').onclick = async () => { await D.voltarPublicado(); toast('Catálogo publicado restaurado.', 'ok'); recarregar(); };
     const c = {}; F.forEach(f => { const d = M.TIPOS[f.t].depto; c[d] = (c[d] || 0) + 1; c['t' + f.t] = (c['t' + f.t] || 0) + 1; });
-    $('ctD').innerHTML = '<option value="">Todos os corredores</option>' + M.DEPTOS.filter(d => c[d.id]).map(d => `<option value="${d.id}"${d.id === st.dep ? ' selected' : ''}>${esc(d.nome)} (${c[d.id]})</option>`).join('');
+    $('ctD').innerHTML = '<option value="">Todas as categorias</option>' + M.DEPTOS.filter(d => c[d.id]).map(d => `<option value="${d.id}"${d.id === st.dep ? ' selected' : ''}>${esc(d.nome)} (${c[d.id]})</option>`).join('');
     $('ctT').innerHTML = '<option value="">Todos os tipos</option>' + Object.keys(M.TIPOS).filter(t => c['t' + t] && (!st.dep || M.TIPOS[t].depto === st.dep)).map(t => `<option value="${t}"${t === st.tipo ? ' selected' : ''}>${esc(M.TIPOS[t].nome)} (${c['t' + t]})</option>`).join('');
     $('ctF').innerHTML = Object.keys(FIL).map(k => { const q = k === 'todos' ? F.length : F.filter(FIL[k][1]).length; return !q && k !== 'todos' && st.f !== k ? '' : `<button type="button" class="chip" data-f="${k}" aria-pressed="${st.f === k}">${FIL[k][0]} <span class="cnt">${q}</span></button>`; }).join('');
     listar();

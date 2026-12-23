@@ -45,7 +45,9 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - Explicação que aparece na janela do produto: `comum/descricoes.js` (texto por tipo) ou, para um produto só, painel > Produtos > Explicação para o cliente.
 
 - Corredores, tipos e regras de separação: `comum/motor.js`. O campo `loja` do corredor decide em qual empresa ele aparece.
-- Dentro do corredor, mais de 6 tipos viram carrossel com setas (`telaCorredor` em `comum/catalogo.js`); até 6 ficam todos à vista.
+- Na tela, o corredor se chama **categoria** (“Compre por categoria”, pedido da dona em 23/12/2026). No código continua `corredor`/`depto`.
+- Dentro da categoria, mais de 6 tipos viram carrossel com setas (`telaCorredor` em `comum/catalogo.js`); até 6 ficam todos à vista.
+- Aluguel de enceradeira (só MultClean): `multclean/config.js > aluguel` (diária, tamanhos, produtos que vão junto). Tela `#/aluguel` em `comum/catalogo.js`. No pedido, a quantidade é o número de diárias e o item leva `al: 1`; não tem código do Saurus e sai em branco na planilha.
 - Visual das lojas: `comum/loja.css` e `ferramentas/modelos/`. Depois de mudar um modelo: `node ferramentas/montar-paginas.js 2` (aumentar o número a cada publicação).
 - Fotos: pôr em `fotos/` com o código do Saurus ou de barras no nome e rodar `node ferramentas/fotos.js`.
 - Pedidos: cada loja guarda os seus (`gm-multclean-*` e `gm-multseg-*`). Cada item leva o ID do Saurus, o código de barras e a unidade, prontos para a integração.
@@ -59,6 +61,13 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - Mensagens automáticas: textos padrão em `comum/mensagens.js`; a loja edita em Ajustes > Mensagens automáticas (por loja, só guarda o que mudou, em `loja.mensagens`). Os dados entre chaves, como `{cliente}`, são trocados pelos do pedido.
 - Pix: o copia e cola é o BR Code estático do Banco Central, montado no próprio site (sem empresa no meio). A chave fica em `loja.pix` no `config.js`. As duas lojas têm chave por e-mail, informada pela dona em 22/12/2026 (a da MultSeg é do Sicoob). Se `chave` ficar vazia, o site não mostra código e diz que a loja envia a chave pelo WhatsApp. **O CNPJ não é chave de nenhuma das duas.** A baixa é conferida pela loja no app do banco. Formato da chave em `comum/pix.js`.
 - No pedido do cliente, "enviado" só aparece depois que a pessoa confirma que tocou em enviar no WhatsApp.
+
+## Produto em falta (pedido da dona, 23/12/2026)
+- No pagamento, o cliente escolhe o que fazer se um produto faltar: **A loja escolhe um item similar** ou **Reembolsar valor** (Pix, porque já pagou) / **Retirar do pedido** (cartão, dinheiro e boleto). Vale para o pedido todo ou produto por produto. Guardado em `itens[].falta` (`similar` ou `retirar`); o nome muda sozinho se o pagamento mudar. Textos em `comum/falta.js`.
+- No painel, botão **Faltou** em cada item até a separação: quantidade que faltou, troca por outro produto ou retirada, aviso pronto no WhatsApp e “Marcar como esgotado no site”. Tem “Desfazer”. Se for o único produto, leva ao cancelamento.
+- Registro em `pedido.faltas`; se já foi pago, o valor a devolver fica em `pedido.reembolso`, com lembrete no pedido até tocar em “Já devolvi”.
+- Quando falta produto, o cliente não perde cupom, entrega grátis nem prazo do boleto. Na troca, o preço sugerido é o menor entre os dois produtos; a loja pode mudar.
+- Na versão Cloudflare, repetir estas regras no servidor.
 
 ## Linguagem das telas
 - Simples não é infantil: usar os termos comuns de loja virtual (Mercado Livre, iFood, Shopee): Remover, Excluir, Editar, Adicionar, Aplicar, Agendar, Esgotado, Ocultar, Descrição, Categoria, Aguardando pagamento, Em separação, Pronto para retirada, Pausar loja, Backup.

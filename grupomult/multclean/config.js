@@ -28,6 +28,15 @@ window.CARDAPIO = {
       { id: 'lavanderia', nome: 'Lavanderia', icone: 'galao', texto: 'Roupas, enxoval e uniformes', tipos: ['sabao-po', 'sabao-liquido', 'amaciante', 'tira-manchas', 'agua-sanitaria', 'sabao-barra', 'banheiro-casa', 'balde'] }
     ]
   },
+  // tamanhos, diária e produtos que costumam ir junto: confirmados pela dona em 23/12/2026
+  aluguel: {
+    titulo: 'Aluguel de enceradeira', diaria: 80, foto: 'enceradeira-industrial-cl-plus',
+    chamada: 'Para lavar, remover cera, encerar e polir pisos. Discos de 350 mm ou 510 mm.',
+    tamanhos: [[350, 'Para ambientes menores'], [510, 'Para áreas grandes']],
+    nota: 'A loja confirma se a máquina está livre na data e combina a devolução com você pelo WhatsApp.',
+    // códigos do Saurus, todos de 5 L: Pedrex, Mágico, limpa porcelanato, pós-obra, flotador e ceras
+    juntos: ['1112', '250', '256', '255', '284', '249', '266', '508', '4765', '2009', '261', '260']
+  },
   redes: { mapa: 'https://maps.app.goo.gl/sm2DLDWBHyM3xEjUA', instagram: 'https://www.instagram.com/multcleandistribuidora/', facebook: 'https://www.facebook.com/muItcleandistribuidora/', email: 'multclean@hotmail.com' },
   exemploLista: ['10 detergente neutro 5L', '4 fardos papel toalha interfolhado', 'desinfetante lavanda 5L - 6', '2 saco de lixo 100L preto', '3 cx luva nitrílica M', '5 pano microfibra azul'],
   irma: { id: 'multseg', nome: 'MultSeg', url: '../multseg/', titulo: 'Precisa de EPIs, descartáveis ou ferragens?', texto: 'Luvas, máscaras, botas, copos, embalagens, ferramentas, elétrica e hidráulica estão na MultSeg, do mesmo grupo.' },
@@ -42,6 +51,8 @@ window.CARDAPIO = {
     ['Itens sem preço', 'Produtos com “preço sob consulta” entram no pedido normalmente. A loja informa o valor antes de cobrar.'],
     ['Taxa de entrega', 'Grátis a partir de R$ 100,00. Abaixo disso, a taxa depende da distância até a loja: até 5 km, R$ 8,00; até 10 km, R$ 12,00; até 15 km, R$ 15,00. Não há pedido mínimo.'],
     ['Boleto a prazo', 'Para empresas com CNPJ, com prazo conforme o valor da compra. Passa por análise do CNPJ e é enviado depois da aprovação da loja.'],
+    ['Aluguel de enceradeira', 'R$ 80,00 por dia, com disco de 350 mm ou 510 mm. A loja confirma a máquina e combina a devolução pelo WhatsApp.'],
+    ['Se faltar um produto', 'No pagamento, você escolhe: a loja manda um item similar ou o produto sai do pedido. Se você já pagou no Pix, a loja devolve o valor dele.'],
     ['Uma empresa, um pedido', 'MultClean e MultSeg são do mesmo grupo, mas cada uma recebe o próprio pedido.'],
     ['Pedidos nesta prévia', 'Os pedidos de teste ficam salvos só neste aparelho.']
   ],

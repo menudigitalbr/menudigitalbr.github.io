@@ -8,17 +8,18 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multclean.svg">
-<script src="../config.js?v=29"></script>
-<script src="../../comum/motor.js?v=29"></script>
-<script src="../../comum/busca.js?v=29"></script>
-<script src="../../comum/icones.js?v=29"></script>
-<script src="../../comum/dados.js?v=29"></script>
-<script src="../../comum/boleto.js?v=29"></script>
-<script src="../../comum/pix.js?v=29"></script>
-<script src="../../comum/cancelamento.js?v=29"></script>
-<script src="../../comum/mensagens.js?v=29"></script>
+<script src="../config.js?v=30"></script>
+<script src="../../comum/motor.js?v=30"></script>
+<script src="../../comum/busca.js?v=30"></script>
+<script src="../../comum/icones.js?v=30"></script>
+<script src="../../comum/dados.js?v=30"></script>
+<script src="../../comum/boleto.js?v=30"></script>
+<script src="../../comum/pix.js?v=30"></script>
+<script src="../../comum/cancelamento.js?v=30"></script>
+<script src="../../comum/falta.js?v=30"></script>
+<script src="../../comum/mensagens.js?v=30"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=29">
+<link rel="stylesheet" href="../../comum/fontes.css?v=30">
 <style>
 :root{
   color-scheme:light;
@@ -236,6 +237,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 .pay-row .sel{min-height:38px;padding:6px 10px;font-size:12.5px;font-weight:600;width:auto;flex:1 1 150px;min-width:0}
 .pago-btn{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 12px;border-radius:10px;border:1.5px solid rgba(217,119,6,.45);background:var(--amber-soft);color:#92400E;font:700 12px/1 var(--font-body);white-space:nowrap}
 .pago-btn[aria-pressed="true"]{background:var(--ok-soft);border-color:rgba(22,122,75,.45);color:var(--ok)}
+.fal-b{display:flex;width:max-content;align-items:center;min-height:34px;margin-top:5px;padding:0 13px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--deep);font:700 12.5px/1 var(--font-body)}.fal-b:hover{border-color:var(--cyan)}
+.fal-c,.ogrid p.fal-c{margin:10px 0 0;font-size:13.5px;line-height:1.4}.fal-c.r{color:#78350F}
+.faz.dev{background:#FEF3C7;border-color:#F59E0B}.faz.dev p{color:#5F3A06}.faz.dev small{display:block;margin-top:4px;font-weight:400}
+.ft-o{margin:12px 0 0}.ft-r{display:grid;gap:6px;margin-top:8px}.ft-r button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:46px;padding:7px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;text-align:left;font-size:14px;color:var(--ink)}.ft-r button b{white-space:nowrap}
+.ft-r .ft-x{display:block;min-height:40px;padding:0;border:0;background:none;color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}#ftPw{margin-top:12px}
+.ft-r button[aria-pressed=true]{border-color:var(--ok);background:#DCF2E7}.ft-r button[aria-pressed=true] span::before{content:"✓ ";font-weight:700;color:var(--ok)}
 .obs-box{margin-top:6px;padding:8px 10px;border-radius:8px;background:#FEF3C7;border:1px solid #FDE68A;color:#78350F;font-size:12.5px}
 .oact{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:2px}
 .wa-link{color:var(--ok);font-weight:700;text-decoration:none}
@@ -451,7 +458,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=29">
+<link rel="stylesheet" href="../../comum/painel.css?v=30">
 <style>:root{  }</style>
 </head>
 <body>
@@ -659,7 +666,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=29"></script>
+<script src="../../comum/painel-catalogo.js?v=30"></script>
 <script>
 (function(){
   'use strict';
@@ -1084,7 +1091,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   $('hdPauseBadge').onclick = e => { e.preventDefault(); e.stopPropagation(); sair(() => switchTab('ajustes', 'pausa')); };
 
   // Como usar: aparece sozinho na primeira vez e fica no botão do topo
-  const COMO = '<ol class="pas"><li><b>Pedido recebido.</b> Aparece em “Pré-vendas” com aviso sonoro.</li><li><b>Confirme.</b> Confira o pagamento e toque no botão verde.</li><li><b>Atualize o status.</b> Em “Em andamento”, avance cada etapa até a entrega ou retirada.</li><li><b>Envie ao Saurus.</b> No fim do dia, baixe a planilha dos pedidos aprovados.</li></ol><p><b>Errou?</b> Toque em “Desfazer” no aviso ou em “Voltar etapa”, dentro de “Mais opções”.</p>';
+  const COMO = '<ol class="pas"><li><b>Pedido recebido.</b> Aparece em “Pré-vendas” com aviso sonoro.</li><li><b>Confirme.</b> Confira o pagamento e toque no botão verde.</li><li><b>Atualize o status.</b> Em “Em andamento”, avance cada etapa até a entrega ou retirada.</li><li><b>Envie ao Saurus.</b> No fim do dia, baixe a planilha dos pedidos aprovados.</li></ol><p><b>Acabou no estoque?</b> Toque em “Faltou” no produto, dentro do pedido.</p><p><b>Errou?</b> Toque em “Desfazer” no aviso ou em “Voltar etapa”, dentro de “Mais opções”.</p>';
   $('btnComo').onclick = () => pergunta({ t: 'Como usar o painel', html: COMO, sim: 'Entendi', nao: 'Criar pedido de teste' }).then(v => { if (v === false) sair(() => switchTab('ajustes', 'treino')); });
   function comoUI(){
     let ja = ''; try { ja = localStorage.getItem('gm-como'); } catch (e) {}
@@ -1163,6 +1170,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       </table>
       <hr>
       <div><b>Pagamento:</b> ${esc(payText(o))} · <b>${o.pago ? 'PAGO' : 'FALTA PAGAR'}</b></div>
+      ${podeFaltar(o) && FALTA.escolha(o) ? '<div><b>Se faltar produto:</b> ' + FALTA.linhas(o).map(esc).join('<br>') + '</div>' : ''}
       ${o.obs ? '<hr><div><b>Obs:</b> ' + esc(o.obs) + '</div>' : ''}
     `;
     window.print();
@@ -1248,7 +1256,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       quando_txt: agenda ? agenda.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' }) + (tardeT ? ', à tarde' : ', de manhã') : (isEntrega ? 'O quanto antes (' + (EST.loja.entrega.tempo || 'até o próximo dia útil') + ')' : 'O quanto antes (' + (EST.loja.retirada.tempo || 'cerca de 2 horas') + ')'),
       agendado_para: agenda ? agenda.toISOString() : null,
       periodo: agenda ? (tardeT ? 'tarde' : 'manha') : '',
-      itens: chosen,
+      itens: (v => chosen.map(i => Object.assign(i, { falta: v })))(Math.random() > 0.5 ? 'similar' : 'retirar'),
       subtotal,
       desconto,
       taxa,
@@ -1319,7 +1327,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   function orderCardHTML(o, mode){
     const ativo = !['concluido', 'cancelado'].includes(o.status), p = ativo ? passo(o) : null, id = esc(o.id);
     const cls = { pre_venda: 'is-pre', novo: 'is-new', preparo: 'is-preparo', saiu: 'is-rota', pronto: 'is-rota', concluido: 'is-concluido', cancelado: 'is-cancelado' }[o.status] || '';
-    const qt = (o.itens || []).reduce((s, c) => s + Number(c.q || 0), 0), velho = o.status === 'pre_venda' && Date.now() - new Date(o.criado_em || Date.now()) > 864e5;
+    const qt = (o.itens || []).reduce((s, c) => s + (c.al ? 1 : Number(c.q || 0)), 0), velho = o.status === 'pre_venda' && Date.now() - new Date(o.criado_em || Date.now()) > 864e5;
     const op = (t, attr, c) => `<button type="button" class="btn${c || ''}" ${attr}>${t}</button>`;
     return `<article class="ocard ${cls}" data-oid="${id}">
       <div class="otop">
@@ -1330,8 +1338,10 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         <div>
           <h4>Itens (${qt})</h4>
           <ul class="oitems">
-            ${(o.itens || []).map(c => `<li${c.preco == null ? ' class="sp"' : ''}><span><b>${esc(c.q)}×</b> ${esc(c.nome)}${c.det ? `<small>${esc(c.det)}</small>` : ''}</span>${c.preco == null ? (ativo ? `<span class="pv-in"><label>Preço unitário <input inputmode="decimal" placeholder="0,00" data-pvi="${id}" data-pid="${esc(c.pid)}" aria-label="Preço de uma unidade de ${esc(c.nome)}"></label></span>` : '<span>a confirmar</span>') : `<span>${esc(brl(Number(c.preco) * Number(c.q)))}</span>`}</li>`).join('')}
+            ${(o.itens || []).map((c, k) => `<li${c.preco == null ? ' class="sp"' : ''}><span><b>${esc(c.q)}×</b> ${esc(c.nome)}${c.det ? `<small>${esc(c.det)}</small>` : ''}${c.troca ? `<small>No lugar de ${esc(c.troca)}</small>` : ''}${podeFaltar(o) ? `<button type="button" class="fal-b" data-falta="${id}" data-k="${k}" aria-label="Faltou no estoque: ${esc(c.nome)}">Faltou</button>` : ''}</span>${c.preco == null ? (ativo ? `<span class="pv-in"><label>Preço unitário <input inputmode="decimal" placeholder="0,00" data-pvi="${id}" data-pid="${esc(c.pid)}" aria-label="Preço de uma unidade de ${esc(c.nome)}"></label></span>` : '<span>a confirmar</span>') : `<span>${esc(brl(Number(c.preco) * Number(c.q)))}</span>`}</li>`).join('')}
           </ul>
+          ${podeFaltar(o) && FALTA.escolha(o) ? `<p class="fal-c"><b>Se faltar produto:</b> ${FALTA.linhas(o).map(esc).join('<br>')}</p>` : ''}
+          ${(o.faltas || []).map(f => `<p class="fal-c r"><b>Faltou:</b> ${esc(FALTA.ocorrido(f))}</p>`).join('')}
           ${o.obs ? `<div class="obs-box"><b>Observações:</b> ${esc(o.obs)}</div>` : ''}
         </div>
         <div>
@@ -1351,6 +1361,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         </div>
       </div>
       ${o.status === 'cancelado' ? `<p class="cnl"><b>Cancelado${o.cancelamento ? ' em ' + esc(fmtDH(o.cancelamento.em)) : ''}.</b>${o.cancelamento && CANCELAR.nome(o) ? ' Motivo: ' + esc(CANCELAR.nome(o)) + '.' : ''}${o.cancelamento && !o.cancelamento.avisou ? ' <b>O cliente ainda não foi avisado.</b>' : ''}</p>` : ''}
+      ${o.reembolso && o.reembolso.valor > 0 && o.status !== 'cancelado' ? (o.reembolso.feito ? `<p class="fal-c">✓ ${esc(brl(o.reembolso.valor))} devolvidos ao cliente em ${esc(fmtDH(o.reembolso.feito_em))}.</p>` : `<div class="faz dev"><p>Devolva ${esc(brl(o.reembolso.valor))} ao cliente pelo produto que faltou.${o.pagamento === 'pix' ? '<small>No app do banco, abra o Pix recebido e procure a opção de devolver.</small>' : ''}</p><div class="faz-b"><button type="button" class="btn gr" data-devolvi="${id}">Já devolvi</button></div></div>`) : ''}
       ${p ? `<div class="faz"><p>${esc(p[0])}${p[5] ? `<small class="bh ${p[5][0]}">${esc(p[5][1])}</small>` : ''}</p>${p[1] ? `<div class="faz-b">${p[3] ? `<button type="button" class="btn" ${p[4]}>${esc(p[3])}</button>` : ''}<button type="button" class="btn ok gr" ${p[2]}>${esc(p[1])}</button></div>` : ''}</div>` : ''}
       <div class="oact">
         <a class="btn wa-b" target="_blank" rel="noopener"${o.status === 'cancelado' ? ` data-avisa="${id}"` : ''} href="https://wa.me/${esc(waTelDe(o))}?text=${encodeURIComponent(waMsgDe(o))}">${o.status === 'cancelado' && !(o.cancelamento && o.cancelamento.avisou) ? 'Avisar o cliente' : 'Falar com o cliente'}</a>
@@ -1372,17 +1383,91 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     </article>`;
   }
 
-  // Refaz subtotal, cupom, entrega e total depois que a loja informa um preço
-  function refazTotal(o){
+  // Refaz subtotal, cupom, entrega e total depois que a loja informa um preço.
+  // falta = produto que acabou no estoque: o cliente não perde o cupom, a entrega grátis nem o prazo do boleto por causa disso
+  function refazTotal(o, falta){
     const c2 = v => Math.round(v * 100) / 100, cup = (EST.loja.cuponsAdmin || EST.loja.cupons || []).find(c => c.codigo === o.cupom);
     o.subtotal = c2(o.itens.reduce((a, i) => a + (i.preco == null ? 0 : i.preco * i.q), 0));
-    if (cup) o.desconto = o.subtotal >= Number(cup.minimo || 0) ? cup.tipo === 'pct' ? c2(o.subtotal * cup.valor / 100) : cup.tipo === 'valor' ? Math.min(o.subtotal, Number(cup.valor)) : 0 : 0;
+    if (cup) o.desconto = falta && o.desconto > 0 || o.subtotal >= Number(cup.minimo || 0) ? cup.tipo === 'pct' ? c2(o.subtotal * cup.valor / 100) : cup.tipo === 'valor' ? Math.min(o.subtotal, Number(cup.valor)) : 0 : 0;
     const g = Number((EST.loja.entrega && EST.loja.entrega.gratisAcima) || 0);
     if (o.tipo === 'entrega' && g > 0 && o.subtotal - (o.desconto || 0) >= g) o.taxa = 0;
     o.valor_pendente = o.itens.some(i => i.preco == null);
     o.total = c2(o.subtotal - (o.desconto || 0) + Number(o.taxa || 0));
     // o prazo do boleto acompanha o novo valor, menos quando a loja definiu o prazo à mão
-    if (o.pagamento === 'boleto' && o.boleto && !o.boleto.manual) { const n = BOLETO.dias(EST.loja.boleto, BOLETO.valor(o)); if (n && n !== o.boleto.dias) { o.boleto.dias = n; o.boleto.vencimento = BOLETO.vence(n); } }
+    if (!falta && o.pagamento === 'boleto' && o.boleto && !o.boleto.manual) { const n = BOLETO.dias(EST.loja.boleto, BOLETO.valor(o)); if (n && n !== o.boleto.dias) { o.boleto.dias = n; o.boleto.vencimento = BOLETO.vence(n); } }
+  }
+  // ---------- PRODUTO QUE FALTOU ----------
+  const podeFaltar = o => ['pre_venda', 'novo', 'preparo'].includes(o.status);
+  // tira n unidades do item k e, se for troca, põe o substituto logo abaixo. Devolve o registro
+  function aplicaFalta(o, k, n, acao, sub){
+    const it = o.itens[k], antes = Number(o.total || 0), novo = acao === 'similar' && sub ? { pid: sub.pid, nome: sub.nome, det: sub.det, q: n, preco: sub.preco, ean: sub.ean, un: sub.un, falta: it.falta || '', troca: FALTA.prod(it) } : null;
+    const f = { em: new Date().toISOString(), pid: it.pid, nome: it.nome, det: it.det || '', q: n, preco: it.preco, acao, novo: novo && { pid: novo.pid, nome: novo.nome, det: novo.det, preco: novo.preco } };
+    it.q -= n; o.itens.splice(k, it.q > 0 ? 0 : 1); if (novo) o.itens.splice(it.q > 0 ? k + 1 : k, 0, novo);
+    refazTotal(o, true); f.dif = Math.round((antes - o.total) * 100) / 100;
+    if (o.pago && f.dif > 0) o.reembolso = { valor: Math.round((FALTA.devolver(o) + f.dif) * 100) / 100, feito: false };
+    o.faltas = (o.faltas || []).concat(f); return f;
+  }
+  // dados da mensagem do WhatsApp
+  const msgFalta = (o, f) => MENSAGENS.monta(f.acao === 'similar' ? 'falta_similar' : 'falta_retirar', Object.assign({}, o, { falta: { produto: f.q + '× ' + FALTA.prod(f), substituto: f.novo ? f.q + '× ' + FALTA.prod(f.novo) : '', devolver: o.pago && f.dif > 0 ? f.dif : 0, mudou: f.dif !== 0 } }), msgCtx());
+  function similares(it, termo){
+    const nm = MOTOR.norm, ps = nm(termo).split(/\s+/).filter(Boolean), base = porSku[it.pid], l = [];
+    Object.keys(porSku).forEach(pid => {
+      const x = porSku[pid], s = x.s; if (pid === String(it.pid) || s.esg || s.oc || x.f.oc || !(s[1] > 0)) return;
+      if (!ps.length && !(base && x.f.t === base.f.t)) return;
+      const det = (s[4] || []).filter(Boolean).join(' · '); if (ps.length) { const t = nm([x.f.n, det, x.f.m || '', pid, s[2] || ''].join(' ')); if (!ps.every(w => t.includes(w))) return; }
+      l.push({ pid, nome: x.f.n, det, preco: s[1], ean: s[2] || '', un: s[3] || '' });
+    });
+    // primeiro os parecidos no nome e no preço
+    const w0 = nm(it.nome + ' ' + (it.det || '')).split(/\s+/).filter(w => w.length > 1), nota = x => { const t = nm(x.nome + ' ' + x.det); return w0.filter(w => t.includes(w)).length / (w0.length || 1) - (it.preco ? Math.min(1, Math.abs(x.preco - it.preco) / it.preco) * 0.5 : 0); };
+    return l.map(x => [nota(x), x]).sort((a, b) => b[0] - a[0]).slice(0, 5).map(x => x[1]);
+  }
+  async function faltou(id, k, rerender, cancelar){
+    const o0 = readOrders().find(x => x.id === id), it = o0 && o0.itens[k]; if (!it) return;
+    const q = Number(it.q || 1), noSite = !!porSku[it.pid], pega = i => $(i), esc1 = FALTA.nome;
+    let acao = !it.al && it.falta === 'similar' ? 'similar' : 'retirar', sub = null, achados = [];
+    const resp = pergunta({ t: 'Faltou no estoque', html:
+      '<p><b>' + esc(FALTA.prod(it)) + '</b></p>' + (it.falta ? '<p class="fal-c" style="margin:0 0 4px">O cliente escolheu: <b>' + esc(esc1(it.falta, o0)) + '</b></p>' : '') +
+      (q > 1 ? '<label for="ftQ">' + (it.al ? 'Quantas diárias retirar?' : 'Quantos faltaram?') + ' (o pedido tem ' + q + ')</label><input class="in" id="ftQ" type="number" inputmode="numeric" min="1" max="' + q + '" value="' + q + '">' : '') +
+      (it.al ? '' : '<div class="chips ft-o" role="group" aria-label="O que fazer"><button type="button" class="chip" data-fa="similar">Trocar por um similar</button><button type="button" class="chip" data-fa="retirar">' + esc(esc1('retirar', o0) === 'Reembolsar valor' ? 'Retirar e reembolsar' : 'Retirar do pedido') + '</button></div>') +
+      '<div id="ftS"><label for="ftB">Produto que vai no lugar</label><input class="in" type="search" id="ftB" placeholder="Buscar por nome, marca ou código" autocomplete="off"><div class="ft-r" id="ftR"></div><div id="ftPw" hidden><label for="ftP">Preço unitário para o cliente</label><input class="in" id="ftP" inputmode="decimal"><p class="dica" id="ftPh"></p></div></div>' +
+      '<p class="obs-box" id="ftN" hidden></p>' +
+      (noSite ? '<label class="cn-a"><input type="checkbox" id="ftE" checked> Marcar como esgotado no site</label>' : '') +
+      '<label class="cn-a"><input type="checkbox" id="ftA" checked> Avisar o cliente pelo WhatsApp</label>' +
+      '<div id="ftV"><p class="dica">O WhatsApp abre com esta mensagem pronta. Confira e toque em enviar.</p><p class="cn-m" id="ftT"></p></div>' });
+    const S = pega('pgS'), n = () => q > 1 ? Math.min(q, Math.max(1, parseInt(pega('ftQ').value, 10) || 0)) : 1;
+    const listar = () => { achados = sub ? [sub] : similares(it, pega('ftB').value.trim()); pega('ftB').hidden = !!sub; pega('ftR').innerHTML = achados.map((x, i) => '<button type="button" data-fs="' + i + '" aria-pressed="' + (!!sub && sub.pid === x.pid) + '"><span>' + esc(FALTA.prod(x)) + '</span><b>' + esc(brl(x.preco)) + '</b></button>').join('') + (sub ? '<button type="button" class="ft-x" data-fx>Escolher outro produto</button>' : '') || '<p class="dica">Nenhum produto encontrado. Tente outra palavra.</p>'; };
+    function ver(){
+      const tudo = acao === 'retirar' && n() === q && o0.itens.length === 1, N = [];
+      document.querySelectorAll('#pg [data-fa]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fa === acao));
+      pega('ftS').hidden = acao !== 'similar'; pega('ftPw').hidden = !sub;
+      const pr = sub ? parseNum(pega('ftP').value) : null, pronto = acao === 'retirar' || (sub && pr > 0), t = clone(o0), f = pronto && !tudo ? aplicaFalta(t, k, n(), acao, sub && Object.assign({}, sub, { preco: pr })) : null;
+      if (sub) pega('ftPh').textContent = 'Preço no site: ' + brl(sub.preco) + '.' + (it.preco != null ? ' O cliente ia pagar ' + brl(it.preco) + '.' : '');
+      const caro = f && o0.pago && f.dif < 0;
+      if (tudo) N.push('Este é o único produto do pedido. Sem ele, o pedido precisa ser cancelado.');
+      if (caro) N.push('O pedido já foi pago. Use um preço até ' + brl(it.preco) + ' ou combine a diferença com o cliente antes.');
+      if (f && f.dif > 0 && o0.pago) N.push('Devolva ' + brl(f.dif) + ' ao cliente. O pedido vai mostrar esse lembrete.');
+      if (f && f.dif && o0.pagamento === 'boleto' && o0.faturamento_aprovado) N.push('O boleto já foi aprovado: emita com o novo valor, ' + brl(t.total) + '.');
+      if (f && o0.erp_enviado) N.push('Este pedido já foi enviado ao Saurus: corrija lá também.');
+      pega('ftN').hidden = !N.length; pega('ftN').textContent = N.join(' ');
+      const av = pega('ftA').checked; pega('ftV').hidden = !av || !f; pega('ftT').textContent = f ? msgFalta(t, f) : ''; pega('ftA').parentElement.hidden = tudo;
+      S.disabled = !pronto || !!caro; S.className = 'btn gr ' + (tudo ? 'bad sure' : 'ok');
+      S.textContent = tudo ? 'Cancelar o pedido' : !pronto ? (sub ? 'Informe o preço' : 'Escolha o produto') : (acao === 'similar' ? 'Trocar' : 'Retirar') + (av ? ' e avisar o cliente' : ' sem avisar');
+    }
+    pega('pgP').onclick = e => { const a = e.target.closest('[data-fa]'), s = e.target.closest('[data-fs]'); if (e.target.closest('[data-fx]')) { sub = null; listar(); ver(); return; } if (a) { acao = a.dataset.fa; ver(); } if (s && !sub) { sub = achados[+s.dataset.fs]; pega('ftP').value = fmtNum(it.preco == null ? sub.preco : Math.min(it.preco, sub.preco)); listar(); ver(); } };
+    pega('pgP').oninput = e => { if (e.target.id === 'ftB') listar(); else ver(); };
+    listar(); ver();
+    const ok = await resp, qn = n(), pr = sub ? parseNum(pega('ftP').value) : null, avisa = pega('ftA').checked, esg = noSite && pega('ftE').checked; pega('pgP').onclick = pega('pgP').oninput = null; S.disabled = false;
+    if (!ok) return;
+    const some = v => { if (!esg) return; const a = DADOS.ajustes(), z = Object.assign({}, a.s[it.pid]); if (v) z.e = true; else delete z.e; if (Object.keys(z).length) a.s[it.pid] = z; else delete a.s[it.pid]; if (DADOS.salvarAjustes(a)) CAT.recarregar(); };
+    if (acao === 'retirar' && qn === q && o0.itens.length === 1) { some(true); return cancelar(id, 'estoque'); }
+    const all = readOrders(), i = all.findIndex(x => x.id === id), o = all[i]; if (!o || !podeFaltar(o) || !o.itens[k] || o.itens[k].pid !== it.pid) { toast('Este pedido mudou. Confira e tente de novo.', 'er'); return rerender(); }
+    const antes = clone(o), jaEsg = noSite && !!porSku[it.pid].s.esg, f = aplicaFalta(o, k, qn, acao, sub && Object.assign({}, sub, { preco: pr })); o.atualizado_em = f.em;
+    if (!writeOrders(all)) return; some(true); rerender(); updateHeaderBadges();
+    toast('Pedido nº ' + o.numero + ': produto ' + (acao === 'similar' ? 'trocado' : 'retirado') + '. Total: ' + brl(o.total) + '.', 'ok', () => {
+      const l = readOrders(), j = l.findIndex(x => x.id === id); if (j < 0 || l[j].atualizado_em !== f.em) return toast('O pedido já mudou depois disso. Ajuste pelo próprio pedido.', 'er');
+      l[j] = antes; if (!writeOrders(l)) return; if (!jaEsg) some(false); rerender(); toast('Produto de volta ao pedido nº ' + o.numero + '.' + (avisa ? ' Se o aviso já foi enviado, fale com o cliente.' : ''), 'ok');
+    });
+    if (avisa) window.open('https://wa.me/' + waTelDe(o) + '?text=' + encodeURIComponent(msgFalta(o, f)), '_blank', 'noopener');
   }
   // guarda como estava, para o "Desfazer" e o "Voltar um passo"
   const foto = o => ({ status: o.status, pago: !!o.pago, pago_em: o.pago_em || null, faturamento_aprovado: !!o.faturamento_aprovado, concluido_sem_pagamento: !!o.concluido_sem_pagamento });
@@ -1449,18 +1534,27 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         if (sem && !(await pergunta({ t: 'Concluir sem pagamento?', p: 'O pedido nº ' + o0.numero + ', de ' + brl(o0.total) + ', será concluído como não pago.', sim: 'Concluir sem pagamento', perigo: 1 }))) return;
         return mudar(o0.id, o => { if (novo === 'concluido' && bSt.dataset.pagar) { o.pago = true; o.pago_em = agora; } if (sem) o.concluido_sem_pagamento = true; o.status = novo; }, o => 'Pedido nº ' + o.numero + ': ' + (STATUS_LBL[o.status] || o.status).toLowerCase() + '.' + (novo === 'concluido' ? ' Disponível no Histórico.' : ''));
       }
+      const bFa = q('data-falta');
+      if (bFa) return faltou(bFa.dataset.falta, +bFa.dataset.k, rerender, cancelar);
+      const bDv = q('data-devolvi');
+      if (bDv) {
+        const all = readOrders(), o = all.find(x => x.id === bDv.dataset.devolvi); if (!o || !o.reembolso) return;
+        const muda = v => { const l = readOrders(), z = l.find(x => x.id === o.id); if (!z || !z.reembolso) return; z.reembolso.feito = v; z.reembolso.feito_em = v ? agora : null; if (writeOrders(l)) rerender(); };
+        muda(true); toast('Devolução de ' + brl(o.reembolso.valor) + ' registrada no pedido nº ' + o.numero + '.', 'ok', () => muda(false)); return;
+      }
       const bCn = q('data-cancel');
-      if (bCn) {
-        const o0 = readOrders().find(x => x.id === bCn.dataset.cancel); if (!o0) return;
+      if (bCn) return cancelar(bCn.dataset.cancel);
+      async function cancelar(idC, motivo0){
+        const o0 = readOrders().find(x => x.id === idC); if (!o0) return;
         const bol = o0.pagamento === 'boleto';
-        const nota = o0.pago ? 'Este pedido está pago: combine a devolução de ' + brl(o0.total) + '.' : bol && o0.faturamento_aprovado ? 'Se o boleto já foi emitido, cancele também no banco.' : bol ? 'Só o boleto não foi aprovado? Volte e toque em “Não aprovar”: o pedido continua com a segunda forma de pagamento.' : '';
+        const nota = o0.pago ? 'Este pedido está pago: combine a devolução de ' + brl(CANCELAR.devolver(o0)) + '.' : bol && o0.faturamento_aprovado ? 'Se o boleto já foi emitido, cancele também no banco.' : bol ? 'Só o boleto não foi aprovado? Volte e toque em “Não aprovar”: o pedido continua com a segunda forma de pagamento.' : '';
         const resp = pergunta({ t: 'Cancelar o pedido nº ' + o0.numero + '?', sim: 'Cancelar e avisar o cliente', perigo: 1, html:
           '<p>Cliente: <b>' + esc(o0.nome) + '</b></p>' + (nota ? '<p class="obs-box">' + esc(nota) + '</p>' : '') +
           '<label for="cnM">Motivo (o cliente vê)</label><select class="sel" id="cnM"><option value="">Não informar</option>' + CANCELAR.lista(o0).map(m => '<option value="' + m[0] + '">' + esc(m[1]) + '</option>').join('') + '</select>' +
           '<label class="cn-a"><input type="checkbox" id="cnA" checked> Avisar o cliente pelo WhatsApp</label>' +
           '<div id="cnV"><p class="dica">O WhatsApp abre com esta mensagem pronta. Confira e toque em enviar.</p><p class="cn-m" id="cnT"></p></div>' });
         const cM = $('cnM'), cA = $('cnA'), ver = () => { $('cnT').textContent = waMsgDe(Object.assign({}, o0, { status: 'cancelado', cancelamento: { motivo: cM.value } })); $('cnV').hidden = !cA.checked; $('pgS').textContent = cA.checked ? 'Cancelar e avisar o cliente' : 'Cancelar sem avisar'; };
-        cM.onchange = cA.onchange = ver; ver();
+        if (motivo0) cM.value = motivo0; cM.onchange = cA.onchange = ver; ver();
         if (!(await resp)) return;
         const motivo = cM.value, avisou = cA.checked;
         mudar(o0.id, o => { o.status = 'cancelado'; o.cancelamento = { em: agora, motivo, avisou }; }, o => 'Pedido nº ' + o.numero + ' cancelado.' + (o.erp_enviado ? ' Este pedido já foi enviado ao Saurus: cancele lá também.' : ''), o0.erp_enviado ? 'er' : '', o => ({ cancelamento: o.cancelamento || null }));
@@ -1515,7 +1609,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   // pid = ID do produto no Saurus. O código de barras vai gravado no item do pedido.
   const eanDe = i => String(i.ean || (porSku[i.pid] ? porSku[i.pid].s[2] : '') || '').trim();
   const unDe = i => i.un || (porSku[i.pid] ? porSku[i.pid].s[3] : '') || '';
-  const codDe = i => eanDe(i) || (i.pid ? 'ID ' + i.pid : '');
+  const codDe = i => eanDe(i) || (i.pid && !i.al ? 'ID ' + i.pid : ''); // aluguel não tem cadastro no Saurus
   function itensComCodigo(o){
     return (o.itens || []).map(i => { const c = codDe(i); return i.q + 'x ' + (c || i.nome) + (c ? '' : ' (sem código)'); }).join(' | ');
   }
@@ -1546,7 +1640,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       cliente: o.nome || '',
       telefone: o.tel_fmt || o.tel || '',
       documento: (o.boleto && o.boleto.cnpj) || o.cnpj || '',
-      pro_idProduto: i.pid || '',
+      pro_idProduto: i.al ? '' : i.pid || '',
       pro_codProduto: eanDe(i),
       pro_descProduto: i.nome || '',
       pro_descMedida: unDe(i),
@@ -1593,7 +1687,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     return {
       lote_envio: lote || '', numero: o.numero, criado_em: o.criado_em, status: o.status, cliente: { nome: o.nome, telefone: o.tel, documento: (o.boleto && o.boleto.cnpj) || o.cnpj || '' },
       recebimento: { tipo: o.tipo, bairro: o.bairro || '', endereco: o.endereco || '', quando: o.quando_txt || '' },
-      itens: (o.itens || []).map(i => ({ pro_idProduto: i.pid || '', pro_codProduto: eanDe(i), unidade: unDe(i), produto: i.nome, variacao: i.det || '', quantidade: Number(i.q || 0), preco_unit: i.preco })),
+      itens: (o.itens || []).map(i => ({ pro_idProduto: i.al ? '' : i.pid || '', pro_codProduto: eanDe(i), unidade: unDe(i), produto: i.nome, variacao: i.det || '', quantidade: Number(i.q || 0), preco_unit: i.preco })),
       pagamento: { forma: o.pagamento, boleto: o.pagamento === 'boleto' ? (o.boleto || null) : null, pago: !!o.pago, faturamento_aprovado: !!o.faturamento_aprovado },
       valores: { subtotal: o.subtotal, desconto: o.desconto, frete: o.taxa, total: o.total, cupom: o.cupom || '' },
       obs: o.obs || ''

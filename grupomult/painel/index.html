@@ -8,7 +8,7 @@
 <!-- Página gerada por ferramentas/montar-paginas.js. Mudar em ferramentas/modelos/grupo-painel.html. -->
 <title>Painel · Grupo Mult</title>
 <link rel="icon" href="../img/icone-grupomult.svg">
-<link rel="stylesheet" href="../comum/fontes.css?v=29">
+<link rel="stylesheet" href="../comum/fontes.css?v=30">
 <style>
 :root{
   color-scheme:light;
@@ -226,6 +226,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 .pay-row .sel{min-height:38px;padding:6px 10px;font-size:12.5px;font-weight:600;width:auto;flex:1 1 150px;min-width:0}
 .pago-btn{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 12px;border-radius:10px;border:1.5px solid rgba(217,119,6,.45);background:var(--amber-soft);color:#92400E;font:700 12px/1 var(--font-body);white-space:nowrap}
 .pago-btn[aria-pressed="true"]{background:var(--ok-soft);border-color:rgba(22,122,75,.45);color:var(--ok)}
+.fal-b{display:flex;width:max-content;align-items:center;min-height:34px;margin-top:5px;padding:0 13px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--deep);font:700 12.5px/1 var(--font-body)}.fal-b:hover{border-color:var(--cyan)}
+.fal-c,.ogrid p.fal-c{margin:10px 0 0;font-size:13.5px;line-height:1.4}.fal-c.r{color:#78350F}
+.faz.dev{background:#FEF3C7;border-color:#F59E0B}.faz.dev p{color:#5F3A06}.faz.dev small{display:block;margin-top:4px;font-weight:400}
+.ft-o{margin:12px 0 0}.ft-r{display:grid;gap:6px;margin-top:8px}.ft-r button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:46px;padding:7px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;text-align:left;font-size:14px;color:var(--ink)}.ft-r button b{white-space:nowrap}
+.ft-r .ft-x{display:block;min-height:40px;padding:0;border:0;background:none;color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}#ftPw{margin-top:12px}
+.ft-r button[aria-pressed=true]{border-color:var(--ok);background:#DCF2E7}.ft-r button[aria-pressed=true] span::before{content:"✓ ";font-weight:700;color:var(--ok)}
 .obs-box{margin-top:6px;padding:8px 10px;border-radius:8px;background:#FEF3C7;border:1px solid #FDE68A;color:#78350F;font-size:12.5px}
 .oact{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:2px}
 .wa-link{color:var(--ok);font-weight:700;text-decoration:none}
@@ -441,7 +447,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../comum/painel.css?v=29">
+<link rel="stylesheet" href="../comum/painel.css?v=30">
 </head>
 <body>
 <header class="top"><div class="hin">
@@ -455,8 +461,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   <p class="nota">Prévia: aqui só aparecem pedidos feitos <b>neste aparelho</b>. Os pedidos feitos no celular dos clientes chegam pelo WhatsApp.</p>
   <div class="gp" id="gp"></div>
 </main>
-<script src="../comum/motor.js?v=29"></script>
-<script src="../comum/dados.js?v=29"></script>
+<script src="../comum/motor.js?v=30"></script>
+<script src="../comum/dados.js?v=30"></script>
 <script>
 (function () {
   'use strict';
