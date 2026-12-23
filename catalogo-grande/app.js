@@ -134,14 +134,13 @@
   /* ==================== 3. Busca, categorias e lista de produtos ==================== */
   // "Preta" também é achada por "preto" e vice-versa
   const outroGenero = s => s.replace(/a\b/g, 'o') + ' ' + s.replace(/o\b/g, 'a');
-  const separar = s => s.replace(/(\d)(kg|g|ml|l|gb|mm|cm|m)\b/gi, '$1 $2'); // "10kg" = "10 kg"
   const buscarBase = MD.criarBusca(PRODUTOS, p => ({
     codigo: p.codigo + ' ' + p.barras,
-    nome: separar(p.nome),
+    nome: p.nome,
     extra: [p.busca, p.marca, p.categoriaNome, p.sub, p.embalagem].concat((p.opcoes || []).map(o => p.tipoOpcao === 'Cor' ? o.texto + ' ' + outroGenero(o.texto) : o.texto)).join(' ')
   }));
   function buscar(texto) {
-    const palavras = MD.norm(texto).split(' '), r = buscarBase(separar(texto)), apelido = POR_CODIGO.get(LOJA.apelidos[palavras.join(' ').replace(/s\b/g, '')]);
+    const palavras = MD.norm(texto).split(' '), r = buscarBase(texto), apelido = POR_CODIGO.get(LOJA.apelidos[palavras.join(' ').replace(/s\b/g, '')]);
     if (apelido) return { itens: [apelido].concat(r.itens.filter(p => p !== apelido)), parecido: false, certo: true };
     if (r.certo) return r;
     // Marca que a loja não tem: "bic azul" procura "caneta azul" e "caneta bic" procura "caneta". Sempre como parecido.
@@ -236,6 +235,7 @@
     const r = filtrar();
     lista = r.itens;
     document.body.classList.toggle('buscando', !!estado.texto);
+    MD.passoBusca(!!estado.texto, () => { clearTimeout(espera); $('busca').value = ''; aplicarBusca(''); }); // Voltar do celular limpa a busca
     $('buscaLimpar').hidden = !estado.texto;
     atualizarCategorias(r.base);
     $('ordem').options[0].textContent = estado.texto ? 'Mais parecidos primeiro' : 'Mais pedidos primeiro';
