@@ -34,8 +34,8 @@ window.CARDAPIO = {
     chamada: 'Para lavar, remover cera, encerar e polir pisos. Discos de 350 mm ou 510 mm, 220 V. Só retirada na loja.',
     tamanhos: [[350, 'Para ambientes menores'], [510, 'Para áreas grandes']],
     // resumo do contrato de locação da loja (recebido em 23/12/2026). Não tem caução
-    notas: ['Ligue só em tomada 220 V. Queima do motor não tem garantia.', 'Retirada e devolução na loja, sem entrega.', 'Na retirada, você assina o contrato de aluguel. Leve um documento.', 'A diária conta da retirada até a devolução. Dias a mais são cobrados.', 'Pagamento no Pix, cartão ou dinheiro. Não alugamos no boleto.', 'Quebra, perda ou roubo ficam por conta de quem aluga. Se der defeito, não abra a máquina: fale com a loja.', 'A loja confirma pelo WhatsApp se a máquina está livre na data.'],
-    contrato: 'Na retirada da enceradeira, você assina o contrato de aluguel. Leve um documento.',
+    notas: ['Ligue só em tomada 220 V. Queima do motor não tem garantia.', 'Retirada e devolução na loja, sem entrega.', 'Na retirada, você assina o contrato de aluguel. Leve um documento de identificação com foto.', 'A diária conta da retirada até a devolução. Dias a mais são cobrados.', 'Pagamento no Pix, cartão ou dinheiro. Não alugamos no boleto.', 'Quebra, perda ou roubo ficam por conta de quem aluga. Se der defeito, não abra a máquina: fale com a loja.', 'A loja confirma pelo WhatsApp se a máquina está livre na data.'],
+    contrato: 'Na retirada da enceradeira, você assina o contrato de aluguel. Leve um documento de identificação com foto.',
     // quem aluga, no contrato impresso pelo painel (comum/contrato.js). Endereço da sede nova: confirmado pela dona em 23/12/2026
     locadora: { razao: 'MULTCLEAN DISTRIBUIDORA LTDA.', cnpj: '05.404.254/0001-99', telefone: '(62)3099-4021/ (62)9 9564-1055', endereco: 'Rua João Mariano da Silva, Qd. 33, Lt. 7, JK Nova Capital, Jundiaí, Anápolis - GO, 75114-300' },
     maquina: 'enceradeira industrial de {t} mm, 220 V',
