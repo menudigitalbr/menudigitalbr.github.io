@@ -8,18 +8,19 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multclean.svg">
-<script src="../config.js?v=32"></script>
-<script src="../../comum/motor.js?v=32"></script>
-<script src="../../comum/busca.js?v=32"></script>
-<script src="../../comum/icones.js?v=32"></script>
-<script src="../../comum/dados.js?v=32"></script>
-<script src="../../comum/boleto.js?v=32"></script>
-<script src="../../comum/pix.js?v=32"></script>
-<script src="../../comum/cancelamento.js?v=32"></script>
-<script src="../../comum/falta.js?v=32"></script>
-<script src="../../comum/mensagens.js?v=32"></script>
+<script src="../config.js?v=33"></script>
+<script src="../../comum/motor.js?v=33"></script>
+<script src="../../comum/busca.js?v=33"></script>
+<script src="../../comum/icones.js?v=33"></script>
+<script src="../../comum/dados.js?v=33"></script>
+<script src="../../comum/boleto.js?v=33"></script>
+<script src="../../comum/pix.js?v=33"></script>
+<script src="../../comum/cancelamento.js?v=33"></script>
+<script src="../../comum/falta.js?v=33"></script>
+<script src="../../comum/contrato.js?v=33"></script>
+<script src="../../comum/mensagens.js?v=33"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=32">
+<link rel="stylesheet" href="../../comum/fontes.css?v=33">
 <style>
 :root{
   color-scheme:light;
@@ -458,7 +459,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=32">
+<link rel="stylesheet" href="../../comum/painel.css?v=33">
 <style>:root{  }</style>
 </head>
 <body>
@@ -666,7 +667,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=32"></script>
+<script src="../../comum/painel-catalogo.js?v=33"></script>
 <script>
 (function(){
   'use strict';
@@ -1315,7 +1316,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   }
   const waTelDe = o => { const t = digits(o.tel); return t.length >= 10 ? (t.startsWith('55') ? t : '55' + t) : digits(EST.loja.whatsapp || CFG.whatsapp); };
   // mensagem pronta para o cliente, de acordo com a situação do pedido (textos em Ajustes > Mensagens automáticas)
-  const msgCtx = () => ({ loja: EST.loja.nome || CFG.nome, endereco: (EST.loja.retirada && EST.loja.retirada.endereco) || '', textos: EST.loja.mensagens });
+  const msgCtx = () => ({ loja: EST.loja.nome || CFG.nome, endereco: (EST.loja.retirada && EST.loja.retirada.endereco) || '', chavePix: (EST.loja.pix || {}).chave || '', textos: EST.loja.mensagens });
   const waMsgDe = o => MENSAGENS.doPedido(o, msgCtx());
   function pagoTag(o){
     const lug = o.tipo === 'entrega' ? 'entrega' : 'retirada';
@@ -1338,7 +1339,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         <div>
           <h4>Itens (${qt})</h4>
           <ul class="oitems">
-            ${(o.itens || []).map((c, k) => `<li${c.preco == null ? ' class="sp"' : ''}><span><b>${esc(c.q)}×</b> ${esc(c.nome)}${c.det ? `<small>${esc(c.det)}</small>` : ''}${c.troca ? `<small>No lugar de ${esc(c.troca)}</small>` : ''}${c.al && ativo ? '<small>Assinar o contrato na retirada</small>' : ''}${podeFaltar(o) && FALTA.noItem(c, o) ? `<small><b>Se faltar:</b> ${esc(FALTA.noItem(c, o))}</small>` : ''}${podeFaltar(o) ? `<button type="button" class="fal-b" data-falta="${id}" data-k="${k}" aria-label="Faltou no estoque: ${esc(c.nome)}">Faltou</button>` : ''}</span>${c.preco == null ? (ativo ? `<span class="pv-in"><label>Preço unitário <input inputmode="decimal" placeholder="0,00" data-pvi="${id}" data-pid="${esc(c.pid)}" aria-label="Preço de uma unidade de ${esc(c.nome)}"></label></span>` : '<span>a confirmar</span>') : `<span>${esc(brl(Number(c.preco) * Number(c.q)))}</span>`}</li>`).join('')}
+            ${(o.itens || []).map((c, k) => `<li${c.preco == null ? ' class="sp"' : ''}><span><b>${esc(c.q)}×</b> ${esc(c.nome)}${c.det ? `<small>${esc(c.det)}</small>` : ''}${c.troca ? `<small>No lugar de ${esc(c.troca)}</small>` : ''}${c.al && ativo ? `<small>${o.locacao && o.locacao.impresso ? 'Contrato' + (o.locacao.impresso.numero ? ' nº ' + esc(o.locacao.impresso.numero) : '') + ' aberto para impressão em ' + esc(fmtDH(o.locacao.impresso.em)) : 'Falta o contrato: imprimir e assinar na retirada'}</small>` : ''}${podeFaltar(o) && FALTA.noItem(c, o) ? `<small><b>Se faltar:</b> ${esc(FALTA.noItem(c, o))}</small>` : ''}${podeFaltar(o) ? `<button type="button" class="fal-b" data-falta="${id}" data-k="${k}" aria-label="Faltou no estoque: ${esc(c.nome)}">Faltou</button>` : ''}</span>${c.preco == null ? (ativo ? `<span class="pv-in"><label>Preço unitário <input inputmode="decimal" placeholder="0,00" data-pvi="${id}" data-pid="${esc(c.pid)}" aria-label="Preço de uma unidade de ${esc(c.nome)}"></label></span>` : '<span>a confirmar</span>') : `<span>${esc(brl(Number(c.preco) * Number(c.q)))}</span>`}</li>`).join('')}
           </ul>
           ${podeFaltar(o) && FALTA.geral(o) ? `<p class="fal-c"><b>Se faltar produto:</b> ${esc(FALTA.geral(o))}</p>` : ''}
           ${(o.faltas || []).map(f => `<p class="fal-c r"><b>Faltou:</b> ${esc(FALTA.ocorrido(f))}</p>`).join('')}
@@ -1362,10 +1363,12 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       </div>
       ${o.status === 'cancelado' ? `<p class="cnl"><b>Cancelado${o.cancelamento ? ' em ' + esc(fmtDH(o.cancelamento.em)) : ''}.</b>${o.cancelamento && CANCELAR.nome(o) ? ' Motivo: ' + esc(CANCELAR.nome(o)) + '.' : ''}${o.cancelamento && !o.cancelamento.avisou ? ' <b>O cliente ainda não foi avisado.</b>' : ''}</p>` : ''}
       ${o.reembolso && o.reembolso.valor > 0 && o.status !== 'cancelado' ? (o.reembolso.feito ? `<p class="fal-c">✓ ${esc(brl(o.reembolso.valor))} devolvidos ao cliente em ${esc(fmtDH(o.reembolso.feito_em))}.</p>` : `<div class="faz dev"><p>Devolva ${esc(brl(o.reembolso.valor))} ao cliente pelo produto que faltou.${o.pagamento === 'pix' ? '<small>No app do banco, abra o Pix recebido e procure a opção de devolver.</small>' : ''}</p><div class="faz-b"><button type="button" class="btn gr" data-devolvi="${id}">Já devolvi</button></div></div>`) : ''}
+      ${o.cobranca && o.cobranca.valor > 0 && o.status !== 'cancelado' ? (o.cobranca.feito ? `<p class="fal-c">✓ Diferença de ${esc(brl(o.cobranca.valor))} recebida em ${esc(fmtDH(o.cobranca.feito_em))}.</p>` : `<div class="faz dev"><p>Receba mais ${esc(brl(o.cobranca.valor))} do cliente: é a diferença do produto trocado.</p><div class="faz-b"><button type="button" class="btn gr" data-recebi="${id}">Já recebi</button></div></div>`) : ''}
       ${p ? `<div class="faz"><p>${esc(p[0])}${p[5] ? `<small class="bh ${p[5][0]}">${esc(p[5][1])}</small>` : ''}</p>${p[1] ? `<div class="faz-b">${p[3] ? `<button type="button" class="btn" ${p[4]}>${esc(p[3])}</button>` : ''}<button type="button" class="btn ok gr" ${p[2]}>${esc(p[1])}</button></div>` : ''}</div>` : ''}
       <div class="oact">
         <a class="btn wa-b" target="_blank" rel="noopener"${o.status === 'cancelado' ? ` data-avisa="${id}"` : ''} href="https://wa.me/${esc(waTelDe(o))}?text=${encodeURIComponent(waMsgDe(o))}">${o.status === 'cancelado' && !(o.cancelamento && o.cancelamento.avisou) ? 'Avisar o cliente' : 'Falar com o cliente'}</a>
         ${op('Imprimir', `data-print="${id}"`)}
+        ${CFG.aluguel && o.status !== 'cancelado' && (o.itens || []).some(i => i.al) ? op('Contrato do aluguel', `data-contrato="${id}"`) : ''}
         <details class="mdet mais" data-m="${id}"${abertos.has('m' + o.id) ? ' open' : ''}><summary>Mais opções</summary><div class="mais-l">
           ${o.ant && o.status !== 'cancelado' ? op('Voltar etapa', `data-volta="${id}"`) : ''}
           ${ativo ? op(o.pago ? 'Marcar como não pago' : 'Marcar como pago', `data-pago="${id}"`) : ''}
@@ -1396,6 +1399,38 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     // o prazo do boleto acompanha o novo valor, menos quando a loja definiu o prazo à mão
     if (!falta && o.pagamento === 'boleto' && o.boleto && !o.boleto.manual) { const n = BOLETO.dias(EST.loja.boleto, BOLETO.valor(o)); if (n && n !== o.boleto.dias) { o.boleto.dias = n; o.boleto.vencimento = BOLETO.vence(n); } }
   }
+  // ---------- CONTRATO DO ALUGUEL ----------
+  // vem preenchido com os dados do pedido; a loja confere, completa e imprime. O que ela mudar fica guardado no pedido
+  const ymdL = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const somaDias = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return ymdL(d); };
+  const K_CT = PK + '-contrato';
+  async function contrato(id, rerender){
+    const o = readOrders().find(x => x.id === id), al = o && o.itens.filter(i => i.al); if (!al || !al.length) return;
+    const AL = CFG.aluguel, lo = o.locacao || {}, sv = lo.impresso || {}, ano = ymdL(new Date()).slice(0, 4);
+    let ult = {}; try { ult = JSON.parse(localStorage.getItem(K_CT) || '{}') || {}; } catch (e) {}
+    const hoje = ymdL(new Date()), ag = o.agendado_para ? ymdL(new Date(o.agendado_para)) : '', data = sv.data || (ag > hoje ? ag : hoje), dias = Math.max(...al.map(i => +i.q || 1));
+    const pagIni = sv.pagamento || ({ pix: 'pix', dinheiro: 'dinheiro', boleto: 'boleto', cartao_entrega: 'credito', cartao_online: 'credito' }[o.pagamento] || 'receber');
+    const cp = (i, rot, v, x) => '<label for="' + i + '">' + rot + '</label><input class="in" id="' + i + '" value="' + esc(v || '') + '" ' + (x || '') + '>';
+    const resp = pergunta({ t: 'Contrato do aluguel', sim: 'Abrir para imprimir', html:
+      '<p>Pedido nº ' + esc(o.numero) + ': <b>' + al.map(i => esc(i.nome) + ', ' + i.q + (i.q > 1 ? ' diárias' : ' diária')).join('; ') + '</b></p><p class="dica">Confira os dados. O que ficar em branco sai com uma linha para completar à caneta.</p>' +
+      cp('ctNu', 'Número do contrato', sv.numero || (ult.ano === ano && ult.n ? ult.n + 1 : ''), 'inputmode="numeric" maxlength="8" placeholder="Ex.: 15"') +
+      cp('ctNo', 'Nome do cliente ou empresa', sv.nome || o.nome, 'maxlength="90"') + cp('ctDo', 'CPF ou CNPJ', sv.doc || lo.doc || (o.boleto && o.boleto.cnpj) || o.cnpj, 'inputmode="numeric" maxlength="18"') +
+      cp('ctEn', 'Endereço', sv.endereco || lo.endereco, 'maxlength="120"') + cp('ctCe', 'CEP', sv.cep || lo.cep, 'inputmode="numeric" maxlength="9"') + cp('ctCi', 'Cidade', sv.cidade || lo.cidade || 'Anápolis - GO', 'maxlength="50"') +
+      cp('ctDa', 'Data da retirada', data, 'type="date"') + cp('ctVo', 'Data combinada para a devolução', sv.volta || somaDias(data, dias), 'type="date"') +
+      '<label for="ctPg">Forma de pagamento</label><select class="sel" id="ctPg">' + CONTRATO.PAG.map(x => '<option value="' + x[0] + '"' + (x[0] === pagIni ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select>' +
+      '<label class="cn-a"><input type="checkbox" id="ctVi" checked> Imprimir 2 vias (loja e cliente)</label>' });
+    $('ctDa').onchange = () => { if ($('ctDa').value) $('ctVo').value = somaDias($('ctDa').value, dias); };
+    if (!(await resp)) return;
+    const v = i => $(i).value.trim(), f = { numero: v('ctNu'), nome: v('ctNo'), doc: v('ctDo'), endereco: v('ctEn'), cep: v('ctCe'), cidade: v('ctCi'), data: v('ctDa'), volta: v('ctVo'), pagamento: v('ctPg') }, vias = $('ctVi').checked ? 2 : 1;
+    const w = window.open('', '_blank'); if (!w) return toast('O navegador bloqueou a janela do contrato. Permita pop-ups deste site e tente de novo.', 'er');
+    // máquinas de tamanhos ou prazos diferentes: um contrato para cada
+    const L = Object.assign({ logo: new URL('../../img/logo-multclean.svg', location.href).href }, AL.locadora);
+    const pgs = al.map(i => Object.assign({}, f, { maquina: '1 ' + AL.maquina.replace('{t}', String(i.pid).replace(/\D/g, '')), diaria: +i.preco || AL.diaria, dias: +i.q || 1, volta: al.length > 1 ? somaDias(f.data || hoje, +i.q || 1) : f.volta }));
+    w.document.write(CONTRATO.pagina(pgs, L, vias)); w.document.close();
+    const all = readOrders(), z = all.find(x => x.id === id); if (z) { z.locacao = Object.assign({}, z.locacao, { impresso: Object.assign(f, { em: new Date().toISOString() }) }); writeOrders(all); }
+    const nn = parseInt(f.numero, 10); if (nn && String(nn) === f.numero && !(ult.ano === ano && ult.n >= nn)) try { localStorage.setItem(K_CT, JSON.stringify({ ano, n: nn })); } catch (e) {}
+    rerender();
+  }
   // ---------- PRODUTO QUE FALTOU ----------
   const podeFaltar = o => ['pre_venda', 'novo', 'preparo'].includes(o.status);
   // tira n unidades do item k e, se for troca, põe o substituto logo abaixo. Devolve o registro
@@ -1404,11 +1439,11 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const f = { em: new Date().toISOString(), pid: it.pid, nome: it.nome, det: it.det || '', q: n, preco: it.preco, acao, novo: novo && { pid: novo.pid, nome: novo.nome, det: novo.det, preco: novo.preco } };
     it.q -= n; o.itens.splice(k, it.q > 0 ? 0 : 1); if (novo) o.itens.splice(it.q > 0 ? k + 1 : k, 0, novo);
     refazTotal(o, true); f.dif = Math.round((antes - o.total) * 100) / 100;
-    if (o.pago && f.dif > 0) o.reembolso = { valor: Math.round((FALTA.devolver(o) + f.dif) * 100) / 100, feito: false };
+    if (o.pago && f.dif) FALTA.acerto(o, f.dif);
     o.faltas = (o.faltas || []).concat(f); return f;
   }
   // dados da mensagem do WhatsApp
-  const msgFalta = (o, f) => MENSAGENS.monta(f.acao === 'similar' ? 'falta_similar' : 'falta_retirar', Object.assign({}, o, { falta: { produto: f.q + '× ' + FALTA.prod(f), substituto: f.novo ? f.q + '× ' + FALTA.prod(f.novo) : '', devolver: o.pago && f.dif > 0 ? f.dif : 0, mudou: f.dif !== 0 } }), msgCtx());
+  const msgFalta = (o, f) => MENSAGENS.monta(f.acao === 'similar' ? 'falta_similar' : 'falta_retirar', Object.assign({}, o, { falta: { produto: f.q + '× ' + FALTA.prod(f), substituto: f.novo ? f.q + '× ' + FALTA.prod(f.novo) : '', devolver: o.pago && f.dif > 0 ? f.dif : 0, cobrar: o.pago && f.dif < 0 ? -f.dif : 0, diferenca: Math.abs(f.dif), mais: f.dif < 0 && f.preco != null, mudou: f.dif !== 0 } }), msgCtx());
   function similares(it, termo){
     const nm = MOTOR.norm, ps = nm(termo).split(/\s+/).filter(Boolean), base = porSku[it.pid], l = [];
     Object.keys(porSku).forEach(pid => {
@@ -1441,21 +1476,20 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       document.querySelectorAll('#pg [data-fa]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fa === acao));
       pega('ftS').hidden = acao !== 'similar'; pega('ftPw').hidden = !sub;
       const pr = sub ? parseNum(pega('ftP').value) : null, pronto = acao === 'retirar' || (sub && pr > 0), t = clone(o0), f = pronto && !tudo ? aplicaFalta(t, k, n(), acao, sub && Object.assign({}, sub, { preco: pr })) : null;
-      if (sub) pega('ftPh').textContent = 'Preço no site: ' + brl(sub.preco) + '.' + (it.preco != null ? ' O cliente ia pagar ' + brl(it.preco) + '.' : '');
-      const caro = f && o0.pago && f.dif < 0;
+      if (sub) pega('ftPh').textContent = (it.preco != null ? 'No pedido, o cliente ia pagar ' + brl(it.preco) + '. ' : '') + 'Para não cobrar a diferença, mude o preço aqui.';
       if (tudo) N.push('Este é o único produto do pedido. Sem ele, o pedido precisa ser cancelado.');
-      if (caro) N.push('O pedido já foi pago. Use um preço até ' + brl(it.preco) + ' ou combine a diferença com o cliente antes.');
+      if (f && f.dif < 0 && it.preco != null) N.push(o0.pago ? 'Este produto é mais caro. O cliente precisa pagar mais ' + brl(-f.dif) + ': a mensagem já avisa, e o pedido vai mostrar esse lembrete.' : 'Este produto é mais caro. O cliente vai pagar ' + brl(-f.dif) + ' a mais: a mensagem já avisa.');
       if (f && f.dif > 0 && o0.pago) N.push('Devolva ' + brl(f.dif) + ' ao cliente. O pedido vai mostrar esse lembrete.');
       if (f && f.dif && o0.pagamento === 'boleto' && o0.faturamento_aprovado) N.push('O boleto já foi aprovado: emita com o novo valor, ' + brl(t.total) + '.');
       if (f && o0.erp_enviado) N.push('Este pedido já foi enviado ao Saurus: corrija lá também.');
       pega('ftN').hidden = !N.length; pega('ftN').textContent = N.join(' ');
       const av = pega('ftA').checked; pega('ftV').hidden = !av || !f; pega('ftT').textContent = f ? msgFalta(t, f) : ''; pega('ftA').parentElement.hidden = tudo;
-      S.disabled = !pronto || !!caro; S.className = 'btn gr ' + (tudo ? 'bad sure' : 'ok');
+      S.disabled = !pronto; S.className = 'btn gr ' + (tudo ? 'bad sure' : 'ok');
       S.textContent = tudo ? 'Cancelar o pedido' : !pronto ? (sub ? 'Informe o preço' : 'Escolha o produto') : (acao === 'similar' ? 'Trocar' : 'Retirar') + (av ? ' e avisar o cliente' : ' sem avisar');
     }
     pega('pgP').onclick = e => { const a = e.target.closest('[data-fa]'), s = e.target.closest('[data-fs]'); if (e.target.closest('[data-fx]')) { sub = null; listar(); ver(); return; } if (a) { acao = a.dataset.fa; ver(); } if (s && !sub) { sub = achados[+s.dataset.fs]; poePreco(); listar(); ver(); } };
     pega('pgP').oninput = e => { if (e.target.id === 'ftB') listar(); else ver(); };
-    const poePreco = () => { pega('ftP').value = fmtNum(it.preco == null ? sub.preco : Math.min(it.preco, sub.preco)); };
+    const poePreco = () => { pega('ftP').value = fmtNum(sub.preco); };
     if (sub) poePreco(); listar(); ver();
     const ok = await resp, qn = n(), pr = sub ? parseNum(pega('ftP').value) : null, avisa = pega('ftA').checked, esg = noSite && pega('ftE').checked; pega('pgP').onclick = pega('pgP').oninput = null; S.disabled = false;
     if (!ok) return;
@@ -1535,13 +1569,15 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         if (sem && !(await pergunta({ t: 'Concluir sem pagamento?', p: 'O pedido nº ' + o0.numero + ', de ' + brl(o0.total) + ', será concluído como não pago.', sim: 'Concluir sem pagamento', perigo: 1 }))) return;
         return mudar(o0.id, o => { if (novo === 'concluido' && bSt.dataset.pagar) { o.pago = true; o.pago_em = agora; } if (sem) o.concluido_sem_pagamento = true; o.status = novo; }, o => 'Pedido nº ' + o.numero + ': ' + (STATUS_LBL[o.status] || o.status).toLowerCase() + '.' + (novo === 'concluido' ? ' Disponível no Histórico.' : ''));
       }
+      const bCo = q('data-contrato');
+      if (bCo) return contrato(bCo.dataset.contrato, rerender);
       const bFa = q('data-falta');
       if (bFa) return faltou(bFa.dataset.falta, +bFa.dataset.k, rerender, cancelar);
-      const bDv = q('data-devolvi');
+      const bDv = q('data-devolvi') || q('data-recebi');
       if (bDv) {
-        const all = readOrders(), o = all.find(x => x.id === bDv.dataset.devolvi); if (!o || !o.reembolso) return;
-        const muda = v => { const l = readOrders(), z = l.find(x => x.id === o.id); if (!z || !z.reembolso) return; z.reembolso.feito = v; z.reembolso.feito_em = v ? agora : null; if (writeOrders(l)) rerender(); };
-        muda(true); toast('Devolução de ' + brl(o.reembolso.valor) + ' registrada no pedido nº ' + o.numero + '.', 'ok', () => muda(false)); return;
+        const qual = bDv.dataset.recebi ? 'cobranca' : 'reembolso', all = readOrders(), o = all.find(x => x.id === (bDv.dataset.recebi || bDv.dataset.devolvi)); if (!o || !o[qual]) return;
+        const muda = v => { const l = readOrders(), z = l.find(x => x.id === o.id); if (!z || !z[qual]) return; z[qual].feito = v; z[qual].feito_em = v ? agora : null; if (writeOrders(l)) rerender(); };
+        muda(true); toast((qual === 'cobranca' ? 'Diferença' : 'Devolução') + ' de ' + brl(o[qual].valor) + ' registrada no pedido nº ' + o.numero + '.', 'ok', () => muda(false)); return;
       }
       const bCn = q('data-cancel');
       if (bCn) return cancelar(bCn.dataset.cancel);

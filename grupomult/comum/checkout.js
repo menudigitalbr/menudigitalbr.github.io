@@ -205,10 +205,14 @@ const nomesDias=['domingo','segunda','terça','quarta','quinta','sexta','sábado
 function press(box,b){[...box.children].forEach(x=>x.setAttribute('aria-pressed',x===b))}
 // o aluguel é só com retirada na loja (dona, 23/12/2026)
 function recUI(){
+  $('ctD').hidden=!temAl();$('nm').previousElementSibling.textContent=temAl()?'Seu nome completo ou empresa (vai no contrato)':'Seu nome ou empresa';
   const al=temAl(),b=$('rec').querySelector('[data-r=ent]'),so=cart.every(c=>c.al);b.disabled=al;$('alW').hidden=!al;
   $('alW').textContent='O aluguel da enceradeira é só com retirada na loja.'+(so?'':' Para receber os outros produtos em casa, faça um pedido separado para eles.');
   if(al&&ck.rec==='ent'){ck.rec='ret';press($('rec'),$('rec').querySelector('[data-r=ret]'));$('entW').hidden=true;$('retW').hidden=false;recLbl()}
 }
+$('ctC').addEventListener('input',()=>{$('ctC').value=docFmt($('ctC').value)});
+$('ctP').addEventListener('input',()=>{const d=$('ctP').value.replace(/\D/g,'').slice(0,8);$('ctP').value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d});
+const locDe=()=>temAl()?{doc:$('ctC').value.trim(),endereco:$('ctE').value.trim(),cep:$('ctP').value.trim(),cidade:$('ctI').value.trim()}:null;
 function prep2(){
   const ant=antMax(),ab=abertoAgora(),agoraB=$('qd').querySelector('[data-q=agora]'),I=$('qdI');
   tempos();agoraB.disabled=ant>0;
@@ -246,6 +250,12 @@ function val2(){
     if($('bai').value==='')return erro('er2','Selecione o bairro da entrega.','bai');
     if($('en').value.trim().length<4)return erro('er2','Informe a rua e o número.','en');
     if(EN.minimo&&!k.pend&&k.sub<EN.minimo)return erro('er2','Pedido mínimo para entrega: '+brl(EN.minimo)+'. Faltam '+brl(EN.minimo-k.sub)+'. Adicione mais produtos ou escolha retirar na loja.');
+  }
+  if(temAl()){
+    if(!docOk($('ctC').value))return erro('er2',$('ctC').value.trim()?'CPF ou CNPJ inválido. Confira os números.':'Informe seu CPF ou o CNPJ da empresa.','ctC');
+    if($('ctE').value.trim().length<6)return erro('er2','Informe o endereço, com rua, número e bairro.','ctE');
+    if($('ctP').value.replace(/\D/g,'').length!==8)return erro('er2','Informe o CEP, com 8 números.','ctP');
+    if($('ctI').value.trim().length<3)return erro('er2','Informe a cidade.','ctI');
   }
   if(ck.qd==='agendado'&&!ck.dia)return erro('er2','Escolha o dia.');
   if(ck.qd==='agendado'&&!ck.per)return erro('er2','Escolha manhã ou tarde.','per');
@@ -345,6 +355,7 @@ function buildWaMsg(order,lk){
   lines.push('*Quando:* '+order.quando_txt);
   lines.push('*Cliente:* '+order.nome);
   lines.push('*WhatsApp:* '+order.tel_fmt);
+  if(order.locacao)lines.push('*Dados para o contrato do aluguel:* CPF/CNPJ '+order.locacao.doc+'. '+order.locacao.endereco+', CEP '+order.locacao.cep+', '+order.locacao.cidade);
   if(order.obs)lines.push('*Observações:* '+order.obs);
   // Na prévia o link só abre no aparelho do cliente; volta para a mensagem quando os pedidos estiverem na nuvem.
   return lines.join('\n');
@@ -381,6 +392,7 @@ $('fin').onclick=()=>{
     agendado_para:ag,
     periodo:ck.qd==='agendado'?ck.per:'',
     itens:cart.map(itemDe),
+    ...(temAl()?{locacao:locDe()}:{}),
     valor_pendente:k.pend,
     subtotal:k.sub,
     desconto:k.desc,
@@ -596,16 +608,16 @@ function extrasLink(){const u=$('ultB');u.hidden=!(ULT&&cart.length);if(ULT)u.te
 $('ultB').onclick=()=>ckGo(4);
 
 // Cliente recorrente
-const CK=PK+'-cliente';
-function lembrar(){try{localStorage.setItem(CK,JSON.stringify({nm:$('nm').value.trim(),tel:$('tel').value,rec:ck.rec,bai:ck.rec==='ent'?EN.bairros[+$('bai').value][0]:'',en:$('en').value.trim(),cpl:$('cpl').value.trim(),doc:BOL3.cnpj()}));
+const CK=PK+'-cliente',guardado=()=>{try{return JSON.parse(localStorage.getItem(CK)||'null')||{}}catch(e){return {}}};
+function lembrar(){try{localStorage.setItem(CK,JSON.stringify({nm:$('nm').value.trim(),tel:$('tel').value,rec:ck.rec,bai:ck.rec==='ent'?EN.bairros[+$('bai').value][0]:'',en:$('en').value.trim(),cpl:$('cpl').value.trim(),doc:BOL3.cnpj(),loc:locDe()||guardado().loc}));
   localStorage.setItem(RK,JSON.stringify(cart.map(c=>({pid:c.pid,q:c.q,name:c.name}))))}catch(e){}}
 let preenchido=false;
 function preencher(){if(preenchido)return;preenchido=true;let C=null;try{C=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
-  if(!C||$('nm').value.trim())return;$('nm').value=C.nm||'';$('tel').value=C.tel||'';$('en').value=C.en||'';$('cpl').value=C.cpl||'';if(C.doc)BOL3.set({cnpj:C.doc});
+  if(!C||$('nm').value.trim())return;$('nm').value=C.nm||'';$('tel').value=C.tel||'';$('en').value=C.en||'';$('cpl').value=C.cpl||'';if(C.doc)BOL3.set({cnpj:C.doc});if(C.loc){$('ctC').value=C.loc.doc||'';$('ctE').value=C.loc.endereco||'';$('ctP').value=C.loc.cep||'';$('ctI').value=C.loc.cidade||'Anápolis - GO'}
   const bi=(EN.bairros||[]).findIndex(b=>b[0]===C.bai);if(bi>=0)$('bai').value=String(bi);
   if(C.rec==='ent'){const b=$('rec').querySelector('[data-r=ent]');b&&b.click()}
   const w=$('hiW');w.hidden=false;$('hiT').textContent='Que bom te ver de novo, '+(C.nm||'').split(' ')[0]+'! Seus dados já estão preenchidos.'}
-$('hiX').onclick=()=>{ck.fal='retirar';try{localStorage.removeItem(PK+'-falta');localStorage.removeItem(CK);localStorage.removeItem(RK)}catch(e){}['nm','tel','en','cpl','bolC'].forEach(i=>{$(i).value='';$(i).dispatchEvent(new Event('input'))});$('bai').value='';$('hiW').hidden=true;const b=$('rec').querySelector('[data-r=ret]');b&&b.click();$('nm').focus()};
+$('hiX').onclick=()=>{ck.fal='retirar';try{localStorage.removeItem(PK+'-falta');localStorage.removeItem(CK);localStorage.removeItem(RK)}catch(e){}['nm','tel','en','cpl','bolC','ctC','ctE','ctP'].forEach(i=>{$(i).value='';$(i).dispatchEvent(new Event('input'))});$('bai').value='';$('hiW').hidden=true;const b=$('rec').querySelector('[data-r=ret]');b&&b.click();$('nm').focus()};
 
 // Avaliação local após conclusão
 let nota=0;

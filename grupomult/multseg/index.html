@@ -14,12 +14,12 @@
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../img/icone-multseg.svg">
 <link rel="preload" href="../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../comum/fontes.css?v=32">
-<link rel="stylesheet" href="../comum/loja.css?v=32">
+<link rel="stylesheet" href="../comum/fontes.css?v=33">
+<link rel="stylesheet" href="../comum/loja.css?v=33">
 <style>:root{ --bg:#F7F5EE;--cream:#FBFAF5;--brgb:247 245 238;--acc:#ECB122;--argb:236 177 34;--acc-soft:#FCF1D3;--acc-txt:#855800;--acc-claro:#F9DE98;--acc-ink:#243670;--preco:#28378C;--ib:#FAD985;--ir-bg:#DFF3FC;--ir-tx:#243670 }</style>
-<script src="config.js?v=32"></script>
-<script src="../comum/pix.js?v=32"></script>
-<script src="../comum/estado.js?v=32"></script>
+<script src="config.js?v=33"></script>
+<script src="../comum/pix.js?v=33"></script>
+<script src="../comum/estado.js?v=33"></script>
 </head>
 <body>
 <nav class="gr" aria-label="Lojas do Grupo Mult"><div class="wrap">
@@ -106,6 +106,13 @@
         <p class="fine" id="baiH">Não encontrou seu bairro? Selecione “Outro bairro” pela distância até a loja.</p>
         <label for="en">Rua e número</label><input id="en" autocomplete="street-address" maxlength="120" placeholder="Ex.: Av. Brasil, 420">
         <label for="cpl">Complemento ou ponto de referência <small>(opcional)</small></label><input id="cpl" maxlength="70" placeholder="Ex.: sala 4, perto da padaria">
+      </div>
+      <div class="ctd" id="ctD" hidden>
+        <p class="pgt">Dados para o contrato do aluguel</p>
+        <p class="ctn">A loja usa só para preencher o contrato que você assina na retirada.</p>
+        <label for="ctC">CPF ou CNPJ</label><input id="ctC" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="000.000.000-00">
+        <label for="ctE">Endereço completo</label><input id="ctE" maxlength="110" autocomplete="street-address" placeholder="Ex.: Av. Brasil, 420, Centro">
+        <div class="ct2"><div><label for="ctP">CEP</label><input id="ctP" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="75000-000"></div><div><label for="ctI">Cidade</label><input id="ctI" maxlength="50" value="Anápolis - GO"></div></div>
       </div>
       <label id="qdL">Quando você quer receber?</label>
       <div class="opts2" id="qd" role="group" aria-labelledby="qdL">
@@ -206,27 +213,27 @@
       <div class="fsc">
         <h3 id="fsH">Se este produto faltar no estoque</h3>
         <div class="pays" id="fsO" role="group" aria-labelledby="fsH">
-          <button type="button" class="opt fto" data-ft="similar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.500h15M15.500 4 19 7.500 15.500 11M20 16.500H5M8.500 13 5 16.500 8.500 20"/></svg><span><b>A loja escolhe um item similar</b><small>A loja avisa qual produto vai no lugar.</small></span></button>
+          <button type="button" class="opt fto" data-ft="similar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.500h15M15.500 4 19 7.500 15.500 11M20 16.500H5M8.500 13 5 16.500 8.500 20"/></svg><span><b>A loja escolhe um item similar</b><small>A loja avisa qual é. Se custar mais, você paga a diferença.</small></span></button>
           <button type="button" class="opt fto" data-ft="retirar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.200 11.500H6.200L5 8ZM8.500 8a3.500 3.500 0 0 1 7 0M9.500 13.700h5"/></svg><span><b>Retirar do pedido</b><small>Se você pagar no Pix, a loja devolve o valor.</small></span></button>
         </div>
         <label class="cie" id="fsT"><input type="checkbox" id="fsA"><span>Usar esta escolha em todos os produtos</span></label>
-        <div id="fsS"><p class="fsl" id="fsL">Ou escolha o que vai no lugar</p><div class="fsr" id="fsR" role="group" aria-labelledby="fsL"></div></div>
+        <div id="fsS"><p class="fsl" id="fsL">Ou escolha o que vai no lugar</p><p class="fsn">Vale o preço do produto que for no lugar.</p><div class="fsr" id="fsR" role="group" aria-labelledby="fsL"></div></div>
       </div>
       <div class="fsb"><button type="button" class="go fin" id="fsK">Confirmar escolha</button><button type="button" class="go sec" id="fsX">Voltar</button></div>
     </div>
   </div>
 </div>
 
-<script src="../comum/motor.js?v=32"></script>
-<script src="../comum/busca.js?v=32"></script>
-<script src="../comum/icones.js?v=32"></script>
-<script src="../comum/descricoes.js?v=32"></script>
-<script src="../comum/dados.js?v=32"></script>
-<script src="../comum/qrcode.js?v=32"></script>
-<script src="../comum/boleto.js?v=32"></script>
-<script src="../comum/cancelamento.js?v=32"></script>
-<script src="../comum/falta.js?v=32"></script>
-<script src="../comum/checkout.js?v=32"></script>
-<script src="../comum/catalogo.js?v=32"></script>
+<script src="../comum/motor.js?v=33"></script>
+<script src="../comum/busca.js?v=33"></script>
+<script src="../comum/icones.js?v=33"></script>
+<script src="../comum/descricoes.js?v=33"></script>
+<script src="../comum/dados.js?v=33"></script>
+<script src="../comum/qrcode.js?v=33"></script>
+<script src="../comum/boleto.js?v=33"></script>
+<script src="../comum/cancelamento.js?v=33"></script>
+<script src="../comum/falta.js?v=33"></script>
+<script src="../comum/checkout.js?v=33"></script>
+<script src="../comum/catalogo.js?v=33"></script>
 </body>
 </html>

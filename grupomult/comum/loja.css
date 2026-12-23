@@ -781,3 +781,7 @@ body:has(.sheet.on) .ajd,body:has(#pd.on) .ajd{display:none}
 .mini small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
 .ftc b{display:block}.ftc p{margin:5px 0 0}
 .aln li{margin:5px 0}
+.fsl+.fsn{margin:-4px 0 9px;font-size:14px;color:var(--muted)}
+/* dados para o contrato do aluguel */
+.ctd{margin:18px 0 4px;padding:15px 15px 17px;border-radius:14px;background:var(--acc-soft)}.ctd .pgt{margin:0 0 3px}.ctn{margin:0;font-size:14px;line-height:1.4;color:var(--ink)}
+.ct2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px}

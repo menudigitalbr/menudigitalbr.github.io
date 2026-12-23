@@ -12,8 +12,8 @@ window.CANCELAR = (function () {
   const brl = v => window.BOLETO.brl(v), acha = id => M.find(m => m[0] === id), dados = o => o.cancelamento || {};
   const lista = o => M.filter(m => !m[3] || m[3](o)).map(m => [m[0], m[1]]);
   const nome = o => (acha(dados(o).motivo) || [])[1] || '';
-  // tudo o que o cliente pagou e ainda não recebeu de volta (inclui produto que faltou)
-  const devolver = o => (+o.total || 0) + window.FALTA.devolver(o);
+  // tudo o que o cliente pagou e ainda não recebeu de volta (conta o acerto do produto que faltou)
+  const devolver = o => (+o.total || 0) + window.FALTA.devolver(o) - window.FALTA.cobrar(o);
   // o que muda no pagamento, de acordo com a situação do pedido
   const pagar = o => o.pago ? 'A loja vai combinar com você a devolução de ' + brl(devolver(o)) + '.'
     : o.pagamento === 'pix' && !o.valor_pendente ? 'Não pague mais o Pix deste pedido. Se você já pagou, fale com a loja.'
