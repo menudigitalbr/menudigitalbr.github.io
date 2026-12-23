@@ -127,8 +127,9 @@ const BOL3=mkBol($('bolW'),'bol',()=>{const k=calc();return k.sub-k.desc},()=>ck
 const bolOk=v=>BT.dias(BOL,v)!=null;
 function bolBtnUI(){
   const b=$('pBol');if(!b)return;b.hidden=!BOL.ativo;
-  const k=calc(),ok=bolOk(k.sub-k.desc);b.disabled=!ok;BOL3.ui();
-  b.querySelector('small').innerHTML=ok?(BOL.soCnpj?'Só para empresas, sujeito à análise do CNPJ':'Pagamento a prazo, sujeito à análise da loja'):`<span class="bmin">Disponível em compras a partir de ${esc(brl(BOL.minimo))}${BOL.soCnpj?', só para CNPJ':''}</span>`;
+  const k=calc(),al=temAl(),ok=!al&&bolOk(k.sub-k.desc);b.disabled=!ok; // aluguel não é vendido no boleto (dona, 23/12/2026)
+  BOL3.ui();
+  b.querySelector('small').innerHTML=ok?(BOL.soCnpj?'Só para empresas, sujeito à análise do CNPJ':'Pagamento a prazo, sujeito à análise da loja'):al?`<span class="bmin">Indisponível para aluguel${cart.some(c=>!c.al)?'. Para pagar os outros produtos no boleto, faça um pedido separado':''}</span>`:`<span class="bmin">Disponível em compras a partir de ${esc(brl(BOL.minimo))}${BOL.soCnpj?', só para CNPJ':''}</span>`;
   if(!ok&&ck.pay==='boleto'){ck.pay='pix';press($('pays'),$('pays').querySelector('[data-p=pix]'));$('bolW').hidden=true}
 }
 function taxaBairro(){const i=$('bai').value;return i===''?null:(EN.bairros||[])[+i][1]}
@@ -171,11 +172,12 @@ function link(){
   if(!cart.length&&ULT){const u=readOrders().find(x=>x.id===ULT.id);$('bar').classList.add('on');$('barN').textContent=u&&u.status==='cancelado'?'Pedido nº '+ULT.numero+' cancelado':ULT.env===2||(ULT.st&&ULT.st!=='pre_venda')?'Acompanhar pedido nº '+ULT.numero:'Falta enviar o pedido nº '+ULT.numero;$('barT').textContent=brl(ULT.total)}
 }
 function ckGo(n){
+  if(n===3&&ck.al!==temAl())n=2; // aluguel entrou ou saiu do pedido: volta para receber e dados do contrato
   ck.st=n;document.querySelectorAll('.st').forEach(s=>s.hidden=+s.dataset.st!==n);
   $('sh').textContent=['','Seu pedido','Seus dados','Pagamento','Seu pedido'][n];
   $('ckS').hidden=n===4;[...$('ckS').children].forEach((li,i)=>{li.className=i+1===n?'on':i+1<n?'ok':''});
   $('ckB').hidden=!(n===2||n===3||(n===4&&cart.length));
-  if(n===2){recUI();preencher();baiUI();prep2();sumHTML('sum2',2)}
+  if(n===2){ck.al=temAl();recUI();preencher();baiUI();prep2();sumHTML('sum2',2)}
   if(n===3)resumo();
   if(n===4)showDone();
   $('pane').scrollTop=0;
@@ -527,7 +529,7 @@ $('trpB').onclick=()=>{
   if(c)c.textContent=e?'Cartão na entrega':'Cartão na retirada';
   if(d)d.textContent=e?'Pago na entrega':'Pago na retirada';
   pay2=ULT.pay;[...b2.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===pay2));
-  {const bb=b2.querySelector('[data-p=boleto]');const o=readOrders().find(x=>x.id===ULT.id);if(bb){bb.hidden=!BOL.ativo||!!(o&&o.boleto_negado);bb.disabled=!bolOk(compraUlt())}}
+  {const bb=b2.querySelector('[data-p=boleto]');const o=readOrders().find(x=>x.id===ULT.id);if(bb){bb.hidden=!BOL.ativo||!!(o&&o.boleto_negado);const al=!!o&&o.itens.some(i=>i.al);bb.disabled=al||!bolOk(compraUlt());if(al)bb.querySelector('small').innerHTML='<span class="bmin">Indisponível para aluguel</span>'}}
   BOL4.set(ULT.bol||null);
   $('trW2').hidden=pay2!=='dinheiro';$('bolW2').hidden=pay2!=='boleto';$('tr2').value='';$('er4').hidden=true;
   $('trpF').hidden=false;$('trpB').hidden=true;$('trpF').scrollIntoView({block:'nearest',behavior:'smooth'});

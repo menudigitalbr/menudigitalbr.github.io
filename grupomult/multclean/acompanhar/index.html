@@ -8,14 +8,14 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multclean.svg">
-<script src="../config.js?v=33"></script>
-<script src="../../comum/qrcode.js?v=33"></script>
-<script src="../../comum/boleto.js?v=33"></script>
-<script src="../../comum/pix.js?v=33"></script>
-<script src="../../comum/cancelamento.js?v=33"></script>
-<script src="../../comum/falta.js?v=33"></script>
+<script src="../config.js?v=34"></script>
+<script src="../../comum/qrcode.js?v=34"></script>
+<script src="../../comum/boleto.js?v=34"></script>
+<script src="../../comum/pix.js?v=34"></script>
+<script src="../../comum/cancelamento.js?v=34"></script>
+<script src="../../comum/falta.js?v=34"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=33">
+<link rel="stylesheet" href="../../comum/fontes.css?v=34">
 <style>
 :root{
   --bg:#F1F7FB;--card:#FFFFFF;--navy:#243670;--deep:#28378C;--cyan:#1DA8E1;--cyan-soft:#E2F4FC;
@@ -270,7 +270,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
           ${o.obs?`<div><small>Observações</small>${esc(o.obs)}</div>`:''}
         </div>
         ${podeTrocar&&!showPayEdit?`<button type="button" class="btn cyan" id="btnTrp">Alterar forma de pagamento</button>`:''}
-        ${podeTrocar&&showPayEdit?`<div id="trpBox"><div class="pays">${[['pix','Pix',LJ.pix.chave?'Pagamento pelo app do seu banco':'A loja envia a chave pelo WhatsApp'],['cartao_entrega',o.tipo==='entrega'?'Cartão na entrega':'Cartão na retirada','Na maquininha, crédito ou débito'],['dinheiro','Dinheiro',o.tipo==='entrega'?'Pago na entrega':'Pago na retirada']].concat(bolCfg().ativo&&!o.boleto_negado&&BOLETO.dias(bolCfg(),BOLETO.valor(o))?[['boleto','Boleto bancário',bolCfg().soCnpj?'Só para empresas, sujeito à análise do CNPJ':'Sujeito à análise da loja']]:[]).map(([k,t,s])=>`<button type="button" class="opt" data-p="${k}" aria-pressed="${editPay===k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>${editPay==='dinheiro'?`<input class="in" id="trIn" inputmode="decimal" placeholder="Troco para quanto? (opcional)">`:''}${editPay==='boleto'?bolEditHTML(o):''}<p class="err" id="trErr" hidden></p><button type="button" class="btn wa" style="margin-top:10px" id="btnTrpSave">Confirmar troca</button><button type="button" class="btn sec" id="btnTrpCancel">Cancelar</button></div>`:''}
+        ${podeTrocar&&showPayEdit?`<div id="trpBox"><div class="pays">${[['pix','Pix',LJ.pix.chave?'Pagamento pelo app do seu banco':'A loja envia a chave pelo WhatsApp'],['cartao_entrega',o.tipo==='entrega'?'Cartão na entrega':'Cartão na retirada','Na maquininha, crédito ou débito'],['dinheiro','Dinheiro',o.tipo==='entrega'?'Pago na entrega':'Pago na retirada']].concat(bolCfg().ativo&&!o.boleto_negado&&!o.itens.some(i=>i.al)&&BOLETO.dias(bolCfg(),BOLETO.valor(o))?[['boleto','Boleto bancário',bolCfg().soCnpj?'Só para empresas, sujeito à análise do CNPJ':'Sujeito à análise da loja']]:[]).map(([k,t,s])=>`<button type="button" class="opt" data-p="${k}" aria-pressed="${editPay===k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>${editPay==='dinheiro'?`<input class="in" id="trIn" inputmode="decimal" placeholder="Troco para quanto? (opcional)">`:''}${editPay==='boleto'?bolEditHTML(o):''}<p class="err" id="trErr" hidden></p><button type="button" class="btn wa" style="margin-top:10px" id="btnTrpSave">Confirmar troca</button><button type="button" class="btn sec" id="btnTrpCancel">Cancelar</button></div>`:''}
       </section>
 
 
@@ -303,7 +303,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
       if(editPay==='boleto'){
         const er=document.getElementById('trErr'),B=bolCfg(),n=BOLETO.dias(B,BOLETO.valor(o));
         const fail=m=>{er.textContent=m;er.hidden=false};
-        if(!B.ativo||!n||o.boleto_negado)return fail('Boleto indisponível para este pedido. Escolha outra forma.');
+        if(!B.ativo||!n||o.boleto_negado||o.itens.some(i=>i.al))return fail('Boleto indisponível para este pedido. Escolha outra forma.');
         if(!eb.cnpj)return fail(B.soCnpj?'Informe o CNPJ da empresa.':'Informe o CNPJ ou CPF.');
         if(!(B.soCnpj?BOLETO.cnpjOk(eb.cnpj):docOk(eb.cnpj)))return fail(B.soCnpj&&eb.cnpj.replace(/\D/g,'').length===11?'O boleto é só para empresas. Informe um CNPJ.':'Documento inválido. Confira os números.');
         if(!eb.ciente)return fail('Marque a autorização para continuar com boleto.');

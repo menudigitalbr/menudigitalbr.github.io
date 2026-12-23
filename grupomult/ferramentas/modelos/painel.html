@@ -1373,7 +1373,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
           ${o.ant && o.status !== 'cancelado' ? op('Voltar etapa', `data-volta="${id}"`) : ''}
           ${ativo ? op(o.pago ? 'Marcar como não pago' : 'Marcar como pago', `data-pago="${id}"`) : ''}
           ${ativo && (o.status === 'saiu' || o.status === 'pronto') && !pagoOuAprovado(o) ? op('Concluir sem pagamento', `data-status="concluido" data-id="${id}"`) : ''}
-          ${ativo ? `<label class="lin">Alterar forma de pagamento<select class="sel" data-pay="${id}">${Object.entries(PAY_LBL).filter(([k]) => k !== 'cartao_online' || o.pagamento === k).map(([k, v]) => `<option value="${k}" ${o.pagamento === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>` : ''}
+          ${ativo ? `<label class="lin">Alterar forma de pagamento<select class="sel" data-pay="${id}">${Object.entries(PAY_LBL).filter(([k]) => o.pagamento === k || (k !== 'cartao_online' && !(k === 'boleto' && (o.itens || []).some(i => i.al)))).map(([k, v]) => `<option value="${k}" ${o.pagamento === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>` : ''}
           ${ativo && o.pagamento === 'boleto' ? `<label class="lin">Prazo do boleto (dias)<input class="in" type="number" inputmode="numeric" min="1" max="180" data-bold="${id}" value="${o.boleto ? esc(o.boleto.dias) : ''}"></label>` : ''}
           ${op('Copiar itens com código', `data-copy="${id}"`)}
           ${aprovado(o) || o.erp_enviado ? op(o.erp_enviado ? 'Marcar como não enviado ao Saurus' : 'Marcar como enviado ao Saurus', `data-erp="${id}"`) : ''}
@@ -1417,7 +1417,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       cp('ctNo', 'Nome do cliente ou empresa', sv.nome || o.nome, 'maxlength="90"') + cp('ctDo', 'CPF ou CNPJ', sv.doc || lo.doc || (o.boleto && o.boleto.cnpj) || o.cnpj, 'inputmode="numeric" maxlength="18"') +
       cp('ctEn', 'Endereço', sv.endereco || lo.endereco, 'maxlength="120"') + cp('ctCe', 'CEP', sv.cep || lo.cep, 'inputmode="numeric" maxlength="9"') + cp('ctCi', 'Cidade', sv.cidade || lo.cidade || 'Anápolis - GO', 'maxlength="50"') +
       cp('ctDa', 'Data da retirada', data, 'type="date"') + cp('ctVo', 'Data combinada para a devolução', sv.volta || somaDias(data, dias), 'type="date"') +
-      '<label for="ctPg">Forma de pagamento</label><select class="sel" id="ctPg">' + CONTRATO.PAG.map(x => '<option value="' + x[0] + '"' + (x[0] === pagIni ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select>' +
+      '<label for="ctPg">Forma de pagamento</label><select class="sel" id="ctPg">' + CONTRATO.PAG.filter(x => x[0] !== 'boleto' || pagIni === 'boleto').map(x => '<option value="' + x[0] + '"' + (x[0] === pagIni ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select>' +
       '<label class="cn-a"><input type="checkbox" id="ctVi" checked> Imprimir 2 vias (loja e cliente)</label>' });
     $('ctDa').onchange = () => { if ($('ctDa').value) $('ctVo').value = somaDias($('ctDa').value, dias); };
     if (!(await resp)) return;
