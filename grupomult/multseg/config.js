@@ -42,7 +42,7 @@ window.CARDAPIO = {
   regras: [
     ['Preços em atualização', 'Os preços desta prévia vêm do cadastro atual da loja e ainda serão conferidos. O valor final é confirmado pela equipe.'],
     ['Itens sem preço', 'Produtos com “preço sob consulta” entram no pedido normalmente. A loja informa o valor antes de cobrar.'],
-    ['Pedido mínimo para entrega', 'Entrega a partir de R$ 100,00, grátis em todos os bairros atendidos. Retirada no balcão sem mínimo.'],
+    ['Taxa de entrega', 'Grátis a partir de R$ 100,00. Abaixo disso, a taxa depende da distância até a loja: até 5 km, R$ 8,00; até 10 km, R$ 12,00; até 15 km, R$ 15,00. Não há pedido mínimo.'],
     ['Boleto a prazo', 'Para empresas com CNPJ, com prazo conforme o valor da compra. Passa por análise do CNPJ e é enviado depois da aprovação da loja.'],
     ['Uma empresa, um pedido', 'MultClean e MultSeg são do mesmo grupo, mas cada uma recebe o próprio pedido.'],
     ['Pedidos nesta prévia', 'Os pedidos de teste ficam salvos só neste aparelho.']
@@ -52,8 +52,8 @@ window.CARDAPIO = {
     avisoPausa: '',
     dicaCupom: 'Cupons de teste: BEMVINDO10 (10% acima de R$ 200) ou CLEAN25 (R$ 25 acima de R$ 350).',
     empresa: { nome: 'MultSeg Equipamentos', cnpj: '42.927.416/0001-08', endereco: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO · WhatsApp (62) 99332-2415' },
-    // sem chave até a loja abrir a conta no banco novo: o site não mostra código, a loja envia a chave pelo WhatsApp. Ao receber: preencher chave e trocar oficial para true
-    pix: { chave: '', nome: 'MULTSEG', cidade: 'ANAPOLIS', oficial: false, antigas: ['62993322415', '42927416000108'] },
+    // chave informada pela dona em 22/12/2026 (banco Sicoob). antigas = chaves que não valem mais, ignoradas se ainda estiverem salvas no aparelho
+    pix: { chave: 'multseganapolis@hotmail.com', nome: 'MULTSEG', cidade: 'ANAPOLIS', oficial: true, antigas: ['62993322415', '42927416000108'] },
     horario: {
       dias: [1, 2, 3, 4, 5], abre: '08:00', fecha: '18:00',
       porDia: { 1: ['08:00', '18:00'], 2: ['08:00', '18:00'], 3: ['08:00', '18:00'], 4: ['08:00', '18:00'], 5: ['08:00', '18:00'] },
@@ -62,8 +62,10 @@ window.CARDAPIO = {
     },
     retirada: { tempo: 'Pronto em cerca de 2 horas', endereco: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO, 75110-815' },
     entrega: {
-      tempo: 'Chega até o próximo dia útil', minimo: 100, gratisAcima: 100,      // definido pela dona em 22/12/2026, para qualquer bairro. Com os dois iguais, nenhuma taxa de bairro é cobrada
-      bairros: [['Jundiaí', 10], ['Centro', 10], ['Cidade Jardim', 12], ['Maracanã', 12], ['Bairro de Lourdes', 15], ['Vila Jaiara', 18], ['Recanto do Sol', 18], ['DAIA', 25], ['Outro bairro / a combinar', 20]]      // valores de exemplo até a loja informar
+      // taxa só em pedidos abaixo de R$ 100, pela distância até a loja: 5 km = 8, 10 km = 12, 15 km = 15 (dona, 22/12/2026). Sem pedido mínimo.
+      // rev: aumentar ao mudar estas regras aqui; o que foi salvo no painel com rev antiga é ignorado
+      rev: 2, tempo: 'Chega até o próximo dia útil', minimo: 0, gratisAcima: 100,
+      bairros: [['Jundiaí', 8], ['Centro', 8], ['Cidade Jardim', 8], ['Maracanã', 8], ['Bairro de Lourdes', 8], ['Vila Jaiara', 12], ['Recanto do Sol', 12], ['DAIA', 12], ['Outro bairro, até 5 km da loja', 8], ['Outro bairro, de 5 a 10 km', 12], ['Outro bairro, de 10 a 15 km', 15]]      // distância de cada bairro estimada pelo mapa: a loja ainda vai conferir
     },
     cupons: [
       { codigo: 'BEMVINDO10', tipo: 'pct', valor: 10, minimo: 200, texto: '10% de desconto' },

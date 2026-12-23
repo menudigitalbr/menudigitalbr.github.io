@@ -140,7 +140,8 @@ function calc(){
   return {sub:t,pend,desc,taxa,frete,total:r2(t-desc+(taxa||0))};
 }
 // com entrega grátis, a lista de bairros não mostra taxa
-function baiUI(){const k=calc(),g=semTaxa()||(GA()>0&&k.sub-k.desc>=GA());[...$('bai').options].slice(1).forEach((o,i)=>{const b=EN.bairros[i];o.textContent=b[0]+(g?' · entrega grátis':' · entrega '+brl(b[1]))})}
+function outroUI(){const o=/^outro/i.test((EN.bairros[$('bai').selectedIndex-1]||[''])[0]);$('baiH').textContent=o?'Escreva o nome do seu bairro junto com a rua e o número. A loja confere a distância.':'Não encontrou seu bairro? Selecione “Outro bairro” pela distância até a loja.';$('en').placeholder=o?'Ex.: Rua 10, 200, Vila União':'Ex.: Av. Brasil, 420'}
+function baiUI(){outroUI();const k=calc(),g=semTaxa()||(GA()>0&&k.sub-k.desc>=GA());[...$('bai').options].slice(1).forEach((o,i)=>{const b=EN.bairros[i];o.textContent=b[0]+(g?' · entrega grátis':' · entrega '+brl(b[1]))})}
 function sumHTML(id,etapa){
   const k=calc(),rows=[['Subtotal',brl(k.sub)]];
   if(k.desc)rows.push(['Desconto ('+ck.cup.codigo+')','− '+brl(k.desc),'neg']);
@@ -223,7 +224,7 @@ function recLbl(){const e=ck.rec==='ent';$('ceT').textContent=e?'Cartão na entr
 recLbl();
 $('rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('rec'),b);ck.rec=b.dataset.r;$('entW').hidden=ck.rec!=='ent';$('retW').hidden=ck.rec==='ent';recLbl();prep2();sumHTML('sum2',2);$('er2').hidden=true});
 $('qd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;press($('qd'),b);ck.qd=b.dataset.q;prep2()});
-$('bai').addEventListener('change',()=>{sumHTML('sum2',2);$('er2').hidden=true});
+$('bai').addEventListener('change',()=>{outroUI();sumHTML('sum2',2);$('er2').hidden=true});
 $('tel').addEventListener('input',()=>{let d=telD().slice(0,11),v=d;if(d.length>2)v='('+d.slice(0,2)+') '+d.slice(2);if(d.length>7)v='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);$('tel').value=v});
 // o aviso aparece junto do campo que faltou, não só no fim da tela
 function erro(id,msg,foco){const e=$(id);e.textContent=msg;e.hidden=false;document.querySelectorAll('.ef').forEach(x=>x.remove());document.querySelectorAll('.ruim').forEach(x=>x.classList.remove('ruim'));
@@ -527,7 +528,7 @@ function status(){
   const A=LJ.aval,bs=[],j=janelaDia(new Date().getDay());
   if(LJ.pausada)bs.push('<span class="pz">Pedidos pausados</span>');
   else bs.push(abertoAgora()?`<span class="ab">Aberto agora · até ${esc(hTx(j[1]))}</span>`:`<span class="fc">Fechado agora · abre ${esc(proxAbre())}</span>`);
-  if(GA())bs.push(`<span>Entrega grátis ${semTaxa()?'a partir':'acima'} de ${esc(brl(GA()))}</span>`);
+  if(GA())bs.push(`<span>Entrega grátis a partir de ${esc(brl(GA()))}</span>`);
   if(A&&A.total)bs.push(`<a href="#avs" class="av">★ ${esc(String(A.media).replace('.',','))} <small>(${A.total} ${A.total>1?'avaliações':'avaliação'})</small></a>`);
   $('mst').innerHTML=bs.join('');
   const pw=$('pzW');pw.hidden=!LJ.pausada;if(LJ.pausada)pw.textContent=(LJ.avisoPausa||'A loja está pausada no momento.')+' Você pode montar o pedido e finalizar quando a loja reabrir.';

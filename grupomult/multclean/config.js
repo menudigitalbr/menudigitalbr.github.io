@@ -40,7 +40,7 @@ window.CARDAPIO = {
   regras: [
     ['Preços em atualização', 'Os preços desta prévia vêm do cadastro atual da loja e ainda serão conferidos. O valor final é confirmado pela equipe.'],
     ['Itens sem preço', 'Produtos com “preço sob consulta” entram no pedido normalmente. A loja informa o valor antes de cobrar.'],
-    ['Pedido mínimo para entrega', 'Entrega a partir de R$ 100,00, grátis em todos os bairros atendidos. Retirada no balcão sem mínimo.'],
+    ['Taxa de entrega', 'Grátis a partir de R$ 100,00. Abaixo disso, a taxa depende da distância até a loja: até 5 km, R$ 8,00; até 10 km, R$ 12,00; até 15 km, R$ 15,00. Não há pedido mínimo.'],
     ['Boleto a prazo', 'Para empresas com CNPJ, com prazo conforme o valor da compra. Passa por análise do CNPJ e é enviado depois da aprovação da loja.'],
     ['Uma empresa, um pedido', 'MultClean e MultSeg são do mesmo grupo, mas cada uma recebe o próprio pedido.'],
     ['Pedidos nesta prévia', 'Os pedidos de teste ficam salvos só neste aparelho.']
@@ -60,8 +60,10 @@ window.CARDAPIO = {
     },
     retirada: { tempo: 'Pronto em cerca de 2 horas', endereco: 'Rua João Mariano da Silva, Qd. 33, Lt. 7, JK Nova Capital, Jundiaí, Anápolis/GO, 75114-300' },
     entrega: {
-      tempo: 'Chega até o próximo dia útil', minimo: 100, gratisAcima: 100,      // definido pela dona em 22/12/2026, para qualquer bairro. Com os dois iguais, nenhuma taxa de bairro é cobrada
-      bairros: [['Jundiaí', 10], ['Centro', 10], ['Cidade Jardim', 12], ['Maracanã', 12], ['Bairro de Lourdes', 15], ['Vila Jaiara', 18], ['Recanto do Sol', 18], ['DAIA', 25], ['Outro bairro / a combinar', 20]]      // valores de exemplo até a loja informar
+      // taxa só em pedidos abaixo de R$ 100, pela distância até a loja: 5 km = 8, 10 km = 12, 15 km = 15 (dona, 22/12/2026). Sem pedido mínimo.
+      // rev: aumentar ao mudar estas regras aqui; o que foi salvo no painel com rev antiga é ignorado
+      rev: 2, tempo: 'Chega até o próximo dia útil', minimo: 0, gratisAcima: 100,
+      bairros: [['Jundiaí', 8], ['Centro', 8], ['Cidade Jardim', 8], ['Maracanã', 8], ['Bairro de Lourdes', 8], ['Vila Jaiara', 12], ['Recanto do Sol', 12], ['DAIA', 12], ['Outro bairro, até 5 km da loja', 8], ['Outro bairro, de 5 a 10 km', 12], ['Outro bairro, de 10 a 15 km', 15]]      // distância de cada bairro estimada pelo mapa: a loja ainda vai conferir
     },
     cupons: [
       { codigo: 'BEMVINDO10', tipo: 'pct', valor: 10, minimo: 200, texto: '10% de desconto' },

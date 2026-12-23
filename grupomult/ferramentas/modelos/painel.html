@@ -554,7 +554,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     <div class="box" data-aj="entrega" hidden>
       <div class="box-head"><div><h3>Entrega e retirada</h3><p>Exibido ao cliente na finalização do pedido.</p></div></div>
       <div class="grid-2">
-        <div class="fg"><label for="entMin">Pedido mínimo para entrega</label><div class="money"><span>R$</span><input id="entMin" inputmode="decimal" placeholder="100,00"></div><small class=dica>0 = sem mínimo</small></div>
+        <div class="fg"><label for="entMin">Pedido mínimo para entrega</label><div class="money"><span>R$</span><input id="entMin" inputmode="decimal" placeholder="0,00"></div><small class=dica>0 = sem mínimo</small></div>
         <div class="fg"><label for="entGratis">Entrega grátis acima de</label><div class="money"><span>R$</span><input id="entGratis" inputmode="decimal" placeholder="100,00"></div><small class=dica>0 = sem entrega grátis</small></div>
         <div class="fg"><label for="entTempo">Prazo de entrega</label><input class="in" type="text" id="entTempo" placeholder="Ex.: Chega até o próximo dia útil"><small class="dica">“Próximo dia útil” aparece para o cliente com a data certa.</small></div>
         <div class="fg"><label for="retTempo">Prazo de retirada</label><input class="in" type="text" id="retTempo" placeholder="Ex.: Pronto em cerca de 2 horas"><small class="dica">Se não der tempo antes de fechar, o cliente vê o próximo dia útil, pela manhã.</small></div>
@@ -835,7 +835,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         tempo: RT.tempo || 'Pronto em cerca de 2 horas'
       },
       entrega: {
-        minimo: EN.minimo != null ? Number(EN.minimo) : 100,
+        minimo: EN.minimo != null ? Number(EN.minimo) : 0,
+        rev: EN.rev,
         gratisAcima: EN.gratisAcima != null ? Number(EN.gratisAcima) : 100,
         tempo: EN.tempo || 'Chega até o próximo dia útil',
         bairros: clone(EN.bairros || [['Centro', 10]])
@@ -898,8 +899,9 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         fechado: (rl.horario && Array.isArray(rl.horario.fechado)) ? clone(rl.horario.fechado) : baseLoja.horario.fechado
       })
     });
-    if (Number(loja.entrega.minimo) === 80) loja.entrega.minimo = baseLoja.entrega.minimo; // exemplo antigo da prévia
-    if (rl.frete_gratis != null) loja.entrega.gratisAcima = Number(rl.frete_gratis);
+    const velha = baseLoja.entrega.rev && (rl.entrega || {}).rev !== baseLoja.entrega.rev; // regras de entrega salvas antes da última mudança publicada
+    if (velha) loja.entrega = clone(baseLoja.entrega);
+    else if (rl.frete_gratis != null) loja.entrega.gratisAcima = Number(rl.frete_gratis);
     loja.frete_gratis = Number(loja.entrega.gratisAcima || 0);
     if (Array.isArray(rl.cuponsAdmin)) {
       loja.cuponsAdmin = clone(rl.cuponsAdmin);
@@ -1651,7 +1653,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     $('retTempo').value = RT.tempo || '';
     $('entTempo').value = EN.tempo || '';
     { const m = Number(EN.minimo || 0), g = Number(EN.gratisAcima || 0); $('baiNota').hidden = !(g > 0 && m >= g); $('baiNota').textContent = 'Hoje estas taxas não são cobradas: o pedido mínimo para entrega é ' + brl(m) + ', e a entrega é grátis a partir de ' + brl(g) + '. Para cobrar, mude em Entrega e retirada.'; }
-    $('entMin').value = fmtNum(EN.minimo != null ? EN.minimo : 100);
+    $('entMin').value = fmtNum(EN.minimo != null ? EN.minimo : 0);
     $('entGratis').value = fmtNum(EN.gratisAcima != null ? EN.gratisAcima : 0);
     draftBairros = clone(EN.bairros || []);
     draftCupons = clone(L.cuponsAdmin || L.cupons || []).map(c => Object.assign({}, c, { ativo: c.ativo !== false }));
@@ -1701,7 +1703,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const falta = draftBairros.find(b => b[0] && !(b[1] >= 0 && b[1] != null));
     if (falta) return toast('Informe a taxa do bairro ' + falta[0] + '. Para entrega grátis, use 0.', 'er');
     // ordem alfabética para o cliente achar o bairro; "Outro bairro" fica no fim
-    const fim = b => /^outro/i.test(b[0]) ? 1 : 0, clean = draftBairros.filter(b => b[0]).sort((a, b) => fim(a) - fim(b) || a[0].localeCompare(b[0], 'pt-BR'));
+    const fim = b => /^outro/i.test(b[0]) ? 1 : 0, clean = draftBairros.filter(b => b[0]).sort((a, b) => fim(a) - fim(b) || a[0].localeCompare(b[0], 'pt-BR', { numeric: true }));
     if (!clean.length) return toast('Cadastre pelo menos um bairro.', 'er');
     EST.loja.entrega.bairros = clean;
     draftBairros = clone(clean);
