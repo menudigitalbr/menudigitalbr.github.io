@@ -1409,7 +1409,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const AL = CFG.aluguel, lo = o.locacao || {}, sv = lo.impresso || {}, ano = ymdL(new Date()).slice(0, 4);
     let ult = {}; try { ult = JSON.parse(localStorage.getItem(K_CT) || '{}') || {}; } catch (e) {}
     const hoje = ymdL(new Date()), ag = o.agendado_para ? ymdL(new Date(o.agendado_para)) : '', data = sv.data || (ag > hoje ? ag : hoje), dias = Math.max(...al.map(i => +i.q || 1));
-    const pagIni = sv.pagamento || ({ pix: 'pix', dinheiro: 'dinheiro', boleto: 'boleto', cartao_entrega: 'credito', cartao_online: 'credito' }[o.pagamento] || 'receber');
+    const pagIni = sv.pagamento || ({ pix: 'pix', dinheiro: 'dinheiro', cartao_entrega: 'credito', cartao_online: 'credito' }[o.pagamento] || 'receber');
     const cp = (i, rot, v, x) => '<label for="' + i + '">' + rot + '</label><input class="in" id="' + i + '" value="' + esc(v || '') + '" ' + (x || '') + '>';
     const resp = pergunta({ t: 'Contrato do aluguel', sim: 'Abrir para imprimir', html:
       '<p>Pedido nº ' + esc(o.numero) + ': <b>' + al.map(i => esc(i.nome) + ', ' + i.q + (i.q > 1 ? ' diárias' : ' diária')).join('; ') + '</b></p><p class="dica">Confira os dados. O que ficar em branco sai com uma linha para completar à caneta.</p>' +
@@ -1417,7 +1417,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
       cp('ctNo', 'Nome do cliente ou empresa', sv.nome || o.nome, 'maxlength="90"') + cp('ctDo', 'CPF ou CNPJ', sv.doc || lo.doc || (o.boleto && o.boleto.cnpj) || o.cnpj, 'inputmode="numeric" maxlength="18"') +
       cp('ctEn', 'Endereço', sv.endereco || lo.endereco, 'maxlength="120"') + cp('ctCe', 'CEP', sv.cep || lo.cep, 'inputmode="numeric" maxlength="9"') + cp('ctCi', 'Cidade', sv.cidade || lo.cidade || 'Anápolis - GO', 'maxlength="50"') +
       cp('ctDa', 'Data da retirada', data, 'type="date"') + cp('ctVo', 'Data combinada para a devolução', sv.volta || somaDias(data, dias), 'type="date"') +
-      '<label for="ctPg">Forma de pagamento</label><select class="sel" id="ctPg">' + CONTRATO.PAG.filter(x => x[0] !== 'boleto' || pagIni === 'boleto').map(x => '<option value="' + x[0] + '"' + (x[0] === pagIni ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select>' +
+      '<label for="ctPg">Forma de pagamento</label><select class="sel" id="ctPg">' + CONTRATO.PAG.map(x => '<option value="' + x[0] + '"' + (x[0] === pagIni ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select>' +
       '<label class="cn-a"><input type="checkbox" id="ctVi" checked> Imprimir 2 vias (loja e cliente)</label>' });
     $('ctDa').onchange = () => { if ($('ctDa').value) $('ctVo').value = somaDias($('ctDa').value, dias); };
     if (!(await resp)) return;

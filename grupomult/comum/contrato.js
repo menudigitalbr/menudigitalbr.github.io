@@ -1,10 +1,10 @@
 /* Grupo Mult · contrato de aluguel de equipamento, preenchido pelo painel para imprimir em duas vias.
-   O texto é o do contrato em Word da MultClean (enviado pela dona em 23/12/2026), sem mudar nenhuma cláusula. Só entraram: o endereço da sede nova
+   O texto é o do contrato em Word da MultClean (enviado pela dona em 23/12/2026), sem mudar nenhuma cláusula. Mudou só isto: saiu “Boleto” da forma de pagamento (a loja não aluga no boleto), entrou o endereço da sede nova
    (config.js > aluguel.locadora) e, na cláusula 1ª, a linha com a máquina, os dias e o valor. Se a loja mudar o contrato, mudar aqui também. */
 window.CONTRATO = (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-  const PAG = [['receber', 'A receber'], ['boleto', 'Boleto'], ['credito', 'Crédito'], ['pix', 'PIX'], ['dinheiro', 'Dinheiro']];
+  const PAG = [['receber', 'A receber'], ['credito', 'Crédito'], ['pix', 'PIX'], ['dinheiro', 'Dinheiro']];
   const br = s => { const p = String(s || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; };
   const brl = v => window.BOLETO.brl(v);
   // campo em branco vira linha, para completar à caneta
