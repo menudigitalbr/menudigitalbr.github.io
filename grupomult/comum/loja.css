@@ -387,6 +387,17 @@ main{display:block;min-height:60vh}
 .ty .ic{width:44px;height:44px}
 .ty small{font-weight:600;font-size:11.5px;color:var(--muted)}
 @media (min-width:640px){.ty{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}.ty a{font-size:13.5px;padding:14px 8px 12px}.ty .ic{width:52px;height:52px}}
+/* mais de 6 tipos: carrossel, com duas linhas no celular e uma no computador */
+.tsh{margin:0}.sh:has(+.crw.so) .ct span{display:none}
+.tsh:has(+.crw:not(.so)){min-height:46px;align-items:center}
+.ty.cz{grid-template-columns:none;grid-auto-flow:column;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-columns:calc((100% - 40px)/3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:10px calc(-1*max(16px,2.4vw)) 0;padding:3px max(16px,2.4vw) 6px;scroll-padding:0 max(16px,2.4vw)}
+.ty.cz::-webkit-scrollbar{display:none}.ty.cz a{scroll-snap-align:start}
+.crw[data-k^=ty-]{display:flow-root}.crw[data-k^=ty-] .crb{top:-46px}
+@media (min-width:640px){.ty.cz{grid-template-rows:none;grid-auto-columns:calc((100% - 64px)/5)}}
+@media (min-width:1000px){.ty.cz{grid-auto-columns:calc((100% - 60px)/7);margin:10px -4px 0;padding:4px 4px 8px;scroll-padding:0 4px}}
+@media (min-width:1000px) and (max-width:1279px){.tsh:has(+.crw[data-k^=ty-]:not(.so)){padding-right:112px}.crw[data-k^=ty-] .crb{right:0;left:auto;box-shadow:none}.crw[data-k^=ty-] .crb[data-cr="-1"]{right:54px;left:auto}.crw[data-k^=ty-] .crb:disabled{opacity:.28}}
+@media (min-width:1200px){.ty.cz{grid-auto-columns:calc((100% - 70px)/8)}}
+@media (min-width:1280px){.tsh:has(+.crw:not(.so)){min-height:0}.crw[data-k^=ty-] .crb{top:calc(50% - 21px);right:-44px}.crw[data-k^=ty-] .crb[data-cr="-1"]{left:-44px}}
 
 /* Barra de tipos e filtros: fica à vista ao rolar */
 .fb{position:sticky;top:var(--hdt,64px);z-index:30;background:var(--bg);margin-top:10px;padding:8px 0 6px;border-bottom:1px solid transparent}
@@ -724,7 +735,10 @@ body:has(.sheet.on) .ajd,body:has(#pd.on) .ajd{display:none}
 @media (min-width:641px){.pdc .sv .crw{margin:0 34px}.pdc .sv .crw.so{margin:0}.pdc .sv .rw{gap:10px;margin:0;padding:2px 0 8px}.pdc .sv .rw>*{scroll-margin-left:0}.pdc .sv .crb{width:44px;height:44px;right:-34px}.pdc .sv .crb[data-cr="-1"]{left:-34px}}
 /* no computador, dias e filtros quebram a linha em vez de rolar para o lado */
 @media (min-width:641px){.dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}}
-@media (min-width:1000px){.tb,.ft,.fct{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
+@media (min-width:1000px){.ft,.fct{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
+/* a barra de tipos fica em uma linha só: no celular arrasta com o dedo, no computador tem seta nas pontas */
+.fb .crb{display:none}
+@media (min-width:1000px){.tb{margin:0;padding:2px 0}.fb .crw:not(.so){padding:0 54px}.fb .crw:not(.so) .crb{display:grid;top:2px;right:0;left:auto;width:44px;height:44px;box-shadow:none}.fb .crw:not(.so) .crb[data-cr="-1"]{left:0;right:auto}.fb .crw .crb:disabled{opacity:.28}}
 /* no computador, a seta fica no meio da altura do cartão */
 @media (min-width:1000px){.crw[data-k=cor] .crb{top:calc(50% - 29px)}.sv .crb{top:calc(50% - 26px)!important}}
 @media (min-width:1280px){.crw[data-k=cor] .crb{top:calc(50% - 32px)}.sv .crb{top:calc(50% - 29px)!important}}

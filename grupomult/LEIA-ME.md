@@ -45,6 +45,7 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - Explicação que aparece na janela do produto: `comum/descricoes.js` (texto por tipo) ou, para um produto só, painel > Produtos > Explicação para o cliente.
 
 - Corredores, tipos e regras de separação: `comum/motor.js`. O campo `loja` do corredor decide em qual empresa ele aparece.
+- Dentro do corredor, mais de 6 tipos viram carrossel com setas (`telaCorredor` em `comum/catalogo.js`); até 6 ficam todos à vista.
 - Visual das lojas: `comum/loja.css` e `ferramentas/modelos/`. Depois de mudar um modelo: `node ferramentas/montar-paginas.js 2` (aumentar o número a cada publicação).
 - Fotos: pôr em `fotos/` com o código do Saurus ou de barras no nome e rodar `node ferramentas/fotos.js`.
 - Pedidos: cada loja guarda os seus (`gm-multclean-*` e `gm-multseg-*`). Cada item leva o ID do Saurus, o código de barras e a unidade, prontos para a integração.

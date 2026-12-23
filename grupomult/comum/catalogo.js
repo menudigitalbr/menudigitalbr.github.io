@@ -62,7 +62,7 @@ const vitrine = l => l.slice().sort((a, b) => (b.top - a.top) || (!!b.img - !!a.
 /* ---------- telas ---------- */
 const FT = CFG.fotosTipos || {};
 const SETA = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
-const crX = {}; // onde cada carrossel parou, para quem volta à página inicial
+const crX = {}; // onde cada carrossel parou, para quem volta à página
 const crRO = window.ResizeObserver ? new ResizeObserver(l => l.forEach(x => x.target.dispatchEvent(new Event('scroll')))) : null;
 // Seta: calcula o ponto exato onde parar, sempre em cima de um cartão e nunca antes do começo ou depois do fim.
 // (o Safari do iPhone não segura o scrollBy nos limites: o carrossel parava fora do lugar)
@@ -148,21 +148,22 @@ function listar(base, chave) {
   E.recarrega = () => { gd.querySelectorAll('.cd').forEach((c, i) => { const o = lista[i]; if (o) { const n = noPedido(o.f), b = c.querySelector('.pl'), at = b ? +b.dataset.n || 0 : 0; if (n !== at) c.outerHTML = cartao(o.f, o.k); } }); };
   filtrar(volta.n > PASSO ? (mostra = volta.n, true) : false);
 }
-const barraTipos = (d, at) => `<div class="fb"><div class="wrap"><nav class="tb" aria-label="Tipos em ${esc(d.nome)}"><a href="#/c/${d.id}"${at ? '' : ' aria-current="page"'}>Tudo</a>${tiposDe(d.id).map(t => `<a href="#/c/${d.id}/${t}"${t === at ? ' aria-current="page"' : ''}>${esc(M.TIPOS[t].nome)} <small>${porTipo[t].length}</small></a>`).join('')}</nav></div></div>`;
+const barraTipos = (d, at) => `<div class="fb"><div class="wrap">${crAbre('tb-' + d.id, 'Tipos anteriores', 'Próximos tipos')}<nav class="tb" aria-label="Tipos em ${esc(d.nome)}"><a href="#/c/${d.id}"${at ? '' : ' aria-current="page"'}>Tudo</a>${tiposDe(d.id).map(t => `<a href="#/c/${d.id}/${t}"${t === at ? ' aria-current="page"' : ''}>${esc(M.TIPOS[t].nome)} <small>${porTipo[t].length}</small></a>`).join('')}</nav></div></div></div>`;
 function telaCorredor(id, tipo) {
   const d = DEPS.find(x => x.id === id), l = d && porDep[id]; if (!l && IR && M.DEP[id] && M.DEP[id].loja === IR.id) return telaVazia(M.DEP[id].nome + ' agora fica na ' + IR.nome, 'As duas lojas são do mesmo grupo.', `<a class="btn1" href="${esc(IR.url)}#/c/${esc(id)}">Ver na ${esc(IR.nome)}</a>`);
   if (!l) return telaVazia('Este corredor não existe mais', 'Os produtos podem ter mudado de lugar.');
   const ts = tiposDe(id), t = tipo && porTipo[tipo] && M.TIPOS[tipo].depto === id ? tipo : '';
   if (!t && ts.length > 1) {
-    vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">‹ Corredores</a></div><h1>${esc(d.nome)}</h1><p class="ct">${pl(l.length, 'produto', 'produtos')} em ${pl(ts.length, 'tipo', 'tipos')}</p>
-    <nav class="ty" aria-label="Tipos">${ts.map(x => `<a href="#/c/${id}/${x}">${ICONE(M.TIPOS[x].icone)}<span>${esc(M.TIPOS[x].nome)}</span><small>${porTipo[x].length}</small></a>`).join('')}</nav>
+    const cz = ts.length > 6; // até 6 tipos cabem em duas linhas no celular; acima disso, carrossel
+    vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">‹ Corredores</a></div><h1>${esc(d.nome)}</h1><div class="sh tsh"><p class="ct">${pl(l.length, 'produto', 'produtos')} em ${pl(ts.length, 'tipo', 'tipos')}${cz ? '<span>. Use a seta para ver mais.</span>' : ''}</p></div>
+    ${cz ? crAbre('ty-' + id, 'Tipos anteriores', 'Próximos tipos') : '<div>'}<nav class="ty${cz ? ' cz' : ''}" aria-label="Tipos">${ts.map(x => `<a href="#/c/${id}/${x}">${ICONE(M.TIPOS[x].icone)}<span>${esc(M.TIPOS[x].nome)}</span><small>${porTipo[x].length}</small></a>`).join('')}</nav></div>
     ${ts.map(x => prateleira(M.TIPOS[x].nome, vitrine(porTipo[x]).slice(0, 8), '#/c/' + id + '/' + x, porTipo[x].length)).join('')}<div style="height:20px"></div></div></div>`; return;
   }
   const tt = t || ts[0], p = porTipo[tt];
   vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">Corredores</a> › <a href="#/c/${id}">${esc(d.curto)}</a></div><h1>${esc(ts.length > 1 ? M.TIPOS[tt].nome : d.nome)}</h1><p class="ct">${pl(p.length, 'produto', 'produtos')}</p></div>${ts.length > 1 ? barraTipos(d, tt) : ''}<div class="wrap" data-lista></div></div>`;
-  listar(vitrine(p).map(f => ({ f })), 'c/' + tt); centraTipo();
+  listar(vitrine(p).map(f => ({ f })), 'c/' + tt);
 }
-function centraTipo() { const a = vw.querySelector('.tb [aria-current]'); if (a) { const b = a.parentElement; b.scrollLeft = a.offsetLeft - b.clientWidth / 2 + a.offsetWidth / 2; } }
+function centraTipo() { const a = vw.querySelector('.tb [aria-current]'); if (a) { const b = a.parentElement; b.scrollLeft = a.offsetLeft - b.offsetLeft - b.clientWidth / 2 + a.offsetWidth / 2; } }
 function telaBusca(q) {
   const r = B.buscar(IDX, q);
   vw.innerHTML = `<div class="tp"><div class="wrap"><div class="crumb"><a href="#/">‹ Início</a></div><h1>“${esc(q)}”</h1><p class="ct">${r.length ? (r.parcial ? 'Nada com todas as palavras. Veja os mais parecidos:' : pl(r.length, 'produto encontrado', 'produtos encontrados')) : 'Nenhum produto encontrado na ' + esc(CFG.nome)}</p><div data-irma></div>${r.length ? '' : semNada(q)}</div><div class="wrap" data-lista></div></div>`;
@@ -298,7 +299,7 @@ function desenhar(h) {
   const p = (h || '#/').replace(/^#\/?/, '').split('/').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } });
   obs && obs.disconnect(); obs = null;
   if (p[0] === 'c') telaCorredor(p[1], p[2]); else if (p[0] === 'b') telaBusca(p.slice(1).join('/')); else if (p[0] === 'a') telaAmbiente(p[1]); else if (p[0] === 'lista') telaLista(); else telaInicio();
-  carrosseis(vw);
+  carrosseis(vw); centraTipo();
   document.title = (vw.querySelector('h1') && p[0] ? vw.querySelector('h1').textContent + ' · ' : '') + CFG.nome + ' · Catálogo digital'; colar();
 }
 function guardarPos() { if (atual) pos[atual] = { y: scrollY, n: mostra }; }
