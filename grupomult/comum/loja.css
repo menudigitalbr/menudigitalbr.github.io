@@ -159,8 +159,6 @@ footer .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;fo
 .pays{display:grid;gap:8px}
 .box{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13.5px;line-height:1.45;color:var(--ink)}
 .box.warn{background:#FEF3C7;border-color:#F59E0B;color:#78350F}
-.box.hi{background:var(--ok-soft);border-color:rgba(22,122,75,.3);color:#0F5132;margin:0 0 8px}
-.box.hi button{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit;padding:0}
 .box[hidden]{display:none}
 .ultb{display:block;width:100%;text-align:left;font-weight:700;color:var(--deep);margin:0 0 10px;border-color:var(--acc);background:var(--acc-soft)}
 .dias{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:thin}
@@ -785,3 +783,12 @@ body:has(.sheet.on) .ajd,body:has(#pd.on) .ajd{display:none}
 /* dados para o contrato do aluguel */
 .ctd{margin:18px 0 4px;padding:15px 15px 17px;border-radius:14px;background:var(--acc-soft)}.ctd .pgt{margin:0 0 3px}.ctn{margin:0;font-size:14px;line-height:1.4;color:var(--ink)}
 .ct2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px}
+/* destaque amarelo: o que veio preenchido e ninguém conferiu (teste da dona com um cliente, 23/12/2026) */
+.line .fbt.at{background:#FFF1C2;border:2px solid var(--amber);padding:9px 10px 9px 13px}.line .fbt.at:hover{background:#FFE9A3}.fbt.at small{color:#5F3A06;font-size:14px;font-weight:600}.fbt.at b{font-size:15.5px;color:#3D2503}
+.fbt.at em{display:inline-flex;align-items:center;min-height:40px;padding:0 17px;border-radius:99px;background:var(--navy);color:#fff;font-size:15px;text-decoration:none}
+.fbt:not(.at) small{color:var(--ok);font-weight:600}
+.eu{margin:0 0 14px;padding:15px;border-radius:14px;background:#FFF1C2;border:2px solid var(--amber);color:#3D2503}.eu p{margin:0;font-size:14.5px;line-height:1.4}.eu b{display:block;margin-bottom:3px;font:700 19px/1.25 var(--font-display);overflow-wrap:anywhere}
+.eu>div{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.eu button{min-height:50px;padding:6px 10px;border-radius:99px;font-weight:700;font-size:15px;line-height:1.2;background:#fff;color:var(--deep);border:1.5px solid var(--navy)}.eu #hiS{background:var(--navy);color:#fff}
+.mini .rsa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin:0 0 8px;font-size:14.5px;line-height:1.35}.mini p+.rsa{margin:8px 0 0}.mini .rsa b{overflow-wrap:anywhere}
+.mini .rsa button{min-height:40px;padding:0 4px;font-weight:700;font-size:14px;color:var(--acc-txt);text-decoration:underline;text-underline-offset:3px}
+.mini .rsa.at{padding:5px 11px;border-radius:11px;background:#FFF1C2;border:2px solid var(--amber);color:#3D2503}.mini .rsa.at button{color:#3D2503}

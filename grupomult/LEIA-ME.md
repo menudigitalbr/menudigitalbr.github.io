@@ -64,6 +64,8 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 
 ## Produto em falta (pedido da dona, 23/12/2026)
 - Na aba Produtos do pedido, embaixo de cada item (como no iFood; a dona pediu para sair do pagamento), o botão “Se faltar” abre a janela com três caminhos: **A loja escolhe um item similar**, **Retirar do pedido** ou um **substituto** que o cliente aponta entre os 6 mais parecidos. “Usar esta escolha em todos os produtos” vale para os dois primeiros. O padrão é retirar.
+- Enquanto o cliente não escolhe, a caixinha fica **amarela** com “Escolher”; depois fica discreta, com ✓ e “Alterar”. O resumo do pagamento repete o destaque. Veio do teste da dona com um cliente em 23/12/2026: ele não viu essa parte.
+- Mesmo motivo no nome: quando os dados vêm do último pedido, a etapa “Seus dados” pergunta em amarelo “Este pedido é para Fulano?”, e o resumo do pagamento mostra “Pedido em nome de”.
 - Guardado em `itens[].falta` (`similar`, `retirar` ou `trocar`, este com `itens[].sub`). “Retirar do pedido” aparece como **Reembolsar valor** quando o pagamento é Pix, porque já foi pago; o nome muda sozinho se o pagamento mudar. Textos em `comum/falta.js`.
 - No painel, botão **Faltou** em cada item até a separação: quantidade que faltou, troca por outro produto ou retirada, aviso pronto no WhatsApp e “Marcar como esgotado no site”. Tem “Desfazer”. Se for o único produto, leva ao cancelamento.
 - Registro em `pedido.faltas`; se já foi pago, o valor a devolver fica em `pedido.reembolso`, com lembrete no pedido até tocar em “Já devolvi”.

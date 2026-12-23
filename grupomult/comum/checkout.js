@@ -14,7 +14,7 @@ function bag(){
   const n=cart.reduce((a,c)=>a+(c.al?1:c.q),0),{t,pend}=sums(); // aluguel conta como 1 item, não pelas diárias
   $('bagN').textContent=n;$('barN').textContent=n+(n===1?' item · Ver pedido':' itens · Ver pedido');$('barT').textContent=(t||!pend?brl(t):'')+(pend?(t?' +':'a confirmar'):'');$('pend').hidden=!pend;
   $('bar').classList.toggle('on',cart.length>0);
-  $('lines').innerHTML=cart.map((c,k)=>`<div class="line"><span class="t">${esc(c.name)}</span><div class="qty"><button type="button" data-lq="${k}" data-d="-1"${c.q<2?' disabled':''} aria-label="Menos um: ${esc(c.name)}">−</button><input inputmode="numeric" maxlength="4" value="${c.q}" data-lqi="${k}" aria-label="Quantidade: ${esc(c.name)}"><button type="button" data-lq="${k}" data-d="1" aria-label="Mais um: ${esc(c.name)}">+</button></div><span class="s">${c.al?'<span>'+c.q+(c.q>1?' diárias':' diária')+' de '+brl(c.price)+', só retirada na loja</span>':c.det?'<span>'+esc(c.det)+'</span>':''}<span class="price">${c.price==null?'preço sob consulta':brl(c.price*c.q)}</span><button type="button" class="tir" data-lx="${k}" aria-label="Remover do pedido: ${esc(c.name)}"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Remover</button></span>${c.al?'':`<button type="button" class="fbt" data-fk="${k}"><span><small>${ftDe(c)==='trocar'?'Se faltar, substituir por:':'Se faltar,'}</small><b>${esc(ftDe(c)==='trocar'?FALTA.prod(c.sub):FALTA.nome(ftDe(c),{}))}</b></span><em>Alterar</em></button>`}</div>`).join('')||'<div class="empty"><p><b>Seu pedido está vazio.</b></p><p>Volte para a loja e toque em “Adicionar” nos produtos.</p><button type="button" class="btn1" data-vz>Escolher produtos</button></div>';
+  $('lines').innerHTML=cart.map((c,k)=>`<div class="line"><span class="t">${esc(c.name)}</span><div class="qty"><button type="button" data-lq="${k}" data-d="-1"${c.q<2?' disabled':''} aria-label="Menos um: ${esc(c.name)}">−</button><input inputmode="numeric" maxlength="4" value="${c.q}" data-lqi="${k}" aria-label="Quantidade: ${esc(c.name)}"><button type="button" data-lq="${k}" data-d="1" aria-label="Mais um: ${esc(c.name)}">+</button></div><span class="s">${c.al?'<span>'+c.q+(c.q>1?' diárias':' diária')+' de '+brl(c.price)+', só retirada na loja</span>':c.det?'<span>'+esc(c.det)+'</span>':''}<span class="price">${c.price==null?'preço sob consulta':brl(c.price*c.q)}</span><button type="button" class="tir" data-lx="${k}" aria-label="Remover do pedido: ${esc(c.name)}"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Remover</button></span>${c.al?'':`<button type="button" class="fbt${c.falta?'':' at'}" data-fk="${k}"><span><small>${ftDe(c)==='trocar'?'✓ Se faltar, substituir por:':c.falta?'✓ Se faltar:':'Se este produto faltar:'}</small><b>${esc(ftDe(c)==='trocar'?FALTA.prod(c.sub):FALTA.nome(ftDe(c),{}))}</b></span><em>${c.falta?'Alterar':'Escolher'}</em></button>`}</div>`).join('')||'<div class="empty"><p><b>Seu pedido está vazio.</b></p><p>Volte para a loja e toque em “Adicionar” nos produtos.</p><button type="button" class="btn1" data-vz>Escolher produtos</button></div>';
   link();ctx.mudou&&ctx.mudou();
 }
 $('lines').addEventListener('click',e=>{if(e.target.closest('[data-vz]')){close();return}const f=e.target.closest('[data-fk]');if(f){fsAbre(+f.dataset.fk);return}const x=e.target.closest('[data-lx]');if(x){cart.splice(+x.dataset.lx,1);save();bag();return}const t=e.target.closest('[data-lq]');if(!t)return;const c=cart[+t.dataset.lq];c.q+=+t.dataset.d;if(c.q<1)cart.splice(+t.dataset.lq,1);save();bag()});
@@ -284,10 +284,11 @@ function fsFecha(){if($('fs').hidden)return false;$('fs').hidden=true;const b=$(
 $('fsO').addEventListener('click',e=>{const b=e.target.closest('[data-ft]');if(b){fs.v=b.dataset.ft;fs.sub=null;fsUI()}});
 $('fsR').addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!b)return;const x=fs.l[+b.dataset.fr];fs.v='trocar';fs.sub={pid:x.pid,nome:x.nome,det:x.det,preco:x.preco};fsUI();$('fsR').children[+b.dataset.fr].focus({preventScroll:true})});
 $('fsK').onclick=()=>{const c=cart[fs.k];if(c){
-  if(fs.v!=='trocar'&&$('fsA').checked&&!$('fsT').hidden){ck.fal=fs.v;try{localStorage.setItem(PK+'-falta',fs.v)}catch(e){}cart.forEach(x=>{delete x.falta;delete x.sub})}
+  if(fs.v!=='trocar'&&$('fsA').checked&&!$('fsT').hidden){ck.fal=fs.v;try{localStorage.setItem(PK+'-falta',fs.v)}catch(e){}cart.forEach(x=>{if(!x.al){x.falta=fs.v;delete x.sub}})}
   else{c.falta=fs.v;if(fs.v==='trocar')c.sub=fs.sub;else delete c.sub}
   save();const y=$('pane').scrollTop;bag();$('pane').scrollTop=y}fsFecha()};
 $('fsX').onclick=$('fsBg').onclick=fsFecha;
+$('mini').addEventListener('click',e=>{const b=e.target.closest('[data-volta]');if(!b)return;const n=+b.dataset.volta;ckGo(n);const x=n===2?$('nm'):$('lines').querySelector('.fbt.at')||$('lines').querySelector('.fbt');if(x){x.scrollIntoView({block:'center'});x.focus({preventScroll:true})}});
 $('pays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;press($('pays'),b);ck.pay=b.dataset.p;$('trW').hidden=ck.pay!=='dinheiro';$('bolW').hidden=ck.pay!=='boleto';$('er3').hidden=true;resumo()});
 function quandoTxt(){return ck.qd==='agendado'?fdia(ck.dia).l+', '+PER[ck.per][1]:'O quanto antes'+(t=>t?' ('+t.charAt(0).toLowerCase()+t.slice(1)+')':'')(ck.rec==='ent'?entTxt():retTxt())}
 function payLabel(pay,tipo,troco,bol){
@@ -302,8 +303,9 @@ const itemDe=c=>({pid:c.pid||'',nome:c.name,det:c.det,q:c.q,preco:c.price==null?
 function resumo(){
   const k=sumHTML('sum3',3);
   const fo={pagamento:ck.pay,itens:cart.map(itemDe)},fg=FALTA.geral(fo);
-  $('mini').innerHTML=cart.map((c,i)=>`<p><span>${c.q}× ${esc(c.name)}${(t=>t?`<small>Se faltar: ${esc(t)}</small>`:'')(FALTA.noItem(fo.itens[i],fo))}</span><span>${c.price==null?'a confirmar':esc(brl(c.price*c.q))}</span></p>`).join('')
-    +`<p class="mt"><span>${ck.rec==='ent'?'Entrega: '+esc(EN.bairros[+$('bai').value]?EN.bairros[+$('bai').value][0]:''):'Retirada na loja'}</span><span></span></p><p class="mt"><span>${esc(quandoTxt())}</span><span></span></p>${fg?`<p class="mt"><span>Se faltar produto: ${esc(fg)}</span><span></span></p>`:''}`;
+  const eu=!$('hiW').hidden,sf=cart.some(c=>!c.al&&!c.falta),alt=(n,t,b,at)=>`<div class="rsa${at?' at':''}"><span>${t}<b>${esc(b)}</b></span><button type="button" data-volta="${n}">Alterar</button></div>`;
+  $('mini').innerHTML=alt(2,'Pedido em nome de ',$('nm').value.trim(),eu)+cart.map((c,i)=>`<p><span>${c.q}× ${esc(c.name)}${(t=>t?`<small>Se faltar: ${esc(t)}</small>`:'')(FALTA.noItem(fo.itens[i],fo))}</span><span>${c.price==null?'a confirmar':esc(brl(c.price*c.q))}</span></p>`).join('')
+    +`<p class="mt"><span>${ck.rec==='ent'?'Entrega: '+esc(EN.bairros[+$('bai').value]?EN.bairros[+$('bai').value][0]:''):'Retirada na loja'}</span><span></span></p><p class="mt"><span>${esc(quandoTxt())}</span><span></span></p>`+(fg?alt(1,'Se faltar produto: ',fg,sf):sf?alt(1,'Se faltar produto: ','confira sua escolha',1):'');
   $('tot3').textContent=brl(k.total);$('fin').textContent='Finalizar pedido'+(k.pend?'':' · '+brl(k.total));bolBtnUI();
   $('pendW').hidden=!k.pend;
   $('ctrW').hidden=!temAl();$('ctrW').textContent=(CFG.aluguel||{}).contrato||'';
@@ -421,7 +423,8 @@ $('fin').onclick=()=>{
   };
   try{localStorage.setItem(PK+'-ultimo',JSON.stringify(ULT))}catch(e){}
   lembrar();
-  cart.length=0;save();ck.cup=null;BOL3.set({cnpj:BOL3.cnpj()});$('cp').value='';$('ob').value='';$('tr').value='';
+  cart.length=0;save();ck.cup=null;preenchido=false; // o próximo pedido, no mesmo aparelho, volta a perguntar de quem é
+  BOL3.set({cnpj:BOL3.cnpj()});$('cp').value='';$('ob').value='';$('tr').value='';
   bag();ckGo(4);
 };
 
@@ -615,10 +618,13 @@ function lembrar(){try{localStorage.setItem(CK,JSON.stringify({nm:$('nm').value.
   localStorage.setItem(RK,JSON.stringify(cart.map(c=>({pid:c.pid,q:c.q,name:c.name}))))}catch(e){}}
 let preenchido=false;
 function preencher(){if(preenchido)return;preenchido=true;let C=null;try{C=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
-  if(!C||$('nm').value.trim())return;$('nm').value=C.nm||'';$('tel').value=C.tel||'';$('en').value=C.en||'';$('cpl').value=C.cpl||'';if(C.doc)BOL3.set({cnpj:C.doc});if(C.loc){$('ctC').value=C.loc.doc||'';$('ctE').value=C.loc.endereco||'';$('ctP').value=C.loc.cep||'';$('ctI').value=C.loc.cidade||'Anápolis - GO'}
+  // quem já digitou o próprio nome não é atropelado; o nome do pedido anterior, sim, pede confirmação
+  if(!C||!C.nm||($('nm').value.trim()&&$('nm').value.trim()!==C.nm))return;$('nm').value=C.nm||'';$('tel').value=C.tel||'';$('en').value=C.en||'';$('cpl').value=C.cpl||'';if(C.doc)BOL3.set({cnpj:C.doc});if(C.loc){$('ctC').value=C.loc.doc||'';$('ctE').value=C.loc.endereco||'';$('ctP').value=C.loc.cep||'';$('ctI').value=C.loc.cidade||'Anápolis - GO'}
   const bi=(EN.bairros||[]).findIndex(b=>b[0]===C.bai);if(bi>=0)$('bai').value=String(bi);
   if(C.rec==='ent'){const b=$('rec').querySelector('[data-r=ent]');b&&b.click()}
-  const w=$('hiW');w.hidden=false;$('hiT').textContent='Que bom te ver de novo, '+(C.nm||'').split(' ')[0]+'! Seus dados já estão preenchidos.'}
+  const w=$('hiW');w.hidden=false;$('hiT').innerHTML='<b>Este pedido é para '+esc(C.nm)+'?</b>Os dados do último pedido já estão preenchidos.'}
+$('hiS').onclick=()=>{$('hiW').hidden=true;$('rec').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+$('nm').addEventListener('input',()=>{$('hiW').hidden=true}); // trocou o nome à mão: não precisa mais perguntar
 $('hiX').onclick=()=>{ck.fal='retirar';try{localStorage.removeItem(PK+'-falta');localStorage.removeItem(CK);localStorage.removeItem(RK)}catch(e){}['nm','tel','en','cpl','bolC','ctC','ctE','ctP'].forEach(i=>{$(i).value='';$(i).dispatchEvent(new Event('input'))});$('bai').value='';$('hiW').hidden=true;const b=$('rec').querySelector('[data-r=ret]');b&&b.click();$('nm').focus()};
 
 // Avaliação local após conclusão
