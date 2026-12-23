@@ -294,7 +294,7 @@ function resumo(){
     +`<p class="mt"><span>${ck.rec==='ent'?'Entrega: '+esc(EN.bairros[+$('bai').value]?EN.bairros[+$('bai').value][0]:''):'Retirada na loja'}</span><span></span></p><p class="mt"><span>${esc(quandoTxt())}</span><span></span></p>${fg?`<p class="mt"><span>Se faltar produto: ${esc(fg)}</span><span></span></p>`:''}`;
   $('tot3').textContent=brl(k.total);$('fin').textContent='Finalizar pedido'+(k.pend?'':' · '+brl(k.total));bolBtnUI();
   $('pendW').hidden=!k.pend;
-  $('cauW').hidden=!temAl();$('cauW').textContent='O aluguel da enceradeira tem caução. A loja informa o valor pelo WhatsApp.';
+  $('ctrW').hidden=!temAl();$('ctrW').textContent=(CFG.aluguel||{}).contrato||'';
 }
 
 // Pix BR Code estático com CRC16 real

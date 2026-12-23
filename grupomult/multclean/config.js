@@ -33,8 +33,9 @@ window.CARDAPIO = {
     titulo: 'Aluguel de enceradeira', diaria: 80, volts: 220, foto: 'enceradeira-industrial-cl-plus',
     chamada: 'Para lavar, remover cera, encerar e polir pisos. Discos de 350 mm ou 510 mm, 220 V. Só retirada na loja.',
     tamanhos: [[350, 'Para ambientes menores'], [510, 'Para áreas grandes']],
-    // valor da caução: a dona vai informar. Quando vier, trocar a frase aqui e em checkout.js (cauW)
-    notas: ['Máquina 220 V. Confira a tomada do local.', 'Só retirada na loja, sem entrega.', 'Tem caução. A loja informa o valor pelo WhatsApp.', 'A loja confirma se a máquina está livre na data e combina a devolução.'],
+    // resumo do contrato de locação da loja (recebido em 23/12/2026). Não tem caução
+    notas: ['Ligue só em tomada 220 V. Queima do motor não tem garantia.', 'Retirada e devolução na loja, sem entrega.', 'Na retirada, você assina o contrato de aluguel. Tenha em mãos CPF ou CNPJ e o endereço com CEP.', 'A diária conta da retirada até a devolução. Dias a mais são cobrados.', 'Quebra, perda ou roubo ficam por conta de quem aluga. Se der defeito, não abra a máquina: fale com a loja.', 'A loja confirma pelo WhatsApp se a máquina está livre na data.'],
+    contrato: 'Na retirada da enceradeira, você assina o contrato de aluguel. Tenha em mãos CPF ou CNPJ e o endereço com CEP.',
     // códigos do Saurus, todos de 5 L: Pedrex, Mágico, limpa porcelanato, pós-obra, flotador e ceras
     juntos: ['1112', '250', '256', '255', '284', '249', '266', '508', '4765', '2009', '261', '260']
   },
@@ -52,7 +53,7 @@ window.CARDAPIO = {
     ['Itens sem preço', 'Produtos com “preço sob consulta” entram no pedido normalmente. A loja informa o valor antes de cobrar.'],
     ['Taxa de entrega', 'Grátis a partir de R$ 100,00. Abaixo disso, a taxa depende da distância até a loja: até 5 km, R$ 8,00; até 10 km, R$ 12,00; até 15 km, R$ 15,00. Não há pedido mínimo.'],
     ['Boleto a prazo', 'Para empresas com CNPJ, com prazo conforme o valor da compra. Passa por análise do CNPJ e é enviado depois da aprovação da loja.'],
-    ['Aluguel de enceradeira', 'R$ 80,00 por dia, com disco de 350 mm ou 510 mm, 220 V. Só retirada na loja, com caução. A loja informa o valor da caução e combina a devolução pelo WhatsApp.'],
+    ['Aluguel de enceradeira', 'R$ 80,00 por dia, com disco de 350 mm ou 510 mm, 220 V. Retirada e devolução na loja, com contrato assinado na retirada. A diária conta até a devolução, e dias a mais são cobrados.'],
     ['Se faltar um produto', 'Embaixo de cada produto do pedido, você escolhe: a loja manda um item similar, vai o substituto que você indicar ou o produto sai do pedido. Se você já pagou no Pix, a loja devolve o valor dele.'],
     ['Uma empresa, um pedido', 'MultClean e MultSeg são do mesmo grupo, mas cada uma recebe o próprio pedido.'],
     ['Pedidos nesta prévia', 'Os pedidos de teste ficam salvos só neste aparelho.']

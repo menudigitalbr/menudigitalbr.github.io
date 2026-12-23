@@ -206,7 +206,7 @@ function desenhaAl() {
   <p class="all" id="alT">Tamanho do disco</p><div class="opts2" role="group" aria-labelledby="alT">${AL.tamanhos.map(x => `<button type="button" class="opt" data-alt="${x[0]}" aria-pressed="${x[0] === alS.t}"><b>${x[0]} mm</b><small>${esc(x[1])}</small></button>`).join('')}</div><p class="err" data-ale hidden>Escolha o tamanho do disco.</p>
   <p class="all">Quantos dias de aluguel?</p><div class="alq"><div class="qty"><button type="button" data-alq="-1"${alS.q < 2 ? ' disabled' : ''} aria-label="Menos um dia">−</button><input inputmode="numeric" maxlength="2" value="${alS.q}" data-ali aria-label="Dias de aluguel"><button type="button" data-alq="1" aria-label="Mais um dia">+</button></div><span>Total <b>${brl(AL.diaria * alS.q)}</b></span></div>
   <button type="button" class="btn1" data-ala>${c ? (c.q === alS.q ? '✓ No pedido: ' + diarias(c.q) : 'Atualizar para ' + diarias(alS.q)) : 'Adicionar aluguel ao pedido'}</button>
-  <ul class="aln">${AL.notas.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  <p class="all">Como funciona</p><ul class="aln">${AL.notas.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 }
 // só os discos do tamanho da máquina escolhida; sem escolha, os dos dois tamanhos
 function discosAl() {

@@ -757,7 +757,7 @@ body:has(.sheet.on) .ajd,body:has(#pd.on) .ajd{display:none}
 .all{margin:16px 0 8px;font-weight:700;font-size:16px;color:var(--deep)}
 .alg .opt b{font-size:18px}.alg .opt small{font-size:13.5px}.alg .opts2.ruim .opt{border-color:var(--warn)}
 .alq{display:flex;align-items:center;justify-content:space-between;gap:14px}.alq span{font-size:16px;color:var(--muted)}.alq span b{font:700 21px/1.1 var(--font-display);color:var(--deep);white-space:nowrap}
-.alg .btn1{width:100%;min-height:56px;margin-top:16px;font-size:16.5px}.aln{padding:0 0 0 19px;margin:14px 0 0;font:400 14.5px/1.45 var(--font-texto);color:var(--ink)}
+.alg .btn1{width:100%;min-height:56px;margin-top:16px;font-size:16.5px}.aln{padding:0 0 0 19px;margin:0;font:400 14.5px/1.45 var(--font-texto);color:var(--ink)}
 @media (min-width:860px){.alg{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px}.alg .im{height:auto;min-height:400px}.alg .fm{padding:24px}}
 #rec .opt:disabled{opacity:1;background:#EEF1F6;border-style:dashed}#rec .opt:disabled b,#rec .opt:disabled small{color:#4A5674}
 /* se um produto faltar: botão embaixo de cada produto do pedido e janela de escolha */

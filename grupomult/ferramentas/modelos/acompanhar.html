@@ -250,7 +250,7 @@ h2{font:800 13px/1.2 var(--font-body);letter-spacing:.1em;text-transform:upperca
 
       <section class="card">
         <h2>Itens do pedido</h2>
-        <div class="items">${o.itens.map(c=>`<div class="it"><div><b>${c.q}× ${esc(c.nome)}</b>${c.det?`<small>${esc(c.det)}</small>`:''}${c.troca?`<small>No lugar de ${esc(c.troca)}</small>`:''}${PODE.concat('preparo').includes(o.status)&&FALTA.noItem(c,o)?`<small>Se faltar: ${esc(FALTA.noItem(c,o))}</small>`:''}</div><span>${c.preco==null?'a confirmar':brl(c.preco*c.q)}</span></div>`).join('')}</div>
+        <div class="items">${o.itens.map(c=>`<div class="it"><div><b>${c.q}× ${esc(c.nome)}</b>${c.det?`<small>${esc(c.det)}</small>`:''}${c.al&&CFG.aluguel&&!['concluido','cancelado'].includes(o.status)?`<small>${esc(CFG.aluguel.contrato)}</small>`:''}${c.troca?`<small>No lugar de ${esc(c.troca)}</small>`:''}${PODE.concat('preparo').includes(o.status)&&FALTA.noItem(c,o)?`<small>Se faltar: ${esc(FALTA.noItem(c,o))}</small>`:''}</div><span>${c.preco==null?'a confirmar':brl(c.preco*c.q)}</span></div>`).join('')}</div>
         <dl class="sum">
           <dt>Subtotal</dt><dd>${brl(o.subtotal)}</dd>
           ${o.desconto>0?`<dt>Desconto${o.cupom?' ('+esc(o.cupom)+')':''}</dt><dd class="neg">− ${brl(o.desconto)}</dd>`:''}

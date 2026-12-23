@@ -8,18 +8,18 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multclean.svg">
-<script src="../config.js?v=31"></script>
-<script src="../../comum/motor.js?v=31"></script>
-<script src="../../comum/busca.js?v=31"></script>
-<script src="../../comum/icones.js?v=31"></script>
-<script src="../../comum/dados.js?v=31"></script>
-<script src="../../comum/boleto.js?v=31"></script>
-<script src="../../comum/pix.js?v=31"></script>
-<script src="../../comum/cancelamento.js?v=31"></script>
-<script src="../../comum/falta.js?v=31"></script>
-<script src="../../comum/mensagens.js?v=31"></script>
+<script src="../config.js?v=32"></script>
+<script src="../../comum/motor.js?v=32"></script>
+<script src="../../comum/busca.js?v=32"></script>
+<script src="../../comum/icones.js?v=32"></script>
+<script src="../../comum/dados.js?v=32"></script>
+<script src="../../comum/boleto.js?v=32"></script>
+<script src="../../comum/pix.js?v=32"></script>
+<script src="../../comum/cancelamento.js?v=32"></script>
+<script src="../../comum/falta.js?v=32"></script>
+<script src="../../comum/mensagens.js?v=32"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=31">
+<link rel="stylesheet" href="../../comum/fontes.css?v=32">
 <style>
 :root{
   color-scheme:light;
@@ -458,7 +458,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=31">
+<link rel="stylesheet" href="../../comum/painel.css?v=32">
 <style>:root{  }</style>
 </head>
 <body>
@@ -666,7 +666,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=31"></script>
+<script src="../../comum/painel-catalogo.js?v=32"></script>
 <script>
 (function(){
   'use strict';
@@ -1338,7 +1338,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
         <div>
           <h4>Itens (${qt})</h4>
           <ul class="oitems">
-            ${(o.itens || []).map((c, k) => `<li${c.preco == null ? ' class="sp"' : ''}><span><b>${esc(c.q)}×</b> ${esc(c.nome)}${c.det ? `<small>${esc(c.det)}</small>` : ''}${c.troca ? `<small>No lugar de ${esc(c.troca)}</small>` : ''}${c.al && ativo ? '<small>Combine a caução e a devolução com o cliente</small>' : ''}${podeFaltar(o) && FALTA.noItem(c, o) ? `<small><b>Se faltar:</b> ${esc(FALTA.noItem(c, o))}</small>` : ''}${podeFaltar(o) ? `<button type="button" class="fal-b" data-falta="${id}" data-k="${k}" aria-label="Faltou no estoque: ${esc(c.nome)}">Faltou</button>` : ''}</span>${c.preco == null ? (ativo ? `<span class="pv-in"><label>Preço unitário <input inputmode="decimal" placeholder="0,00" data-pvi="${id}" data-pid="${esc(c.pid)}" aria-label="Preço de uma unidade de ${esc(c.nome)}"></label></span>` : '<span>a confirmar</span>') : `<span>${esc(brl(Number(c.preco) * Number(c.q)))}</span>`}</li>`).join('')}
+            ${(o.itens || []).map((c, k) => `<li${c.preco == null ? ' class="sp"' : ''}><span><b>${esc(c.q)}×</b> ${esc(c.nome)}${c.det ? `<small>${esc(c.det)}</small>` : ''}${c.troca ? `<small>No lugar de ${esc(c.troca)}</small>` : ''}${c.al && ativo ? '<small>Assinar o contrato na retirada</small>' : ''}${podeFaltar(o) && FALTA.noItem(c, o) ? `<small><b>Se faltar:</b> ${esc(FALTA.noItem(c, o))}</small>` : ''}${podeFaltar(o) ? `<button type="button" class="fal-b" data-falta="${id}" data-k="${k}" aria-label="Faltou no estoque: ${esc(c.nome)}">Faltou</button>` : ''}</span>${c.preco == null ? (ativo ? `<span class="pv-in"><label>Preço unitário <input inputmode="decimal" placeholder="0,00" data-pvi="${id}" data-pid="${esc(c.pid)}" aria-label="Preço de uma unidade de ${esc(c.nome)}"></label></span>` : '<span>a confirmar</span>') : `<span>${esc(brl(Number(c.preco) * Number(c.q)))}</span>`}</li>`).join('')}
           </ul>
           ${podeFaltar(o) && FALTA.geral(o) ? `<p class="fal-c"><b>Se faltar produto:</b> ${esc(FALTA.geral(o))}</p>` : ''}
           ${(o.faltas || []).map(f => `<p class="fal-c r"><b>Faltou:</b> ${esc(FALTA.ocorrido(f))}</p>`).join('')}
