@@ -64,12 +64,24 @@ const FT = CFG.fotosTipos || {};
 const SETA = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
 const crX = {}; // onde cada carrossel parou, para quem volta à página inicial
 const crRO = window.ResizeObserver ? new ResizeObserver(l => l.forEach(x => x.target.dispatchEvent(new Event('scroll')))) : null;
+// Seta: calcula o ponto exato onde parar, sempre em cima de um cartão e nunca antes do começo ou depois do fim.
+// (o Safari do iPhone não segura o scrollBy nos limites: o carrossel parava fora do lugar)
+function anda(c, dir) {
+  const fim = Math.max(0, c.scrollWidth - c.clientWidth), pad = parseFloat(getComputedStyle(c).paddingLeft) || 0, lim = v => Math.min(fim, Math.max(0, v));
+  const agora = c.alvo && Date.now() - c.alvo[1] < 500 ? c.alvo[0] : lim(c.scrollLeft), base = c.getBoundingClientRect().left + pad - c.scrollLeft, tela = c.clientWidth - 2 * pad;
+  const l = [...c.children].map(e => { const r = e.getBoundingClientRect(); return [r.left - base, r.width]; });
+  let x;
+  if (dir > 0) { x = l.find(p => p[0] > agora + 4 && p[0] + p[1] > agora + tela + 4); x = x ? x[0] : fim; }
+  else { x = l.find(p => p[0] >= agora - tela - 4); x = x && x[0] < agora - 4 ? x[0] : (l.filter(p => p[0] < agora - 4).pop() || [0])[0]; }
+  x = Math.round(lim(x)); c.alvo = [x, Date.now()];
+  c.scrollTo({ left: x, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+}
 function carrosseis(raiz) {
   if (crRO && raiz === vw) crRO.disconnect();
   raiz.querySelectorAll('.crw').forEach(w => {
     const k = w.dataset.k, c = w.lastElementChild, bs = [...w.querySelectorAll('.crb')];
-    const ui = () => { const fim = c.scrollWidth - c.clientWidth; if (raiz === vw) crX[k] = c.scrollLeft; w.classList.toggle('so', fim < 4); bs[0].disabled = c.scrollLeft < 4; bs[1].disabled = c.scrollLeft > fim - 4; };
-    bs.forEach(b => { b.onclick = () => c.scrollBy({ left: b.dataset.cr * (c.clientWidth + 14) * .98, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
+    const ui = () => { const fim = c.scrollWidth - c.clientWidth; if (raiz === vw) crX[k] = Math.min(Math.max(0, fim), Math.max(0, c.scrollLeft)); w.classList.toggle('so', fim < 4); bs[0].disabled = c.scrollLeft < 4; bs[1].disabled = c.scrollLeft > fim - 4; };
+    bs.forEach(b => { b.onclick = () => anda(c, +b.dataset.cr); });
     c.addEventListener('scroll', ui, { passive: true }); if (raiz === vw && crX[k]) c.scrollLeft = crX[k]; ui(); if (crRO) crRO.observe(c);
   });
   if (raiz === vw) crRO && document.querySelectorAll('#sheet .crw').forEach(w => crRO.observe(w.lastElementChild));
