@@ -72,17 +72,26 @@ body{background:#fff}
 .top .dir{display:flex;align-items:center;gap:26px}
 .top .sbl{display:none;align-items:center;min-height:44px;font-weight:700;font-size:15.5px;color:var(--navy);text-decoration:none}.top .sbl:hover{text-decoration:underline;text-underline-offset:5px}
 @media (min-width:560px){.top .sbl{display:inline-flex}}
-.sb{background:var(--bg);padding:52px 0 56px;scroll-margin-top:0}
-.sb h2{font-size:clamp(29px,4.4vw,44px);font-weight:700;color:var(--deep);line-height:1.12}
-.sb p{font-family:var(--font-texto);margin:12px 0 0;color:var(--muted);font-size:17px;line-height:1.6;max-width:62ch;text-wrap:pretty}
-.sb .emp{display:grid;gap:20px;padding:34px 0;border-top:1px solid var(--line)}
-.sb .emp:first-of-type{margin-top:36px}
-.sb .emp>img{height:76px;width:auto;max-width:100%;display:block}
-.sb h3{font-size:clamp(22px,2.7vw,30px);font-weight:700;color:var(--deep);line-height:1.2;text-wrap:balance}
+.sb{background:var(--bg);padding:52px 0 56px}
+.sb h2{font-size:clamp(29px,4.4vw,48px);font-weight:700;color:var(--deep);line-height:1.12}
+.sb p{font-family:var(--font-texto);margin:12px 0 0;color:var(--muted);font-size:17px;line-height:1.6;text-wrap:pretty}
+.sb h3{font-size:clamp(22px,2.7vw,32px);font-weight:700;color:var(--deep);line-height:1.2;text-wrap:balance}
 .sb .bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:20px;padding:0 24px;border-radius:999px;border:2px solid var(--navy);color:var(--navy);font-weight:700;font-size:15px;text-decoration:none}
 .sb .bt:hover{background:var(--navy);color:#fff}
-@media (min-width:860px){.sb{padding:76px 0 80px}.sb .emp{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding:44px 0}.sb .emp>img{height:96px}}
-.est{padding-top:44px;border-top:1px solid var(--line)}
+.sb .emp{display:grid;gap:22px;margin-top:36px}
+.sb .lgp{display:grid;place-items:center;min-height:200px;padding:28px;border-radius:26px;background:#fff;border:1px solid var(--line)}
+.sb .lgp img{display:block;height:auto;max-width:100%}
+/* larguras diferentes para as duas logos terem o mesmo peso: a da MultSeg é bem mais comprida */
+.sb .lgp img[data-l=multclean]{width:210px}.sb .lgp img[data-l=multseg]{width:270px}
+.est{margin-top:52px}
+@media (min-width:860px){
+.sb{padding:84px 0 88px}
+.sb .cab{max-width:900px;margin:0 auto;text-align:center}.sb .cab p{font-size:20px;text-wrap:balance}.sb .cab h2+p{margin-top:20px}
+.sb .emp{grid-template-columns:1fr 1fr;gap:56px;align-items:stretch;}
+.sb .emp>div:last-child{align-self:center;padding:26px 0}
+.sb .emps{display:grid;grid-auto-rows:1fr;gap:32px;margin-top:56px}.sb .emps .emp{margin-top:0}
+.sb .lgp img[data-l=multclean]{width:62%}.sb .lgp img[data-l=multseg]{width:86%}
+.est{margin-top:88px}}
 .est .ft{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}.est .ft[hidden]{display:none}
 .est figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:var(--acc-soft);aspect-ratio:4/3}
 .est figure:first-child{grid-column:1/-1}
@@ -112,25 +121,25 @@ body{background:#fff}
       <div class="tx"><h2><img src="img/logo-multseg.svg" alt="MultSeg Equipamentos de Segurança e Descartáveis"></h2><p>EPIs para proteger a equipe, ferragens, copos, sacolas e embalagens.</p><div class="tg0"><em>Luvas</em><em>Máscaras</em><em>Calçados</em><em>Ferragens</em><em>Descartáveis</em></div><span class="qt" id="n-multseg">&nbsp;</span><span class="ir0">Entrar na MultSeg</span></div></a>
   </div></div>
   <section class="sb" id="sobre" aria-labelledby="sbT"><div class="wrap">
-    <h2 id="sbT">Sobre nós</h2>
+    <div class="cab"><h2 id="sbT">Sobre nós</h2>
     <p>O Grupo Mult reúne duas empresas de Anápolis que se completam: a MultClean, de higiene e limpeza, e a MultSeg, de equipamentos de proteção e descartáveis.</p>
-    <p>Com responsabilidade e compromisso, ajudamos casas, comércios e indústrias a manter o ambiente limpo e a equipe protegida, sem precisar procurar em vários lugares.</p>
-    <div class="emp"><img src="img/logo-multclean.svg" alt="MultClean"><div>
+    <p>Com responsabilidade e compromisso, ajudamos casas, comércios e indústrias a manter o ambiente limpo e a equipe protegida, sem precisar procurar em vários lugares.</p></div>
+    <div class="emps"><div class="emp"><div class="lgp"><img data-l="multclean" src="img/logo-multclean.svg" alt="MultClean"></div><div>
       <h3>Mais de 20 anos em higiene e limpeza profissional</h3>
       <p>A MultClean Distribuidora está há mais de 20 anos no mercado. Atende desde quem compra para casa até grandes empresas e indústrias, com produtos químicos, papéis, utensílios e máquinas de marcas reconhecidas.</p>
       <p>No showroom, você vê os produtos de perto e tira dúvidas com a equipe. Ela ajuda a escolher o que rende mais em cada uso e a planejar a reposição de acordo com a sua rotina.</p>
       <a class="bt" href="multclean/">Ver produtos da MultClean</a></div></div>
-    <div class="emp"><img src="img/logo-multseg.svg" alt="MultSeg Equipamentos de Segurança e Descartáveis"><div>
+    <div class="emp"><div class="lgp"><img data-l="multseg" src="img/logo-multseg.svg" alt="MultSeg Equipamentos de Segurança e Descartáveis"></div><div>
       <h3>Proteção para a equipe e descartáveis para o dia a dia</h3>
       <p>A MultSeg Equipamentos atende do varejo à indústria com luvas, máscaras, óculos, calçados de segurança, descartáveis, embalagens e ferragens.</p>
       <p>Quem atende conhece os produtos e indica o equipamento certo para cada trabalho, com reposição rápida.</p>
-      <a class="bt" href="multseg/">Ver produtos da MultSeg</a></div></div>
-    <div class="est" id="estrutura"><h2>Conheça nossa estrutura</h2>
-      <p>Visite as lojas em Anápolis, de segunda a sexta, das 8h às 18h. Você também pode pedir pelo site e escolher entre entrega e retirada.</p>
+      <a class="bt" href="multseg/">Ver produtos da MultSeg</a></div></div></div>
+    <div class="est" id="estrutura"><div class="cab"><h2>Conheça nossa estrutura</h2>
+      <p>Visite as lojas em Anápolis, de segunda a sexta, das 8h às 18h. Você também pode pedir pelo site e escolher entre entrega e retirada.</p></div>
       <div class="ft" id="ft" hidden></div>
       <div class="vis">
-        <div><h3>MultClean</h3><p>Showroom e retirada de pedidos.<br>Rua João Mariano da Silva, Qd.&nbsp;33, Lt.&nbsp;7, Jundiaí</p><a class="bt" target="_blank" rel="noopener" href="https://maps.app.goo.gl/sm2DLDWBHyM3xEjUA">Como chegar</a></div>
-        <div><h3>MultSeg</h3><p>Loja e retirada de pedidos.<br>Av. São Francisco de Assis, 921, Jundiaí</p><a class="bt" target="_blank" rel="noopener" href="https://maps.app.goo.gl/CxpM1811YtSdiE126">Como chegar</a></div>
+        <div><h3>MultClean</h3><p>Showroom e retirada de pedidos.<br>Rua João Mariano da Silva, Qd.&nbsp;33, Lt.&nbsp;7, Jundiaí</p><a class="bt" target="_blank" rel="noopener" href="https://maps.app.goo.gl/sm2DLDWBHyM3xEjUA">Abrir no Google Maps</a></div>
+        <div><h3>MultSeg</h3><p>Loja e retirada de pedidos.<br>Av. São Francisco de Assis, 921, Jundiaí</p><a class="bt" target="_blank" rel="noopener" href="https://maps.app.goo.gl/CxpM1811YtSdiE126">Abrir no Google Maps</a></div>
       </div></div>
   </div></section>
 </main>
