@@ -38,7 +38,7 @@ A mesma de https://grupomult.carrd.co: azul `#243670` e `#28378C` no grupo, cian
 
 ## Sobre nós (pedido da dona, 28/12/2026)
 
-- Fica só na página do grupo (`index.html`, `#sobre`), abaixo das duas lojas: quem entra para comprar vê as lojas primeiro. O link "Sobre nós" aparece no topo da página do grupo, na barra azul de cada loja (celular e computador, pedido da dona) e no rodapé das lojas. Não pôr ao lado do botão "Pedido": essa faixa acompanha a tela e é da busca e da compra.
+- Fica só na página do grupo (`index.html`, `#sobre`), abaixo das duas lojas: quem entra para comprar vê as lojas primeiro. O botão "Sobre nós" só desliza a página até a seção, que continua lá embaixo (de dentro de uma loja, `../#ir-sobre` abre a página do grupo e desliza). Ele aparece no topo da página do grupo, na barra azul de cada loja (celular e computador, pedido da dona) e no rodapé das lojas. Não pôr ao lado do botão "Pedido": essa faixa acompanha a tela e é da busca e da compra.
 - Os textos partem do que a dona escreveu em grupomult.carrd.co. Não inventar ano de fundação, número de clientes nem de funcionários.
 - Fotos de "Conheça nossa estrutura": pôr em `img/estrutura/` e listar em `FOTOS`, no fim do `index.html` (a principal primeiro; 5 fecham o quadro certinho). Com a lista vazia, o quadro não aparece.
 
@@ -69,8 +69,8 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - No pedido do cliente, "enviado" só aparece depois que a pessoa confirma que tocou em enviar no WhatsApp.
 
 ## Produto em falta (pedido da dona, 23/12/2026)
-- Na aba Produtos do pedido, embaixo de cada item (como no iFood; a dona pediu para sair do pagamento), o botão “Se faltar” abre a janela com três caminhos: **A loja escolhe um item similar**, **Retirar do pedido** ou um **substituto** que o cliente aponta entre os 6 mais parecidos. “Usar esta escolha em todos os produtos” vale para os dois primeiros. O padrão é retirar.
-- Enquanto o cliente não escolhe, a caixinha fica **amarela** com “Escolher”; depois fica discreta, com ✓ e “Alterar”. O resumo do pagamento repete o destaque. Veio do teste da dona com um cliente em 23/12/2026: ele não viu essa parte.
+- Na aba Produtos do pedido, embaixo de cada item (como no iFood; a dona pediu para sair do pagamento), o botão “Se faltar” abre a janela com três caminhos: **A loja escolhe um item similar**, **Retirar do pedido** ou um **substituto** que o cliente aponta entre os 6 mais parecidos. “Usar esta escolha em todos os produtos” vale para os dois primeiros. **Não existe escolha automática e ela é obrigatória** (dona, 28/12/2026): sem ela, “Continuar” não passa da etapa 1 e leva até o que falta. Com 2 ou mais produtos sem escolha, um quadro no topo resolve todos com um toque.
+- Enquanto o cliente não escolhe, a caixinha fica **amarela** com “Escolher”; depois fica discreta, com ✓ e “Alterar”. Veio do teste da dona com um cliente em 23/12/2026: ele não viu essa parte.
 - Mesmo motivo no nome: quando os dados vêm do último pedido, a etapa “Seus dados” pergunta em amarelo “Este pedido é para Fulano?”, e o resumo do pagamento mostra “Pedido em nome de”.
 - Guardado em `itens[].falta` (`similar`, `retirar` ou `trocar`, este com `itens[].sub`). “Retirar do pedido” aparece como **Reembolsar valor** quando o pagamento é Pix, porque já foi pago; o nome muda sozinho se o pagamento mudar. Textos em `comum/falta.js`.
 - No painel, botão **Faltou** em cada item até a separação: quantidade que faltou, troca por outro produto ou retirada, aviso pronto no WhatsApp e “Marcar como esgotado no site”. Tem “Desfazer”. Se for o único produto, leva ao cancelamento.

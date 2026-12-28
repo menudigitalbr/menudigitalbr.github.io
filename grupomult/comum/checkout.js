@@ -5,18 +5,25 @@ const {$,esc,brl,CFG,cart,save}=ctx;
 const PK='gm-'+CFG.id,K_PED=PK+'-pedidos',K_SEQ=PK+'-seq',K_EST=PK+'-estado',LOJA=CFG.nome;
 const PHONE=String(CFG.whatsapp||'').replace(/\D/g,''),PHONE_FMT=CFG.whatsappFormatado||'';
 const fill=t=>String(t).split('{loja}').join(LOJA);
-const ck={st:1,cup:null,rec:'ret',qd:'agora',dia:'',per:'',pay:'pix',fal:'retirar',busy:false};
-try{if(localStorage.getItem(PK+'-falta')==='similar')ck.fal='similar'}catch(e){} // última escolha feita para todos os produtos
-// Se um produto faltar (comum/falta.js): c.falta é a escolha do produto; sem ela vale ck.fal, a escolha geral
-const ftDe=c=>c.falta==='trocar'&&!c.sub?ck.fal:c.falta||ck.fal,temAl=()=>cart.some(c=>c.al);
+const ck={st:1,cup:null,rec:'ret',qd:'agora',dia:'',per:'',pay:'pix',avF:false,busy:false};
+try{localStorage.removeItem(PK+'-falta')}catch(e){} // até 28/12/2026 guardava uma escolha automática
+// Se um produto faltar (comum/falta.js): c.falta é a escolha do cliente. Não existe escolha automática: sem ela, o pedido não passa da etapa 1 (pedido da dona, 28/12/2026)
+const ftDe=c=>c.falta==='trocar'&&!c.sub?'':c.falta||'',semF=()=>cart.filter(c=>!c.al&&!ftDe(c)),temAl=()=>cart.some(c=>c.al);
 function sums(){let t=0,pend=false;cart.forEach(c=>{if(c.price==null)pend=true;else t+=c.price*c.q});return {t:Math.round(t*100)/100,pend}}
 function bag(){
   const n=cart.reduce((a,c)=>a+(c.al?1:c.q),0),{t,pend}=sums(); // aluguel conta como 1 item, não pelas diárias
   $('bagN').textContent=n;$('barN').textContent=n+(n===1?' item · Ver pedido':' itens · Ver pedido');$('barT').textContent=(t||!pend?brl(t):'')+(pend?(t?' +':'a confirmar'):'');$('pend').hidden=!pend;
   $('bar').classList.toggle('on',cart.length>0);
-  $('lines').innerHTML=cart.map((c,k)=>`<div class="line"><span class="t">${esc(c.name)}</span><div class="qty"><button type="button" data-lq="${k}" data-d="-1"${c.q<2?' disabled':''} aria-label="Menos um: ${esc(c.name)}">−</button><input inputmode="numeric" maxlength="4" value="${c.q}" data-lqi="${k}" aria-label="Quantidade: ${esc(c.name)}"><button type="button" data-lq="${k}" data-d="1" aria-label="Mais um: ${esc(c.name)}">+</button></div><span class="s">${c.al?'<span>'+c.q+(c.q>1?' diárias':' diária')+' de '+brl(c.price)+', só retirada na loja</span>':c.det?'<span>'+esc(c.det)+'</span>':''}<span class="price">${c.price==null?'preço sob consulta':brl(c.price*c.q)}</span><button type="button" class="tir" data-lx="${k}" aria-label="Remover do pedido: ${esc(c.name)}"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Remover</button></span>${c.al?'':`<button type="button" class="fbt${c.falta?'':' at'}" data-fk="${k}"><span><small>${ftDe(c)==='trocar'?'✓ Se faltar, substituir por:':c.falta?'✓ Se faltar:':'Se este produto faltar:'}</small><b>${esc(ftDe(c)==='trocar'?FALTA.prod(c.sub):FALTA.nome(ftDe(c),{}))}</b></span><em>${c.falta?'Alterar':'Escolher'}</em></button>`}</div>`).join('')||'<div class="empty"><p><b>Seu pedido está vazio.</b></p><p>Volte para a loja e toque em “Adicionar” nos produtos.</p><button type="button" class="btn1" data-vz>Escolher produtos</button></div>';
-  link();ctx.mudou&&ctx.mudou();
+  $('lines').innerHTML=cart.map((c,k)=>`<div class="line"><span class="t">${esc(c.name)}</span><div class="qty"><button type="button" data-lq="${k}" data-d="-1"${c.q<2?' disabled':''} aria-label="Menos um: ${esc(c.name)}">−</button><input inputmode="numeric" maxlength="4" value="${c.q}" data-lqi="${k}" aria-label="Quantidade: ${esc(c.name)}"><button type="button" data-lq="${k}" data-d="1" aria-label="Mais um: ${esc(c.name)}">+</button></div><span class="s">${c.al?'<span>'+c.q+(c.q>1?' diárias':' diária')+' de '+brl(c.price)+', só retirada na loja</span>':c.det?'<span>'+esc(c.det)+'</span>':''}<span class="price">${c.price==null?'preço sob consulta':brl(c.price*c.q)}</span><button type="button" class="tir" data-lx="${k}" aria-label="Remover do pedido: ${esc(c.name)}"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Remover</button></span>${c.al?'':`<button type="button" class="fbt${ftDe(c)?'':' at'}" data-fk="${k}"><span><small>${ftDe(c)==='trocar'?'✓ Se faltar, substituir por:':ftDe(c)?'✓ Se faltar:':'Se este produto faltar:'}</small><b>${esc(ftDe(c)==='trocar'?FALTA.prod(c.sub):ftDe(c)?FALTA.nome(ftDe(c),{}):'O que a loja deve fazer?')}</b></span><em>${ftDe(c)?'Alterar':'Escolher'}</em></button>${ck.avF&&!ftDe(c)&&semF().length===1?AVF:''}`}</div>`).join('')||'<div class="empty"><p><b>Seu pedido está vazio.</b></p><p>Volte para a loja e toque em “Adicionar” nos produtos.</p><button type="button" class="btn1" data-vz>Escolher produtos</button></div>';
+  ftG();link();ctx.mudou&&ctx.mudou();
 }
+// Dois ou mais produtos sem escolha: um toque resolve todos. Com um só, basta o botão embaixo dele
+const AVF='<p class="ef" role="alert">Para continuar, escolha o que a loja deve fazer se faltar produto.</p>';
+function ftG(){const n=semF().length,t=cart.filter(c=>!c.al).length,w=$('ftG');if(!n)ck.avF=false;w.hidden=n<2;if(n<2){w.innerHTML='';return}
+  w.innerHTML=`<p><b>Se faltar algum produto, o que a loja deve fazer?</b>${n===t?'Escolha para todos ou decida em cada produto abaixo.':'Vale para os '+n+' produtos que ainda estão sem escolha.'}</p>${ck.avF?AVF:''}<div class="opts2"><button type="button" class="opt" data-fg="similar"><b>Enviar um item similar</b><small>A loja escolhe e avisa. Se custar mais, você paga a diferença.</small></button><button type="button" class="opt" data-fg="retirar"><b>Retirar do pedido</b><small>Se você pagar no Pix, a loja devolve o valor.</small></button></div>`}
+$('ftG').addEventListener('click',e=>{const b=e.target.closest('[data-fg]');if(!b)return;semF().forEach(c=>{c.falta=b.dataset.fg;delete c.sub});save();bag();const f=$('lines').querySelector('.fbt');f&&f.focus({preventScroll:true})});
+// leva até a escolha que falta
+function pedeF(){ck.avF=true;bag();const x=$('ftG').hidden?$('lines').querySelector('.fbt.at'):$('ftG');if(x){x.scrollIntoView({block:'center',behavior:'smooth'});(x.id?x.querySelector('.opt'):x).focus({preventScroll:true})}}
 $('lines').addEventListener('click',e=>{if(e.target.closest('[data-vz]')){close();return}const f=e.target.closest('[data-fk]');if(f){fsAbre(+f.dataset.fk);return}const x=e.target.closest('[data-lx]');if(x){cart.splice(+x.dataset.lx,1);save();bag();return}const t=e.target.closest('[data-lq]');if(!t)return;const c=cart[+t.dataset.lq];c.q+=+t.dataset.d;if(c.q<1)cart.splice(+t.dataset.lq,1);save();bag()});
 $('lines').addEventListener('change',e=>{const t=e.target.closest('[data-lqi]');if(!t)return;const c=cart[+t.dataset.lqi],v=Math.min(9999,parseInt(t.value.replace(/\D/g,''),10)||0);if(v<1)cart.splice(+t.dataset.lqi,1);else c.q=v;save();bag()});
 
@@ -166,6 +173,7 @@ function link(){
   if(!cart.length&&ULT){const u=readOrders().find(x=>x.id===ULT.id);$('bar').classList.add('on');$('barN').textContent=u&&u.status==='cancelado'?'Pedido nº '+ULT.numero+' cancelado':ULT.env===2||(ULT.st&&ULT.st!=='pre_venda')?'Acompanhar pedido nº '+ULT.numero:'Falta enviar o pedido nº '+ULT.numero;$('barT').textContent=brl(ULT.total)}
 }
 function ckGo(n){
+  if((n===2||n===3)&&semF().length){if(ck.st!==1)ckGo(1);return pedeF()}
   if(n===3&&ck.al!==temAl())n=2; // aluguel entrou ou saiu do pedido: volta para receber e dados do contrato
   ck.st=n;document.querySelectorAll('.st').forEach(s=>s.hidden=+s.dataset.st!==n);
   $('sh').textContent=['','Seu pedido','Seus dados','Pagamento','Seu pedido'][n];
@@ -288,6 +296,7 @@ const fs={k:-1,v:'',sub:null,l:[],volta:null};
 function fsUI(){
   $('fsO').querySelectorAll('[data-ft]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ft===fs.v));
   $('fsR').innerHTML=fs.l.map((x,i)=>`<button type="button" data-fr="${i}" aria-pressed="${fs.v==='trocar'&&fs.sub.pid===x.pid}"><span class="tl">${x.fig}</span><span><b>${esc(x.nome)}</b>${x.det?`<small>${esc(x.det)}</small>`:''}</span><span class="price">${brl(x.preco)}</span></button>`).join('');
+  $('fsK').disabled=!fs.v;$('fsK').textContent=fs.v?'Confirmar escolha':'Escolha uma opção';
   $('fsT').hidden=fs.v==='trocar'||cart.filter(c=>!c.al).length<2;
 }
 function fsAbre(k){
@@ -300,7 +309,7 @@ function fsFecha(){if($('fs').hidden)return false;$('fs').hidden=true;const b=$(
 $('fsO').addEventListener('click',e=>{const b=e.target.closest('[data-ft]');if(b){fs.v=b.dataset.ft;fs.sub=null;fsUI()}});
 $('fsR').addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!b)return;const x=fs.l[+b.dataset.fr];fs.v='trocar';fs.sub={pid:x.pid,nome:x.nome,det:x.det,preco:x.preco};fsUI();$('fsR').children[+b.dataset.fr].focus({preventScroll:true})});
 $('fsK').onclick=()=>{const c=cart[fs.k];if(c){
-  if(fs.v!=='trocar'&&$('fsA').checked&&!$('fsT').hidden){ck.fal=fs.v;try{localStorage.setItem(PK+'-falta',fs.v)}catch(e){}cart.forEach(x=>{if(!x.al){x.falta=fs.v;delete x.sub}})}
+  if(fs.v!=='trocar'&&$('fsA').checked&&!$('fsT').hidden){cart.forEach(x=>{if(!x.al){x.falta=fs.v;delete x.sub}})}
   else{c.falta=fs.v;if(fs.v==='trocar')c.sub=fs.sub;else delete c.sub}
   save();const y=$('pane').scrollTop;bag();$('pane').scrollTop=y}fsFecha()};
 $('fsX').onclick=$('fsBg').onclick=fsFecha;
@@ -319,9 +328,9 @@ const itemDe=c=>({pid:c.pid||'',nome:c.name,det:c.det,q:c.q,preco:c.price==null?
 function resumo(){
   const k=sumHTML('sum3',3);
   const fo={pagamento:ck.pay,itens:cart.map(itemDe)},fg=FALTA.geral(fo);
-  const eu=!$('hiW').hidden,sf=cart.some(c=>!c.al&&!c.falta),alt=(n,t,b,at)=>`<div class="rsa${at?' at':''}"><span>${t}<b>${esc(b)}</b></span><button type="button" data-volta="${n}">Alterar</button></div>`;
+  const eu=!$('hiW').hidden,alt=(n,t,b,at)=>`<div class="rsa${at?' at':''}"><span>${t}<b>${esc(b)}</b></span><button type="button" data-volta="${n}">Alterar</button></div>`;
   $('mini').innerHTML=alt(2,'Pedido em nome de ',$('nm').value.trim(),eu)+cart.map((c,i)=>`<p><span>${c.q}× ${esc(c.name)}${(t=>t?`<small>Se faltar: ${esc(t)}</small>`:'')(FALTA.noItem(fo.itens[i],fo))}</span><span>${c.price==null?'a confirmar':esc(brl(c.price*c.q))}</span></p>`).join('')
-    +`<p class="mt"><span>${ck.rec==='ent'?'Entrega: '+esc(EN.bairros[+$('bai').value]?EN.bairros[+$('bai').value][0]:''):'Retirada na loja'}</span><span></span></p><p class="mt"><span>${esc(quandoTxt())}</span><span></span></p>`+(fg?alt(1,'Se faltar produto: ',fg,sf):sf?alt(1,'Se faltar produto: ','confira sua escolha',1):'');
+    +`<p class="mt"><span>${ck.rec==='ent'?'Entrega: '+esc(EN.bairros[+$('bai').value]?EN.bairros[+$('bai').value][0]:''):'Retirada na loja'}</span><span></span></p><p class="mt"><span>${esc(quandoTxt())}</span><span></span></p>`+(fg?alt(1,'Se faltar produto: ',fg):'');
   $('tot3').textContent=brl(k.total);$('fin').textContent='Finalizar pedido'+(k.pend?'':' · '+brl(k.total));bolBtnUI();
   $('pendW').hidden=!k.pend;
   $('ctrW').hidden=!temAl();$('ctrW').textContent=(CFG.aluguel||{}).contrato||'';
@@ -383,7 +392,7 @@ function buildWaMsg(order,lk){
 }
 
 $('fin').onclick=()=>{
-  if(ck.busy)return;if(!cart.length)return ckGo(1);if(!val2())return ckGo(2);
+  if(ck.busy)return;if(!cart.length)return ckGo(1);if(semF().length)return ckGo(3);if(!val2())return ckGo(2);
   let troco=null;
   if(ck.pay==='dinheiro'&&$('tr').value.trim()){
     troco=parseFloat($('tr').value.replace(/[^\d,.]/g,'').replace(',','.'));
@@ -644,7 +653,7 @@ function preencher(){if(preenchido)return;preenchido=true;let C=null;try{C=JSON.
   const w=$('hiW');w.hidden=false;$('hiT').innerHTML='<b>Este pedido é para '+esc(C.nm)+'?</b>Os dados do último pedido já estão preenchidos.'}
 $('hiS').onclick=()=>{$('hiW').hidden=true;$('rec').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
 $('nm').addEventListener('input',()=>{$('hiW').hidden=true}); // trocou o nome à mão: não precisa mais perguntar
-$('hiX').onclick=()=>{ck.fal='retirar';try{localStorage.removeItem(PK+'-falta');localStorage.removeItem(CK);localStorage.removeItem(RK)}catch(e){}['nm','tel','en','cpl','bolC','ctC','ctE','ctP','nfC','nfN','nfE','nfP','nfS','nfM'].forEach(i=>{$(i).value='';$(i).dispatchEvent(new Event('input'))});$('bai').value='';$('nfK').checked=false;nfUI();$('hiW').hidden=true;const b=$('rec').querySelector('[data-r=ret]');b&&b.click();$('nm').focus()};
+$('hiX').onclick=()=>{try{localStorage.removeItem(CK);localStorage.removeItem(RK)}catch(e){}['nm','tel','en','cpl','bolC','ctC','ctE','ctP','nfC','nfN','nfE','nfP','nfS','nfM'].forEach(i=>{$(i).value='';$(i).dispatchEvent(new Event('input'))});$('bai').value='';$('nfK').checked=false;nfUI();$('hiW').hidden=true;const b=$('rec').querySelector('[data-r=ret]');b&&b.click();$('nm').focus()};
 
 // Avaliação local após conclusão
 let nota=0;
