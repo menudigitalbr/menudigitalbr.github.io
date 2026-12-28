@@ -36,6 +36,12 @@ Sem computador: painel de qualquer loja > Catálogo > Escolher planilha. Mostra 
 
 A mesma de https://grupomult.carrd.co: azul `#243670` e `#28378C` no grupo, ciano `#1DA8E1` na MultClean, amarelo `#ECB122` na MultSeg, títulos em Google Sans e textos em Gothic A1 (arquivos em `comum/fontes`). Logos em SVG na pasta `img/`, redesenhadas a partir das imagens do site; se a loja mandar os arquivos originais, trocar mantendo o nome.
 
+## Sobre nós (pedido da dona, 28/12/2026)
+
+- Fica só na página do grupo (`index.html`, `#sobre`), abaixo das duas lojas: quem entra para comprar vê as lojas primeiro. O link "Sobre nós" aparece no topo no computador e no rodapé de cada loja.
+- Os textos partem do que a dona escreveu em grupomult.carrd.co. Não inventar ano de fundação, número de clientes nem de funcionários.
+- Fotos de "Conheça nossa estrutura": pôr em `img/estrutura/` e listar em `FOTOS`, no fim do `index.html` (a principal primeiro; 5 fecham o quadro certinho). Com a lista vazia, o quadro não aparece.
+
 ## Jeito de escrever as telas
 
 O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada de "+" ou ícone sozinho), um passo de cada vez e sempre um "Voltar" ou "Fechar" escrito.
