@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="img/icone-grupomult.svg">
 <link rel="preload" href="comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="comum/fontes.css?v=40">
-<link rel="stylesheet" href="comum/loja.css?v=40">
+<link rel="stylesheet" href="comum/fontes.css?v=41">
+<link rel="stylesheet" href="comum/loja.css?v=41">
 <style>
 body{background:#fff}
 .top{background:#fff;border-bottom:1px solid var(--line)}
@@ -70,8 +70,10 @@ body{background:#fff}
 .fim a{color:#fff;display:inline-block;padding:5px 0}
 .ab .lpt{max-width:720px;margin-top:12px}
 .top .dir{display:flex;align-items:center;gap:26px}
-.top .sbl{display:none;align-items:center;min-height:44px;font-weight:700;font-size:15.5px;color:var(--navy);text-decoration:none}.top .sbl:hover{text-decoration:underline;text-underline-offset:5px}
-@media (min-width:560px){.top .sbl{display:inline-flex}}
+.top .sbl{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15.5px;color:var(--navy);text-decoration:none}.top .sbl:hover{text-decoration:underline;text-underline-offset:5px}
+@media (max-width:560px){.top .dir{gap:14px}.top .sbl{font-size:14px;white-space:nowrap}.top a.fc0{padding:0 14px;font-size:12.5px;white-space:nowrap;flex:none}}
+@media (max-width:380px){.top img{height:44px}.top .dir{gap:11px}.top a.fc0{padding:0 12px;font-size:12px;letter-spacing:.02em}}
+@media (max-width:330px){.top img{height:38px}.top .wrap{gap:8px}}
 .sb{background:var(--bg);padding:52px 0 56px}
 .sb h2{font-size:clamp(29px,4.4vw,48px);font-weight:700;color:var(--deep);line-height:1.12}
 .sb p{font-family:var(--font-texto);margin:12px 0 0;color:var(--muted);font-size:17px;line-height:1.6;text-wrap:pretty}
@@ -153,10 +155,10 @@ body{background:#fff}
 const FOTOS = [];
 if (FOTOS.length) { const f = document.getElementById('ft'); f.hidden = false; f.innerHTML = FOTOS.map(x => `<figure><img src="img/estrutura/${x[0]}" alt="${x[2] || x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join(''); }
 </script>
-<script src="comum/motor.js?v=40"></script>
-<script src="comum/busca.js?v=40"></script>
-<script src="comum/icones.js?v=40"></script>
-<script src="comum/dados.js?v=40"></script>
+<script src="comum/motor.js?v=41"></script>
+<script src="comum/busca.js?v=41"></script>
+<script src="comum/icones.js?v=41"></script>
+<script src="comum/dados.js?v=41"></script>
 <script>
 (async function () {
   const $ = i => document.getElementById(i), M = MOTOR, NOME = { multclean: 'MultClean', multseg: 'MultSeg' };
