@@ -225,6 +225,7 @@ function recUI(){
   if(al&&ck.rec==='ent'){ck.rec='ret';press($('rec'),$('rec').querySelector('[data-r=ret]'));$('entW').hidden=true;$('retW').hidden=false;recLbl()}
 }
 $('ctC').addEventListener('input',()=>{$('ctC').value=docFmt($('ctC').value)});
+const contaEmp=()=>{try{const c=JSON.parse(localStorage.getItem('gm-conta-teste')||'null');return c&&c.doc?c:null}catch(e){return null}};
 const endDe=C=>{const e=C.get();return {endereco:[EDC.junta(e),e.bairro].filter(Boolean).join(', '),cep:e.cep,cidade:e.cidade||'Anápolis - GO'}};
 const locDe=()=>temAl()?{doc:$('ctC').value.trim(),...endDe(CTC)}:null;
 // ---------- Nota fiscal: o cliente pede aqui, a loja emite no Saurus e envia pelo painel (comum/nota.js) ----------
@@ -697,7 +698,7 @@ const close=viaBack=>{if(!$('sheet').classList.contains('on'))return;
   $('fs').hidden=true;$('sheet').classList.remove('on');document.body.style.overflow='';if(viaBack!==true&&history.state&&history.state.sh)try{history.back()}catch(e){}};
 $('bagBtn').onclick=open;$('barBtn').onclick=open;$('shX').onclick=()=>close();$('shBg').onclick=()=>close();
 // ---------- Orçamento em PDF (comum/orcamento.js) ----------
-$('orL').hidden=$('orF').hidden=orc||!!doc;
+$('orL').hidden=orc||!!doc||!contaEmp(); // só para a empresa que já entrou (Anna, 29/12/2026)
 $('orL').onclick=()=>{ // leva o que já está no pedido para o orçamento; o pedido continua guardado
   const L=cart.filter(c=>!c.al).map(({falta,sub,...c})=>c);if(L.length)try{localStorage.setItem(PK+'-cart-orc',JSON.stringify(L))}catch(e){}
   location.href='?orcamento#/'+(L.length?'sacola':'')};
@@ -718,7 +719,9 @@ function orcUI(){
   document.querySelectorAll('.gsw a[href^="../"]').forEach(a=>{a.href+='?orcamento'});
   document.querySelector('.orcb a').addEventListener('click',()=>{try{sessionStorage.removeItem('gm-modo-orc')}catch(e){}});
   let E={};try{E=JSON.parse(localStorage.getItem('gm-empresa')||'{}')||{}}catch(e){}
-  Object.keys(F).forEach(k=>{if(E[k])$(F[k]).value=E[k]});
+  // o orçamento sai no CNPJ que fez login
+  {const c=contaEmp();if(c&&c.doc!==E.doc)E={doc:c.doc,...(/@/.test(c.ct)?{email:c.ct}:{tel:c.ct})}}
+  Object.keys(F).forEach(k=>{if(E[k])$(F[k]).value=E[k]});if(contaEmp()){$('orC').readOnly=true;document.querySelector('label[for=orC]').insertAdjacentHTML('beforeend',' <small>(do seu login)</small>')}
   const lst=()=>EN.bairros||[],mud=()=>{if(pr)entUI()};let pr=false,quer='1';
   const FAT=EDC.campos($('orZ'),'or',{cep:1,cidade:1,lista:lst,muda:mud}),ENT=EDC.campos($('oeZ'),'oe',{cidade:1,lista:lst,muda:mud,rotulo:b=>freteDe(b[0],sums().t)});
   if(E.end)FAT.set(E.partes||{end:E.end,bairro:E.bairro,cep:E.cep,cidade:E.cidade});

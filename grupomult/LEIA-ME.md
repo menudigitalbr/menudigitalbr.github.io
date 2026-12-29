@@ -55,7 +55,7 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 
 ## Orçamento em PDF (pedido da Anna, 29/12/2026)
 
-- “Solicitar orçamento” na página inicial de cada loja abre o mesmo catálogo em **modo orçamento** (`?orcamento` no endereço; a loja pode mandar esse link pronto). O normal é sempre pedido: o modo vale só na aba e termina ao gerar o PDF, tocar em “Sair” ou abrir a loja de novo. Carrinho separado, sem aluguel, cupom, “se faltar”, entrega nem pagamento. No pedido comum, um link discreto leva os produtos para o orçamento.
+- “Login” > “Pedir orçamento” abre o mesmo catálogo em **modo orçamento** (`?orcamento` no endereço; a loja pode mandar esse link pronto). O normal é sempre pedido: o modo vale só na aba e termina ao gerar o PDF, tocar em “Sair” ou abrir a loja de novo. Carrinho separado, sem aluguel, cupom, “se faltar”, entrega nem pagamento. No pedido comum, um link discreto leva os produtos para o orçamento.
 - A empresa digita os dados uma vez; ficam em `gm-empresa`, só no aparelho. Sem consulta automática de CNPJ (Renato, 29/12: não usar serviço que não seja oficial; a consulta do Serpro é paga e exige e-CNPJ).
 - O resultado é um **link com validade** (`orcamento/#...`), e não o PDF anexado. O PDF é gerado no aparelho de quem abre, por `comum/orcamento.js` (biblioteca jsPDF, licença MIT). Validade, inscrição estadual e frete: `config.js > loja.orcamento`.
 - **Frete:** mesma regra do pedido (`ORCAMENTO.taxa`): retirada sem frete, taxa do bairro, grátis a partir de `entrega.gratisAcima`. “Fora de Anápolis” fica a combinar e a loja põe o valor ao avaliar.
@@ -124,7 +124,7 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 
 ## Área da empresa (`conta/`, teste)
 
-Demonstração do login pedida pela Anna em 29/12/2026, só para quem pede orçamento; o pedido comum segue sem login. **Não protege nada:** o código aparece na tela e os orçamentos são os deste aparelho. Na versão Cloudflare, o código é gerado e conferido no servidor (validade curta, limite de tentativas) e os orçamentos ficam no banco, por CNPJ. O botão “Login” abre antes um cartão que explica para que serve (`comum/login.js`). Para tirar tudo, apagar a pasta, esse arquivo e os quatro links (topo e rodapé da loja, linha do celular e página do orçamento).
+Demonstração do login pedida pela Anna em 29/12/2026, só para quem pede orçamento; o pedido comum segue sem login. **É a única entrada para o orçamento** (a Anna preferiu ao botão “Solicitar orçamento”, que saiu em 29/12, versão 52): login, “Pedir orçamento”, escolha da loja. No fim do pedido, “Gerar orçamento em PDF” só aparece para quem já entrou. O link direto `/?orcamento` continua funcionando. **Não protege nada:** o código aparece na tela e os orçamentos são os deste aparelho. Na versão Cloudflare, o código é gerado e conferido no servidor (validade curta, limite de tentativas) e os orçamentos ficam no banco, por CNPJ. O botão “Login” abre antes um cartão que explica para que serve (`comum/login.js`). Para tirar tudo, apagar a pasta, esse arquivo e os quatro links (topo e rodapé da loja, linha do celular e página do orçamento).
 
 ## Voltar uma versão
 
