@@ -10,20 +10,19 @@
   if (!celular || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   const e = encodeURIComponent;
   const opcoes = (l, google) => [
-    ['Google Maps', 'Ver no mapa e traçar a rota', google],
-    ['Waze', 'Ir dirigindo', `https://waze.com/ul?ll=${l.lat}%2C${l.lng}&navigate=yes`],
-    apple && ['Mapas da Apple', 'O mapa que já vem no iPhone', `https://maps.apple.com/?ll=${l.lat},${l.lng}&q=${e(l.nome)}`],
-    ['Uber', 'Chamar um carro até a loja', `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Blatitude%5D=${l.lat}&dropoff%5Blongitude%5D=${l.lng}&dropoff%5Bnickname%5D=${e(l.nome)}&dropoff%5Bformatted_address%5D=${e(l.end)}`]
+    ['Google Maps', google],
+    ['Waze', `https://waze.com/ul?ll=${l.lat}%2C${l.lng}&navigate=yes`],
+    apple && ['Mapas da Apple', `https://maps.apple.com/?ll=${l.lat},${l.lng}&q=${e(l.nome)}`],
+    ['Uber', `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Blatitude%5D=${l.lat}&dropoff%5Blongitude%5D=${l.lng}&dropoff%5Bnickname%5D=${e(l.nome)}&dropoff%5Bformatted_address%5D=${e(l.end)}`]
   ].filter(Boolean);
   let d;
   function criar() {
     const s = document.createElement('style');
     s.textContent = `.mapas{width:100%;max-width:460px;margin:auto auto 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:#fff;color:var(--deep);font-family:inherit;box-sizing:border-box}
 .mapas::backdrop{background:rgb(15 23 50 / .55)}
-.mapas h2{margin:0;font-size:22px;line-height:1.2;font-weight:700}.mapas p{margin:6px 0 16px;font-size:15.5px;line-height:1.45;color:var(--muted)}
-.mapas a{display:flex;flex-direction:column;justify-content:center;min-height:62px;margin-top:10px;padding:8px 18px;border:2px solid var(--line);border-radius:16px;color:var(--deep);text-decoration:none;box-sizing:border-box}
+.mapas h2{margin:0 0 14px;font-size:20px;line-height:1.2;font-weight:700}
+.mapas a{display:flex;align-items:center;min-height:56px;margin-top:10px;padding:0 18px;font-size:17px;font-weight:700;border:2px solid var(--line);border-radius:16px;color:var(--deep);text-decoration:none;box-sizing:border-box}
 .mapas a:active{border-color:var(--navy)}.mapas a:focus-visible,.mapas button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.mapas b{font-size:17px;font-weight:700}.mapas small{font-size:14px;color:var(--muted);margin-top:2px}
 .mapas button{width:100%;min-height:50px;margin-top:16px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
 @media (min-width:600px){.mapas{margin:auto;border-radius:24px;padding-bottom:20px}}`;
     document.head.appendChild(s);
@@ -34,7 +33,7 @@
   document.addEventListener('click', ev => {
     const a = ev.target.closest('a[data-mapa]'), l = a && LOJAS[a.dataset.mapa]; if (!l) return;
     ev.preventDefault(); if (!d) criar();
-    d.innerHTML = `<h2 id="mapas-t">Abrir a ${l.nome} em qual aplicativo?</h2><p>${l.end}</p>` + opcoes(l, a.href).map(o => `<a target="_blank" rel="noopener" href="${o[2].replace(/&/g, '&amp;')}"><b>${o[0]}</b><small>${o[1]}</small></a>`).join('') + '<button type="button">Fechar</button>';
+    d.innerHTML = `<h2 id="mapas-t">Abrir com</h2>` + opcoes(l, a.href).map(o => `<a target="_blank" rel="noopener" href="${o[1].replace(/&/g, '&amp;')}">${o[0]}</a>`).join('') + '<button type="button">Fechar</button>';
     d.showModal();
   });
 })();
