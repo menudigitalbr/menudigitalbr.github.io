@@ -19,7 +19,7 @@ As três usam a base desta pasta:
 3. Troque o WhatsApp em `base.js` (`MD.whats` e `MD.whatsFmt`) e, na Compacta, também no `data.js`.
 4. Dê outro nome à chave do carrinho (`cat-...-cart`), para não misturar com a prévia.
 5. Para cada foto nova `nome.webp`, gere a versão leve com o mesmo nome em `mini/` (400 x 400, WebP, qualidade 80).
-6. Pix real: troque `MD.pixExemplo`, que nenhum banco aceita de propósito, por um código com a chave do cliente. Veja `grupomult/comum/pix.js`.
+6. Pix real: troque `MD.pixExemplo`, que nenhum banco aceita de propósito, por um código com a chave do cliente.
 7. Tire a faixa "Prévia · preços ilustrativos", o final "(Prévia · preços ilustrativos)" da mensagem e o `noindex`. Refaça a imagem de prévia do link (1200 x 630, com o principal no quadrado do meio).
 
 ## Ao mudar
