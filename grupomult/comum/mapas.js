@@ -1,16 +1,17 @@
-/* Janela "Abrir no mapa": no celular, a pessoa escolhe o aplicativo. O navegador não deixa um site saber quais aplicativos estão
-   instalados, então a lista é fixa (o Mapas da Apple só aparece em iPhone e iPad). No computador, o link abre o Google Maps direto.
-   Uso: <a data-mapa="multclean" target="_blank" href="link do Google Maps">. Se a loja mudar de endereço, trocar aqui e no href. */
+/* Janela "Abrir com": quem toca num link do mapa escolhe o aplicativo, no celular e no computador. O navegador não deixa um site saber
+   quais aplicativos estão instalados, então a lista é fixa (o Mapas da Apple só aparece em iPhone, iPad e Mac).
+   Vale para todo link do Google Maps das duas lojas, na página do grupo e dentro das lojas: basta a página carregar este arquivo.
+   Se a loja mudar de endereço, trocar aqui, no index.html do grupo e no config.js da loja. */
 (function () {
   const LOJAS = {
-    multclean: { nome: 'MultClean', end: 'Rua João Mariano da Silva, Qd. 33, Lt. 7, Jundiaí, Anápolis - GO', lat: '-16.3447208', lng: '-48.9366708' },
-    multseg: { nome: 'MultSeg', end: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis - GO', lat: '-16.3379218', lng: '-48.9437751' }
+    multclean: { link: 'https://maps.app.goo.gl/sm2DLDWBHyM3xEjUA', nome: 'MultClean', end: 'Rua João Mariano da Silva, Qd. 33, Lt. 7, Jundiaí, Anápolis - GO', lat: '-16.3447208', lng: '-48.9366708' },
+    multseg: { link: 'https://maps.app.goo.gl/CxpM1811YtSdiE126', nome: 'MultSeg', end: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis - GO', lat: '-16.3379218', lng: '-48.9437751' }
   };
-  const ua = navigator.userAgent, apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), celular = apple || /Android/i.test(ua);
-  if (!celular || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   const e = encodeURIComponent;
-  const opcoes = (l, google) => [
-    ['Google Maps', google],
+  const opcoes = l => [
+    ['Google Maps', l.link],
     ['Waze', `https://waze.com/ul?ll=${l.lat}%2C${l.lng}&navigate=yes`],
     apple && ['Mapas da Apple', `https://maps.apple.com/?ll=${l.lat},${l.lng}&q=${e(l.nome)}`],
     ['Uber', `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Blatitude%5D=${l.lat}&dropoff%5Blongitude%5D=${l.lng}&dropoff%5Bnickname%5D=${e(l.nome)}&dropoff%5Bformatted_address%5D=${e(l.end)}`]
@@ -31,9 +32,9 @@
     d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('button')) d.close(); else if (ev.target.closest('a')) setTimeout(() => d.close(), 300); });
   }
   document.addEventListener('click', ev => {
-    const a = ev.target.closest('a[data-mapa]'), l = a && LOJAS[a.dataset.mapa]; if (!l) return;
+    const a = ev.target.closest('a[href]'), l = a && !a.closest('.mapas') && Object.values(LOJAS).find(x => x.link === a.href); if (!l) return;
     ev.preventDefault(); if (!d) criar();
-    d.innerHTML = `<h2 id="mapas-t">Abrir com</h2>` + opcoes(l, a.href).map(o => `<a target="_blank" rel="noopener" href="${o[1].replace(/&/g, '&amp;')}">${o[0]}</a>`).join('') + '<button type="button">Fechar</button>';
+    d.innerHTML = `<h2 id="mapas-t">Abrir com</h2>` + opcoes(l).map(o => `<a target="_blank" rel="noopener" href="${o[1].replace(/&/g, '&amp;')}">${o[0]}</a>`).join('') + '<button type="button">Fechar</button>';
     d.showModal();
   });
 })();

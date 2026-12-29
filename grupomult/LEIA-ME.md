@@ -41,7 +41,7 @@ A mesma de https://grupomult.carrd.co: azul `#243670` e `#28378C` no grupo, cian
 - Fica só na página do grupo (`index.html`, `#sobre`), abaixo das duas lojas: quem entra para comprar vê as lojas primeiro. O botão "Sobre nós" só desliza a página até a seção, que continua lá embaixo (de dentro de uma loja, `../#ir-sobre` abre a página do grupo e desliza). Ele aparece no topo da página do grupo, na barra azul de cada loja (celular e computador, pedido da dona) e no rodapé das lojas. Não pôr ao lado do botão "Pedido": essa faixa acompanha a tela e é da busca e da compra.
 - Os textos partem do que a dona escreveu em grupomult.carrd.co. Não inventar ano de fundação, número de clientes nem de funcionários.
 - Fotos de "Conheça nossa estrutura": pôr em `img/estrutura/` e listar em `FOTOS`, no fim do `index.html` (a principal primeiro; 5 fecham o quadro certinho). Com a lista vazia, o quadro não aparece.
-- "Abrir no mapa" e "Como chegar" (pedido do Renato, 29/12/2026): no celular, abrem uma janela para escolher entre Google Maps, Waze, Mapas da Apple (só em iPhone e iPad) e Uber; no computador, vão direto para o Google Maps. Site não consegue saber quais aplicativos a pessoa tem. Endereço e coordenadas de cada loja ficam em `comum/mapas.js`: mudou de endereço, trocar lá e no link do Google Maps.
+- "Abrir no mapa" e "Como chegar" (pedido do Renato, 29/12/2026): na página do grupo e dentro das lojas, no celular e no computador, abrem a janela "Abrir com", só com os nomes: Google Maps, Waze, Mapas da Apple (só em aparelho da Apple) e Uber. Site não consegue saber quais aplicativos a pessoa tem. Endereço, link e coordenadas de cada loja ficam em `comum/mapas.js`: mudou de endereço, trocar lá, no `index.html` e no `config.js`.
 
 ## Jeito de escrever as telas
 
