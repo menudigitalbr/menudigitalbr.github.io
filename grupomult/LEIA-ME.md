@@ -124,6 +124,6 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 
 ## Voltar uma versão
 
-A versão 48 (`126acee`) é a última antes dos campos de endereço, da lista de bairros e da abertura mais leve no celular. Para voltar: `git revert` do commit da versão 49 e publicar com número de versão novo (50), para o celular do cliente não ficar com arquivo antigo.
+A versão 48 (`126acee`) é a última antes dos campos de endereço, da lista de bairros e da abertura mais leve no celular. Para voltar: `git revert` do commit da versão 49 e publicar com um número de versão novo, maior que o atual, para o celular do cliente não ficar com arquivo antigo.
 
 O painel é usado no computador (Renato, 29/12/2026): no celular ele só precisa abrir e funcionar, sem ajustes finos.

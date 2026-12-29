@@ -846,9 +846,10 @@ body:has(.sheet.on) .ajd,body:has(#pd.on) .ajd{display:none}
 #nfXW,#orW>.cie{margin-bottom:4px}
 .cie b{display:block}.pane #orZ+.pgt,.pane #oeW .pgt,.pane #orI+.pgt{margin-top:26px}
 /* abertura mais leve no celular (Anna e Renato, 29/12/2026): busca, lista em uma linha e já as categorias. No computador nada muda */
-.scel{display:none}
+.scel,.orm{display:none}
 @media (max-width:640px){
   .spc{display:none}.scel{display:block}.hr .lpt.orq,.hr .qk{display:none}
+  .orm{display:block;margin:4px 0 -10px;text-align:center;font-size:15px;color:var(--ink)}.orm a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
   .lpt{min-height:56px;padding:5px 6px 5px 16px}.lpt i,.lpt small{display:none}
   .cats{display:flex;flex-direction:column}.cats .cmo{order:2;margin:26px 0 14px}.cats .ajl{order:3;margin:0 0 6px}.hr+.sc{padding-top:14px}
 }
