@@ -13,6 +13,7 @@ window.CARDAPIO = {
     palavra: 'PROTEÇÃO',
     titulo: 'Proteção para cada função da equipe',
     texto: 'Mais de {itens} itens entre luvas, máscaras, calçados, sinalização, ferragens, copos e embalagens.',
+    textoCel: 'Mais de {itens} itens para proteger a equipe e abastecer a empresa.', // no celular, para as categorias aparecerem antes
     busca: 'Luva nitrílica M, bota 40…',
     fotos: ['../img/luva-latex-top-sanro.webp', '../img/respirador-dobravel-3m.webp', '../img/oculos-virtua-3m.webp']
   },
@@ -42,7 +43,7 @@ window.CARDAPIO = {
   regras: [
     ['Preços em atualização', 'Os preços desta prévia vêm do cadastro atual da loja e ainda serão conferidos. O valor final é confirmado pela equipe.'],
     ['Itens sem preço', 'Produtos com “preço sob consulta” entram no pedido normalmente. A loja informa o valor antes de cobrar.'],
-    ['Taxa de entrega', 'Grátis a partir de R$ 100,00. Abaixo disso, a taxa depende da distância até a loja: até 5 km, R$ 8,00; até 10 km, R$ 12,00; até 15 km, R$ 15,00. Não há pedido mínimo.'],
+    ['Taxa de entrega', 'Grátis em Anápolis a partir de R$ 100,00. Abaixo disso, a taxa depende do bairro e aparece antes de você finalizar. Se o seu bairro ainda não tiver taxa, a loja confirma o valor antes de cobrar. Não há pedido mínimo.'],
     ['Boleto a prazo', 'Para empresas com CNPJ, com prazo conforme o valor da compra. Passa por análise do CNPJ e é enviado depois da aprovação da loja.'],
     ['Se faltar um produto', 'Antes de informar seus dados, você escolhe para cada produto do pedido: a loja manda um item similar, vai o substituto que você indicar ou o produto sai do pedido. Na troca, vale o preço do produto enviado: se custar mais, você paga a diferença. Se você já pagou no Pix, a loja devolve o valor dele.'],
     ['Nota fiscal', 'Ao preencher seus dados, marque “Quero nota fiscal” e informe o CPF ou CNPJ. A loja envia a nota pelo WhatsApp ou por e-mail depois que o pagamento é confirmado.'],
@@ -67,9 +68,10 @@ window.CARDAPIO = {
     retirada: { tempo: 'Pronto em cerca de 2 horas', endereco: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO, 75110-815' },
     entrega: {
       // taxa só em pedidos abaixo de R$ 100, pela distância até a loja: 5 km = 8, 10 km = 12, 15 km = 15 (dona, 22/12/2026). Sem pedido mínimo.
+      // o cliente não vê distância: escolhe o bairro. Os demais bairros vêm de comum/endereco.js sem taxa, e a loja confirma o frete até preencher em Ajustes
       // rev: aumentar ao mudar estas regras aqui; o que foi salvo no painel com rev antiga é ignorado
-      rev: 2, tempo: 'Chega até o próximo dia útil', minimo: 0, gratisAcima: 100,
-      bairros: [['Jundiaí', 8], ['Centro', 8], ['Cidade Jardim', 8], ['Maracanã', 8], ['Bairro de Lourdes', 8], ['Vila Jaiara', 12], ['Recanto do Sol', 12], ['DAIA', 12], ['Outro bairro, até 5 km da loja', 8], ['Outro bairro, de 5 a 10 km', 12], ['Outro bairro, de 10 a 15 km', 15]]      // distância de cada bairro estimada pelo mapa: a loja ainda vai conferir
+      rev: 3, tempo: 'Chega até o próximo dia útil', minimo: 0, gratisAcima: 100,
+      bairros: [['Jundiaí', 8], ['Centro', 8], ['Cidade Jardim', 8], ['Maracanã', 8], ['Bairro de Lourdes', 8], ['Vila Jaiara', 12], ['Recanto do Sol', 12], ['DAIA', 12]]      // distância de cada bairro estimada pelo mapa: a loja ainda vai conferir
     },
     cupons: [
       { codigo: 'BEMVINDO10', tipo: 'pct', valor: 10, minimo: 200, texto: '10% de desconto' },

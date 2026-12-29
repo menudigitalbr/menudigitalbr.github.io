@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://menudigitalbr.github.io/grupomult/img/og-grupomult.jpg">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../img/icone-grupomult.svg">
-<link rel="stylesheet" href="../comum/fontes.css?v=48">
-<link rel="stylesheet" href="../comum/loja.css?v=48">
+<link rel="stylesheet" href="../comum/fontes.css?v=49">
+<link rel="stylesheet" href="../comum/loja.css?v=49">
 <style>
 body{background:#F1F7FB}
 .ot{background:#fff;border-bottom:1px solid var(--line)}.ot div{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:820px;margin:0 auto;min-height:74px;padding:8px 18px}.ot img{height:46px;width:auto;display:block}.ot a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);font-weight:700;font-size:14.5px;text-decoration:none}
@@ -43,7 +43,7 @@ body{background:#F1F7FB}
 <header class="ot"><div><img id="lg" src="../img/logo-grupomult.svg" alt="Grupo Mult"><a id="vl" href="../">Ir para a loja</a></div></header>
 <main class="om" id="m"><p>Abrindo o orçamento…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script src="../comum/orcamento.js?v=48"></script>
+<script src="../comum/orcamento.js?v=49"></script>
 <script>
 (async function () {
   const O = ORCAMENTO, m = document.getElementById('m'), $ = i => document.getElementById(i), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -53,7 +53,7 @@ body{background:#F1F7FB}
   if (!o) return aviso('Link incompleto', 'Este link foi cortado ou não é de um orçamento. Peça para quem enviou copiar o link inteiro.', '<a class="b p" href="../">Ir para o site do Grupo Mult</a>');
   // mesmo aparelho em que a loja respondeu: mostra a versão mais nova
   { const g = O.lista(o.lid).find(x => x.n === o.n); if (g && g.v > o.v) { o = Object.assign(JSON.parse(JSON.stringify(g)), {}); history.replaceState(null, '', '#' + O.codificar(o)); } }
-  const traz = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s + '?v=48'; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
+  const traz = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s + '?v=49'; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
   try { for (const s of ['../' + o.lid + '/config.js', '../comum/pix.js', '../comum/estado.js', '../comum/motor.js', '../comum/dados.js']) await traz(s); await O.completar(o); }
   catch (e) { console.error(e); return aviso('O orçamento não carregou', 'Verifique a conexão e tente de novo.', '<button class="b p" onclick="location.reload()">Tentar de novo</button>'); }
   const C = window.CARDAPIO, L = O.daLoja(C), c = O.conta(o), loja = '../' + o.lid + '/', zl = String(C.whatsapp).replace(/\D/g, ''), nomeDe = i => i.nome + (i.det ? ' (' + i.det + ')' : '');
@@ -66,6 +66,7 @@ body{background:#F1F7FB}
   /* ---------- situação: vem no link e avança neste aparelho ---------- */
   const KS = 'gm-orc-sit'; let S = {}; try { S = JSON.parse(localStorage.getItem(KS) || '{}') || {}; } catch (e) { }
   const eu = S[o.n] && S[o.n].v === o.v ? S[o.n] : { v: o.v }; if (O.SIT.indexOf(eu.sit) > O.SIT.indexOf(o.sit)) o.sit = eu.sit; if (eu.pedido && !o.pedido) o.pedido = eu.pedido;
+  { const g = O.lista(o.lid).find(x => x.n === o.n); if (g && g.pedido_num) { o.sit = 'confirmado'; if (!eu.id && g.pedido_id) { eu.id = g.pedido_id; eu.num = g.pedido_num; } } }
   const guarda = m => { Object.assign(eu, m); S[o.n] = eu; try { localStorage.setItem(KS, JSON.stringify(S)); } catch (e) { } };
   const url = () => O.link(o), zap = (n, t) => 'https://wa.me/' + n + '?text=' + encodeURIComponent(t);
   let tT = 0; const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => e.classList.remove('on'), 3200); };
@@ -74,8 +75,6 @@ body{background:#F1F7FB}
   const msgLoja = () => ['Olá, equipe ' + C.nome + '! Segue meu pedido de orçamento feito pelo site:', '', '*Orçamento nº ' + o.n + '*', '*Empresa:* ' + o.emp.nome + ', CNPJ ' + o.emp.doc, '*Contato:* ' + o.emp.contato + ', ' + o.emp.tel, '────────────────',
     ...o.itens.map((i, k) => '• ' + i.q + '× ' + nomeDe(i) + ' [cód. ' + i.pid + '] — ' + (c.linhas[k].tot == null ? 'a confirmar' : O.brl(c.linhas[k].tot))), '────────────────', O.freteNome(o) + ': ' + O.freteTxt(o, L.frete), '*' + (c.pend || c.semFrete ? 'Total parcial' : 'Total') + ': ' + O.brl(c.total) + '*',
     ...(o.pedido ? ['', '*Peço desconto:* ' + O.pedidoTxt(o) + (o.pedido.motivo ? '. Motivo: ' + o.pedido.motivo : '')] : []), ...(o.obs ? ['*Observações:* ' + o.obs] : []), '', 'Orçamento completo: ' + url()].join('\n');
-  const msgSim = () => ['Olá, equipe ' + C.nome + '! Confirmo o pedido do *orçamento nº ' + o.n + '*.', '*Empresa:* ' + o.emp.nome, '*Recebimento:* ' + O.recebe(o), '*' + (c.pend || c.semFrete ? 'Total parcial' : 'Total') + ':* ' + O.brl(c.total), '', url()].join('\n');
-
   const nb = t => '<span class="nw">' + esc(t) + '</span>';
   function agora() {   // um passo por vez, com um botão principal
     const enviou = q => `<h2>Você enviou a mensagem para a loja?</h2><p>A loja só recebe depois que você toca em enviar no WhatsApp.</p><div class="og e"><button type="button" class="b v" data-sim="${q}">Sim, já enviei</button><button type="button" class="b" data-abre="${q}">Abrir o WhatsApp de novo</button></div>`;
@@ -88,8 +87,8 @@ body{background:#F1F7FB}
       <p class="er" id="dE" role="alert" hidden>Marque pelo menos um produto.</p>
       <div class="og"><button type="button" class="b v" id="ev">Enviar para a loja pelo WhatsApp</button></div>`;
     if (o.sit === 'avaliacao') return `<h2>A loja está avaliando</h2><p>A resposta chega no seu WhatsApp, ${nb(o.emp.tel)}, com um link novo do orçamento.</p>${o.pedido ? `<p><b>Desconto pedido:</b> ${esc(O.pedidoTxt(o))}.</p>` : ''}<button type="button" class="lk" data-abre="loja">Enviar a mensagem de novo</button>`;
-    if (o.sit === 'aprovado') return eu.abriu === 'sim' ? enviou('sim') : `<h2>Orçamento aprovado pela loja</h2><p>${c.desconto ? 'Você ganhou <b>' + nb(O.brl(c.desconto)) + '</b> de desconto. ' : ''}Total${c.semFrete ? ' sem o frete' : ''}: <b>${nb(O.brl(c.total))}</b>. Quer fazer o pedido?</p><div class="og"><button type="button" class="b v" id="cf">Confirmar pedido pelo WhatsApp</button></div>`;
-    return '<h2>Pedido confirmado</h2><p>A loja combina o pagamento e a entrega ou retirada pelo WhatsApp.</p>';
+    if (o.sit === 'aprovado') return `<h2>Orçamento aprovado pela loja</h2><p>${c.desconto ? 'Você ganhou <b>' + nb(O.brl(c.desconto)) + '</b> de desconto. ' : ''}Total${c.semFrete ? ' sem o frete' : ''}: <b>${nb(O.brl(c.total))}</b>.</p><p>Para comprar, escolha o pagamento e envie o pedido. Os valores não mudam.</p><div class="og"><button type="button" class="b v" id="cf">Fazer pedido</button></div>`;
+    return eu.id ? `<h2>Virou o pedido nº ${esc(eu.num)}</h2><p>Daqui em diante, acompanhe pelo pedido.</p><div class="og"><a class="b v" href="${loja}acompanhar/?p=${encodeURIComponent(eu.id)}">Acompanhar pedido</a></div>` : '<h2>Este orçamento virou pedido</h2><p>A loja continua o atendimento pelo WhatsApp.</p>';
   }
   function tela() {
     const at = { novo: 0, avaliacao: 1, aprovado: 3, confirmado: 3 }[o.sit], v = '#' + O.codificar(o); if (location.hash !== v) history.replaceState(null, '', v);
@@ -101,15 +100,15 @@ body{background:#F1F7FB}
       <dl class="os"><dt>Valor dos produtos</dt><dd>${O.brl(c.bruto)}</dd>${c.desconto ? `<dt class="ds">Desconto</dt><dd class="ds">− ${O.brl(c.desconto)}</dd>` : ''}<dt>${esc(O.freteNome(o))}</dt><dd>${esc(O.freteTxt(o, L.frete))}</dd><dt class="tt">${c.pend || c.semFrete ? 'Total parcial' : 'Total'}</dt><dd class="tt">${O.brl(c.total)}</dd></dl>${c.semFrete ? '<p>O frete será combinado com a loja e não está no total.</p>' : ''}${c.pend ? '<p>Há produtos com valor a confirmar pela loja.</p>' : ''}
       ${o.sit === 'novo' ? '<div class="og"><button type="button" class="b" id="al">Alterar orçamento</button></div>' : ''}</div>
     <div class="oc"><h2>Compartilhar o link</h2><p>Quem abrir vê o orçamento e baixa o PDF até ${O.dBR(O.ate(o))}.</p><div class="cpt"><a target="_blank" rel="noopener" href="${esc(zap(o.emp.tel.replace(/\D/g, '').replace(/^(?=\d{10,11}$)/, '55'), 'Orçamento nº ' + o.n + ' da ' + C.nome + ':\n' + url()))}">Meu WhatsApp<small>${esc(o.emp.tel)}</small></a><a href="mailto:${encodeURIComponent(o.emp.email).replace(/%40/g, '@')}?subject=${encodeURIComponent('Orçamento nº ' + o.n + ' da ' + C.nome)}&body=${encodeURIComponent('Orçamento nº ' + o.n + ' da ' + C.nome + ':\n' + url())}">E-mail<small>${esc(o.emp.email || 'Escolher destinatário')}</small></a><button type="button" id="cp">Copiar link<small>Colar onde quiser</small></button></div></div>
-    <div class="oc"><h2>Dados da empresa</h2><div class="oe"><b>${esc(o.emp.nome)}</b><span>CNPJ ${esc(o.emp.doc)}${o.emp.ie ? ' · Inscrição estadual ' + esc(o.emp.ie) : ''}</span><span>${esc(o.emp.end)}, ${esc(o.emp.bairro)}</span><span>${esc(o.emp.cidade)}, CEP ${esc(o.emp.cep)}</span><span>${esc(o.emp.contato)} · ${esc(o.emp.tel)}${o.emp.email ? ' · ' + esc(o.emp.email) : ''}</span>${o.ent ? `<span><b>${esc(O.recebe(o))}</b></span>` : ''}</div>${o.obs ? `<p><b>Observações:</b> ${esc(o.obs)}</p>` : ''}</div>
+    <div class="oc"><h2>Dados da empresa</h2><div class="oe"><b>${esc(o.emp.nome)}</b><span>CNPJ ${esc(o.emp.doc)}${o.emp.ie ? ' · Inscrição estadual ' + esc(o.emp.ie) : ''}</span><span>${esc(o.emp.end)}, ${esc(o.emp.bairro)}</span><span>${esc(o.emp.cidade)}, CEP ${esc(o.emp.cep)}</span><span>${esc(o.emp.contato)} · ${esc(o.emp.tel)}${o.emp.email ? ' · ' + esc(o.emp.email) : ''}</span>${o.ent ? `<span><b>${esc(O.recebe(o))}</b></span>` : ''}${o.nf != null ? `<span>Nota fiscal: ${o.nf ? 'sim' : 'não'}</span>` : ''}</div>${o.obs ? `<p><b>Observações:</b> ${esc(o.obs)}</p>` : ''}</div>
     <p class="pvw">Prévia: os preços ainda serão conferidos pela loja.</p>`;
   }
   tela();
   // a loja respondeu no painel aberto neste mesmo navegador: mostra na hora. Em outro aparelho, a resposta vem pelo link novo
-  const nova = () => { const g = O.lista(o.lid).find(x => x.n === o.n); if (g && g.v > o.v) location.reload(); };
+  const nova = () => { const g = O.lista(o.lid).find(x => x.n === o.n); if (g && (g.v > o.v || (g.pedido_num && o.sit !== 'confirmado'))) location.reload(); };
   addEventListener('storage', e => { if (e.key === O.K(o.lid)) nova(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) nova(); }); addEventListener('pageshow', nova);
   // abre a conversa com a loja; a página só avança quando a pessoa diz que enviou
-  const abre = q => { const w = open(zap(zl, q === 'sim' ? msgSim() : msgLoja()), '_blank'); if (w) w.opener = null; };
+  const abre = q => { const w = open(zap(zl, msgLoja()), '_blank'); if (w) w.opener = null; };
   m.addEventListener('change', e => { if (e.target.id === 'dT') $('dZ').hidden = !e.target.checked; if (e.target.closest('#dI')) $('dE').hidden = true; });
   m.addEventListener('click', async e => {
     const t = e.target.closest('button'); if (!t) return;
@@ -122,9 +121,9 @@ body{background:#F1F7FB}
       if ($('dT').checked) { const alg = $('dO').querySelector('[data-o=p]').getAttribute('aria-pressed') === 'true', pids = alg ? [...$('dI').querySelectorAll('input:checked')].map(x => x.value) : []; if (alg && !pids.length) { $('dE').hidden = false; $('dI').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } p = { pids, quanto: $('dq').value.trim(), motivo: $('dm').value.trim() }; }
       o.pedido = p; o.sit = 'avaliacao'; abre('loja'); O.mudar(o.lid, o.n, z => { z.sit = 'avaliacao'; z.pedido = p; }); o.sit = 'novo'; guarda({ abriu: 'loja', pedido: p }); tela(); $('ag').scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
-    if (t.id === 'cf') { o.sit = 'confirmado'; abre('sim'); O.mudar(o.lid, o.n, z => { z.sit = 'confirmado'; }); o.sit = 'aprovado'; guarda({ abriu: 'sim' }); tela(); }
-    if (t.dataset.abre) { const a = o.sit; o.sit = t.dataset.abre === 'sim' ? 'confirmado' : 'avaliacao'; abre(t.dataset.abre); o.sit = a; }
-    if (t.dataset.sim) { o.sit = t.dataset.sim === 'sim' ? 'confirmado' : 'avaliacao'; guarda({ sit: o.sit, abriu: '' }); tela(); $('m').scrollIntoView({ behavior: 'smooth' }); }
+    if (t.id === 'cf') { try { sessionStorage.setItem('gm-do-orc', JSON.stringify(o)); location.href = loja + '?deorcamento#/sacola'; } catch (x) { toast('Seu navegador bloqueou o armazenamento. Abra o link em outra aba.'); } }
+    if (t.dataset.abre) { const a = o.sit; o.sit = 'avaliacao'; abre('loja'); o.sit = a; }
+    if (t.dataset.sim) { o.sit = 'avaliacao'; guarda({ sit: o.sit, abriu: '' }); tela(); $('m').scrollIntoView({ behavior: 'smooth' }); }
   });
 })();
 </script>

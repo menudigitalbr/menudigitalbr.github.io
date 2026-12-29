@@ -12,6 +12,7 @@ window.CARDAPIO = {
     palavra: 'LIMPEZA',
     titulo: 'O que falta repor hoje?',
     texto: 'Mais de {itens} itens de limpeza, higiene, utensílios e cozinha para empresas, condomínios e casas. Há mais de 20 anos no mercado.',
+    textoCel: 'Mais de {itens} itens para empresas, condomínios e casas.', // no celular, para as categorias aparecerem antes
     busca: 'Detergente, papel toalha, código…',
     fotos: ['../img/balde-mop-360.webp', '../img/espuma-limpadora-azulim.webp', '../img/papel-higienico-rolao-start.webp']
   },
@@ -54,7 +55,7 @@ window.CARDAPIO = {
   regras: [
     ['Preços em atualização', 'Os preços desta prévia vêm do cadastro atual da loja e ainda serão conferidos. O valor final é confirmado pela equipe.'],
     ['Itens sem preço', 'Produtos com “preço sob consulta” entram no pedido normalmente. A loja informa o valor antes de cobrar.'],
-    ['Taxa de entrega', 'Grátis a partir de R$ 100,00. Abaixo disso, a taxa depende da distância até a loja: até 5 km, R$ 8,00; até 10 km, R$ 12,00; até 15 km, R$ 15,00. Não há pedido mínimo.'],
+    ['Taxa de entrega', 'Grátis em Anápolis a partir de R$ 100,00. Abaixo disso, a taxa depende do bairro e aparece antes de você finalizar. Se o seu bairro ainda não tiver taxa, a loja confirma o valor antes de cobrar. Não há pedido mínimo.'],
     ['Boleto a prazo', 'Para empresas com CNPJ, com prazo conforme o valor da compra. Passa por análise do CNPJ e é enviado depois da aprovação da loja.'],
     ['Aluguel de enceradeira', 'R$ 80,00 por dia, com disco de 350 mm ou 510 mm, 220 V. Retirada e devolução na loja, com contrato assinado na retirada. A diária conta até a devolução, e dias a mais são cobrados. Pagamento no Pix, cartão ou dinheiro, sem boleto.'],
     ['Se faltar um produto', 'Antes de informar seus dados, você escolhe para cada produto do pedido: a loja manda um item similar, vai o substituto que você indicar ou o produto sai do pedido. Na troca, vale o preço do produto enviado: se custar mais, você paga a diferença. Se você já pagou no Pix, a loja devolve o valor dele.'],
@@ -80,9 +81,10 @@ window.CARDAPIO = {
     retirada: { tempo: 'Pronto em cerca de 2 horas', endereco: 'Rua João Mariano da Silva, Qd. 33, Lt. 7, JK Nova Capital, Jundiaí, Anápolis/GO, 75114-300' },
     entrega: {
       // taxa só em pedidos abaixo de R$ 100, pela distância até a loja: 5 km = 8, 10 km = 12, 15 km = 15 (dona, 22/12/2026). Sem pedido mínimo.
+      // o cliente não vê distância: escolhe o bairro. Os demais bairros vêm de comum/endereco.js sem taxa, e a loja confirma o frete até preencher em Ajustes
       // rev: aumentar ao mudar estas regras aqui; o que foi salvo no painel com rev antiga é ignorado
-      rev: 2, tempo: 'Chega até o próximo dia útil', minimo: 0, gratisAcima: 100,
-      bairros: [['Jundiaí', 8], ['Centro', 8], ['Cidade Jardim', 8], ['Maracanã', 8], ['Bairro de Lourdes', 8], ['Vila Jaiara', 12], ['Recanto do Sol', 12], ['DAIA', 12], ['Outro bairro, até 5 km da loja', 8], ['Outro bairro, de 5 a 10 km', 12], ['Outro bairro, de 10 a 15 km', 15]]      // distância de cada bairro estimada pelo mapa: a loja ainda vai conferir
+      rev: 3, tempo: 'Chega até o próximo dia útil', minimo: 0, gratisAcima: 100,
+      bairros: [['Jundiaí', 8], ['Centro', 8], ['Cidade Jardim', 8], ['Maracanã', 8], ['Bairro de Lourdes', 8], ['Vila Jaiara', 12], ['Recanto do Sol', 12], ['DAIA', 12]]      // distância de cada bairro estimada pelo mapa: a loja ainda vai conferir
     },
     cupons: [
       { codigo: 'BEMVINDO10', tipo: 'pct', valor: 10, minimo: 200, texto: '10% de desconto' },

@@ -20,6 +20,7 @@
       return cp.codigo+' ('+v+(cp.minimo>0?' acima de R$ '+Number(cp.minimo).toFixed(0):'')+')';
     }).join(' ou ')+'.';
   }
+  if(L.entrega&&window.ENDERECO)L.entrega.bairros=ENDERECO.completar(L.entrega.bairros);
   var OLD_WA_FMT=C.whatsappFormatado||'';
   var E=null;
   try{E=JSON.parse(localStorage.getItem(K_EST)||'null')}catch(e){}
@@ -70,7 +71,7 @@
         if(Array.isArray(LJ.entrega.bairros)){
           L.entrega.bairros=LJ.entrega.bairros
             .filter(function(b){return Array.isArray(b)&&b[0]!=null&&String(b[0]).trim()!==''})
-            .map(function(b){return [String(b[0]).trim(),+b[1]||0]});
+            .map(function(b){return [String(b[0]).trim(),b[1]==null||b[1]===''?null:+b[1]||0]});
         }
       }
       if(LJ.frete_gratis!=null&&!isNaN(+LJ.frete_gratis)){

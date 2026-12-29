@@ -31,7 +31,11 @@ window.ORCAMENTO = (function () {
   // o.ent: null (orçamento antigo) | { t: 'r' } retirada | { t: 'e', b: bairro, v: valor ou null = a combinar, end } entrega
   const FORA = 'Fora de Anápolis';
   // mesma regra do pedido: grátis a partir do valor mínimo; abaixo dele, a taxa do bairro. Fora da lista de bairros, a loja combina
-  function taxa(EN, valor, bairro) { if (bairro === FORA) return null; const b = ((EN || {}).bairros || []).find(x => x[0] === bairro), g = +((EN || {}).gratisAcima || 0); return !b ? null : g > 0 && (valor >= g || +(EN.minimo || 0) >= g) ? 0 : b[1]; }
+  // null = a loja confirma o valor (bairro sem taxa cadastrada, distrito ou fora da lista)
+  function taxa(EN, valor, bairro) {
+    if (!bairro || bairro === FORA) return null; const D = window.ENDERECO, b = D.acha((EN || {}).bairros, bairro), g = +((EN || {}).gratisAcima || 0);
+    if (!b || (b[1] == null && D.LONGE.test(b[0]))) return null; return g > 0 && (valor >= g || +(EN.minimo || 0) >= g) ? 0 : b[1] == null ? null : +b[1];
+  }
   const freteNome = o => !o.ent ? 'Frete' : o.ent.t === 'r' ? 'Retirada na loja' : 'Frete (' + o.ent.b + ')';
   const freteTxt = (o, semNada) => !o.ent ? semNada || 'A combinar' : o.ent.t === 'r' ? 'Grátis' : o.ent.v == null ? 'A combinar' : o.ent.v === 0 ? 'Grátis' : brl(o.ent.v);
   const recebe = o => !o.ent ? 'A combinar' : o.ent.t === 'r' ? 'Retirada na loja' : 'Entrega em ' + (o.ent.end ? o.ent.end + (o.ent.b === FORA || /^outro/i.test(o.ent.b) ? '' : ', ' + o.ent.b) : o.emp.end + ', ' + o.emp.bairro + (o.ent.b === FORA ? ', ' + o.emp.cidade : ''));
@@ -43,10 +47,12 @@ window.ORCAMENTO = (function () {
 
   /* ---------- link ---------- */
   const EMP = ['doc', 'nome', 'ie', 'end', 'bairro', 'cidade', 'cep', 'contato', 'tel', 'email'];
+  const NFS = ['', 'whatsapp', 'email']; // nota fiscal pedida no orçamento; indefinido = orçamento anterior à pergunta
   const soma = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36).padStart(7, '0').slice(-5); };
   function codificar(o) {
     const a = [1, o.lid, o.n, o.em, o.dias, EMP.map(k => o.emp[k] || ''), o.itens.map(i => i.d ? [i.pid, i.q, i.p == null ? null : Math.round(i.p * 100), i.d] : [i.pid, i.q, i.p == null ? null : Math.round(i.p * 100)]), o.desc ? [o.desc.t, o.desc.v] : 0, o.obs || '', o.v || 1, Math.max(0, SIT.indexOf(o.sit)),
-      !o.ent ? 0 : o.ent.t === 'r' ? ['r'] : ['e', o.ent.b, o.ent.v == null ? null : Math.round(o.ent.v * 100), o.ent.end || ''], o.pedido ? [o.itens.map((i, k) => o.pedido.pids.includes(i.pid) ? k : -1).filter(k => k >= 0), o.pedido.quanto || '', o.pedido.motivo || ''] : 0];
+      !o.ent ? 0 : o.ent.t === 'r' ? ['r'] : ['e', o.ent.b, o.ent.v == null ? null : Math.round(o.ent.v * 100), o.ent.end || ''], o.pedido ? [o.itens.map((i, k) => o.pedido.pids.includes(i.pid) ? k : -1).filter(k => k >= 0), o.pedido.quanto || '', o.pedido.motivo || ''] : 0,
+      o.esc ? [o.esc.pay, o.esc.nf || '', o.esc.num || 0, o.esc.quando || ''] : 0, o.nf == null ? 0 : NFS.indexOf(o.nf) + 1];
     const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(a)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     return soma(b) + b;
   }
@@ -59,7 +65,8 @@ window.ORCAMENTO = (function () {
       const emp = {}; EMP.forEach((k, i) => { emp[k] = String(a[5][i] || ''); });
       const itens = a[6].map(i => ({ pid: String(i[0]), q: +i[1] || 1, p: i[2] == null ? null : i[2] / 100, d: +i[3] || 0 })), e = a[11], p = a[12];
       return { lid: a[1], n: String(a[2]), em: a[3], dias: +a[4], emp, itens, desc: a[7] ? { t: a[7][0], v: +a[7][1] } : null, obs: String(a[8] || ''), v: +a[9] || 1, sit: SIT[+a[10] || 0] || 'novo',
-        ent: !e ? null : e[0] === 'r' ? { t: 'r' } : { t: 'e', b: String(e[1]), v: e[2] == null ? null : e[2] / 100, end: String(e[3] || '') }, pedido: p ? { pids: p[0].map(k => (itens[k] || {}).pid).filter(Boolean), quanto: String(p[1] || ''), motivo: String(p[2] || '') } : null };
+        ent: !e ? null : e[0] === 'r' ? { t: 'r' } : { t: 'e', b: String(e[1]), v: e[2] == null ? null : e[2] / 100, end: String(e[3] || '') }, pedido: p ? { pids: p[0].map(k => (itens[k] || {}).pid).filter(Boolean), quanto: String(p[1] || ''), motivo: String(p[2] || '') } : null,
+        esc: a[13] ? { pay: String(a[13][0]), nf: String(a[13][1] || ''), num: +a[13][2] || 0, quando: String(a[13][3] || '') } : null, nf: a[14] ? NFS[a[14] - 1] : undefined };
     } catch (e) { return null; }
   }
   const link = o => new URL('orcamento/', raiz).href + '#' + codificar(o);
@@ -73,9 +80,21 @@ window.ORCAMENTO = (function () {
 
   // guarda um orçamento que chegou por link; fica a versão mais nova, ou a situação mais adiantada da mesma versão
   function receber(o) {
-    const a = lista(o.lid), k = a.findIndex(x => x.n === o.n), z = a[k]; if (z && (z.v > o.v || (z.v === o.v && SIT.indexOf(z.sit) >= SIT.indexOf(o.sit)))) return 'igual';
+    const a = lista(o.lid), k = a.findIndex(x => x.n === o.n), z = a[k]; if (z && (z.pedido_num || z.v > o.v || (z.v === o.v && SIT.indexOf(z.sit) >= SIT.indexOf(o.sit)))) return 'igual';
     const n = Object.assign({ criado_em: new Date().toISOString() }, z, o, { arquivado: false }); if (k < 0) a.unshift(n); else a[k] = n; return gravar(o.lid, a) ? (z ? 'atualizado' : 'novo') : null;
   }
+  // orçamento aprovado -> pedido. Preços, desconto e frete ficam como a loja aprovou. esc: { pay, nf, num, quando }
+  // o.orcamento liga o pedido ao orçamento; quem chama põe id, número, situação e boleto
+  function paraPedido(o) {
+    const c = conta(o), e = o.ent && o.ent.t === 'e', E = o.emp;
+    return { nome: E.nome, tel: E.tel.replace(/\D/g, ''), tel_fmt: E.tel, tipo: e ? 'entrega' : 'retirada', bairro: e ? o.ent.b : '', endereco: e ? o.ent.end || E.end + ', ' + E.bairro + (o.ent.b === FORA ? ', ' + E.cidade : '') : '',
+      itens: o.itens.map((i, k) => ({ pid: i.pid, nome: i.nome, det: i.det, q: i.q, preco: c.linhas[k].un, ean: i.cod && i.cod !== i.pid ? i.cod : '', un: !i.un || i.un === 'unidade' ? '' : i.un, falta: '' })),
+      valor_pendente: c.pend || !!(e && o.ent.v == null), ...(e && o.ent.v == null ? { frete_pendente: true } : { frete_loja: true }), subtotal: r2(c.produtos + dgDe(o)), desconto: dgDe(o), taxa: c.frete, total: c.total, cupom: '', obs: o.obs, orcamento: { n: o.n, v: o.v, contato: E.contato } };
+  }
+  // só o desconto no total; o de cada produto já está no preço
+  const dgDe = o => { const c = conta(o), b = r2(o.itens.reduce((a, i, k) => a + r2((i.p || 0) * i.q) - (c.linhas[k].tot || 0), 0)); return r2(c.desconto - b); };
+  const nfDe = (o, por) => ({ doc: o.emp.doc, nome: o.emp.nome, ie: o.emp.ie, endereco: o.emp.end + ', ' + o.emp.bairro, cep: o.emp.cep, cidade: o.emp.cidade, por, email: por === 'email' ? o.emp.email : '' });
+  const nfTxt = o => o.nf == null ? '' : o.nf === '' ? 'Não pediu' : o.nf === 'email' ? 'Sim, por e-mail' : 'Sim, pelo WhatsApp';
   const doTexto = t => { const m = /orcamento\/?#([\w-]+)/.exec(String(t || '')); return m ? decodificar(m[1]) : null; };
   // o que o cliente pediu de desconto, em palavras
   const pedidoTxt = o => { const p = o.pedido; if (!p) return ''; const n = p.pids.map(x => o.itens.find(i => i.pid === x)).filter(Boolean).map(i => i.nome + (i.det ? ' (' + i.det + ')' : '')); return (p.quanto ? p.quanto + ' ' : '') + (n.length ? 'em ' + n.join('; ') : 'no total'); };
@@ -154,5 +173,5 @@ window.ORCAMENTO = (function () {
   // dados da loja para o PDF, a partir do config.js
   function daLoja(C) { const j = C.loja || {}, e = j.empresa || {}, q = j.orcamento || {}; return { nome: e.nome || C.nome, cnpj: e.cnpj || '', ie: q.ie || '', endereco: (j.retirada || {}).endereco || e.endereco || '', telefone: C.whatsappFormatado || '', email: (C.redes || {}).email || '', frete: q.frete || 'A combinar', previa: q.previa || '' }; }
 
-  return { SIT, FORA, taxa, freteNome, freteTxt, recebe, receber, doTexto, pedidoTxt, raiz, brl, pct, dBR, ymd, ate, vencido, conta, numero, codificar, decodificar, link, lista, gravar, mudar, completar, pdf, arquivo, daLoja, K, EMP };
+  return { paraPedido, nfTxt, nfDe, dgDe, SIT, FORA, taxa, freteNome, freteTxt, recebe, receber, doTexto, pedidoTxt, raiz, brl, pct, dBR, ymd, ate, vencido, conta, numero, codificar, decodificar, link, lista, gravar, mudar, completar, pdf, arquivo, daLoja, K, EMP };
 })();

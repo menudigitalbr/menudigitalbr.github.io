@@ -8,14 +8,14 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multclean.svg">
-<script src="../config.js?v=48"></script>
-<script src="../../comum/qrcode.js?v=48"></script>
-<script src="../../comum/boleto.js?v=48"></script>
-<script src="../../comum/pix.js?v=48"></script>
-<script src="../../comum/cancelamento.js?v=48"></script>
-<script src="../../comum/falta.js?v=48"></script>
+<script src="../config.js?v=49"></script>
+<script src="../../comum/qrcode.js?v=49"></script>
+<script src="../../comum/boleto.js?v=49"></script>
+<script src="../../comum/pix.js?v=49"></script>
+<script src="../../comum/cancelamento.js?v=49"></script>
+<script src="../../comum/falta.js?v=49"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=48">
+<link rel="stylesheet" href="../../comum/fontes.css?v=49">
 <style>
 :root{
   --bg:#F1F7FB;--card:#FFFFFF;--navy:#243670;--deep:#28378C;--cyan:#1DA8E1;--cyan-soft:#E2F4FC;
@@ -176,7 +176,7 @@ h2{font:700 17px/1.3 var(--font-body);color:var(--deep,#28378C);margin:0 0 12px}
     entrega:[['pre_venda','Pedido realizado'],['novo','Pedido confirmado'],['preparo','Em separação'],['saiu','Saiu para entrega'],['concluido','Entregue']]
   };
   const NAENT=o=>o.pagamento==='dinheiro'||o.pagamento==='cartao_entrega';
-  const etapas=o=>(ETAPAS[o.tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],o.status!=='pre_venda'?'Pedido realizado':o.valor_pendente?'Aguardando a loja confirmar o preço':o.pagamento==='boleto'?'Boleto em análise':NAENT(o)?'Aguardando confirmação da loja':'Aguardando pagamento']:x[0]==='novo'&&o.pagamento==='boleto'&&o.faturamento_aprovado?[x[0],'Boleto aprovado']:x);
+  const etapas=o=>(ETAPAS[o.tipo]||ETAPAS.retirada).map(x=>x[0]==='pre_venda'?[x[0],o.status!=='pre_venda'?'Pedido realizado':o.valor_pendente?'Aguardando a loja confirmar o valor':o.pagamento==='boleto'?'Boleto em análise':NAENT(o)?'Aguardando confirmação da loja':'Aguardando pagamento']:x[0]==='novo'&&o.pagamento==='boleto'&&o.faturamento_aprovado?[x[0],'Boleto aprovado']:x);
   const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   const dBR=s=>{if(!s)return '';const p=String(s).slice(0,10).split('-');return p[2]+'/'+p[1]+'/'+p[0]};
   const docFmt=v=>{const d=String(v||'').replace(/\D/g,'').slice(0,14);
@@ -240,7 +240,7 @@ h2{font:700 17px/1.3 var(--font-body);color:var(--deep,#28378C);margin:0 0 12px}
         </div>
         <h2 style="margin-top:18px">Andamento</h2>
         <ol class="trk">${o.status==='cancelado'?'<li class="x">Pedido cancelado</li>':steps.map((s,k)=>`<li class="${k<=idx?'ok':''} ${k===idx?'now':''}">${esc(s[1])}</li>`).join('')}</ol>
-        ${o.status==='pre_venda'?`<p class="sub" style="margin:10px 0 0">${o.valor_pendente?'A loja vai confirmar o preço dos itens sob consulta. O pagamento é feito depois.':o.pagamento==='boleto'?'O CNPJ está em análise. O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(o)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(o.tipo==='entrega'?'na entrega.':'na retirada.'):(o.pagamento==='pix'&&!LJ.pix.chave?'A loja envia a chave Pix pelo WhatsApp. ':'')+'O pedido entra em separação assim que o pagamento for confirmado.'}</p>`:''}
+        ${o.status==='pre_venda'?`<p class="sub" style="margin:10px 0 0">${o.valor_pendente?'A loja vai confirmar o valor final. O pagamento é feito depois.':o.pagamento==='boleto'?'O CNPJ está em análise. O pedido entra em separação assim que a loja aprovar o boleto.':NAENT(o)?'Assim que a loja confirmar, o pedido entra em separação. Você paga '+(o.tipo==='entrega'?'na entrega.':'na retirada.'):(o.pagamento==='pix'&&!LJ.pix.chave?'A loja envia a chave Pix pelo WhatsApp. ':'')+'O pedido entra em separação assim que o pagamento for confirmado.'}</p>`:''}
         ${o.status==='pre_venda'&&o.boleto_negado&&o.pagamento!=='boleto'?`<p class="neg">O boleto não foi aprovado para este pedido. A forma de pagamento agora é ${esc(BOLETO.frase(o.pagamento,o.tipo))}, a segunda opção que você escolheu.</p>`:''}
         ${o.status==='cancelado'?`<p class="neg">${esc(CANCELAR.cliente(o))}</p>`:''}
         ${(l=>l.length?`<div class="neg"><b>Produto em falta no estoque</b>${l.map(t=>`<p style="margin:5px 0 0">${esc(t)}</p>`).join('')}</div>`:'')(FALTA.cliente(o))}
@@ -255,8 +255,8 @@ h2{font:700 17px/1.3 var(--font-body);color:var(--deep,#28378C);margin:0 0 12px}
         <dl class="sum">
           <dt>Subtotal</dt><dd>${brl(o.subtotal)}</dd>
           ${o.desconto>0?`<dt>Desconto${o.cupom?' ('+esc(o.cupom)+')':''}</dt><dd class="neg">− ${brl(o.desconto)}</dd>`:''}
-          <dt>${o.tipo==='entrega'?'Entrega ('+esc(o.bairro)+')':'Retirada na loja'}</dt><dd>${o.taxa===0?'Grátis':brl(o.taxa)}</dd>
-          ${o.valor_pendente?'<dt>Itens sob consulta</dt><dd>a confirmar</dd>':''}<dt class="tot">${o.valor_pendente?'Total parcial':'Total'}</dt><dd class="tot">${brl(o.total)}</dd>
+          <dt>${o.tipo==='entrega'?'Entrega ('+esc(o.bairro)+')':'Retirada na loja'}</dt><dd>${o.frete_pendente?'a confirmar':o.taxa===0?'Grátis':brl(o.taxa)}</dd>
+          ${o.itens.some(c=>c.preco==null)?'<dt>Itens sob consulta</dt><dd>a confirmar</dd>':''}<dt class="tot">${o.valor_pendente?'Total parcial':'Total'}</dt><dd class="tot">${brl(o.total)}</dd>
         </dl>
       </section>
 

@@ -831,7 +831,24 @@ body:has(.sheet.on) .ajd,body:has(#pd.on) .ajd{display:none}
 .orcb p{margin:0;font-size:14.5px;line-height:1.35}.orcb b{display:block;font-size:16px}.orcb a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #3D2503;color:#3D2503;font-weight:700;font-size:14.5px;text-decoration:none;flex:none}
 .orc .pv0{display:none}
 .lpt.orq{margin-top:10px;background:#fff;border-color:var(--line)}
-.orl{display:block;width:100%;min-height:48px;margin-top:8px;font-weight:700;font-size:15px;color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-align:center}
+.orl{display:block;width:100%;min-height:50px;margin-top:10px;padding:10px 16px;border:1.5px solid var(--navy);border-radius:999px;background:#fff;font-weight:700;font-size:15.5px;color:var(--navy);text-align:center}.orl[hidden],#orF[hidden]{display:none}
 @media (min-width:700px){.orcb p{display:flex;gap:10px;align-items:baseline}}
 @media (max-width:380px){.orc .bag{padding:0 11px;font-size:13px}.orc .hd .lg img{max-width:74px}}
 @media (max-width:345px){.orc .hd .wrap{gap:6px}.orc .bag{padding:0 8px 0 10px;gap:5px}.orc .hd .lg{padding-left:7px;padding-right:7px}}
+/* pedido a partir do orçamento aprovado */
+.doorc #rcL,.doorc #rec,.doorc #retW,.doorc #entW{display:none!important}.dob b{display:block;color:var(--deep)}.qfx{font-weight:700;font-size:15px;white-space:nowrap;align-self:center}
+/* endereço padronizado (comum/endereco.js) */
+.edb{position:relative}.edb ul{list-style:none;margin:6px 0 0;padding:5px;max-height:252px;overflow:auto;overscroll-behavior:contain;border:1.5px solid var(--acc);border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
+.edb li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:7px 11px;border-radius:9px;font-size:15.5px;line-height:1.3;color:var(--ink);cursor:pointer}.edb li small{flex:none;font-size:13.5px;color:#51607F}.edb li.on,.edb li:hover{background:#E8F5FC}.edb li[aria-selected=true]{background:#E2F4FC;font-weight:700}.edb li.edx{border-top:1px solid var(--line);border-radius:0 0 9px 9px;font-weight:700;color:var(--navy)}
+.edm{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px}.edc input{max-width:190px}.edn{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:end}
+.pane .eds{display:flex;align-items:center;gap:10px;min-height:48px;margin:0;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}.pane .eds input{width:26px;height:26px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--navy)}.edn input:disabled{background:#EEF2F8;color:#51607F;-webkit-text-fill-color:#51607F;opacity:1}
+.pane select.edh{position:absolute;left:0;width:2px;height:2px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
+#nfXW,#orW>.cie{margin-bottom:4px}
+.cie b{display:block}.pane #orZ+.pgt,.pane #oeW .pgt,.pane #orI+.pgt{margin-top:26px}
+/* abertura mais leve no celular (Anna e Renato, 29/12/2026): busca, lista em uma linha e já as categorias. No computador nada muda */
+.scel{display:none}
+@media (max-width:640px){
+  .spc{display:none}.scel{display:block}.hr .lpt.orq,.hr .qk{display:none}
+  .lpt{min-height:56px;padding:5px 6px 5px 16px}.lpt i,.lpt small{display:none}
+  .cats{display:flex;flex-direction:column}.cats .cmo{order:2;margin:26px 0 14px}.cats .ajl{order:3;margin:0 0 6px}.hr+.sc{padding-top:14px}
+}

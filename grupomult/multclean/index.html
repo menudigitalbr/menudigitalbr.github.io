@@ -14,12 +14,13 @@
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../img/icone-multclean.svg">
 <link rel="preload" href="../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../comum/fontes.css?v=48">
-<link rel="stylesheet" href="../comum/loja.css?v=48">
+<link rel="stylesheet" href="../comum/fontes.css?v=49">
+<link rel="stylesheet" href="../comum/loja.css?v=49">
 <style>:root{  }</style>
-<script src="config.js?v=48"></script>
-<script src="../comum/pix.js?v=48"></script>
-<script src="../comum/estado.js?v=48"></script>
+<script src="config.js?v=49"></script>
+<script src="../comum/pix.js?v=49"></script>
+<script src="../comum/endereco.js?v=49"></script>
+<script src="../comum/estado.js?v=49"></script>
 </head>
 <body>
 <nav class="gr" aria-label="Lojas do Grupo Mult"><div class="wrap">
@@ -49,6 +50,7 @@
   <div class="pitch"><h2>Não achou o que procura?</h2><p>Mande o nome ou a foto do produto. Nossa equipe confere e responde pelo WhatsApp.</p>
     <a class="pbtn" id="me" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200c-1.600 0-3.100-.4-4.400-1.200l-.3-.2-3 .8.800-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.700 11.800 11.800 0 0 0 4.500 4c1.700.7 2.300.8 3.200.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3Z"/></svg><span id="ptB"></span></a></div>
   <a class="sbg" href="../#ir-sobre">Sobre nós</a>
+  <a class="sbg" id="orF" href="?orcamento#/">Orçamento em PDF para empresas</a>
   <div class="redes" id="redes"></div>
   <div class="meta"></div>
 </footer>
@@ -92,7 +94,7 @@
       <p class="pend" id="pend" hidden>Há itens com preço sob consulta. A loja confirma o valor antes de cobrar.</p>
       <p class="box irma" id="irmaW" hidden></p>
       <button type="button" class="go" id="go1">Continuar</button>
-      <button type="button" class="orl" id="orL">Precisa de um orçamento em PDF?</button>
+      <button type="button" class="orl" id="orL">Sou empresa: gerar orçamento em PDF</button>
     </section>
 
     <section class="st" data-st="2" hidden>
@@ -107,17 +109,14 @@
       <p class="box warn" id="alW" hidden></p>
       <p class="box" id="retW"></p>
       <div id="entW" hidden>
-        <label for="bai">Bairro</label><select id="bai"><option value="">Selecione o bairro</option></select>
-        <p class="fine" id="baiH">Não encontrou seu bairro? Selecione “Outro bairro” pela distância até a loja.</p>
-        <label for="en">Rua e número</label><input id="en" autocomplete="street-address" maxlength="120" placeholder="Ex.: Av. Brasil, 420">
-        <label for="cpl">Complemento ou ponto de referência <small>(opcional)</small></label><input id="cpl" maxlength="70" placeholder="Ex.: sala 4, perto da padaria">
+        <div id="enZ"></div>
+        <select id="bai" class="edh" tabindex="-1" aria-hidden="true"><option value="">Selecione o bairro</option></select>
       </div>
       <div class="ctd" id="ctD" hidden>
         <p class="pgt">Dados para o contrato do aluguel</p>
         <p class="ctn">A loja usa só para preencher o contrato que você assina na retirada.</p>
         <label for="ctC">CPF ou CNPJ</label><input id="ctC" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="000.000.000-00">
-        <label for="ctE">Endereço completo</label><input id="ctE" maxlength="110" autocomplete="street-address" placeholder="Ex.: Av. Brasil, 420, Centro">
-        <div class="ct2"><div><label for="ctP">CEP</label><input id="ctP" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="75000-000"></div><div><label for="ctI">Cidade</label><input id="ctI" maxlength="50" value="Anápolis - GO"></div></div>
+        <div id="ctZ"></div>
       </div>
       <label id="qdL">Quando você quer receber?</label>
       <div class="opts2" id="qd" role="group" aria-labelledby="qdL">
@@ -139,8 +138,9 @@
         <div id="nfD">
           <label for="nfC">CPF ou CNPJ</label><input id="nfC" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="000.000.000-00">
           <label for="nfN" id="nfNL">Nome completo ou razão social</label><input id="nfN" maxlength="90" autocomplete="off" placeholder="Como está no documento">
-          <label for="nfE">Endereço completo</label><input id="nfE" maxlength="120" autocomplete="off" placeholder="Ex.: Av. Brasil, 420, Centro">
-          <div class="ct2"><div><label for="nfP">CEP</label><input id="nfP" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="75000-000"></div><div><label for="nfI">Cidade</label><input id="nfI" maxlength="50" value="Anápolis - GO"></div></div>
+          <label class="cie" id="nfXW" hidden><input type="checkbox" id="nfX" checked><span><b>Usar o endereço da entrega</b></span></label>
+          <div id="nfPW" hidden><label for="nfP">CEP da entrega</label><input id="nfP" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="75000-000"></div>
+          <div id="nfZ"></div>
         </div>
         <div id="nfSW" hidden><label for="nfS">Inscrição estadual <small>(se a empresa tiver)</small></label><input id="nfS" inputmode="numeric" maxlength="20" autocomplete="off"></div>
         <label id="nfL">Como quer receber a nota?</label>
@@ -160,9 +160,9 @@
       <label for="orC">CNPJ</label><input id="orC" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="00.000.000/0000-00">
       <label for="orN">Razão social</label><input id="orN" maxlength="90" autocomplete="organization" placeholder="Como está no CNPJ">
       <label for="orI">Inscrição estadual <small>(se a empresa tiver)</small></label><input id="orI" inputmode="numeric" maxlength="20" autocomplete="off">
-      <label for="orE">Rua e número</label><input id="orE" maxlength="90" autocomplete="street-address" placeholder="Ex.: Av. Brasil, 420">
-      <div class="ct2"><div><label for="orB">Bairro</label><input id="orB" maxlength="45" autocomplete="off"></div><div><label for="orP">CEP</label><input id="orP" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="75000-000"></div></div>
-      <label for="orM">Cidade e estado</label><input id="orM" maxlength="50" autocomplete="off" placeholder="Ex.: Anápolis - GO">
+      <p class="pgt">Endereço de faturamento</p>
+      <div id="orZ"></div>
+      <p class="pgt">Contato</p>
       <label for="orR">Seu nome</label><input id="orR" maxlength="60" autocomplete="name" placeholder="Quem está pedindo o orçamento">
       <label for="orT">Seu WhatsApp, com DDD</label><input id="orT" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="(62) 99999-9999">
       <label for="orL2">E-mail <small>(opcional)</small></label><input id="orL2" type="email" inputmode="email" maxlength="80" autocomplete="email" placeholder="compras@empresa.com">
@@ -172,8 +172,13 @@
         <button type="button" class="opt" data-r="e" aria-pressed="false"><b>Entrega</b><small id="orVT"></small></button>
       </div>
       <div id="orW" hidden>
-        <label for="orA">Bairro da entrega</label><select id="orA"><option value="">Selecione o bairro</option></select>
-        <label for="orF">Rua e número da entrega</label><input id="orF" maxlength="90" autocomplete="off" placeholder="Em branco = endereço da empresa">
+        <label class="cie"><input type="checkbox" id="orX" checked><span><b>Entregar no endereço de faturamento</b><small id="orXT"></small></span></label>
+        <div id="oeW" hidden><p class="pgt">Endereço de entrega</p><div id="oeZ"></div></div>
+      </div>
+      <label id="orNL">Quer nota fiscal?</label>
+      <div class="opts2" id="orK" role="group" aria-labelledby="orNL">
+        <button type="button" class="opt" data-k="1" aria-pressed="true"><b>Sim</b><small>No CNPJ informado</small></button>
+        <button type="button" class="opt" data-k="" aria-pressed="false"><b>Não preciso</b><small>Só o recibo do pedido</small></button>
       </div>
       <label for="orO">Observações <small>(opcional)</small></label><textarea id="orO" rows="2" maxlength="240" placeholder="Ex.: número da cotação, prazo de entrega"></textarea>
       <dl class="sum" id="sum5"></dl>
@@ -274,20 +279,20 @@
   </div>
 </div>
 
-<script src="../comum/mapas.js?v=48"></script>
-<script src="../comum/movimento.js?v=48"></script>
-<script src="../comum/motor.js?v=48"></script>
-<script src="../comum/busca.js?v=48"></script>
-<script src="../comum/icones.js?v=48"></script>
-<script src="../comum/descricoes.js?v=48"></script>
-<script src="../comum/dados.js?v=48"></script>
-<script src="../comum/qrcode.js?v=48"></script>
-<script src="../comum/boleto.js?v=48"></script>
-<script src="../comum/cancelamento.js?v=48"></script>
-<script src="../comum/falta.js?v=48"></script>
-<script src="../comum/nota.js?v=48"></script>
-<script src="../comum/orcamento.js?v=48"></script>
-<script src="../comum/checkout.js?v=48"></script>
-<script src="../comum/catalogo.js?v=48"></script>
+<script src="../comum/mapas.js?v=49"></script>
+<script src="../comum/movimento.js?v=49"></script>
+<script src="../comum/motor.js?v=49"></script>
+<script src="../comum/busca.js?v=49"></script>
+<script src="../comum/icones.js?v=49"></script>
+<script src="../comum/descricoes.js?v=49"></script>
+<script src="../comum/dados.js?v=49"></script>
+<script src="../comum/qrcode.js?v=49"></script>
+<script src="../comum/boleto.js?v=49"></script>
+<script src="../comum/cancelamento.js?v=49"></script>
+<script src="../comum/falta.js?v=49"></script>
+<script src="../comum/nota.js?v=49"></script>
+<script src="../comum/orcamento.js?v=49"></script>
+<script src="../comum/checkout.js?v=49"></script>
+<script src="../comum/catalogo.js?v=49"></script>
 </body>
 </html>

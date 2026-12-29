@@ -25,7 +25,8 @@ Sem computador: painel de qualquer loja > Catálogo > Escolher planilha. Mostra 
 
 ## Regras confirmadas pela loja (22/12/2026)
 
-- As duas lojas ficam em Anápolis. Sem pedido mínimo. Entrega grátis a partir de R$ 100,00; abaixo disso, taxa pela distância até a loja: 5 km = R$ 8, 10 km = R$ 12, 15 km = R$ 15. Ao mudar regras de entrega no `config.js`, aumentar `entrega.rev`.
+- As duas lojas ficam em Anápolis. Sem pedido mínimo. Entrega grátis a partir de R$ 100,00; abaixo disso, taxa pela distância até a loja: 5 km = R$ 8, 10 km = R$ 12, 15 km = R$ 15. **O cliente nunca vê distância:** ele escolhe o bairro na lista (`comum/endereco.js`, nomes do Decreto municipal nº 51.371/2025). Bairro sem taxa, distrito ou “Não encontrei meu bairro” = frete “a confirmar”: o pedido entra com `frete_pendente`, sem código Pix, e a loja informa o valor no cartão. As taxas se preenchem em Ajustes > Taxa de entrega por bairro.
+- **Endereço padronizado:** CEP, cidade, bairro, rua, número e complemento em campos separados (`ENDERECO.campos`), com a escrita arrumada sozinha (Av., Qd., Lt., S/N). Não voltar para um campo só. Ao mudar regras de entrega no `config.js`, aumentar `entrega.rev`.
 - Descartáveis e embalagens são da MultSeg.
 - Hospitalar e procedimentos são da MultSeg.
 - Ferragens e manutenção (elétrica, hidráulica, fitas, pintura, ferramentas, cadeados e utilidades) são da MultSeg.
@@ -60,6 +61,8 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - **Frete:** mesma regra do pedido (`ORCAMENTO.taxa`): retirada sem frete, taxa do bairro, grátis a partir de `entrega.gratisAcima`. “Fora de Anápolis” fica a combinar e a loja põe o valor ao avaliar.
 - **Página do orçamento:** linha de acompanhamento (Orçamento pronto, Em avaliação, Aprovado) e **um botão principal por etapa** (Renato, 29/12). “Enviar para a loja” abre direto a conversa da loja; a resposta dela abre direto o número informado no orçamento.
 - **Desconto nunca sai sozinho:** antes de enviar, o cliente pode pedir no total ou em quantos produtos quiser. A loja define em cada produto, no total ou nos dois.
+- **Aprovado vira pedido:** “Fazer pedido” abre a loja com `?deorcamento`, e o pedido segue as etapas de sempre (se faltar, dados, nota fiscal, pagamento). Produtos, desconto e frete ficam travados (`ORCAMENTO.paraPedido`). O orçamento sai da Pré-venda e o pedido entra com “Veio do orçamento nº”. No painel, “Criar pedido” faz o mesmo quando o cliente aprova por telefone ou em outro aparelho.
+- Para aprovar, a loja precisa informar o frete e os preços que faltarem, para o pedido nascer com valor fechado. A nota vem marcada, com os dados da empresa; continua sendo emitida no Saurus depois do pagamento.
 - **Limite da prévia:** sem servidor, os dados e a situação vão dentro do link. No painel, “Adicionar orçamento recebido no WhatsApp” lê a mensagem colada; ao aprovar, sai um link novo para o cliente. Alguém que entenda de código consegue alterar um link: conferir antes de aceitar. Na versão Cloudflare: guardar no servidor, link curto que vence de verdade, situação atualizada sozinha, numeração em sequência e e-mail automático.
 - O NCM vem da planilha do Saurus para `dados/ncm.json`. O CST não vem na planilha.
 - No lançamento: apagar `previa` em `loja.orcamento` e confirmar com a dona a validade e a inscrição estadual da MultSeg.
@@ -118,3 +121,9 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - Ao carregar, `comum/nota.js` lê o PDF (`comum/pdfjs`, só baixado nessa hora) e confere a chave de acesso, o CNPJ da loja, o CPF ou CNPJ do cliente e o total. Se algo não bate, pergunta antes de usar. Se o total do pedido mudar depois, pede uma nota nova; se o pedido for cancelado, lembra de cancelar no Saurus.
 - Prévia: o PDF fica guardado só no aparelho (IndexedDB `gm-notas`) e não entra no backup. No celular, compartilhar já leva o PDF; no computador, o PDF é baixado e a pessoa anexa na conversa ou no e-mail, que abre no Outlook/Hotmail ou no Gmail do navegador (o `mailto` só abria o Edge vazio).
 - Na versão Cloudflare: PDF e XML no R2, e-mail saindo do painel com os anexos, link privado da nota no WhatsApp e login próprio do financeiro. Ver se a API do Saurus devolve a nota pronta: aí não precisa carregar à mão.
+
+## Voltar uma versão
+
+A versão 48 (`126acee`) é a última antes dos campos de endereço, da lista de bairros e da abertura mais leve no celular. Para voltar: `git revert` do commit da versão 49 e publicar com número de versão novo (50), para o celular do cliente não ficar com arquivo antigo.
+
+O painel é usado no computador (Renato, 29/12/2026): no celular ele só precisa abrir e funcionar, sem ajustes finos.
