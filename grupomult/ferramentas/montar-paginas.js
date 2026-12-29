@@ -25,7 +25,7 @@ Object.keys(L).forEach(id => {
   });
 });
 // páginas escritas à mão: só a versão dos arquivos muda
-['index.html', 'orcamento/index.html'].forEach(f => { const p = path.join(raiz, f); fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/\?v=\d+(?=['"])/g, '?v=' + V)); });
+['index.html', 'orcamento/index.html', 'conta/index.html'].forEach(f => { const p = path.join(raiz, f); fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/\?v=\d+(?=['"])/g, '?v=' + V)); });
 // painel do grupo: usa o mesmo visual dos painéis das lojas
 {
   const pn = mod('painel.html'), v = { V, CSSBASE: pn.match(/<style>([\s\S]*?)<\/style>/)[1], FONTES: '<link rel="stylesheet" href="../comum/fontes.css?v=' + V + '">' };

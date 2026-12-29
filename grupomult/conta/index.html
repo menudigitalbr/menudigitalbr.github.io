@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Login da empresa · Grupo Mult</title>
+<meta name="description" content="Veja os orçamentos da sua empresa.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Login da empresa · Grupo Mult">
+<meta property="og:description" content="Entre com um código e veja os orçamentos da sua empresa.">
+<meta property="og:image" content="https://menudigitalbr.github.io/grupomult/img/og-grupomult.jpg">
+<meta name="theme-color" content="#243670">
+<link rel="icon" href="../img/icone-grupomult.svg">
+<link rel="stylesheet" href="../comum/fontes.css?v=51">
+<link rel="stylesheet" href="../comum/loja.css?v=51">
+<style>
+body{background:#F1F7FB}
+.ot{background:#fff;border-bottom:1px solid var(--line)}.ot div{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:820px;margin:0 auto;min-height:74px;padding:8px 18px}.ot img{height:46px;width:auto;display:block}.ot a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);font-weight:700;font-size:14.5px;text-decoration:none}
+.tst{margin:0;padding:11px 18px;background:#FCF1D3;color:#4A3300;font-size:14.5px;line-height:1.4;text-align:center}
+.om{max-width:820px;margin:0 auto;padding:26px 18px 60px;display:grid;gap:18px}.om.p{max-width:500px}
+.om h1{font-size:clamp(27px,6vw,36px);line-height:1.15;color:var(--deep)}.om h2{font-size:20px;color:var(--deep)}.om p{margin:6px 0 0;color:var(--muted);line-height:1.5}
+.oc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.oc label{display:block;font-weight:700;font-size:15px;color:var(--deep);margin:18px 0 7px}.oc input{width:100%;min-height:54px;padding:0 15px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:17px var(--font-body)}.oc input:focus{outline:3px solid var(--acc-soft);border-color:var(--acc)}.oc input.ruim{border-color:var(--warn)}
+#cod{font-size:28px;font-weight:700;letter-spacing:.32em;text-align:center;font-variant-numeric:tabular-nums}
+.om .er{color:var(--warn);font-weight:700;font-size:15px}.er[hidden]{display:none}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:16px;padding:8px 20px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:16px;text-decoration:none;text-align:center}.b.p{background:var(--navy);color:#fff}.b.v{background:var(--ok);border-color:var(--ok);color:#fff}
+.lk{display:block;min-height:46px;margin:8px auto 0;padding:0 8px;font-weight:700;font-size:15px;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.cxt{margin-top:16px;padding:13px 15px;border-radius:12px;background:#FCF1D3;color:#4A3300;font-size:15px;line-height:1.45;text-align:center}.cxt b{display:block;font-size:21px;letter-spacing:.08em;white-space:nowrap}
+.top2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:4px 16px}.top2 .lk{margin:0}
+.ql{list-style:none;margin:0;padding:0;display:grid;gap:14px}.ql li{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.qt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px}.qt b{font-size:18px;color:var(--deep)}.tag{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;font-weight:700;font-size:14px;background:#E2F4FC;color:#1B4668}.tag.ok{background:#DDF3E6;color:#0F5132}.tag.av{background:#FCF1D3;color:#6B4600}.tag.no{background:#FDE4E1;color:#8A1C12}
+.qv{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px;margin-top:8px;color:var(--muted);font-size:15px}.qv strong{font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums}
+.nv{display:grid;gap:0 12px}@media (min-width:620px){.nv{grid-template-columns:1fr 1fr}.ql .b{width:auto;display:inline-flex;min-width:230px}}
+</style>
+</head>
+<body>
+<header class="ot"><div><img src="../img/logo-grupomult.svg" alt="Grupo Mult"><a href="../">Ir para a loja</a></div></header>
+<p class="tst"><b>Teste:</b> nenhuma mensagem é enviada e os dados ficam só neste aparelho.</p>
+<main class="om p" id="m"></main>
+<div class="toast" id="toast" role="status"></div>
+<script src="../comum/orcamento.js?v=51"></script>
+<script src="../comum/nota.js?v=51"></script>
+<script>
+/* Área da empresa, SÓ DEMONSTRAÇÃO (Anna, 29/12/2026). Não protege nada: o código aparece na tela e os orçamentos vêm deste aparelho.
+   Na versão Cloudflare: código gerado e conferido no servidor, com validade e limite de tentativas, e orçamentos guardados no banco por CNPJ. */
+(function () {
+  const O = ORCAMENTO, N = window.NOTA, K = 'gm-conta-teste', LJ = { multclean: 'MultClean', multseg: 'MultSeg' }, EX = '11.222.333/0001-81', m = document.getElementById('m'), $ = i => document.getElementById(i);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), dig = s => String(s || '').replace(/\D/g, '');
+  const le = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } };
+  let tT = 0; const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => e.classList.remove('on'), 3200); };
+  let f = { doc: '', ct: '' }, cod = '';
+  const erro = (c, t) => { $('er').textContent = t; $('er').hidden = false; $(c).classList.add('ruim'); $(c).focus(); };
+  m.addEventListener('input', e => { e.target.classList.remove('ruim'); if ($('er')) $('er').hidden = true; });
+  const novo = () => { cod = String(100000 + Math.floor(Math.random() * 900000)); };
+  const ct = v => { v = v.trim(); if (/@/.test(v)) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? v.toLowerCase() : ''; const d = dig(v).replace(/^55(?=\d{10,11}$)/, ''); return d.length === 11 || d.length === 10 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, -4) + '-' + d.slice(-4) : ''; };
+
+  function entrar() {
+    m.className = 'om p'; const E = le('gm-empresa', {}); if (!f.doc && E.doc) f = { doc: E.doc, ct: E.email || E.tel || '' };
+    m.innerHTML = `<form class="oc" novalidate><h1>Login da empresa</h1><p>Veja os orçamentos que a sua empresa já pediu. Você entra com um código, sem senha.</p>
+      <label for="doc">CNPJ da empresa</label><input id="doc" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="00.000.000/0000-00" value="${esc(f.doc)}">
+      <label for="ct">E-mail ou WhatsApp</label><input id="ct" maxlength="80" autocomplete="off" autocapitalize="none" placeholder="Onde você quer receber o código" value="${esc(f.ct)}">
+      <p class="er" id="er" role="alert" hidden></p><button class="b p">Receber código</button><button type="button" class="lk" id="ex">Preencher com uma empresa de exemplo</button></form>`;
+    $('doc').oninput = () => { $('doc').value = N.docFmt(dig($('doc').value).slice(0, 14)); };
+    $('ex').onclick = () => { $('doc').value = EX; $('ct').value = 'compras@exemplo.com.br'; $('er').hidden = true; m.querySelectorAll('.ruim').forEach(x => x.classList.remove('ruim')); };
+    m.querySelector('form').onsubmit = e => { e.preventDefault(); const d = $('doc').value, c = ct($('ct').value); if (dig(d).length !== 14 || !N.docOk(d)) return erro('doc', 'Confira o CNPJ. São 14 números.'); if (!c) return erro('ct', 'Informe um e-mail ou um WhatsApp com DDD.'); f = { doc: N.docFmt(dig(d)), ct: c }; novo(); codigo(); };
+  }
+  function codigo() {
+    m.innerHTML = `<form class="oc" novalidate><h1>Digite o código</h1><p>O código de 6 números chega em <b style="white-space:nowrap">${esc(f.ct)}</b>.</p><div class="cxt">No teste, o código aparece aqui: <b id="cv">${cod}</b></div>
+      <label for="cod">Código</label><input id="cod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000"><p class="er" id="er" role="alert" hidden></p>
+      <button class="b p">Entrar</button><button type="button" class="lk" id="rn">Enviar outro código</button><button type="button" class="lk" id="vt">Mudar o CNPJ ou o contato</button></form>`;
+    $('cod').focus(); scrollTo(0, 0); const vai = () => { if ($('cod').value !== cod) return erro('cod', $('cod').value.length < 6 ? 'O código tem 6 números.' : 'Código errado. Confira e tente de novo.'); try { localStorage.setItem(K, JSON.stringify(f)); } catch (e) { } lista(); scrollTo(0, 0); };
+    $('cod').oninput = () => { $('cod').value = dig($('cod').value).slice(0, 6); }; $('rn').onclick = () => { novo(); $('cv').textContent = cod; $('cod').value = ''; $('cod').focus(); toast('Código novo'); }; $('vt').onclick = entrar;
+    m.querySelector('form').onsubmit = e => { e.preventDefault(); vai(); };
+  }
+  function linha(q) { return `<li><div class="qt"><b>Orçamento nº ${esc(q.n)}</b><span class="tag ${q.cl}">${q.st}</span></div><div class="qv"><span>${esc(q.loja)} · ${esc(q.dia)}${q.ex ? ' · Exemplo' : ''}</span><strong>${esc(q.tot)}</strong></div>${q.ex ? `<button type="button" class="b ${q.bt[1]}" data-ex>${q.bt[0]}</button>` : `<a class="b ${q.bt[1]}" href="${esc(q.url)}">${q.bt[0]}</a>`}</li>`; }
+  function lista() {
+    m.className = 'om'; const S = le('gm-orc-sit', {}), meus = [];
+    Object.keys(LJ).forEach(l => O.lista(l).forEach(o => { if (dig(o.emp.doc) !== dig(f.doc)) return; const c = O.conta(o), s = S[o.n]; let sit = o.sit; if (s && s.v === o.v && O.SIT.indexOf(s.sit) > O.SIT.indexOf(sit)) sit = s.sit; if (o.pedido_num) sit = 'confirmado';
+      const num = o.pedido_num || (s && s.num), pid = o.pedido_id || (s && s.id), venc = sit !== 'confirmado' && O.vencido(o), x = venc ? ['Vencido', 'no', ['Gerar de novo', '']] : { novo: ['Falta enviar para a loja', '', ['Ver e enviar', 'p']], avaliacao: ['Em avaliação', 'av', ['Ver e baixar PDF', '']], aprovado: ['Aprovado', 'ok', ['Ver e fazer pedido', 'v']], confirmado: [num ? 'Virou o pedido nº ' + num : 'Virou pedido', 'ok', [pid ? 'Acompanhar pedido' : 'Ver orçamento', '']] }[sit];
+      meus.push({ n: o.n, em: o.criado_em || '', loja: LJ[l], dia: 'válido até ' + O.dBR(O.ate(o)), tot: O.brl(c.total), st: esc(x[0]), cl: x[1], bt: x[2], url: sit === 'confirmado' && pid ? '../' + l + '/acompanhar/?p=' + encodeURIComponent(pid) : O.link(o), nome: o.emp.nome }); }));
+    meus.sort((a, b) => b.em.localeCompare(a.em)); const E = le('gm-empresa', {}), nome = (meus[0] && meus[0].nome) || (dig(E.doc) === dig(f.doc) && E.nome) || (f.doc === EX ? 'Empresa de exemplo' : '');
+    const d = n => { const x = new Date(); x.setDate(x.getDate() + n); return x.toLocaleDateString('pt-BR'); };
+    const exs = [{ n: 'EXEMPLO-2', loja: 'MultClean', dia: 'válido até ' + d(5), tot: 'R$ 618,35', st: 'Aprovado', cl: 'ok', bt: ['Ver e fazer pedido', 'v'], ex: 1 }, { n: 'EXEMPLO-1', loja: 'MultSeg', dia: 'válido até ' + d(7), tot: 'R$ 430,00', st: 'Em avaliação', cl: 'av', bt: ['Ver e baixar PDF', ''], ex: 1 }];
+    m.innerHTML = `<div class="oc"><div class="top2"><div><h1>Meus orçamentos</h1><p>${nome ? '<b>' + esc(nome) + '</b><br>' : ''}CNPJ ${esc(f.doc)}</p></div><button type="button" class="lk" id="sr">Sair</button></div></div>
+      ${meus.length ? '' : '<p>Este CNPJ ainda não tem orçamento neste aparelho. Veja como vai aparecer:</p>'}<ul class="ql">${(meus.length ? meus : exs).map(linha).join('')}</ul>
+      <div class="oc"><h2>Pedir um orçamento novo</h2><p>Escolha a loja, monte a lista e gere o PDF.</p><div class="nv"><a class="b" href="../multclean/?orcamento#/">Na MultClean</a><a class="b" href="../multseg/?orcamento#/">Na MultSeg</a></div></div>`;
+    $('sr').onclick = () => { try { localStorage.removeItem(K); } catch (e) { } f = { doc: '', ct: '' }; entrar(); scrollTo(0, 0); };
+  }
+  m.addEventListener('click', e => { if (e.target.closest('[data-ex]')) toast('Este é só um exemplo. Peça um orçamento para ver funcionando.'); });
+  const s = le(K, null); if (s && s.doc) { f = s; lista(); } else entrar();
+  const at = () => { if (le(K, null) && m.className === 'om') lista(); }; addEventListener('pageshow', e => { if (e.persisted) at(); }); addEventListener('storage', at);
+})();
+</script>
+</body>
+</html>

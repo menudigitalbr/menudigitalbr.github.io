@@ -122,6 +122,10 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - Prévia: o PDF fica guardado só no aparelho (IndexedDB `gm-notas`) e não entra no backup. No celular, compartilhar já leva o PDF; no computador, o PDF é baixado e a pessoa anexa na conversa ou no e-mail, que abre no Outlook/Hotmail ou no Gmail do navegador (o `mailto` só abria o Edge vazio).
 - Na versão Cloudflare: PDF e XML no R2, e-mail saindo do painel com os anexos, link privado da nota no WhatsApp e login próprio do financeiro. Ver se a API do Saurus devolve a nota pronta: aí não precisa carregar à mão.
 
+## Área da empresa (`conta/`, teste)
+
+Demonstração do login pedida pela Anna em 29/12/2026, só para quem pede orçamento; o pedido comum segue sem login. **Não protege nada:** o código aparece na tela e os orçamentos são os deste aparelho. Na versão Cloudflare, o código é gerado e conferido no servidor (validade curta, limite de tentativas) e os orçamentos ficam no banco, por CNPJ. O botão “Login” abre antes um cartão que explica para que serve (`comum/login.js`). Para tirar tudo, apagar a pasta, esse arquivo e os quatro links (topo e rodapé da loja, linha do celular e página do orçamento).
+
 ## Voltar uma versão
 
 A versão 48 (`126acee`) é a última antes dos campos de endereço, da lista de bairros e da abertura mais leve no celular. Para voltar: `git revert` do commit da versão 49 e publicar com um número de versão novo, maior que o atual, para o celular do cliente não ficar com arquivo antigo.

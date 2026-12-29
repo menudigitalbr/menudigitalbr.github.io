@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://menudigitalbr.github.io/grupomult/img/og-grupomult.jpg">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../img/icone-grupomult.svg">
-<link rel="stylesheet" href="../comum/fontes.css?v=50">
-<link rel="stylesheet" href="../comum/loja.css?v=50">
+<link rel="stylesheet" href="../comum/fontes.css?v=51">
+<link rel="stylesheet" href="../comum/loja.css?v=51">
 <style>
 body{background:#F1F7FB}
 .ot{background:#fff;border-bottom:1px solid var(--line)}.ot div{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:820px;margin:0 auto;min-height:74px;padding:8px 18px}.ot img{height:46px;width:auto;display:block}.ot a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);font-weight:700;font-size:14.5px;text-decoration:none}
@@ -43,7 +43,7 @@ body{background:#F1F7FB}
 <header class="ot"><div><img id="lg" src="../img/logo-grupomult.svg" alt="Grupo Mult"><a id="vl" href="../">Ir para a loja</a></div></header>
 <main class="om" id="m"><p>Abrindo o orçamento…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script src="../comum/orcamento.js?v=50"></script>
+<script src="../comum/orcamento.js?v=51"></script>
 <script>
 (async function () {
   const O = ORCAMENTO, m = document.getElementById('m'), $ = i => document.getElementById(i), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -53,7 +53,7 @@ body{background:#F1F7FB}
   if (!o) return aviso('Link incompleto', 'Este link foi cortado ou não é de um orçamento. Peça para quem enviou copiar o link inteiro.', '<a class="b p" href="../">Ir para o site do Grupo Mult</a>');
   // mesmo aparelho em que a loja respondeu: mostra a versão mais nova
   { const g = O.lista(o.lid).find(x => x.n === o.n); if (g && g.v > o.v) { o = Object.assign(JSON.parse(JSON.stringify(g)), {}); history.replaceState(null, '', '#' + O.codificar(o)); } }
-  const traz = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s + '?v=50'; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
+  const traz = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s + '?v=51'; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
   try { for (const s of ['../' + o.lid + '/config.js', '../comum/pix.js', '../comum/estado.js', '../comum/motor.js', '../comum/dados.js']) await traz(s); await O.completar(o); }
   catch (e) { console.error(e); return aviso('O orçamento não carregou', 'Verifique a conexão e tente de novo.', '<button class="b p" onclick="location.reload()">Tentar de novo</button>'); }
   const C = window.CARDAPIO, L = O.daLoja(C), c = O.conta(o), loja = '../' + o.lid + '/', zl = String(C.whatsapp).replace(/\D/g, ''), nomeDe = i => i.nome + (i.det ? ' (' + i.det + ')' : '');
@@ -101,6 +101,7 @@ body{background:#F1F7FB}
       ${o.sit === 'novo' ? '<div class="og"><button type="button" class="b" id="al">Alterar orçamento</button></div>' : ''}</div>
     <div class="oc"><h2>Compartilhar o link</h2><p>Quem abrir vê o orçamento e baixa o PDF até ${O.dBR(O.ate(o))}.</p><div class="cpt"><a target="_blank" rel="noopener" href="${esc(zap(o.emp.tel.replace(/\D/g, '').replace(/^(?=\d{10,11}$)/, '55'), 'Orçamento nº ' + o.n + ' da ' + C.nome + ':\n' + url()))}">Meu WhatsApp<small>${esc(o.emp.tel)}</small></a><a href="mailto:${encodeURIComponent(o.emp.email).replace(/%40/g, '@')}?subject=${encodeURIComponent('Orçamento nº ' + o.n + ' da ' + C.nome)}&body=${encodeURIComponent('Orçamento nº ' + o.n + ' da ' + C.nome + ':\n' + url())}">E-mail<small>${esc(o.emp.email || 'Escolher destinatário')}</small></a><button type="button" id="cp">Copiar link<small>Colar onde quiser</small></button></div></div>
     <div class="oc"><h2>Dados da empresa</h2><div class="oe"><b>${esc(o.emp.nome)}</b><span>CNPJ ${esc(o.emp.doc)}${o.emp.ie ? ' · Inscrição estadual ' + esc(o.emp.ie) : ''}</span><span>${esc(o.emp.end)}, ${esc(o.emp.bairro)}</span><span>${esc(o.emp.cidade)}, CEP ${esc(o.emp.cep)}</span><span>${esc(o.emp.contato)} · ${esc(o.emp.tel)}${o.emp.email ? ' · ' + esc(o.emp.email) : ''}</span>${o.ent ? `<span><b>${esc(O.recebe(o))}</b></span>` : ''}${o.nf != null ? `<span>Nota fiscal: ${o.nf ? 'sim' : 'não'}</span>` : ''}</div>${o.obs ? `<p><b>Observações:</b> ${esc(o.obs)}</p>` : ''}</div>
+    <p class="pvw"><a class="lk" href="../conta/">Ver meus orçamentos</a></p>
     <p class="pvw">Prévia: os preços ainda serão conferidos pela loja.</p>`;
   }
   tela();
