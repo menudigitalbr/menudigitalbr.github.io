@@ -153,7 +153,7 @@ function sumHTML(id,etapa){
   const k=calc(),rows=[['Subtotal',brl(k.sub)]];
   if(k.desc)rows.push(['Desconto ('+ck.cup.codigo+')','− '+brl(k.desc),'neg']);
   if(ck.cup&&ck.cup.tipo==='frete'&&k.sub>=(ck.cup.minimo||0))rows.push(['Cupom '+ck.cup.codigo,'entrega grátis','neg']);
-  if(orc)rows.push(['Frete',((LJ.orcamento||{}).frete||'A combinar').toLowerCase()]);
+  if(orc)rows.push(['Frete','calculado na próxima etapa']);
   else if(etapa===1)rows.push(temAl()?['Retirada na loja','grátis']:['Entrega',GA()>0&&k.sub-k.desc>=GA()?'grátis':semTaxa()?'grátis a partir de '+brl(GA()):'calculada na próxima etapa']);
   else if(ck.rec==='ent')rows.push(['Entrega'+($('bai').value!==''?' ('+EN.bairros[+$('bai').value][0]+')':''),k.taxa==null?'escolha o bairro':k.taxa===0?'grátis':brl(k.taxa)]);
   else rows.push(['Retirada na loja','grátis']);
@@ -184,6 +184,7 @@ function ckGo(n){
   $('ckB').hidden=!(n===2||n===3||n===5||(n===4&&cart.length));
   if(n===2){ck.al=temAl();recUI();preencher();nfUI();baiUI();prep2();sumHTML('sum2',2)}
   if(n===3)resumo();
+  if(n===5&&ctx.entUI)ctx.entUI();
   if(n===4)showDone();
   $('pane').scrollTop=0;
   if(de!==n&&$('sheet').classList.contains('on'))MOVIMENTO.entra(document.querySelector('.st[data-st="'+n+'"]'),n>de?1:-1);
@@ -625,7 +626,7 @@ status();
   [E.nome,E.cnpj&&'CNPJ '+E.cnpj,E.endereco].filter(Boolean).forEach(t=>{const s=document.createElement('span');s.textContent=t;m.appendChild(s)})})();
 
 // Barra de frete grátis, sugestões e repetir pedido
-function fgUI(){const w=$('fg'),g=GA();if(orc||!g||!cart.length||temAl()){w.hidden=true;return}w.hidden=false;
+function fgUI(){const w=$('fg'),g=GA();if(!g||!cart.length||temAl()){w.hidden=true;return}w.hidden=false;
   const k=calc(),v=k.sub-k.desc,f=g-v;
   w.innerHTML=f>0?`<span>Faltam <b>${esc(brl(f))}</b> para a entrega grátis</span><i style="--p:${Math.min(100,v/g*100).toFixed(0)}%"></i>`:`<span><b>✓ Entrega grátis</b> neste pedido</span><i style="--p:100%"></i>`}
 function upsell(){const w=$('upW'),c=cart.length?ctx.sugerir(cart):[];w.hidden=!c.length;$('ups').innerHTML=c.map(ctx.mini).join('');$('ups').scrollLeft=0;$('ups').dispatchEvent(new Event('scroll'))}
@@ -693,6 +694,15 @@ function orcUI(){
   Object.keys(F).forEach(k=>{if(E[k])$(F[k]).value=E[k]});
   $('orC').oninput=()=>{$('orC').value=N.docFmt($('orC').value)};$('orP').oninput=()=>{$('orP').value=N.cepFmt($('orP').value)};
   $('orT').oninput=()=>{const d=so($('orT').value).slice(0,11);$('orT').value=d.length>6?'('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4):d.length>2?'('+d.slice(0,2)+') '+d.slice(2):d};
+  // frete com a mesma regra do pedido (ORCAMENTO.taxa); fora de Anápolis, a loja combina
+  let rec='';const ent=()=>rec==='r'?{t:'r'}:rec==='e'&&$('orA').value?{t:'e',b:$('orA').value,v:O.taxa(EN,sums().t,$('orA').value),end:$('orF').value.trim()}:null;
+  const entUI=()=>{const t=sums(),g=GA(),e=ent();
+    $('orVT').textContent=g&&t.t>=g?'Grátis em Anápolis':g?'Grátis a partir de '+brl(g):'Taxa por bairro';$('orW').hidden=rec!=='e';press($('orV'),$('orV').querySelector('[data-r="'+rec+'"]'));
+    const v=$('orA').value;$('orA').innerHTML='<option value="">Selecione o bairro</option>'+(EN.bairros||[]).map(b=>{const x=O.taxa(EN,t.t,b[0]);return `<option value="${esc(b[0])}">${esc(b[0])} · ${x?esc(brl(x)):'grátis'}</option>`}).join('')+`<option value="${O.FORA}">${O.FORA} · frete a combinar</option>`;$('orA').value=v;
+    const f=e?O.freteTxt({ent:e}):'escolha acima';
+    $('sum5').innerHTML=`<dt>Produtos</dt><dd>${brl(t.t)}</dd><dt>${esc(e?O.freteNome({ent:e}):'Frete')}</dt><dd>${esc(f.toLowerCase().replace('r$','R$'))}</dd><dt>${t.pend?'Total parcial':'Total'}</dt><dd>${brl(t.t+((e&&e.v)||0))}</dd>`};
+  $('orV').onclick=e=>{const b=e.target.closest('button');if(!b)return;rec=b.dataset.r;$('orV').classList.remove('ruim');document.querySelectorAll('.ef').forEach(x=>x.remove());$('er5').hidden=true;entUI()};
+  $('orA').onchange=entUI;ctx.entUI=entUI;entUI();
   $('orG').onclick=()=>{
     if(!cart.length)return ckGo(1);
     const v=k=>$(F[k]).value.trim(),er=(m,k)=>erro('er5',m,F[k]);$('er5').hidden=true;
@@ -705,8 +715,14 @@ function orcUI(){
     if(v('contato').length<2)return er('Informe seu nome.','contato');
     if(so(v('tel')).length<10)return er('Informe seu WhatsApp com DDD. Ex.: (62) 99999-9999','tel');
     if(v('email')&&!N.emailOk(v('email')))return er('Informe um e-mail válido. Ex.: compras@empresa.com','email');
+    if(!rec)return erro('er5','Escolha retirar na loja ou entrega.','orV');
+    if(rec==='e'&&!$('orA').value)return erro('er5','Selecione o bairro da entrega.','orA');
+    // em branco vale o endereço da empresa, desde que seja o mesmo bairro (ou fora de Anápolis)
+    if(rec==='e'&&$('orF').value.trim().length<4){const n=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),b=$('orA').value;
+      if(/^outro/i.test(b))return erro('er5','Escreva o endereço com o nome do bairro. A loja confere a distância.','orF');
+      if(b!==O.FORA&&n(b)!==n(v('bairro')))return erro('er5','O bairro é diferente do da empresa. Informe a rua e o número da entrega.','orF')}
     const emp={};O.EMP.forEach(k=>{emp[k]=v(k)});
-    const o={lid:CFG.id,n:O.numero(),em:O.ymd(new Date()),dias:+(LJ.orcamento||{}).dias||7,emp,itens:cart.map(c=>({pid:c.pid,q:c.q,p:c.price,nome:c.name,det:c.det})),desc:null,obs:$('orO').value.trim(),v:1,sit:'novo',criado_em:new Date().toISOString()};
+    const o={lid:CFG.id,n:O.numero(),em:O.ymd(new Date()),dias:+(LJ.orcamento||{}).dias||7,emp,itens:cart.map(c=>({pid:c.pid,q:c.q,p:c.price,nome:c.name,det:c.det})),desc:null,ent:ent(),pedido:null,obs:$('orO').value.trim(),v:1,sit:'novo',criado_em:new Date().toISOString()};
     const a=O.lista(CFG.id);a.unshift(o);
     if(!O.gravar(CFG.id,a))return erro('er5','Não foi possível salvar: o armazenamento deste navegador está cheio ou bloqueado (aba anônima?).');
     try{localStorage.setItem('gm-empresa',JSON.stringify(emp));sessionStorage.setItem('gm-orc-novo',o.n);sessionStorage.removeItem('gm-modo-orc')}catch(e){}

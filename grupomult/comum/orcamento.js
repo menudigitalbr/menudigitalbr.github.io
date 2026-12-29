@@ -25,15 +25,28 @@ window.ORCAMENTO = (function () {
     });
     bruto = r2(bruto); liq = r2(liq);
     const dg = o.desc ? Math.min(liq, o.desc.t === 'pct' ? r2(liq * o.desc.v / 100) : o.desc.v) : 0;
-    return { linhas, bruto, desconto: r2(bruto - liq + dg), total: r2(liq - dg), pend };
+    const fr = (o.ent && o.ent.v) || 0;
+    return { linhas, bruto, desconto: r2(bruto - liq + dg), produtos: r2(liq - dg), frete: fr, total: r2(liq - dg + fr), pend, semFrete: !o.ent || (o.ent.t === 'e' && o.ent.v == null) };
   }
+  // o.ent: null (orçamento antigo) | { t: 'r' } retirada | { t: 'e', b: bairro, v: valor ou null = a combinar, end } entrega
+  const FORA = 'Fora de Anápolis';
+  // mesma regra do pedido: grátis a partir do valor mínimo; abaixo dele, a taxa do bairro. Fora da lista de bairros, a loja combina
+  function taxa(EN, valor, bairro) { if (bairro === FORA) return null; const b = ((EN || {}).bairros || []).find(x => x[0] === bairro), g = +((EN || {}).gratisAcima || 0); return !b ? null : g > 0 && (valor >= g || +(EN.minimo || 0) >= g) ? 0 : b[1]; }
+  const freteNome = o => !o.ent ? 'Frete' : o.ent.t === 'r' ? 'Retirada na loja' : 'Frete (' + o.ent.b + ')';
+  const freteTxt = (o, semNada) => !o.ent ? semNada || 'A combinar' : o.ent.t === 'r' ? 'Grátis' : o.ent.v == null ? 'A combinar' : o.ent.v === 0 ? 'Grátis' : brl(o.ent.v);
+  const recebe = o => !o.ent ? 'A combinar' : o.ent.t === 'r' ? 'Retirada na loja' : 'Entrega em ' + (o.ent.end ? o.ent.end + (o.ent.b === FORA || /^outro/i.test(o.ent.b) ? '' : ', ' + o.ent.b) : o.emp.end + ', ' + o.emp.bairro + (o.ent.b === FORA ? ', ' + o.emp.cidade : ''));
+
+  /* ---------- situação ---------- */
+  // novo: gerado, a loja ainda não recebeu | avaliacao: enviado para a loja | aprovado: a loja respondeu | confirmado: o cliente quer o pedido
+  const SIT = ['novo', 'avaliacao', 'aprovado', 'confirmado'];
   const numero = () => { const d = new Date(); return 'S' + pad(d.getDate()) + pad(d.getMonth() + 1) + '-' + String(100 + Math.floor(Math.random() * 900)); };
 
   /* ---------- link ---------- */
   const EMP = ['doc', 'nome', 'ie', 'end', 'bairro', 'cidade', 'cep', 'contato', 'tel', 'email'];
   const soma = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36).padStart(7, '0').slice(-5); };
   function codificar(o) {
-    const a = [1, o.lid, o.n, o.em, o.dias, EMP.map(k => o.emp[k] || ''), o.itens.map(i => i.d ? [i.pid, i.q, i.p == null ? null : Math.round(i.p * 100), i.d] : [i.pid, i.q, i.p == null ? null : Math.round(i.p * 100)]), o.desc ? [o.desc.t, o.desc.v] : 0, o.obs || '', o.v || 1];
+    const a = [1, o.lid, o.n, o.em, o.dias, EMP.map(k => o.emp[k] || ''), o.itens.map(i => i.d ? [i.pid, i.q, i.p == null ? null : Math.round(i.p * 100), i.d] : [i.pid, i.q, i.p == null ? null : Math.round(i.p * 100)]), o.desc ? [o.desc.t, o.desc.v] : 0, o.obs || '', o.v || 1, Math.max(0, SIT.indexOf(o.sit)),
+      !o.ent ? 0 : o.ent.t === 'r' ? ['r'] : ['e', o.ent.b, o.ent.v == null ? null : Math.round(o.ent.v * 100), o.ent.end || ''], o.pedido ? [o.itens.map((i, k) => o.pedido.pids.includes(i.pid) ? k : -1).filter(k => k >= 0), o.pedido.quanto || '', o.pedido.motivo || ''] : 0];
     const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(a)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     return soma(b) + b;
   }
@@ -44,17 +57,28 @@ window.ORCAMENTO = (function () {
       const a = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0))));
       if (a[0] !== 1 || !/^(multclean|multseg)$/.test(a[1]) || !/^\d{4}-\d\d-\d\d$/.test(a[3]) || !a[6].length) return null;
       const emp = {}; EMP.forEach((k, i) => { emp[k] = String(a[5][i] || ''); });
-      return { lid: a[1], n: String(a[2]), em: a[3], dias: +a[4], emp, itens: a[6].map(i => ({ pid: String(i[0]), q: +i[1] || 1, p: i[2] == null ? null : i[2] / 100, d: +i[3] || 0 })), desc: a[7] ? { t: a[7][0], v: +a[7][1] } : null, obs: String(a[8] || ''), v: +a[9] || 1 };
+      const itens = a[6].map(i => ({ pid: String(i[0]), q: +i[1] || 1, p: i[2] == null ? null : i[2] / 100, d: +i[3] || 0 })), e = a[11], p = a[12];
+      return { lid: a[1], n: String(a[2]), em: a[3], dias: +a[4], emp, itens, desc: a[7] ? { t: a[7][0], v: +a[7][1] } : null, obs: String(a[8] || ''), v: +a[9] || 1, sit: SIT[+a[10] || 0] || 'novo',
+        ent: !e ? null : e[0] === 'r' ? { t: 'r' } : { t: 'e', b: String(e[1]), v: e[2] == null ? null : e[2] / 100, end: String(e[3] || '') }, pedido: p ? { pids: p[0].map(k => (itens[k] || {}).pid).filter(Boolean), quanto: String(p[1] || ''), motivo: String(p[2] || '') } : null };
     } catch (e) { return null; }
   }
   const link = o => new URL('orcamento/', raiz).href + '#' + codificar(o);
 
   /* ---------- guardados neste aparelho (o painel lê daqui) ---------- */
   const K = lid => 'gm-' + lid + '-orcamentos';
-  const lista = lid => { try { const a = JSON.parse(localStorage.getItem(K(lid)) || '[]'); return Array.isArray(a) ? a.filter(o => o && o.n && o.emp && Array.isArray(o.itens)) : []; } catch (e) { return []; } };
+  const lista = lid => { try { const a = JSON.parse(localStorage.getItem(K(lid)) || '[]'); return Array.isArray(a) ? a.filter(o => o && o.n && o.emp && Array.isArray(o.itens)).map(o => { if (!SIT.includes(o.sit)) o.sit = o.sit === 'respondido' ? 'aprovado' : 'avaliacao'; if (o.pedido && !o.pedido.pids) o.pedido.pids = o.pedido.pid ? [o.pedido.pid] : []; return o; }) : []; } catch (e) { return []; } };
   const gravar = (lid, a) => { try { localStorage.setItem(K(lid), JSON.stringify(a)); return true; } catch (e) { return false; } };
   // muda um orçamento guardado; devolve o objeto ou null se ele não está neste aparelho
   function mudar(lid, n, fn) { const a = lista(lid), o = a.find(x => x.n === n); if (!o) return null; fn(o); o.atualizado_em = new Date().toISOString(); return gravar(lid, a) ? o : null; }
+
+  // guarda um orçamento que chegou por link; fica a versão mais nova, ou a situação mais adiantada da mesma versão
+  function receber(o) {
+    const a = lista(o.lid), k = a.findIndex(x => x.n === o.n), z = a[k]; if (z && (z.v > o.v || (z.v === o.v && SIT.indexOf(z.sit) >= SIT.indexOf(o.sit)))) return 'igual';
+    const n = Object.assign({ criado_em: new Date().toISOString() }, z, o, { arquivado: false }); if (k < 0) a.unshift(n); else a[k] = n; return gravar(o.lid, a) ? (z ? 'atualizado' : 'novo') : null;
+  }
+  const doTexto = t => { const m = /orcamento\/?#([\w-]+)/.exec(String(t || '')); return m ? decodificar(m[1]) : null; };
+  // o que o cliente pediu de desconto, em palavras
+  const pedidoTxt = o => { const p = o.pedido; if (!p) return ''; const n = p.pids.map(x => o.itens.find(i => i.pid === x)).filter(Boolean).map(i => i.nome + (i.det ? ' (' + i.det + ')' : '')); return (p.quanto ? p.quanto + ' ' : '') + (n.length ? 'em ' + n.join('; ') : 'no total'); };
 
   /* ---------- nomes, códigos e NCM ---------- */
   let _ncm = null;
@@ -93,7 +117,7 @@ window.ORCAMENTO = (function () {
     fonte(8.5); tx('Emitido em ' + dBR(o.em), bx, y + 18, { align: 'center' }); fonte(8.5, 1); tx('Válido até ' + dBR(ate(o)), bx, y + 22.3, { align: 'center' }); y += 31;
 
     // cliente
-    const G = [[['Cliente', E.nome], [E.doc.replace(/\D/g, '').length === 14 ? 'CNPJ' : 'CPF', E.doc]], [['Endereço', E.end], ['Inscrição estadual', E.ie || 'Não informada']], [['Bairro', E.bairro], ['Cidade', E.cidade + (E.cep ? ', CEP ' + E.cep : '')]], [['Contato', E.contato], ['WhatsApp e e-mail', [E.tel, E.email].filter(Boolean).join('\n')]]];
+    const G = [[['Cliente', E.nome], [E.doc.replace(/\D/g, '').length === 14 ? 'CNPJ' : 'CPF', E.doc]], [['Endereço', E.end], ['Inscrição estadual', E.ie || 'Não informada']], [['Bairro', E.bairro], ['Cidade', E.cidade + (E.cep ? ', CEP ' + E.cep : '')]], [['Contato', E.contato], ['WhatsApp e e-mail', [E.tel, E.email].filter(Boolean).join('\n')]]].concat(o.ent ? [[['Como vai receber', recebe(o)], ['Frete', freteTxt(o)]]] : []);
     // nome, endereço e e-mail compridos quebram em mais linhas: documento formal não corta dado
     const Q = G.map((l, k) => l.map(([r, v], z) => { fonte(9.5, k === 0); return [r, d.splitTextToSize(lat(v || '-'), z ? 66 : 104)]; })), al = Q.map(l => 5 + Math.max(l[0][1].length, l[1][1].length) * 4.1), hC = al.reduce((a, b) => a + b, 0) + 4;
     d.roundedRect(X, y, W, hC, 2.5, 2.5, 'S'); let gy = y;
@@ -115,11 +139,11 @@ window.ORCAMENTO = (function () {
     });
 
     // totais e observações
-    const T = [['Valor dos produtos', brl(c.bruto)]].concat(c.desconto ? [['Desconto' + (o.desc && o.desc.t === 'pct' && !temD ? ' (' + pct(o.desc.v) + ')' : ''), '- ' + brl(c.desconto)]] : [], [['Frete', L.frete || 'A combinar']]);
-    fonte(9); const ob = d.splitTextToSize(lat([o.obs, c.pend ? 'Há produtos com valor a confirmar. O total é parcial.' : ''].filter(Boolean).join('\n') || 'Sem observações.'), 96), hT = Math.max(T.length * 6 + 16, ob.length * 4.2 + 8);
+    const T = [['Valor dos produtos', brl(c.bruto)]].concat(c.desconto ? [['Desconto' + (o.desc && o.desc.t === 'pct' && !temD ? ' (' + pct(o.desc.v) + ')' : ''), '- ' + brl(c.desconto)]] : [], [[freteNome(o), freteTxt(o, L.frete)]]);
+    fonte(9); const ob = d.splitTextToSize(lat([o.obs, c.pend ? 'Há produtos com valor a confirmar. O total é parcial.' : '', c.semFrete ? 'O frete será combinado com a loja e não está no total.' : ''].filter(Boolean).join('\n') || 'Sem observações.'), 96), hT = Math.max(T.length * 6 + 16, ob.length * 4.2 + 8);
     y += 6; if (y + hT + 34 > FIM) nova();
     fonte(9.5, 1); cor(AZ); tx('Observações', X, y + 4); fonte(9); d.setTextColor(26, 36, 68); ob.forEach((s, q) => d.text(s, X, y + 9.5 + q * 4.2));
-    const tX = X + W - 78; let ty = y + 4; T.forEach(l => { fonte(9.5); cor(CZ); tx(l[0], tX, ty); d.setTextColor(26, 36, 68); tx(l[1], X + W - 2, ty, { align: 'right' }); ty += 6; });
+    const tX = X + W - 78; let ty = y + 4; T.forEach(l => { fonte(9.5); cor(CZ); { let r = lat(l[0]); while (d.getTextWidth(r) > 52) r = r.slice(0, -5) + '...)'; d.text(r, tX, ty); } d.setTextColor(26, 36, 68); tx(l[1], X + W - 2, ty, { align: 'right' }); ty += 6; });
     d.setFillColor(226, 244, 252); d.roundedRect(tX - 3, ty - 3, 81, 11, 2, 2, 'F'); cor(AZ); fonte(12, 1); tx(c.pend ? 'Total parcial' : 'Total', tX, ty + 4.3); tx(brl(c.total), X + W - 2, ty + 4.3, { align: 'right' });
     y += hT + 16; d.setDrawColor(120, 130, 155); [[X, 50, 'Data'], [X + 58, 128, 'Nome e assinatura de quem aprova']].forEach(([x, w, t]) => { d.line(x, y, x + w, y); fonte(8); cor(CZ); tx(t, x, y + 4); });
 
@@ -130,5 +154,5 @@ window.ORCAMENTO = (function () {
   // dados da loja para o PDF, a partir do config.js
   function daLoja(C) { const j = C.loja || {}, e = j.empresa || {}, q = j.orcamento || {}; return { nome: e.nome || C.nome, cnpj: e.cnpj || '', ie: q.ie || '', endereco: (j.retirada || {}).endereco || e.endereco || '', telefone: C.whatsappFormatado || '', email: (C.redes || {}).email || '', frete: q.frete || 'A combinar', previa: q.previa || '' }; }
 
-  return { raiz, brl, pct, dBR, ymd, ate, vencido, conta, numero, codificar, decodificar, link, lista, gravar, mudar, completar, pdf, arquivo, daLoja, K, EMP };
+  return { SIT, FORA, taxa, freteNome, freteTxt, recebe, receber, doTexto, pedidoTxt, raiz, brl, pct, dBR, ymd, ate, vencido, conta, numero, codificar, decodificar, link, lista, gravar, mudar, completar, pdf, arquivo, daLoja, K, EMP };
 })();

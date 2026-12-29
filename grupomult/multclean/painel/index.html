@@ -8,21 +8,21 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../../img/icone-multclean.svg">
-<script src="../config.js?v=46"></script>
-<script src="../../comum/motor.js?v=46"></script>
-<script src="../../comum/busca.js?v=46"></script>
-<script src="../../comum/icones.js?v=46"></script>
-<script src="../../comum/dados.js?v=46"></script>
-<script src="../../comum/boleto.js?v=46"></script>
-<script src="../../comum/pix.js?v=46"></script>
-<script src="../../comum/cancelamento.js?v=46"></script>
-<script src="../../comum/falta.js?v=46"></script>
-<script src="../../comum/contrato.js?v=46"></script>
-<script src="../../comum/mensagens.js?v=46"></script>
-<script src="../../comum/nota.js?v=46"></script>
-<script src="../../comum/orcamento.js?v=46"></script>
+<script src="../config.js?v=47"></script>
+<script src="../../comum/motor.js?v=47"></script>
+<script src="../../comum/busca.js?v=47"></script>
+<script src="../../comum/icones.js?v=47"></script>
+<script src="../../comum/dados.js?v=47"></script>
+<script src="../../comum/boleto.js?v=47"></script>
+<script src="../../comum/pix.js?v=47"></script>
+<script src="../../comum/cancelamento.js?v=47"></script>
+<script src="../../comum/falta.js?v=47"></script>
+<script src="../../comum/contrato.js?v=47"></script>
+<script src="../../comum/mensagens.js?v=47"></script>
+<script src="../../comum/nota.js?v=47"></script>
+<script src="../../comum/orcamento.js?v=47"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comum/fontes.css?v=46">
+<link rel="stylesheet" href="../../comum/fontes.css?v=47">
 <style>
 :root{
   color-scheme:light;
@@ -211,7 +211,8 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 .ocard.is-new{border-left:5px solid #1D4ED8}
 .ocard.is-pre{border-left:5px solid var(--amber);background:linear-gradient(90deg,#FFFBEB,var(--card) 38%)}
 .st-pre_venda{background:var(--amber-soft);color:#92400E}
-.st-orc{background:#E7E3FB;color:#46309B}.ocard.is-orc{border-left:5px solid #6D55CF;background:linear-gradient(90deg,#F6F4FE,var(--card) 38%)}.ocard .orp{margin:0;padding:11px 14px;border-radius:12px;background:#FFF1C2;color:#3D2503;font-size:15px;line-height:1.45}.ocard .orp.ok{background:#DDF3E6;color:#0F5132}
+.st-orc{background:#E7E3FB;color:#46309B}.ocard.is-orc{border-left:5px solid #6D55CF;background:linear-gradient(90deg,#F6F4FE,var(--card) 38%)}.ocard .orp{margin:0;padding:11px 14px;border-radius:12px;background:#FFF1C2;color:#3D2503;font-size:15px;line-height:1.45}.odl{display:grid;margin:10px 0}.odl label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:0;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.3;font-weight:600}.odl small{display:block;font-size:13.5px;font-weight:400;color:var(--muted)}.odl .t{font-weight:700}.odp{display:flex;align-items:center;gap:6px;white-space:nowrap}.odp .in{width:78px;min-height:46px;margin:0;text-align:right}.odp #odF{width:118px}.odr{padding:11px 14px;border-radius:12px;background:var(--cyan-soft,#E2F4FC);font-size:15px;line-height:1.45}#btnOrcR{margin:0 0 14px}
+.ocard .orp.ok{background:#DDF3E6;color:#0F5132}
 .tag.fat{background:#E0F2FE;color:#075985;border-color:rgba(2,132,199,.35)}
 .pre-note{margin:0;font-size:12.5px;color:#92400E;font-weight:600}
 .ocard.is-preparo{border-left:5px solid var(--amber)}
@@ -468,7 +469,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   .bol-info{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#F1F5F9;border:1px solid var(--line);font-size:13px;line-height:1.45}
   .prz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
-<link rel="stylesheet" href="../../comum/painel.css?v=46">
+<link rel="stylesheet" href="../../comum/painel.css?v=47">
 <style>:root{  }</style>
 </head>
 <body>
@@ -540,6 +541,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     <div class="sec-head"><div><h2>Pré-vendas</h2><p>Pedidos que ainda não foram aprovados e orçamentos das empresas. Só separe os produtos depois de confirmar o pedido.</p></div></div>
     <p class="nota">Prévia: aqui só aparecem pedidos feitos <b>neste aparelho</b>. Os pedidos feitos no celular dos clientes chegam pelo WhatsApp.</p>
     <p class="avz" id="avAntigo" hidden></p>
+    <button type="button" class="btn" id="btnOrcR">Adicionar orçamento recebido no WhatsApp</button>
     <div class="chips" id="filtrosPre" role="group" aria-label="Mostrar"></div>
     <div class="orders" id="listaPre"></div>
   </section>
@@ -688,7 +690,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 <!-- Print Comanda Area -->
 <div id="printArea"></div>
 
-<script src="../../comum/painel-catalogo.js?v=46"></script>
+<script src="../../comum/painel-catalogo.js?v=47"></script>
 <script>
 (function(){
   'use strict';
@@ -1017,7 +1019,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const bdg = $('bdgNovos');
     bdg.textContent = String(novos);
     bdg.hidden = novos === 0;
-    const orcs = orcAtivos().filter(o => o.sit !== 'respondido').length; // respondido espera o cliente, não a loja
+    const orcs = orcAtivos().filter(o => o.sit !== 'aprovado').length; // aprovado espera o cliente, não a loja
     $('bdgPreVenda').textContent = String(pres + orcs);
     $('bdgPreVenda').hidden = pres + orcs === 0;
     const fin = orders.filter(nfPend).length;
@@ -1844,41 +1846,56 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   // ---------- ORÇAMENTOS (comum/orcamento.js) ----------
   // Ficam na Pré-venda com etiqueta própria. Não são pedidos: não entram em totais, planilha do Saurus nem separação
   const orcAtivos = () => ORCAMENTO.lista(CFG.id).filter(o => !o.arquivado);
-  const ORC_SIT = { novo: 'Novo', desconto: 'Pediu desconto', respondido: 'Desconto respondido', aprovado: 'Aprovado pelo cliente' };
-  const orcNome = (o, pid) => { const i = o.itens.find(x => x.pid === pid); return i ? i.nome + (i.det ? ' (' + i.det + ')' : '') : 'total do orçamento'; };
+  const ORC_SIT = { novo: 'Novo', avaliacao: 'Para avaliar', aprovado: 'Aguardando o cliente', confirmado: 'Cliente confirmou' };
+  const orcNome = i => i.nome + (i.det ? ' (' + i.det + ')' : '');
   function orcCard(o){
-    const c = ORCAMENTO.conta(o), n = esc(o.n), v = ORCAMENTO.vencido(o), p = o.pedido, op = (t, a, k) => `<button type="button" class="btn${k || ''}" ${a}="${n}">${t}</button>`;
+    const O = ORCAMENTO, c = O.conta(o), n = esc(o.n), v = O.vencido(o), p = o.pedido, av = o.sit === 'novo' || o.sit === 'avaliacao', op = (t, a, k) => `<button type="button" class="btn${k || ''}" ${a}="${n}">${t}</button>`;
     return `<article class="ocard is-orc" data-orc="${n}">
-      <div class="otop"><div class="otop-l"><h3>Orçamento nº ${n}</h3><b class="o-cl">${esc(o.emp.nome)}</b><small>${esc(timeAgo(o.criado_em))} · ${v ? 'venceu em' : 'válido até'} ${ORCAMENTO.dBR(ORCAMENTO.ate(o))}</small></div>
-        <div class="obadges"><span class="badge st-orc">Orçamento</span><span class="tag unpaid">${esc(v ? 'Vencido' : ORC_SIT[o.sit] || 'Novo')}</span></div></div>
+      <div class="otop"><div class="otop-l"><h3>Orçamento nº ${n}</h3><b class="o-cl">${esc(o.emp.nome)}</b><small>${esc(timeAgo(o.criado_em))} · ${v ? 'venceu em' : 'válido até'} ${O.dBR(O.ate(o))}</small></div>
+        <div class="obadges"><span class="badge st-orc">Orçamento</span><span class="tag ${o.sit === 'confirmado' ? 'paid' : 'unpaid'}">${esc(v ? 'Vencido' : ORC_SIT[o.sit])}</span></div></div>
       <div class="ogrid">
-        <div><h4>Itens (${o.itens.reduce((a, i) => a + i.q, 0)})</h4><ul class="oitems">${o.itens.map((i, k) => `<li${i.p == null ? ' class="sp"' : ''}><span><b>${i.q}×</b> ${esc(i.nome)}${i.det ? `<small>${esc(i.det)}</small>` : ''}${i.d ? `<small>${ORCAMENTO.pct(i.d)} de desconto</small>` : ''}</span><span>${c.linhas[k].tot == null ? 'a confirmar' : esc(brl(c.linhas[k].tot))}</span></li>`).join('')}</ul>${o.obs ? `<div class="obs-box"><b>Observações:</b> ${esc(o.obs)}</div>` : ''}</div>
-        <div><h4>Empresa</h4><p>CNPJ ${esc(o.emp.doc)}</p><p>${esc(o.emp.contato)}</p><p class="o-tel">${esc(o.emp.tel)}</p>${o.emp.email ? `<p>${esc(o.emp.email)}</p>` : ''}</div>
-        <div><h4>Valor</h4>${c.desconto ? `<p>Desconto: − ${esc(brl(c.desconto))}</p>` : ''}<p class="o-tot">${c.pend ? 'Total parcial' : 'Total'}: ${esc(brl(c.total))}</p></div>
+        <div><h4>Itens (${o.itens.reduce((a, i) => a + i.q, 0)})</h4><ul class="oitems">${o.itens.map((i, k) => `<li${i.p == null ? ' class="sp"' : ''}><span><b>${i.q}×</b> ${esc(i.nome)}${i.det ? `<small>${esc(i.det)}</small>` : ''}${i.d ? `<small>${O.pct(i.d)} de desconto</small>` : ''}</span><span>${c.linhas[k].tot == null ? 'a confirmar' : esc(brl(c.linhas[k].tot))}</span></li>`).join('')}</ul>${o.obs ? `<div class="obs-box"><b>Observações:</b> ${esc(o.obs)}</div>` : ''}</div>
+        <div><h4>Empresa</h4><p>CNPJ ${esc(o.emp.doc)}</p><p>${esc(o.emp.contato)}</p><p class="o-tel">${esc(o.emp.tel)}</p>${o.emp.email ? `<p>${esc(o.emp.email)}</p>` : ''}<p>${esc(O.recebe(o))}</p></div>
+        <div><h4>Valor</h4><p>Produtos: ${esc(brl(c.bruto))}</p>${c.desconto ? `<p>Desconto: − ${esc(brl(c.desconto))}</p>` : ''}<p>${esc(O.freteNome(o))}: ${esc(O.freteTxt(o).toLowerCase().replace('r$', 'R$'))}</p><p class="o-tot">${c.pend || c.semFrete ? 'Total parcial' : 'Total'}: ${esc(brl(c.total))}</p></div>
       </div>
-      ${o.sit === 'desconto' && p ? `<p class="orp"><b>Desconto pedido:</b> ${esc(orcNome(o, p.pid))}${p.quanto ? '. Quanto: ' + esc(p.quanto) : ''}${p.motivo ? '. Motivo: ' + esc(p.motivo) : ''}</p>` : ''}
-      ${o.sit === 'aprovado' ? '<p class="orp ok"><b>O cliente aprovou.</b> Combine o frete e o pagamento e faça a pré-venda no Saurus.</p>' : ''}
-      <div class="oact">${v ? '' : op(o.sit === 'desconto' ? 'Responder desconto' : 'Dar desconto', 'data-orcd', o.sit === 'desconto' ? ' ok' : '')}<a class="btn" target="_blank" rel="noopener" href="${esc(ORCAMENTO.link(o))}">Ver orçamento</a>
+      ${p && av ? `<p class="orp"><b>Desconto pedido:</b> ${esc(O.pedidoTxt(o))}${p.motivo ? '. Motivo: ' + esc(p.motivo) : ''}</p>` : ''}
+      ${o.sit === 'confirmado' ? '<p class="orp ok"><b>O cliente quer o pedido.</b> Combine o pagamento e faça a pré-venda no Saurus.</p>' : ''}
+      <div class="oact">${v || o.sit === 'confirmado' ? '' : op(av ? 'Avaliar orçamento' : 'Mudar valores', 'data-orcd', av ? ' ok' : '')}<a class="btn" target="_blank" rel="noopener" href="${esc(O.link(o))}">Ver orçamento</a>
         <a class="btn wa-b" target="_blank" rel="noopener" href="https://wa.me/${esc(waTelDe({ tel: o.emp.tel }))}?text=${encodeURIComponent('Olá, ' + o.emp.contato + '! Sobre o orçamento nº ' + o.n + ' da ' + CFG.nome + ':')}">Falar com o cliente</a>${op('Arquivar', 'data-orca')}</div>
     </article>`;
   }
-  async function orcDesconto(n){
-    const o = orcAtivos().find(x => x.n === n); if (!o) return; const p = o.pedido || {}, m = /(\d+(?:[.,]\d+)?)\s*%/.exec(p.quanto || '');
-    const resp = pergunta({ t: 'Desconto no orçamento nº ' + n, sim: 'Aplicar e avisar', html:
-      (p.quanto || p.motivo ? '<p><b>O cliente pediu:</b> ' + esc([orcNome(o, p.pid), p.quanto, p.motivo].filter(Boolean).join('. ')) + '</p>' : '') +
-      '<label for="odA">Desconto em quê?</label><select class="sel" id="odA"><option value="">No total do orçamento</option>' + o.itens.filter(i => i.p != null).map(i => '<option value="' + esc(i.pid) + '"' + (i.pid === p.pid ? ' selected' : '') + '>' + esc(orcNome(o, i.pid)) + '</option>').join('') + '</select>' +
-      '<label for="odV">Desconto (%)</label><input class="in" id="odV" inputmode="decimal" maxlength="5" placeholder="Ex.: 5" value="' + (m ? esc(m[1]) : '') + '"><p class="dica" id="odT"></p><p class="dica">O WhatsApp abre com o link do orçamento atualizado. Para recusar, use “Falar com o cliente”.</p>' });
-    const val = () => { const v = parseFloat($('odV').value.replace(',', '.')); return v >= 0 && v < 100 ? Math.round(v * 100) / 100 : null; };
-    const com = v => { const z = JSON.parse(JSON.stringify(o)), pid = $('odA').value; if (pid) z.itens.find(i => i.pid === pid).d = v; else z.desc = v ? { t: 'pct', v } : null; return z; };
-    const ui = () => { const v = val(); $('pgS').disabled = v == null; $('odT').innerHTML = v == null ? 'Informe a porcentagem.' : 'Total: de ' + esc(brl(ORCAMENTO.conta(o).total)) + ' para <b>' + esc(brl(ORCAMENTO.conta(com(v)).total)) + '</b>'; };
-    $('odV').oninput = $('odA').onchange = ui; ui();
-    if (!(await resp)) return; const v = val(); if (v == null) return;
-    const novo = com(v), z = ORCAMENTO.mudar(CFG.id, n, x => { x.itens = novo.itens; x.desc = novo.desc; x.v = (x.v || 1) + 1; x.sit = 'respondido'; }); if (!z) return toast('Não deu para salvar. Tente de novo.', 'er');
-    const c = ORCAMENTO.conta(z), w = window.open('https://wa.me/' + waTelDe({ tel: z.emp.tel }) + '?text=' + encodeURIComponent('Olá, ' + z.emp.contato + '! O *orçamento nº ' + n + '* da ' + CFG.nome + ' foi atualizado' + (c.desconto ? ' com desconto de ' + brl(c.desconto) : '') + '.\n*Total: ' + brl(c.total) + '*\nVálido até ' + ORCAMENTO.dBR(ORCAMENTO.ate(z)) + '.\n\n' + ORCAMENTO.link(z)), '_blank');
-    toast(w ? 'Desconto aplicado. Envie a mensagem no WhatsApp.' : 'Desconto aplicado, mas o navegador bloqueou o WhatsApp. Use “Falar com o cliente”.', w ? 'ok' : 'er'); updateHeaderBadges(); renderPreVendas();
+  // Avaliar: desconto em cada produto, no total ou nos dois, e o frete. Aprovar gera um link novo e abre o WhatsApp do cliente
+  async function orcAvalia(n){
+    const O = ORCAMENTO, o = orcAtivos().find(x => x.n === n); if (!o) return;
+    const p = o.pedido, m = p && /(\d+(?:[.,]\d+)?)\s*%/.exec(p.quanto), q = m ? m[1].replace('.', ',') : '', av = o.sit !== 'aprovado', ent = o.ent && o.ent.t === 'e', vb = x => x ? String(x).replace('.', ',') : '';
+    const ini = i => i.d ? vb(i.d) : av && p && p.pids.includes(i.pid) ? q : '', iniT = o.desc ? vb(o.desc.v) : av && p && !p.pids.length ? q : '';
+    const resp = pergunta({ t: 'Orçamento nº ' + n, sim: 'Aprovar e avisar', html:
+      (p && av ? '<p><b>O cliente pediu desconto:</b> ' + esc(O.pedidoTxt(o)) + (p.motivo ? '. Motivo: ' + esc(p.motivo) : '') + '</p>' : '') +
+      '<p class="dica">Deixe em branco o que não tiver desconto.</p><div class="odl">' + o.itens.map((i, k) => '<label><span>' + esc(i.q + '× ' + orcNome(i)) + '<small>' + (i.p == null ? 'preço a confirmar' : esc(brl(i.p * i.q))) + '</small></span><span class="odp"><input class="in" data-od="' + k + '" inputmode="decimal" maxlength="5" placeholder="0" value="' + esc(ini(i)) + '"' + (i.p == null ? ' disabled' : '') + ' aria-label="Desconto em porcentagem"> %</span></label>').join('') +
+      '<label class="t"><span>Desconto no total</span><span class="odp"><input class="in" id="odT" inputmode="decimal" maxlength="5" placeholder="0" value="' + esc(iniT) + '"> %</span></label>' +
+      (ent ? '<label class="t"><span>Frete<small>' + esc(o.ent.b) + '</small></span><span class="odp">R$ <input class="in" id="odF" inputmode="decimal" maxlength="8" placeholder="a combinar" value="' + (o.ent.v == null ? '' : num2(o.ent.v)) + '"></span></label>' : '') + '</div><p class="odr" id="odR"></p>' });
+    const le = v => { const t = String(v).trim(); if (!t) return 0; const x = /^\d+(?:[.,]\d+)?$/.test(t) ? parseFloat(t.replace(',', '.')) : NaN; return x >= 0 && x < 100 ? Math.round(x * 100) / 100 : null; };
+    const monta = () => { const z = JSON.parse(JSON.stringify(o)); let ok = true;
+      document.querySelectorAll('#pg [data-od]').forEach(x => { const v = le(x.value); if (v == null) ok = false; else z.itens[+x.dataset.od].d = v; }); const t = le($('odT').value); if (t == null) ok = false; else z.desc = t ? { t: 'pct', v: t } : null;
+      if (ent) { const f = $('odF').value.trim(), x = f ? parseFloat(f.replace(/\./g, '').replace(',', '.')) : null; if (f && !(x >= 0)) ok = false; else z.ent.v = x; } return ok ? z : null; };
+    const ui = () => { const z = monta(), a = O.conta(o), b = z && O.conta(z); $('pgS').disabled = !z; $('odR').innerHTML = !z ? 'Confira os números: use só valores como 5 ou 7,5.' : 'Total' + (b.semFrete ? ' sem o frete' : '') + ': <b>' + esc(brl(b.total)) + '</b>' + (b.desconto ? '<br>Desconto: ' + esc(brl(b.desconto)) : '') + (a.total !== b.total ? '<br>Antes: ' + esc(brl(a.total)) : ''); };
+    $('pgP').oninput = ui; ui(); const sim = await resp, z = sim && monta(); $('pgP').oninput = null; if (!z) return;
+    const g = O.mudar(CFG.id, n, x => { x.itens = z.itens; x.desc = z.desc; x.ent = z.ent; x.v = (x.v || 1) + 1; x.sit = 'aprovado'; x.pedido = null; }); if (!g) return toast('Não deu para salvar. Tente de novo.', 'er');
+    const c = O.conta(g), w = window.open('https://wa.me/' + waTelDe({ tel: g.emp.tel }) + '?text=' + encodeURIComponent('Olá, ' + g.emp.contato + '! A ' + CFG.nome + ' aprovou o *orçamento nº ' + n + '*.\n' + (c.desconto ? 'Desconto: ' + brl(c.desconto) + '\n' : '') + O.freteNome(g) + ': ' + O.freteTxt(g) + '\n*' + (c.pend || c.semFrete ? 'Total parcial' : 'Total') + ': ' + brl(c.total) + '*\nVálido até ' + O.dBR(O.ate(g)) + '.\n\nPara baixar o PDF e confirmar o pedido:\n' + O.link(g)), '_blank');
+    toast(w ? 'Orçamento aprovado. Envie a mensagem no WhatsApp.' : 'Orçamento aprovado, mas o navegador bloqueou o WhatsApp. Use “Falar com o cliente”.', w ? 'ok' : 'er'); updateHeaderBadges(); renderPreVendas();
   }
+  const num2 = v => Number(v).toFixed(2).replace('.', ',');
+  // Prévia: o orçamento feito no aparelho do cliente entra aqui pelo link que ele manda no WhatsApp
+  async function orcReceber(){
+    const resp = pergunta({ t: 'Adicionar orçamento recebido', sim: 'Adicionar', html: '<p>No WhatsApp, copie a mensagem do cliente e cole aqui. Pode ser a mensagem inteira ou só o link.</p><label for="olT">Mensagem ou link</label><textarea class="in" id="olT" rows="4"></textarea><p class="dica" id="olE"></p>' });
+    const S = $('pgS'), T = $('olT'); S.disabled = true; let o = null;
+    T.oninput = () => { o = ORCAMENTO.doTexto(T.value); const outra = o && o.lid !== CFG.id; S.disabled = !o || outra; $('olE').textContent = !T.value.trim() ? '' : !o ? 'Não encontrei o link do orçamento. Copie a mensagem inteira.' : outra ? 'Este orçamento é da ' + IR.nome + '. Abra o painel dela para adicionar.' : 'Orçamento nº ' + o.n + ', de ' + o.emp.nome + '.'; }; T.focus();
+    if (!(await resp) || !o) return; try { await ORCAMENTO.completar(o); } catch (e) { return toast('O catálogo não carregou. Tente de novo.', 'er'); }
+    const r = ORCAMENTO.receber(o); toast(r === 'novo' ? 'Orçamento adicionado' : r === 'atualizado' ? 'Orçamento atualizado' : r === 'igual' ? 'Este orçamento já está no painel' : 'Não deu para salvar. Tente de novo.', r ? 'ok' : 'er'); preFilter = 'todos'; updateHeaderBadges(); renderPreVendas();
+  }
+  $('btnOrcR').onclick = orcReceber;
   $('listaPre').addEventListener('click', e => {
-    const d = e.target.closest('[data-orcd]'), a = e.target.closest('[data-orca]'); if (d) return orcDesconto(d.dataset.orcd);
+    const d = e.target.closest('[data-orcd]'), a = e.target.closest('[data-orca]'); if (d) return orcAvalia(d.dataset.orcd);
     if (a) { const n = a.dataset.orca, f = v => { ORCAMENTO.mudar(CFG.id, n, x => { x.arquivado = v; }); updateHeaderBadges(); renderPreVendas(); }; f(true); toast('Orçamento nº ' + n + ' arquivado', '', () => f(false)); }
   });
   function renderPreVendas(flashId){

@@ -166,10 +166,20 @@
       <label for="orR">Seu nome</label><input id="orR" maxlength="60" autocomplete="name" placeholder="Quem está pedindo o orçamento">
       <label for="orT">Seu WhatsApp, com DDD</label><input id="orT" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="(62) 99999-9999">
       <label for="orL2">E-mail <small>(opcional)</small></label><input id="orL2" type="email" inputmode="email" maxlength="80" autocomplete="email" placeholder="compras@empresa.com">
+      <label id="orVL">Como quer receber?</label>
+      <div class="opts2" id="orV" role="group" aria-labelledby="orVL" tabindex="-1">
+        <button type="button" class="opt" data-r="r" aria-pressed="false"><b>Retirar na loja</b><small>Sem frete</small></button>
+        <button type="button" class="opt" data-r="e" aria-pressed="false"><b>Entrega</b><small id="orVT"></small></button>
+      </div>
+      <div id="orW" hidden>
+        <label for="orA">Bairro da entrega</label><select id="orA"><option value="">Selecione o bairro</option></select>
+        <label for="orF">Rua e número da entrega</label><input id="orF" maxlength="90" autocomplete="off" placeholder="Em branco = endereço da empresa">
+      </div>
       <label for="orO">Observações <small>(opcional)</small></label><textarea id="orO" rows="2" maxlength="240" placeholder="Ex.: número da cotação, prazo de entrega"></textarea>
+      <dl class="sum" id="sum5"></dl>
       <p class="err" id="er5" hidden></p>
       <button type="button" class="go fin" id="orG">Gerar orçamento</button>
-      <p class="fine">Você recebe um link para baixar o PDF. Nada é cobrado.</p>
+      <p class="fine">Você baixa o PDF na hora. Nada é cobrado.</p>
     </section>
 
     <section class="st" data-st="3" hidden>
