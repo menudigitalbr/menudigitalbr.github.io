@@ -342,20 +342,24 @@ function desenhar(h) {
   carrosseis(vw); centraTipo();
   document.title = (vw.querySelector('h1') && p[0] ? vw.querySelector('h1').textContent + ' · ' : '') + CFG.nome + ' · Catálogo digital'; colar();
 }
+// Uma tela mais funda entra da direita, voltar entra da esquerda, trocar de tipo na mesma categoria só aparece
+const fundura = h => (h || '#/').split('/').filter(Boolean).length;
+const animaTela = (de, para) => { const a = fundura(de), b = fundura(para); MOVIMENTO.entra(vw, b > a ? 1 : b < a ? -1 : 0); };
+const rolar = y => scrollTo({ top: y, behavior: 'instant' }); // sem isto, o scroll-behavior:smooth do CSS faz a tela nova correr até o topo
 function guardarPos() { if (atual) pos[atual] = { y: scrollY, n: mostra }; }
 function ir(h, troca) {           // vai para uma tela nova
   if (!/^#\/(p\/|sacola)/.test(atual)) guardarPos();
   ['bs', 'pd'].forEach(x => $(x).classList.remove('on')); document.body.style.overflow = '';
-  history[troca || (history.state && (history.state.bs || history.state.pd)) ? 'replaceState' : 'pushState']({ g: 1 }, '', h); atual = h; volta = { n: 0 }; desenhar(h); scrollTo(0, 0);
+  history[troca || (history.state && (history.state.bs || history.state.pd)) ? 'replaceState' : 'pushState']({ g: 1 }, '', h); const de = atual; atual = h; volta = { n: 0 }; desenhar(h); rolar(0); animaTela(de, h);
 }
-addEventListener('popstate', () => {
+addEventListener('popstate', ev => {
   const S = history.state || {}, h = location.hash || '#/';
   if (CK.voltou(S)) return;
   if ($('bs').classList.contains('on') && !S.bs) { fecharBusca(true); if (h === atual || S.pd) return; }
   if ($('pd').classList.contains('on') && !S.pd) { fecharPD(true); if (h === atual) { atualizar(); return; } }
   if (/^#\/p\//.test(h)) { if (!$('pd').classList.contains('on')) abrirPD(h.slice(4), null, true); return; }
   if (h === '#/sacola') { CK.open(); return; }
-  if (h !== atual) { guardarPos(); atual = h; volta = pos[h] || { n: 0 }; desenhar(h); const y = volta.y || 0; scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); }
+  if (h !== atual) { guardarPos(); const de = atual; atual = h; volta = pos[h] || { n: 0 }; desenhar(h); const y = volta.y || 0; rolar(y); requestAnimationFrame(() => rolar(y)); if (!ev.hasUAVisualTransition) animaTela(de, h); } // o gesto de voltar do iPhone já tem o movimento dele
 });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#/"]'); if (a) { e.preventDefault(); const h = a.getAttribute('href'); if ($('bs').classList.contains('on')) lembraBusca($('bq').value); ir(h); return; }

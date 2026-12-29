@@ -47,6 +47,11 @@ A mesma de https://grupomult.carrd.co: azul `#243670` e `#28378C` no grupo, cian
 
 O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada de "+" ou ícone sozinho), um passo de cada vez e sempre um "Voltar" ou "Fechar" escrito.
 
+## Letras e movimento (Renato, 29/12/2026)
+
+- Só a primeira palavra com maiúscula ("Ver detalhes", "Fale conosco"). Nada em caixa alta, com uma exceção pedida pelo Renato: "ENTRAR NA MULTCLEAN" e "ENTRAR NA MULTSEG".
+- Movimento curto (até 0,3 s) e só para mostrar de onde a tela veio: avançar entra da direita, voltar entra da esquerda, janelas sobem ao abrir e descem ao fechar. Fica no fim do `comum/loja.css`, em `comum/movimento.js` e em `comum/mapas.js`, e desliga sozinho para quem reduz o movimento no aparelho.
+
 ## Onde mexer
 
 - Explicação que aparece na janela do produto: `comum/descricoes.js` (texto por tipo) ou, para um produto só, painel > Produtos > Explicação para o cliente.

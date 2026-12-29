@@ -104,6 +104,10 @@ body{background:#fff}
 .est .vis{display:grid;gap:14px;margin-top:26px}@media (min-width:700px){.est .vis{grid-template-columns:1fr 1fr}}
 .est .vis>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
 .est .vis h3{font-size:20px}.est .vis p{font-size:16px;margin-top:8px}
+/* passagem suave entre esta página e as lojas (igual ao fim do loja.css) */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+.top a,.sb .bt,.lc .ir0{transition:scale .12s,background-color .2s,color .2s}.top a:active,.sb .bt:active,.lc:active .ir0{scale:.97}
 </style>
 </head>
 <body>
@@ -158,11 +162,11 @@ if (location.hash === '#ir-sobre') { const ir = () => setTimeout(() => { if (scr
 const FOTOS = [];
 if (FOTOS.length) { const f = document.getElementById('ft'); f.hidden = false; f.innerHTML = FOTOS.map(x => `<figure><img src="img/estrutura/${x[0]}" alt="${x[2] || x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join(''); }
 </script>
-<script src="comum/mapas.js?v=43"></script>
-<script src="comum/motor.js?v=43"></script>
-<script src="comum/busca.js?v=43"></script>
-<script src="comum/icones.js?v=43"></script>
-<script src="comum/dados.js?v=43"></script>
+<script src="comum/mapas.js?v=44"></script>
+<script src="comum/motor.js?v=44"></script>
+<script src="comum/busca.js?v=44"></script>
+<script src="comum/icones.js?v=44"></script>
+<script src="comum/dados.js?v=44"></script>
 <script>
 (async function () {
   const $ = i => document.getElementById(i), M = MOTOR, NOME = { multclean: 'MultClean', multseg: 'MultSeg' };

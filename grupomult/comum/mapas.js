@@ -21,6 +21,10 @@
     const s = document.createElement('style');
     s.textContent = `.mapas{width:100%;max-width:460px;margin:auto auto 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:#fff;color:var(--deep);font-family:inherit;box-sizing:border-box}
 .mapas::backdrop{background:rgb(15 23 50 / .55)}
+.mapas,.mapas::backdrop{opacity:0;transition:opacity .2s,translate .28s cubic-bezier(.05,.7,.1,1),overlay .2s allow-discrete,display .2s allow-discrete}
+.mapas{translate:0 60px}.mapas[open],.mapas[open]::backdrop{opacity:1;translate:0 0}
+@starting-style{.mapas[open],.mapas[open]::backdrop{opacity:0}.mapas[open]{translate:0 60px}}
+@media (prefers-reduced-motion:reduce){.mapas,.mapas::backdrop{transition:none}}
 .mapas h2{margin:0 0 14px;font-size:20px;line-height:1.2;font-weight:700}
 .mapas a{display:flex;align-items:center;min-height:56px;margin-top:10px;padding:0 18px;font-size:17px;font-weight:700;border:2px solid var(--line);border-radius:16px;color:var(--deep);text-decoration:none;box-sizing:border-box}
 .mapas a:active{border-color:var(--navy)}.mapas a:focus-visible,.mapas button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}

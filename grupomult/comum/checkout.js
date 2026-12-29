@@ -10,9 +10,10 @@ try{localStorage.removeItem(PK+'-falta')}catch(e){} // até 28/12/2026 guardava 
 // Se um produto faltar (comum/falta.js): c.falta é a escolha do cliente. Não existe escolha automática: sem ela, o pedido não passa da etapa 1 (pedido da dona, 28/12/2026)
 const ftDe=c=>c.falta==='trocar'&&!c.sub?'':c.falta||'',semF=()=>cart.filter(c=>!c.al&&!ftDe(c)),temAl=()=>cart.some(c=>c.al);
 function sums(){let t=0,pend=false;cart.forEach(c=>{if(c.price==null)pend=true;else t+=c.price*c.q});return {t:Math.round(t*100)/100,pend}}
+let bagA=null; // quantos itens havia, para o contador só pulsar quando entra produto
 function bag(){
   const n=cart.reduce((a,c)=>a+(c.al?1:c.q),0),{t,pend}=sums(); // aluguel conta como 1 item, não pelas diárias
-  $('bagN').textContent=n;$('barN').textContent=n+(n===1?' item · Ver pedido':' itens · Ver pedido');$('barT').textContent=(t||!pend?brl(t):'')+(pend?(t?' +':'a confirmar'):'');$('pend').hidden=!pend;
+  if(bagA!=null&&n>bagA)MOVIMENTO.pulsa($('bagN'));bagA=n;$('bagN').textContent=n;$('barN').textContent=n+(n===1?' item · Ver pedido':' itens · Ver pedido');$('barT').textContent=(t||!pend?brl(t):'')+(pend?(t?' +':'a confirmar'):'');$('pend').hidden=!pend;
   $('bar').classList.toggle('on',cart.length>0);
   $('lines').innerHTML=cart.map((c,k)=>`<div class="line"><span class="t">${esc(c.name)}</span><div class="qty"><button type="button" data-lq="${k}" data-d="-1"${c.q<2?' disabled':''} aria-label="Menos um: ${esc(c.name)}">−</button><input inputmode="numeric" maxlength="4" value="${c.q}" data-lqi="${k}" aria-label="Quantidade: ${esc(c.name)}"><button type="button" data-lq="${k}" data-d="1" aria-label="Mais um: ${esc(c.name)}">+</button></div><span class="s">${c.al?'<span>'+c.q+(c.q>1?' diárias':' diária')+' de '+brl(c.price)+', só retirada na loja</span>':c.det?'<span>'+esc(c.det)+'</span>':''}<span class="price">${c.price==null?'preço sob consulta':brl(c.price*c.q)}</span><button type="button" class="tir" data-lx="${k}" aria-label="Remover do pedido: ${esc(c.name)}"><svg class="lix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Remover</button></span>${c.al?'':`<button type="button" class="fbt${ftDe(c)?'':' at'}" data-fk="${k}"><span><small>${ftDe(c)==='trocar'?'✓ Se faltar, substituir por:':ftDe(c)?'✓ Se faltar:':'Se este produto faltar:'}</small><b>${esc(ftDe(c)==='trocar'?FALTA.prod(c.sub):ftDe(c)?FALTA.nome(ftDe(c),{}):'O que a loja deve fazer?')}</b></span><em>${ftDe(c)?'Alterar':'Escolher'}</em></button>${ck.avF&&!ftDe(c)&&semF().length===1?AVF:''}`}</div>`).join('')||'<div class="empty"><p><b>Seu pedido está vazio.</b></p><p>Volte para a loja e toque em “Adicionar” nos produtos.</p><button type="button" class="btn1" data-vz>Escolher produtos</button></div>';
   ftG();link();ctx.mudou&&ctx.mudou();
@@ -175,7 +176,7 @@ function link(){
 function ckGo(n){
   if((n===2||n===3)&&semF().length){if(ck.st!==1)ckGo(1);return pedeF()}
   if(n===3&&ck.al!==temAl())n=2; // aluguel entrou ou saiu do pedido: volta para receber e dados do contrato
-  ck.st=n;document.querySelectorAll('.st').forEach(s=>s.hidden=+s.dataset.st!==n);
+  const de=ck.st;ck.st=n;document.querySelectorAll('.st').forEach(s=>s.hidden=+s.dataset.st!==n);
   $('sh').textContent=['','Seu pedido','Seus dados','Pagamento','Seu pedido'][n];
   $('ckS').hidden=n===4;[...$('ckS').children].forEach((li,i)=>{li.className=i+1===n?'on':i+1<n?'ok':''});
   $('ckB').hidden=!(n===2||n===3||(n===4&&cart.length));
@@ -183,6 +184,7 @@ function ckGo(n){
   if(n===3)resumo();
   if(n===4)showDone();
   $('pane').scrollTop=0;
+  if(de!==n&&$('sheet').classList.contains('on'))MOVIMENTO.entra(document.querySelector('.st[data-st="'+n+'"]'),n>de?1:-1);
 }
 $('ckB').onclick=()=>ckGo(ck.st===4?1:ck.st-1);
 
