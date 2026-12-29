@@ -5,7 +5,18 @@ const CFG = window.CARDAPIO, M = window.MOTOR, B = window.BUSCA, ID = CFG.id;
 let IR = CFG.irma;
 const $ = id => document.getElementById(id), vw = $('vw');
 // modo orçamento (?orcamento): o mesmo catálogo, com carrinho separado, sem aluguel e com PDF no fim (comum/orcamento.js)
-const ORC = new URLSearchParams(location.search).has('orcamento'), PED = ORC ? 'orçamento' : 'pedido';
+// O normal da loja é pedido (Renato, 29/12/2026). O ?orcamento sai do endereço logo ao entrar, para não ficar no histórico nem nos favoritos:
+// o modo vale só nesta aba, continua ao recarregar ou voltar e termina ao gerar o PDF, tocar em "Sair" ou abrir a loja de novo
+const K_ORC = 'gm-modo-orc', ORC = (() => {
+  let q = new URLSearchParams(location.search).has('orcamento');
+  try {
+    if (q) { sessionStorage.setItem(K_ORC, '1'); history.replaceState(history.state, '', location.pathname + location.hash); }
+    else { const n = performance.getEntriesByType('navigation')[0]; if (n && n.type !== 'navigate' && sessionStorage.getItem(K_ORC)) q = true; else sessionStorage.removeItem(K_ORC); }
+  } catch (e) { }
+  return q;
+})(), PED = ORC ? 'orçamento' : 'pedido';
+// página que o navegador guardou inteira na memória ao gerar o PDF: volta como pedido
+addEventListener('pageshow', e => { try { if (e.persisted && ORC !== !!sessionStorage.getItem(K_ORC)) location.reload(); } catch (x) { } });
 if (ORC) { document.documentElement.classList.add('orc'); IR = Object.assign({}, IR, { url: IR.url + '?orcamento' }); }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const brl = v => 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');

@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://menudigitalbr.github.io/grupomult/img/og-grupomult.jpg">
 <meta name="theme-color" content="#243670">
 <link rel="icon" href="../img/icone-grupomult.svg">
-<link rel="stylesheet" href="../comum/fontes.css?v=45">
-<link rel="stylesheet" href="../comum/loja.css?v=45">
+<link rel="stylesheet" href="../comum/fontes.css?v=46">
+<link rel="stylesheet" href="../comum/loja.css?v=46">
 <style>
 body{background:#F1F7FB}
 .ot{background:#fff;border-bottom:1px solid var(--line)}.ot div{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:820px;margin:0 auto;min-height:74px;padding:8px 18px}.ot img{height:46px;width:auto;display:block}.ot a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);font-weight:700;font-size:14.5px;text-decoration:none}
@@ -36,7 +36,7 @@ body{background:#F1F7FB}
 <header class="ot"><div><img id="lg" src="../img/logo-grupomult.svg" alt="Grupo Mult"><a id="vl" href="../">Ir para a loja</a></div></header>
 <main class="om" id="m"><p>Abrindo o orçamento…</p></main>
 <div class="toast" id="toast" role="status"></div>
-<script src="../comum/orcamento.js?v=45"></script>
+<script src="../comum/orcamento.js?v=46"></script>
 <script>
 (async function () {
   const O = ORCAMENTO, m = document.getElementById('m'), $ = i => document.getElementById(i), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -44,7 +44,7 @@ body{background:#F1F7FB}
   const aviso = (t, p, b) => { m.innerHTML = `<div class="oc"><h1>${t}</h1><p>${p}</p><div class="og">${b}</div></div>`; };
   const o = O.decodificar(location.hash.slice(1));
   if (!o) return aviso('Link incompleto', 'Este link foi cortado ou não é de um orçamento. Peça para quem enviou copiar o link inteiro.', '<a class="b p" href="../">Ir para o site do Grupo Mult</a>');
-  const traz = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s + '?v=45'; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
+  const traz = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s + '?v=46'; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
   try { for (const s of ['../' + o.lid + '/config.js', '../comum/pix.js', '../comum/estado.js', '../comum/motor.js', '../comum/dados.js']) await traz(s); await O.completar(o); }
   catch (e) { console.error(e); return aviso('O orçamento não carregou', 'Verifique a conexão e tente de novo.', '<button class="b p" onclick="location.reload()">Tentar de novo</button>'); }
   const C = window.CARDAPIO, L = O.daLoja(C), c = O.conta(o), loja = '../' + o.lid + '/', venceu = O.vencido(o), url = O.link(o), zl = String(C.whatsapp).replace(/\D/g, '');

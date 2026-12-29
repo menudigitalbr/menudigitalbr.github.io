@@ -688,6 +688,7 @@ function orcUI(){
   $('bagBtn').firstChild.textContent='Orçamento ';$('bagBtn').setAttribute('aria-label','Ver orçamento');$('orcB').hidden=false;$('cupD').hidden=true;
   $('ckS').innerHTML='<li>Produtos</li><li>Dados da empresa</li>';$('ckS').style.gridTemplateColumns='1fr 1fr';$('ckS').setAttribute('aria-label','Etapas do orçamento');
   document.querySelectorAll('.gsw a[href^="../"]').forEach(a=>{a.href+='?orcamento'});
+  document.querySelector('.orcb a').addEventListener('click',()=>{try{sessionStorage.removeItem('gm-modo-orc')}catch(e){}});
   let E={};try{E=JSON.parse(localStorage.getItem('gm-empresa')||'{}')||{}}catch(e){}
   Object.keys(F).forEach(k=>{if(E[k])$(F[k]).value=E[k]});
   $('orC').oninput=()=>{$('orC').value=N.docFmt($('orC').value)};$('orP').oninput=()=>{$('orP').value=N.cepFmt($('orP').value)};
@@ -708,7 +709,7 @@ function orcUI(){
     const o={lid:CFG.id,n:O.numero(),em:O.ymd(new Date()),dias:+(LJ.orcamento||{}).dias||7,emp,itens:cart.map(c=>({pid:c.pid,q:c.q,p:c.price,nome:c.name,det:c.det})),desc:null,obs:$('orO').value.trim(),v:1,sit:'novo',criado_em:new Date().toISOString()};
     const a=O.lista(CFG.id);a.unshift(o);
     if(!O.gravar(CFG.id,a))return erro('er5','Não foi possível salvar: o armazenamento deste navegador está cheio ou bloqueado (aba anônima?).');
-    try{localStorage.setItem('gm-empresa',JSON.stringify(emp));sessionStorage.setItem('gm-orc-novo',o.n)}catch(e){}
+    try{localStorage.setItem('gm-empresa',JSON.stringify(emp));sessionStorage.setItem('gm-orc-novo',o.n);sessionStorage.removeItem('gm-modo-orc')}catch(e){}
     cart.length=0;save();location.href=O.link(o)};
 }
 bag();

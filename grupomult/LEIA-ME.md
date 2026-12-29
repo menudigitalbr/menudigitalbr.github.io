@@ -54,7 +54,7 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 
 ## Orçamento em PDF (pedido da Anna, 29/12/2026)
 
-- “Solicitar orçamento” na página inicial de cada loja abre o mesmo catálogo em **modo orçamento** (`?orcamento` no endereço; a loja pode mandar esse link pronto). Carrinho separado, sem aluguel, cupom, “se faltar”, entrega nem pagamento. No pedido comum, um link discreto leva os produtos para o orçamento.
+- “Solicitar orçamento” na página inicial de cada loja abre o mesmo catálogo em **modo orçamento** (`?orcamento` no endereço; a loja pode mandar esse link pronto). O normal é sempre pedido: o modo vale só na aba e termina ao gerar o PDF, tocar em “Sair” ou abrir a loja de novo. Carrinho separado, sem aluguel, cupom, “se faltar”, entrega nem pagamento. No pedido comum, um link discreto leva os produtos para o orçamento.
 - A empresa digita os dados uma vez; ficam em `gm-empresa`, só no aparelho. Sem consulta automática de CNPJ (Renato, 29/12: não usar serviço que não seja oficial; a consulta do Serpro é paga e exige e-CNPJ).
 - O resultado é um **link com validade** (`orcamento/#...`), e não o PDF anexado. O PDF é gerado no aparelho de quem abre, por `comum/orcamento.js` (biblioteca jsPDF, licença MIT). Validade, inscrição estadual e frete: `config.js > loja.orcamento`.
 - **Limite da prévia:** sem servidor, os dados vão dentro do link, e o painel só mostra o que foi feito no mesmo aparelho. Alguém que entenda de código consegue alterar um link: conferir antes de aceitar. Na versão Cloudflare: guardar no servidor, link curto que vence de verdade, numeração em sequência e e-mail automático.
