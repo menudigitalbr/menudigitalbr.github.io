@@ -52,6 +52,16 @@ O cliente pode não ter nenhum costume com site. Todo botão tem palavra (nada d
 - Só a primeira palavra com maiúscula ("Ver detalhes", "Fale conosco"). Nada em caixa alta, com uma exceção pedida pelo Renato: "ENTRAR NA MULTCLEAN" e "ENTRAR NA MULTSEG".
 - Movimento curto (até 0,3 s) e só para mostrar de onde a tela veio: avançar entra da direita, voltar entra da esquerda, janelas sobem ao abrir e descem ao fechar. Fica no fim do `comum/loja.css`, em `comum/movimento.js` e em `comum/mapas.js`, e desliga sozinho para quem reduz o movimento no aparelho.
 
+## Orçamento em PDF (pedido da Anna, 29/12/2026)
+
+- “Solicitar orçamento” na página inicial de cada loja abre o mesmo catálogo em **modo orçamento** (`?orcamento` no endereço; a loja pode mandar esse link pronto). Carrinho separado, sem aluguel, cupom, “se faltar”, entrega nem pagamento. No pedido comum, um link discreto leva os produtos para o orçamento.
+- A empresa digita os dados uma vez; ficam em `gm-empresa`, só no aparelho. Sem consulta automática de CNPJ (Renato, 29/12: não usar serviço que não seja oficial; a consulta do Serpro é paga e exige e-CNPJ).
+- O resultado é um **link com validade** (`orcamento/#...`), e não o PDF anexado. O PDF é gerado no aparelho de quem abre, por `comum/orcamento.js` (biblioteca jsPDF, licença MIT). Validade, inscrição estadual e frete: `config.js > loja.orcamento`.
+- **Limite da prévia:** sem servidor, os dados vão dentro do link, e o painel só mostra o que foi feito no mesmo aparelho. Alguém que entenda de código consegue alterar um link: conferir antes de aceitar. Na versão Cloudflare: guardar no servidor, link curto que vence de verdade, numeração em sequência e e-mail automático.
+- **Desconto nunca sai sozinho:** o cliente solicita (no total ou em um produto) e a loja responde em Pré-vendas > Orçamentos.
+- O NCM vem da planilha do Saurus para `dados/ncm.json`. O CST não vem na planilha.
+- No lançamento: apagar `previa` em `loja.orcamento` e confirmar com a dona a validade e a inscrição estadual da MultSeg.
+
 ## Onde mexer
 
 - Explicação que aparece na janela do produto: `comum/descricoes.js` (texto por tipo) ou, para um produto só, painel > Produtos > Explicação para o cliente.

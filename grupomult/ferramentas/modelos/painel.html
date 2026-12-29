@@ -20,6 +20,7 @@
 <script src="../../comum/contrato.js?v={{V}}"></script>
 <script src="../../comum/mensagens.js?v={{V}}"></script>
 <script src="../../comum/nota.js?v={{V}}"></script>
+<script src="../../comum/orcamento.js?v={{V}}"></script>
 <link rel="preload" href="../../comum/fontes/google-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../comum/fontes.css?v={{V}}">
 <style>
@@ -210,6 +211,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
 .ocard.is-new{border-left:5px solid #1D4ED8}
 .ocard.is-pre{border-left:5px solid var(--amber);background:linear-gradient(90deg,#FFFBEB,var(--card) 38%)}
 .st-pre_venda{background:var(--amber-soft);color:#92400E}
+.st-orc{background:#E7E3FB;color:#46309B}.ocard.is-orc{border-left:5px solid #6D55CF;background:linear-gradient(90deg,#F6F4FE,var(--card) 38%)}.ocard .orp{margin:0;padding:11px 14px;border-radius:12px;background:#FFF1C2;color:#3D2503;font-size:15px;line-height:1.45}.ocard .orp.ok{background:#DDF3E6;color:#0F5132}
 .tag.fat{background:#E0F2FE;color:#075985;border-color:rgba(2,132,199,.35)}
 .pre-note{margin:0;font-size:12.5px;color:#92400E;font-weight:600}
 .ocard.is-preparo{border-left:5px solid var(--amber)}
@@ -535,7 +537,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   <!-- PRÉ-VENDAS (pre_venda) -->
   <section class="view" id="view-prevendas" role="tabpanel">
     <div class="como" id="como" hidden></div>
-    <div class="sec-head"><div><h2>Pré-vendas</h2><p>Pedidos que ainda não foram aprovados. Confira e confirme cada um para iniciar a separação.</p></div></div>
+    <div class="sec-head"><div><h2>Pré-vendas</h2><p>Pedidos que ainda não foram aprovados e orçamentos das empresas. Só separe os produtos depois de confirmar o pedido.</p></div></div>
     <p class="nota">Prévia: aqui só aparecem pedidos feitos <b>neste aparelho</b>. Os pedidos feitos no celular dos clientes chegam pelo WhatsApp.</p>
     <p class="avz" id="avAntigo" hidden></p>
     <div class="chips" id="filtrosPre" role="group" aria-label="Mostrar"></div>
@@ -1015,8 +1017,9 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     const bdg = $('bdgNovos');
     bdg.textContent = String(novos);
     bdg.hidden = novos === 0;
-    $('bdgPreVenda').textContent = String(pres);
-    $('bdgPreVenda').hidden = pres === 0;
+    const orcs = orcAtivos().filter(o => o.sit !== 'respondido').length; // respondido espera o cliente, não a loja
+    $('bdgPreVenda').textContent = String(pres + orcs);
+    $('bdgPreVenda').hidden = pres + orcs === 0;
     const fin = orders.filter(nfPend).length;
     $('bdgFin').textContent = String(fin); $('bdgFin').hidden = !fin;
     const paused = !!(EST && EST.loja && EST.loja.pausada);
@@ -1808,7 +1811,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   }
   function preList(){
     const all = readOrders().filter(o => o.status === 'pre_venda');
-    return all.filter(o => preFilter === 'todos' ? true : preFilter === 'boleto' ? o.pagamento === 'boleto' : o.pagamento !== 'boleto');
+    return all.filter(o => preFilter === 'todos' ? true : preFilter === 'orc' ? false : preFilter === 'boleto' ? o.pagamento === 'boleto' : o.pagamento !== 'boleto');
   }
   function erpRows(list, lote){
     const rows = [];
@@ -1838,20 +1841,62 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
     return rows;
   }
   const chipsDe = (box, op, atual, fn) => { box.hidden = op.length < 2 || op[0][2] < 2; box.innerHTML = op.map(([k, l, n]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${atual === k}">${l} <span class="cnt">${n}</span></button>`).join(''); box.querySelectorAll('button').forEach(b => b.onclick = () => fn(b.dataset.k)); };
+  // ---------- ORÇAMENTOS (comum/orcamento.js) ----------
+  // Ficam na Pré-venda com etiqueta própria. Não são pedidos: não entram em totais, planilha do Saurus nem separação
+  const orcAtivos = () => ORCAMENTO.lista(CFG.id).filter(o => !o.arquivado);
+  const ORC_SIT = { novo: 'Novo', desconto: 'Pediu desconto', respondido: 'Desconto respondido', aprovado: 'Aprovado pelo cliente' };
+  const orcNome = (o, pid) => { const i = o.itens.find(x => x.pid === pid); return i ? i.nome + (i.det ? ' (' + i.det + ')' : '') : 'total do orçamento'; };
+  function orcCard(o){
+    const c = ORCAMENTO.conta(o), n = esc(o.n), v = ORCAMENTO.vencido(o), p = o.pedido, op = (t, a, k) => `<button type="button" class="btn${k || ''}" ${a}="${n}">${t}</button>`;
+    return `<article class="ocard is-orc" data-orc="${n}">
+      <div class="otop"><div class="otop-l"><h3>Orçamento nº ${n}</h3><b class="o-cl">${esc(o.emp.nome)}</b><small>${esc(timeAgo(o.criado_em))} · ${v ? 'venceu em' : 'válido até'} ${ORCAMENTO.dBR(ORCAMENTO.ate(o))}</small></div>
+        <div class="obadges"><span class="badge st-orc">Orçamento</span><span class="tag unpaid">${esc(v ? 'Vencido' : ORC_SIT[o.sit] || 'Novo')}</span></div></div>
+      <div class="ogrid">
+        <div><h4>Itens (${o.itens.reduce((a, i) => a + i.q, 0)})</h4><ul class="oitems">${o.itens.map((i, k) => `<li${i.p == null ? ' class="sp"' : ''}><span><b>${i.q}×</b> ${esc(i.nome)}${i.det ? `<small>${esc(i.det)}</small>` : ''}${i.d ? `<small>${ORCAMENTO.pct(i.d)} de desconto</small>` : ''}</span><span>${c.linhas[k].tot == null ? 'a confirmar' : esc(brl(c.linhas[k].tot))}</span></li>`).join('')}</ul>${o.obs ? `<div class="obs-box"><b>Observações:</b> ${esc(o.obs)}</div>` : ''}</div>
+        <div><h4>Empresa</h4><p>CNPJ ${esc(o.emp.doc)}</p><p>${esc(o.emp.contato)}</p><p class="o-tel">${esc(o.emp.tel)}</p>${o.emp.email ? `<p>${esc(o.emp.email)}</p>` : ''}</div>
+        <div><h4>Valor</h4>${c.desconto ? `<p>Desconto: − ${esc(brl(c.desconto))}</p>` : ''}<p class="o-tot">${c.pend ? 'Total parcial' : 'Total'}: ${esc(brl(c.total))}</p></div>
+      </div>
+      ${o.sit === 'desconto' && p ? `<p class="orp"><b>Desconto pedido:</b> ${esc(orcNome(o, p.pid))}${p.quanto ? '. Quanto: ' + esc(p.quanto) : ''}${p.motivo ? '. Motivo: ' + esc(p.motivo) : ''}</p>` : ''}
+      ${o.sit === 'aprovado' ? '<p class="orp ok"><b>O cliente aprovou.</b> Combine o frete e o pagamento e faça a pré-venda no Saurus.</p>' : ''}
+      <div class="oact">${v ? '' : op(o.sit === 'desconto' ? 'Responder desconto' : 'Dar desconto', 'data-orcd', o.sit === 'desconto' ? ' ok' : '')}<a class="btn" target="_blank" rel="noopener" href="${esc(ORCAMENTO.link(o))}">Ver orçamento</a>
+        <a class="btn wa-b" target="_blank" rel="noopener" href="https://wa.me/${esc(waTelDe({ tel: o.emp.tel }))}?text=${encodeURIComponent('Olá, ' + o.emp.contato + '! Sobre o orçamento nº ' + o.n + ' da ' + CFG.nome + ':')}">Falar com o cliente</a>${op('Arquivar', 'data-orca')}</div>
+    </article>`;
+  }
+  async function orcDesconto(n){
+    const o = orcAtivos().find(x => x.n === n); if (!o) return; const p = o.pedido || {}, m = /(\d+(?:[.,]\d+)?)\s*%/.exec(p.quanto || '');
+    const resp = pergunta({ t: 'Desconto no orçamento nº ' + n, sim: 'Aplicar e avisar', html:
+      (p.quanto || p.motivo ? '<p><b>O cliente pediu:</b> ' + esc([orcNome(o, p.pid), p.quanto, p.motivo].filter(Boolean).join('. ')) + '</p>' : '') +
+      '<label for="odA">Desconto em quê?</label><select class="sel" id="odA"><option value="">No total do orçamento</option>' + o.itens.filter(i => i.p != null).map(i => '<option value="' + esc(i.pid) + '"' + (i.pid === p.pid ? ' selected' : '') + '>' + esc(orcNome(o, i.pid)) + '</option>').join('') + '</select>' +
+      '<label for="odV">Desconto (%)</label><input class="in" id="odV" inputmode="decimal" maxlength="5" placeholder="Ex.: 5" value="' + (m ? esc(m[1]) : '') + '"><p class="dica" id="odT"></p><p class="dica">O WhatsApp abre com o link do orçamento atualizado. Para recusar, use “Falar com o cliente”.</p>' });
+    const val = () => { const v = parseFloat($('odV').value.replace(',', '.')); return v >= 0 && v < 100 ? Math.round(v * 100) / 100 : null; };
+    const com = v => { const z = JSON.parse(JSON.stringify(o)), pid = $('odA').value; if (pid) z.itens.find(i => i.pid === pid).d = v; else z.desc = v ? { t: 'pct', v } : null; return z; };
+    const ui = () => { const v = val(); $('pgS').disabled = v == null; $('odT').innerHTML = v == null ? 'Informe a porcentagem.' : 'Total: de ' + esc(brl(ORCAMENTO.conta(o).total)) + ' para <b>' + esc(brl(ORCAMENTO.conta(com(v)).total)) + '</b>'; };
+    $('odV').oninput = $('odA').onchange = ui; ui();
+    if (!(await resp)) return; const v = val(); if (v == null) return;
+    const novo = com(v), z = ORCAMENTO.mudar(CFG.id, n, x => { x.itens = novo.itens; x.desc = novo.desc; x.v = (x.v || 1) + 1; x.sit = 'respondido'; }); if (!z) return toast('Não deu para salvar. Tente de novo.', 'er');
+    const c = ORCAMENTO.conta(z), w = window.open('https://wa.me/' + waTelDe({ tel: z.emp.tel }) + '?text=' + encodeURIComponent('Olá, ' + z.emp.contato + '! O *orçamento nº ' + n + '* da ' + CFG.nome + ' foi atualizado' + (c.desconto ? ' com desconto de ' + brl(c.desconto) : '') + '.\n*Total: ' + brl(c.total) + '*\nVálido até ' + ORCAMENTO.dBR(ORCAMENTO.ate(z)) + '.\n\n' + ORCAMENTO.link(z)), '_blank');
+    toast(w ? 'Desconto aplicado. Envie a mensagem no WhatsApp.' : 'Desconto aplicado, mas o navegador bloqueou o WhatsApp. Use “Falar com o cliente”.', w ? 'ok' : 'er'); updateHeaderBadges(); renderPreVendas();
+  }
+  $('listaPre').addEventListener('click', e => {
+    const d = e.target.closest('[data-orcd]'), a = e.target.closest('[data-orca]'); if (d) return orcDesconto(d.dataset.orcd);
+    if (a) { const n = a.dataset.orca, f = v => { ORCAMENTO.mudar(CFG.id, n, x => { x.arquivado = v; }); updateHeaderBadges(); renderPreVendas(); }; f(true); toast('Orçamento nº ' + n + ' arquivado', '', () => f(false)); }
+  });
   function renderPreVendas(flashId){
     const all = readOrders().filter(o => o.status === 'pre_venda'), bol = all.filter(o => o.pagamento === 'boleto').length;
     const antigas = all.filter(o => Date.now() - new Date(o.criado_em || Date.now()).getTime() > 864e5).length;
-    if (!all.length || (preFilter === 'boleto' && !bol)) preFilter = 'todos';
+    const orcs = orcAtivos().sort((a, b) => new Date(a.criado_em) - new Date(b.criado_em));
+    if (!(all.length + orcs.length) || (preFilter === 'boleto' && !bol) || (preFilter === 'orc' && !orcs.length)) preFilter = 'todos';
     comoUI();
     $('avAntigo').hidden = !antigas; $('avAntigo').innerHTML = antigas ? '<b>Atenção:</b> ' + (antigas > 1 ? antigas + ' pré-vendas aguardam' : '1 pré-venda aguarda') + ' aprovação há mais de 1 dia.' : '';
-    chipsDe($('filtrosPre'), bol ? [['todos', 'Todos', all.length], ['boleto', 'Boleto', bol], ['outros', 'Pix, cartão e dinheiro', all.length - bol]] : [], preFilter, k => { preFilter = k; renderPreVendas(); });
+    chipsDe($('filtrosPre'), bol || orcs.length ? [['todos', 'Todos', all.length + orcs.length]].concat(orcs.length ? [['orc', 'Orçamentos', orcs.length]] : [], bol ? [['boleto', 'Boleto', bol]] : [], [['outros', bol ? 'Pix, cartão e dinheiro' : 'Pedidos', all.length - bol]]) : [], preFilter, k => { preFilter = k; renderPreVendas(); });
     const list = preList().sort((a, b) => new Date(a.criado_em) - new Date(b.criado_em)), box = $('listaPre');
-    if (!list.length) {
+    const lo = ['todos', 'orc'].includes(preFilter) ? orcs : [];
+    if (!list.length && !lo.length) {
       box.innerHTML = '<div class="empty"><h3>Nenhuma pré-venda pendente</h3><p>Os novos pedidos aparecem aqui com aviso sonoro.</p><button type="button" class="btn" id="emptyAddPre">Criar pedido de teste</button></div>';
       $('emptyAddPre').onclick = createExampleOrder;
       return;
     }
-    box.innerHTML = list.map(o => orderCardHTML(o, 'pre')).join('');
+    box.innerHTML = list.map(o => orderCardHTML(o, 'pre')).concat(lo.map(orcCard)).join('');
     if (flashId) {
       const card = box.querySelector('[data-oid="' + CSS.escape(flashId) + '"]');
       if (card) { card.classList.add('flash'); card.scrollIntoView({ block: 'center' }); }
@@ -2469,6 +2514,7 @@ main{max-width:1320px;margin:0 auto;padding:18px 16px 72px;display:grid;gap:16px
   // Cross-tab storage sync (plays beep on new incoming order!)
   addEventListener('storage', e => {
     if (e.key === 'gm-' + IR.id + '-pedidos') { const n = contaPre(IR.id); if (n > preIrma) { beep(); toast('Nova pré-venda na ' + IR.nome, 'ok'); } preIrma = n; trocaUI(); }
+    if (e.key === ORCAMENTO.K(CFG.id)) { const ant = (() => { try { return JSON.parse(e.oldValue || '[]').length; } catch (x) { return 0; } })(); if (ORCAMENTO.lista(CFG.id).length > ant) { beep(); toast('Novo orçamento', 'ok'); } updateHeaderBadges(); if (curTab === 'prevendas') renderPreVendas(); }
     if (e.key === DADOS.K_AJ || e.key === DADOS.K_V) CAT.recarregar();
     if (e.key === K_PED) {
       const nowOrders = readOrders();

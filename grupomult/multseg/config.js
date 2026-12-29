@@ -54,6 +54,8 @@ window.CARDAPIO = {
     avisoPausa: '',
     dicaCupom: 'Cupons de teste: BEMVINDO10 (10% acima de R$ 200) ou CLEAN25 (R$ 25 acima de R$ 350).',
     empresa: { nome: 'MultSeg Equipamentos', cnpj: '42.927.416/0001-08', endereco: 'Av. São Francisco de Assis, 921, Jundiaí, Anápolis/GO · WhatsApp (62) 99332-2415' },
+    // orçamento em PDF: validade em dias (confirmar com a Anna). Falta a inscrição estadual da MultSeg
+    orcamento: { dias: 7, frete: 'A combinar', previa: 'Prévia para teste: preços ainda não confirmados pela loja.' }, // apagar previa no lançamento
     // chave informada pela dona em 22/12/2026 (banco Sicoob). antigas = chaves que não valem mais, ignoradas se ainda estiverem salvas no aparelho
     pix: { chave: 'multseganapolis@hotmail.com', nome: 'MULTSEG', cidade: 'ANAPOLIS', oficial: true, antigas: ['62993322415', '42927416000108'] },
     horario: {

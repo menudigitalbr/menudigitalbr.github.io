@@ -34,6 +34,7 @@
   <button type="button" class="bag" id="bagBtn" aria-label="Ver pedido">Pedido <b id="bagN">0</b></button>
 </div></header>
 <p class="pv0" id="pv0"></p>
+<div class="orcb" id="orcB" hidden><p><b>Você está montando um orçamento</b><span>Escolha os produtos e gere o PDF.</span></p><a href="./">Sair</a></div>
 
 <main id="vw" aria-live="off"></main>
 <div class="toast" id="toast" role="status"></div>
@@ -91,6 +92,7 @@
       <p class="pend" id="pend" hidden>Há itens com preço sob consulta. A loja confirma o valor antes de cobrar.</p>
       <p class="box irma" id="irmaW" hidden></p>
       <button type="button" class="go" id="go1">Continuar</button>
+      <button type="button" class="orl" id="orL">Precisa de um orçamento em PDF?</button>
     </section>
 
     <section class="st" data-st="2" hidden>
@@ -152,6 +154,22 @@
       <dl class="sum" id="sum2"></dl>
       <p class="err" id="er2" hidden></p>
       <button type="button" class="go" id="go2">Continuar para o pagamento</button>
+    </section>
+
+    <section class="st" data-st="5" hidden>
+      <label for="orC">CNPJ</label><input id="orC" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="00.000.000/0000-00">
+      <label for="orN">Razão social</label><input id="orN" maxlength="90" autocomplete="organization" placeholder="Como está no CNPJ">
+      <label for="orI">Inscrição estadual <small>(se a empresa tiver)</small></label><input id="orI" inputmode="numeric" maxlength="20" autocomplete="off">
+      <label for="orE">Rua e número</label><input id="orE" maxlength="90" autocomplete="street-address" placeholder="Ex.: Av. Brasil, 420">
+      <div class="ct2"><div><label for="orB">Bairro</label><input id="orB" maxlength="45" autocomplete="off"></div><div><label for="orP">CEP</label><input id="orP" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="75000-000"></div></div>
+      <label for="orM">Cidade e estado</label><input id="orM" maxlength="50" autocomplete="off" placeholder="Ex.: Anápolis - GO">
+      <label for="orR">Seu nome</label><input id="orR" maxlength="60" autocomplete="name" placeholder="Quem está pedindo o orçamento">
+      <label for="orT">Seu WhatsApp, com DDD</label><input id="orT" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="(62) 99999-9999">
+      <label for="orL2">E-mail <small>(opcional)</small></label><input id="orL2" type="email" inputmode="email" maxlength="80" autocomplete="email" placeholder="compras@empresa.com">
+      <label for="orO">Observações <small>(opcional)</small></label><textarea id="orO" rows="2" maxlength="240" placeholder="Ex.: número da cotação, prazo de entrega"></textarea>
+      <p class="err" id="er5" hidden></p>
+      <button type="button" class="go fin" id="orG">Gerar orçamento</button>
+      <p class="fine">Você recebe um link para baixar o PDF. Nada é cobrado.</p>
     </section>
 
     <section class="st" data-st="3" hidden>
@@ -258,6 +276,7 @@
 <script src="../comum/cancelamento.js?v={{V}}"></script>
 <script src="../comum/falta.js?v={{V}}"></script>
 <script src="../comum/nota.js?v={{V}}"></script>
+<script src="../comum/orcamento.js?v={{V}}"></script>
 <script src="../comum/checkout.js?v={{V}}"></script>
 <script src="../comum/catalogo.js?v={{V}}"></script>
 </body>

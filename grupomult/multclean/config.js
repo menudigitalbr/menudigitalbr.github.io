@@ -67,6 +67,8 @@ window.CARDAPIO = {
     avisoPausa: '',
     dicaCupom: 'Cupons de teste: BEMVINDO10 (10% acima de R$ 200) ou CLEAN25 (R$ 25 acima de R$ 350).',
     empresa: { nome: 'MultClean Distribuidora', cnpj: '05.404.254/0001-99', endereco: 'Rua João Mariano da Silva, Qd. 33, Lt. 7, Jundiaí, Anápolis/GO · WhatsApp (62) 99564-1055' },
+    // orçamento em PDF: validade em dias (confirmar com a Anna)
+    orcamento: { ie: '103572830', dias: 7, frete: 'A combinar', previa: 'Prévia para teste: preços ainda não confirmados pela loja.' }, // apagar previa no lançamento
     // chave informada pela dona em 22/12/2026 (a loja vai mudar de banco; o CNPJ não é chave). antigas = chaves que não valem mais, ignoradas se ainda estiverem salvas no aparelho
     pix: { chave: 'lucineiagmorais@hotmail.com', nome: 'MULTCLEAN DISTRIBUIDORA', cidade: 'ANAPOLIS', oficial: true, antigas: ['62995641055', '05404254000199'] },
     horario: {
